@@ -30,8 +30,9 @@ namespace WhisperingWilds.Persistence
         // v7 adds Phase 1F regional artisan resource nodes, timed curing stations, tool wear & starter kits.
         // v8 adds Phase 2 cooking hearths, prep stations, carried food quality/freshness, cool-pot storage & player vitals.
         // v9 adds Phase 3 player Santhai shop ledger, stocked stall slots, reputation & wholesale trade contracts.
-        // Older v1-v8 files remain loadable safely.
-        private const int CurrentWorldSchemaVersion = 9;
+        // v10 adds Phase 4 NPC daily social records, relationship trust scores, faction affinities & village chatter.
+        // Older v1-v9 files remain loadable safely.
+        private const int CurrentWorldSchemaVersion = 10;
 
         /// <summary>
         /// Test-only path override. Production always uses <see cref="SaveSystem.SaveDirectory"/>,
@@ -292,6 +293,20 @@ namespace WhisperingWilds.Persistence
             else if (activeWorldState != null && activeWorldState.playerShop != null)
             {
                 data.playerShop = activeWorldState.playerShop;
+            }
+
+            if (WhisperingWilds.NPC.NPCSocialManager.Instance != null)
+            {
+                WhisperingWilds.NPC.NPCSocialManager.Instance.CaptureToWorldState(data);
+            }
+            else if (activeWorldState != null)
+            {
+                if (activeWorldState.npcSocialRecords != null) data.npcSocialRecords.AddRange(activeWorldState.npcSocialRecords);
+                if (activeWorldState.npcTrustScores != null) data.npcTrustScores.AddRange(activeWorldState.npcTrustScores);
+                if (activeWorldState.factionAffinities != null) data.factionAffinities.AddRange(activeWorldState.factionAffinities);
+                if (activeWorldState.npcMemories != null) data.npcMemories.AddRange(activeWorldState.npcMemories);
+                if (activeWorldState.appliedDialogueChoiceIds != null) data.appliedDialogueChoiceIds.AddRange(activeWorldState.appliedDialogueChoiceIds);
+                if (activeWorldState.npcSocialFeed != null) data.npcSocialFeed.AddRange(activeWorldState.npcSocialFeed);
             }
 
             if (activeWorldState != null)
@@ -663,6 +678,10 @@ namespace WhisperingWilds.Persistence
                 {
                     WhisperingWilds.Gameplay.MarketEconomyManager.Instance.RestoreFromWorldState(activeWorldState);
                 }
+                if (WhisperingWilds.NPC.NPCSocialManager.Instance != null)
+                {
+                    WhisperingWilds.NPC.NPCSocialManager.Instance.RestoreFromWorldState(activeWorldState);
+                }
                 if (VegetationManager.Instance != null)
                 {
                     VegetationManager.Instance.ApplyPersistedBotanicalState(
@@ -692,15 +711,15 @@ namespace WhisperingWilds.Persistence
                     return;
                 }
 
-                // Older v1-v8 files simply deserialize missing fields as zero/default. No migration
-                // is required: Clear weather, full sharpness/gear/tool condition, trough 0.85, healthy vitals, and empty Santhai shop are safe defaults.
+                // Older v1-v9 files simply deserialize missing fields as zero/default. No migration
+                // is required: Clear weather, full sharpness/gear/tool condition, trough 0.85, healthy vitals, empty Santhai shop, and neutral social records are safe defaults.
                 Sanitize(data);
                 activeWorldState = data;
                 HasLoadedWorldState = true;
 
                 Debug.Log($"<color=#00D2FF><b>[WorldPersistence]</b></color> Loaded world state from {data.lastSavedTimestampUtc}.");
 
-                // 1. Restore authoritative calendar, weather, region, and occupation tool/gear/culinary state.
+                // 1. Restore authoritative calendar, weather, region, and occupation tool/gear/culinary/social state.
                 WhisperingWilds.Gameplay.WoodcutterState.RestoreFromWorldState(data);
                 WhisperingWilds.Gameplay.FishermanState.RestoreFromWorldState(data);
                 WhisperingWilds.Gameplay.LivestockState.RestoreFromWorldState(data);
@@ -713,6 +732,10 @@ namespace WhisperingWilds.Persistence
                 if (WhisperingWilds.Gameplay.MarketEconomyManager.Instance != null)
                 {
                     WhisperingWilds.Gameplay.MarketEconomyManager.Instance.RestoreFromWorldState(data);
+                }
+                if (WhisperingWilds.NPC.NPCSocialManager.Instance != null)
+                {
+                    WhisperingWilds.NPC.NPCSocialManager.Instance.RestoreFromWorldState(data);
                 }
 
                 if (WorldTimeSystem.Instance != null)
@@ -811,6 +834,12 @@ namespace WhisperingWilds.Persistence
             data.storedFoodEntries ??= new System.Collections.Generic.List<SavedStoredFoodEntry>();
             data.wildlifePopulations ??= new System.Collections.Generic.List<SavedWildlifePopulationState>();
             data.vendors ??= new System.Collections.Generic.List<SavedVendorState>();
+            data.npcSocialRecords ??= new System.Collections.Generic.List<SavedNpcSocialRecord>();
+            data.npcTrustScores ??= new System.Collections.Generic.List<SavedNpcTrustEntry>();
+            data.factionAffinities ??= new System.Collections.Generic.List<SavedFactionAffinityEntry>();
+            data.npcMemories ??= new System.Collections.Generic.List<SavedNPCMemory>();
+            data.appliedDialogueChoiceIds ??= new System.Collections.Generic.List<string>();
+            data.npcSocialFeed ??= new System.Collections.Generic.List<string>();
 
             for (int i = 0; i < data.farmPlots.Count; i++)
             {

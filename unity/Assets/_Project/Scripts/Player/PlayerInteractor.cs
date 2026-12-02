@@ -90,6 +90,12 @@ namespace WhisperingWilds.Player
 
         private void HandleInteractionInput()
         {
+            if (input.CommunityTriggered)
+            {
+                WhisperingWilds.UI.NPCSocialUI.EnsureInstance().Toggle();
+                input.ConsumeCommunity();
+            }
+
             if (input.ConsumeFoodTriggered)
             {
                 WhisperingWilds.Gameplay.PlayerVitalsManager.EnsureInstance().TryConsumeBestAvailableFood(out string eatMsg);
@@ -325,6 +331,22 @@ namespace WhisperingWilds.Player
                     if (input.QuickItemTriggered)
                     {
                         orderBoard.OpenLedgerUI();
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.NPC.NPCCharacter npc)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        WhisperingWilds.NPC.NPCSocialManager.EnsureInstance().TryGreetNpc(npc, out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        WhisperingWilds.NPC.NPCSocialManager.EnsureInstance().TryGiveBestGiftToNpc(npc, out string msg);
+                        ShowFarmToast(msg);
                         input.ConsumeQuickItem();
                     }
                 }

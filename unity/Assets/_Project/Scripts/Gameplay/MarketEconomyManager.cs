@@ -591,11 +591,15 @@ namespace WhisperingWilds.Gameplay
                 : (weather == WeatherType.LightRain ? 0.85f : 1.0f);
             float tierFootfall = MarketCatalog.GetFootfallMultiplier(shopTier);
             float repFactor = Mathf.Clamp(reputation / 150f, 0f, 0.35f);
+            float socialBoost = WhisperingWilds.NPC.NPCSocialManager.Instance != null
+                ? WhisperingWilds.NPC.NPCSocialManager.Instance.GetRegionBuyerBoostFactor(region)
+                : 1.0f;
 
-            float overallAppetite = Mathf.Clamp(peakBonus * weatherFootfall * tierFootfall * (1f + repFactor), 0.3f, 2.5f);
+            float overallAppetite = Mathf.Clamp(peakBonus * weatherFootfall * tierFootfall * socialBoost * (1f + repFactor), 0.3f, 2.8f);
+            int effectiveBuyers = buyerCount + (socialBoost >= 1.12f ? 1 : 0);
             int totalSoldUnits = 0;
 
-            for (int b = 0; b < buyerCount && stallSlots.Count > 0; b++)
+            for (int b = 0; b < effectiveBuyers && stallSlots.Count > 0; b++)
             {
                 // Pick the highest-attractiveness slot
                 int chosenIndex = -1;

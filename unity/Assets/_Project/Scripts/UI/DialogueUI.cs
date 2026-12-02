@@ -274,9 +274,20 @@ bool tamil = LocalizationManager.Instance != null
         private string ResolveSpeakerName(bool tamil)
         {
             if (activeNPC == null) return string.Empty;
-            return tamil && !string.IsNullOrEmpty(activeNPC.DisplayNameTa)
+            string baseName = tamil && !string.IsNullOrEmpty(activeNPC.DisplayNameTa)
                 ? activeNPC.DisplayNameTa
                 : activeNPC.DisplayNameEn;
+
+            var social = NPCSocialManager.Instance;
+            if (social != null && !string.IsNullOrEmpty(activeNPC.NpcId))
+            {
+                int trust = social.GetTrust(activeNPC.NpcId);
+                string tierLabel = NPCSocialCatalog.GetTierLabel(Campaign.EndingController.GetRelationshipTier(trust), tamil);
+                string activity = activeNPC.GetCurrentActivitySummary(tamil);
+                return $"{baseName}  [{tierLabel} {trust}/100]  •  {activity}";
+            }
+
+            return baseName;
         }
 
         private static string ResolveChoiceLabel(DialogueChoice choice, bool tamil)
@@ -456,9 +467,16 @@ private void RecordConversationIfNeeded()
                     : (activeNPC != null ? activeNPC.NpcId : string.Empty);
 
                 // Trust delta
-                if (choice.trustDelta != 0 && !string.IsNullOrEmpty(target) && Campaign.EndingController.Instance != null)
+                if (choice.trustDelta != 0 && !string.IsNullOrEmpty(target))
                 {
-                    Campaign.EndingController.Instance.AdjustTrust(target, choice.trustDelta);
+                    if (NPCSocialManager.Instance != null)
+                    {
+                        NPCSocialManager.Instance.AdjustTrust(target, choice.trustDelta);
+                    }
+                    else if (Campaign.EndingController.Instance != null)
+                    {
+                        Campaign.EndingController.Instance.AdjustTrust(target, choice.trustDelta);
+                    }
                 }
 
                 // Memory flag

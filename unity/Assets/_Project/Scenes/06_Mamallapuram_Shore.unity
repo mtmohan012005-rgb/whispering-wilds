@@ -2371,6 +2371,520 @@ RectTransform:
   m_AnchoredPosition: {x: -120, y: -80}
   m_SizeDelta: {x: 200, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1001 &386186498
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 794695629}
+    m_Modifications:
+    - target: {fileID: 694376942988688360, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: m_Name
+      value: NPC_Rajan
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: npcId
+      value: rajan_shore_fisher
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: homeAnchor
+      value: 
+      objectReference: {fileID: 494945161}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: occupation
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: profession
+      value: Shore Temple Net Caster
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: workAnchor
+      value: 
+      objectReference: {fileID: 1894909124}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: socialAnchor
+      value: 
+      objectReference: {fileID: 2113916663}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: displayNameEn
+      value: Rajan
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: displayNameTa
+      value: "\u0BB0\u0BBE\u0B9C\u0BA9\u0BCD"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: profileDescription
+      value: Ties evening nets beside the lighthouse boulders and joins the mandapam bench after sunset.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].nodeIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].state
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].state
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].state
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].state
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].state
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].speakerTextEn
+      value: Vanakkam! I'm Rajan, Shore Temple Net Caster. Ties evening nets beside the lighthouse boulders and joins the mandapam bench after sunset.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].speakerTextTa
+      value: "\u0BB5\u0BA3\u0B95\u0BCD\u0B95\u0BAE\u0BCD! \u0BA8\u0BBE\u0BA9\u0BCD \u0BB0\u0BBE\u0B9C\u0BA9\u0BCD (\u0B95\u0B9F\u0BB1\u0BCD\u0B95\u0BB0\u0BC8 \u0BB5\u0BB2\u0BC8 \u0BB5\u0BC0\u0B9A\u0BC1\u0BAE\u0BCD \u0BAE\u0BC0\u0BA9\u0BB5\u0BB0\u0BCD). \u0BAE\u0BBE\u0BB2\u0BC8\u0BAF\u0BBF\u0BB2\u0BCD \u0B95\u0BB2\u0B99\u0BCD\u0B95\u0BB0\u0BC8 \u0BB5\u0BBF\u0BB3\u0B95\u0BCD\u0B95\u0BAA\u0BCD \u0BAA\u0BBE\u0BB1\u0BC8\u0B95\u0BB3\u0BB0\u0BC1\u0B95\u0BC7 \u0BB5\u0BB2\u0BC8\u0B95\u0BB3\u0BC8\u0B9A\u0BCD \u0B9A\u0BC0\u0BB0\u0BBE\u0B95\u0BCD\u0B95\u0BBF \u0BAE\u0BA3\u0BCD\u0B9F\u0BAA\u0BA4\u0BCD\u0BA4\u0BBF\u0BB2\u0BCD \u0B95\u0BC2\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BBE\u0BB0\u0BCD."
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].speakerTextEn
+      value: 'We follow the sun and monsoon together here! Tip: folks say I especially love receiving dish_meen_kuzhambu as a neighborly gift ([F]).'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].speakerTextTa
+      value: "\u0B9A\u0BC2\u0BB0\u0BBF\u0BAF\u0BA9\u0BC1\u0BAE\u0BCD \u0BAA\u0BB0\u0BC1\u0BB5\u0BAE\u0BB4\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B8E\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0B85\u0BA9\u0BCD\u0BB1\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BC8 \u0BB5\u0BB4\u0BBF\u0BA8\u0B9F\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BBF\u0BA9\u0BCD\u0BB1\u0BA9! \u0B8E\u0BA9\u0B95\u0BCD\u0B95\u0BC1\u0BAA\u0BCD \u0BAA\u0BBF\u0B9F\u0BBF\u0BA4\u0BCD\u0BA4 \u0B85\u0BA9\u0BCD\u0BAA\u0BB3\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1: dish_meen_kuzhambu ([F])."
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].startHour24
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].startHour24
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].startHour24
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].startHour24
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].startHour24
+      value: 21
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].locationName
+      value: Mamallapuram Work Spot
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetAnchor
+      value: 
+      objectReference: {fileID: 1894909124}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].locationName
+      value: Mamallapuram Community Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetAnchor
+      value: 
+      objectReference: {fileID: 2113916663}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].locationName
+      value: Mamallapuram Work Spot
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetAnchor
+      value: 
+      objectReference: {fileID: 1894909124}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].locationName
+      value: Mamallapuram Community Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetAnchor
+      value: 
+      objectReference: {fileID: 2113916663}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].locationName
+      value: Mamallapuram Shelter Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetAnchor
+      value: 
+      objectReference: {fileID: 494945161}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].durationHours
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].durationHours
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].durationHours
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].durationHours
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].durationHours
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetPosition.x
+      value: -4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetPosition.z
+      value: 26.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetPosition.x
+      value: 3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetPosition.z
+      value: 25.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetPosition.x
+      value: -4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetPosition.z
+      value: 26.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetPosition.x
+      value: 3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetPosition.z
+      value: 25.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetPosition.x
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetPosition.z
+      value: 17
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].activityDescriptionEn
+      value: Shore Temple Net Caster (Morning)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].activityDescriptionTa
+      value: "\u0B95\u0B9F\u0BB1\u0BCD\u0B95\u0BB0\u0BC8 \u0BB5\u0BB2\u0BC8 \u0BB5\u0BC0\u0B9A\u0BC1\u0BAE\u0BCD \u0BAE\u0BC0\u0BA9\u0BB5\u0BB0\u0BCD"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].activityDescriptionEn
+      value: Midday meal & tea
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].activityDescriptionTa
+      value: "\u0BAE\u0BA4\u0BBF\u0BAF \u0B89\u0BA3\u0BB5\u0BC1 & \u0B93\u0BAF\u0BCD\u0BB5\u0BC1"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].activityDescriptionEn
+      value: Shore Temple Net Caster (Afternoon)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].activityDescriptionTa
+      value: "\u0B95\u0B9F\u0BB1\u0BCD\u0B95\u0BB0\u0BC8 \u0BB5\u0BB2\u0BC8 \u0BB5\u0BC0\u0B9A\u0BC1\u0BAE\u0BCD \u0BAE\u0BC0\u0BA9\u0BB5\u0BB0\u0BCD"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].activityDescriptionEn
+      value: Evening community gathering
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].activityDescriptionTa
+      value: "\u0BAE\u0BBE\u0BB2\u0BC8 \u0B8A\u0BB0\u0BCD \u0B89\u0BB0\u0BC8\u0BAF\u0BBE\u0B9F\u0BB2\u0BCD"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].activityDescriptionEn
+      value: Night rest at home
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].activityDescriptionTa
+      value: "\u0B87\u0BB0\u0BB5\u0BC1 \u0B93\u0BAF\u0BCD\u0BB5\u0BC1"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].choiceId
+      value: social_ask_rajan_shore_fisher
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].choiceId
+      value: social_bye_rajan_shore_fisher
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].choiceId
+      value: social_close_rajan_shore_fisher
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].trustDelta
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].targetNpcId
+      value: rajan_shore_fisher
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].choiceTextEn
+      value: How is the community & market today?
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].choiceTextTa
+      value: "\u0B87\u0BA9\u0BCD\u0BB1\u0BC1 \u0B8A\u0BB0\u0BCD \u0BA8\u0BBF\u0BB2\u0BB5\u0BB0\u0BAE\u0BC1\u0BAE\u0BCD \u0B9A\u0BA8\u0BCD\u0BA4\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B8E\u0BAA\u0BCD\u0BAA\u0B9F\u0BBF \u0B89\u0BB3\u0BCD\u0BB3\u0BA4\u0BC1?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].choiceTextEn
+      value: "Take care\u2014I'll check back soon."
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].choiceTextTa
+      value: "\u0BA8\u0BA9\u0BCD\u0BB1\u0BBF\u2014\u0BAA\u0BBF\u0BB1\u0B95\u0BC1 \u0B9A\u0BA8\u0BCD\u0BA4\u0BBF\u0B95\u0BCD\u0B95\u0BBF\u0BB1\u0BC7\u0BA9\u0BCD."
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].choiceTextEn
+      value: Good to know! See you around the square.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].choiceTextTa
+      value: "\u0BA8\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1! \u0B9A\u0BA8\u0BCD\u0BA4\u0BC8\u0BAF\u0BBF\u0BB2\u0BCD \u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0B9A\u0BA8\u0BCD\u0BA4\u0BBF\u0BAA\u0BCD\u0BAA\u0BCB\u0BAE\u0BCD."
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].nextNodeIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].nextNodeIndex
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079155329661015661, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].nextNodeIndex
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579697714611310713, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.9999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579697714611310713, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579697714611310713, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 25.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579697714611310713, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.3007058
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579697714611310713, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579697714611310713, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.95371693
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579697714611310713, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579697714611310713, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579697714611310713, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579697714611310713, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 694376942988688360, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 386186502}
+    - targetCorrespondingSourceObject: {fileID: 694376942988688360, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 386186501}
+  m_SourcePrefab: {fileID: 100100000, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+--- !u!4 &386186499 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3579697714611310713, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+  m_PrefabInstance: {fileID: 386186498}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &386186500 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 694376942988688360, guid: 05eb25ed3c32be24ba4d5f6be2df36ed, type: 3}
+  m_PrefabInstance: {fileID: 386186498}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &386186501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386186500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11cdbb3386a2554418764697ccaa5a49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.NPC.NPCVoiceBarkPlayer
+  speechClip: {fileID: 0}
+  baseVolume: 1
+  minDistance: 2
+  maxDistance: 15
+--- !u!82 &386186502
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386186500}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &413035492
 GameObject:
   m_ObjectHideFlags: 0
@@ -3034,6 +3548,57 @@ MonoBehaviour:
   baseSellMultiplier: 1
   trustDiscountRate: 0.05
   inventory: []
+--- !u!1 &494945160
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 494945161}
+  - component: {fileID: 494945162}
+  m_Layer: 0
+  m_Name: Anchor_mamallapuram_workshop_shelter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &494945161
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 494945160}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6, y: 0.35, z: 17}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 793611623}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &494945162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 494945160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eda6224f68fc6d245832ae960f06e138, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.NPC.NPCActivityAnchor
+  anchorId: mamallapuram_workshop_shelter
+  activityType: 0
+  locationName: Mamallapuram Shelter Verandah
+  activityPromptTa: "\u0BB5\u0BA3\u0BBF\u0B95\u0BAE\u0BCD \u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BB2\u0BCD"
+  dockPoint: {fileID: 0}
+  lockRotation: 1
+  currentOccupant: {fileID: 0}
 --- !u!1 &527977112
 GameObject:
   m_ObjectHideFlags: 0
@@ -4650,6 +5215,74 @@ Transform:
   - {fileID: 19306548}
   - {fileID: 1789846010}
   m_Father: {fileID: 1697861536}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &793611622
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 793611623}
+  m_Layer: 0
+  m_Name: Phase4_Mamallapuram_CommunityAnchors
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &793611623
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 793611622}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1894909124}
+  - {fileID: 2113916663}
+  - {fileID: 494945161}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &794695628
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 794695629}
+  m_Layer: 0
+  m_Name: Phase4_Mamallapuram_CommunityNPCs
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &794695629
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794695628}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2087599568}
+  - {fileID: 1800501712}
+  - {fileID: 386186499}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &812648368
 GameObject:
@@ -12873,6 +13506,516 @@ Transform:
   - {fileID: 1842125856}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1800501711
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 794695629}
+    m_Modifications:
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: npcId
+      value: kavitha_shore
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: homeAnchor
+      value: 
+      objectReference: {fileID: 494945161}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: profession
+      value: Shell Craft & Guide
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: workAnchor
+      value: 
+      objectReference: {fileID: 2113916663}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: socialAnchor
+      value: 
+      objectReference: {fileID: 2113916663}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: displayNameEn
+      value: Kavitha
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: displayNameTa
+      value: "\u0B95\u0BB5\u0BBF\u0BA4\u0BBE"
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: profileDescription
+      value: Welcomes travelers at the shore mandapam and alerts quarrymen ahead of gusty bay squalls.
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].nodeIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].state
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].state
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].state
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].state
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].state
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].speakerTextEn
+      value: Vanakkam! I'm Kavitha, Shell Craft & Guide. Welcomes travelers at the shore mandapam and alerts quarrymen ahead of gusty bay squalls.
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].speakerTextTa
+      value: "\u0BB5\u0BA3\u0B95\u0BCD\u0B95\u0BAE\u0BCD! \u0BA8\u0BBE\u0BA9\u0BCD \u0B95\u0BB5\u0BBF\u0BA4\u0BBE (\u0B9A\u0B99\u0BCD\u0B95\u0BC1 \u0B95\u0BC8\u0BB5\u0BBF\u0BA9\u0BC8 & \u0BB5\u0BB4\u0BBF\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BBF). \u0B95\u0B9F\u0BB1\u0BCD\u0B95\u0BB0\u0BC8 \u0BAE\u0BA3\u0BCD\u0B9F\u0BAA\u0BA4\u0BCD\u0BA4\u0BBF\u0BB2\u0BCD \u0BAA\u0BAF\u0BA3\u0BBF\u0B95\u0BB3\u0BC8 \u0BB5\u0BB0\u0BB5\u0BC7\u0BB1\u0BCD\u0BB1\u0BC1 \u0BAA\u0BC1\u0BAF\u0BB2\u0BCD \u0B95\u0BBE\u0BB1\u0BCD\u0BB1\u0BC1 \u0BB5\u0BB0\u0BC1\u0BAE\u0BCD \u0BAE\u0BC1\u0BA9\u0BCD \u0B9A\u0BBF\u0BB1\u0BCD\u0BAA\u0BBF\u0B95\u0BB3\u0BC1\u0B95\u0BCD\u0B95\u0BC1\u0BA4\u0BCD \u0BA4\u0BC6\u0BB0\u0BBF\u0BB5\u0BBF\u0B95\u0BCD\u0B95\u0BBF\u0BB1\u0BBE\u0BB0\u0BCD."
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].speakerTextEn
+      value: 'We follow the sun and monsoon together here! Tip: folks say I especially love receiving artisan_madurai_malli_garland as a neighborly gift ([F]).'
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].speakerTextTa
+      value: "\u0B9A\u0BC2\u0BB0\u0BBF\u0BAF\u0BA9\u0BC1\u0BAE\u0BCD \u0BAA\u0BB0\u0BC1\u0BB5\u0BAE\u0BB4\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B8E\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0B85\u0BA9\u0BCD\u0BB1\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BC8 \u0BB5\u0BB4\u0BBF\u0BA8\u0B9F\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BBF\u0BA9\u0BCD\u0BB1\u0BA9! \u0B8E\u0BA9\u0B95\u0BCD\u0B95\u0BC1\u0BAA\u0BCD \u0BAA\u0BBF\u0B9F\u0BBF\u0BA4\u0BCD\u0BA4 \u0B85\u0BA9\u0BCD\u0BAA\u0BB3\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1: artisan_madurai_malli_garland ([F])."
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].startHour24
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].startHour24
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].startHour24
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].startHour24
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].startHour24
+      value: 21
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].locationName
+      value: Mamallapuram Community Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetAnchor
+      value: 
+      objectReference: {fileID: 2113916663}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].locationName
+      value: Mamallapuram Community Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetAnchor
+      value: 
+      objectReference: {fileID: 2113916663}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].locationName
+      value: Mamallapuram Community Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetAnchor
+      value: 
+      objectReference: {fileID: 2113916663}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].locationName
+      value: Mamallapuram Community Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetAnchor
+      value: 
+      objectReference: {fileID: 2113916663}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].locationName
+      value: Mamallapuram Shelter Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetAnchor
+      value: 
+      objectReference: {fileID: 494945161}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].durationHours
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].durationHours
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].durationHours
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].durationHours
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].durationHours
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetPosition.x
+      value: 3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetPosition.z
+      value: 25.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetPosition.x
+      value: 3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetPosition.z
+      value: 25.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetPosition.x
+      value: 3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetPosition.z
+      value: 25.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetPosition.x
+      value: 3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetPosition.z
+      value: 25.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetPosition.x
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetPosition.z
+      value: 17
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].activityDescriptionEn
+      value: Shell Craft & Guide (Morning)
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].activityDescriptionTa
+      value: "\u0B9A\u0B99\u0BCD\u0B95\u0BC1 \u0B95\u0BC8\u0BB5\u0BBF\u0BA9\u0BC8 & \u0BB5\u0BB4\u0BBF\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BBF"
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].activityDescriptionEn
+      value: Midday meal & tea
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].activityDescriptionTa
+      value: "\u0BAE\u0BA4\u0BBF\u0BAF \u0B89\u0BA3\u0BB5\u0BC1 & \u0B93\u0BAF\u0BCD\u0BB5\u0BC1"
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].activityDescriptionEn
+      value: Shell Craft & Guide (Afternoon)
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].activityDescriptionTa
+      value: "\u0B9A\u0B99\u0BCD\u0B95\u0BC1 \u0B95\u0BC8\u0BB5\u0BBF\u0BA9\u0BC8 & \u0BB5\u0BB4\u0BBF\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BBF"
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].activityDescriptionEn
+      value: Evening community gathering
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].activityDescriptionTa
+      value: "\u0BAE\u0BBE\u0BB2\u0BC8 \u0B8A\u0BB0\u0BCD \u0B89\u0BB0\u0BC8\u0BAF\u0BBE\u0B9F\u0BB2\u0BCD"
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].activityDescriptionEn
+      value: Night rest at home
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].activityDescriptionTa
+      value: "\u0B87\u0BB0\u0BB5\u0BC1 \u0B93\u0BAF\u0BCD\u0BB5\u0BC1"
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].choiceId
+      value: social_ask_kavitha_shore
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].choiceId
+      value: social_bye_kavitha_shore
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].choiceId
+      value: social_close_kavitha_shore
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].trustDelta
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].targetNpcId
+      value: kavitha_shore
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].choiceTextEn
+      value: How is the community & market today?
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].choiceTextTa
+      value: "\u0B87\u0BA9\u0BCD\u0BB1\u0BC1 \u0B8A\u0BB0\u0BCD \u0BA8\u0BBF\u0BB2\u0BB5\u0BB0\u0BAE\u0BC1\u0BAE\u0BCD \u0B9A\u0BA8\u0BCD\u0BA4\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B8E\u0BAA\u0BCD\u0BAA\u0B9F\u0BBF \u0B89\u0BB3\u0BCD\u0BB3\u0BA4\u0BC1?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].choiceTextEn
+      value: "Take care\u2014I'll check back soon."
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].choiceTextTa
+      value: "\u0BA8\u0BA9\u0BCD\u0BB1\u0BBF\u2014\u0BAA\u0BBF\u0BB1\u0B95\u0BC1 \u0B9A\u0BA8\u0BCD\u0BA4\u0BBF\u0B95\u0BCD\u0B95\u0BBF\u0BB1\u0BC7\u0BA9\u0BCD."
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].choiceTextEn
+      value: Good to know! See you around the square.
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].choiceTextTa
+      value: "\u0BA8\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1! \u0B9A\u0BA8\u0BCD\u0BA4\u0BC8\u0BAF\u0BBF\u0BB2\u0BCD \u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0B9A\u0BA8\u0BCD\u0BA4\u0BBF\u0BAA\u0BCD\u0BAA\u0BCB\u0BAE\u0BCD."
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].nextNodeIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].nextNodeIndex
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 150255712374894797, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].nextNodeIndex
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 872361417943085543, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.60000014
+      objectReference: {fileID: 0}
+    - target: {fileID: 872361417943085543, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 872361417943085543, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 27.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 872361417943085543, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.08715577
+      objectReference: {fileID: 0}
+    - target: {fileID: 872361417943085543, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 872361417943085543, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9961947
+      objectReference: {fileID: 0}
+    - target: {fileID: 872361417943085543, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 872361417943085543, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 872361417943085543, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 872361417943085543, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3255949525595452281, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      propertyPath: m_Name
+      value: NPC_Kavitha
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3255949525595452281, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1800501715}
+    - targetCorrespondingSourceObject: {fileID: 3255949525595452281, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1800501714}
+  m_SourcePrefab: {fileID: 100100000, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+--- !u!4 &1800501712 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 872361417943085543, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+  m_PrefabInstance: {fileID: 1800501711}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1800501713 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3255949525595452281, guid: 4ce57c5d8101b4248b3d6579dc1f3fa1, type: 3}
+  m_PrefabInstance: {fileID: 1800501711}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1800501714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800501713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11cdbb3386a2554418764697ccaa5a49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.NPC.NPCVoiceBarkPlayer
+  speechClip: {fileID: 0}
+  baseVolume: 1
+  minDistance: 2
+  maxDistance: 15
+--- !u!82 &1800501715
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800501713}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1842125855
 GameObject:
   m_ObjectHideFlags: 0
@@ -13390,6 +14533,57 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1885655045}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1894909123
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1894909124}
+  - component: {fileID: 1894909125}
+  m_Layer: 0
+  m_Name: Anchor_mamallapuram_quarry_anchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1894909124
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1894909123}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4, y: 0.35, z: 26.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 793611623}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1894909125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1894909123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eda6224f68fc6d245832ae960f06e138, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.NPC.NPCActivityAnchor
+  anchorId: mamallapuram_quarry_anchor
+  activityType: 1
+  locationName: Mamallapuram Work Spot
+  activityPromptTa: "\u0BB5\u0BA3\u0BBF\u0B95\u0BAE\u0BCD \u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BB2\u0BCD"
+  dockPoint: {fileID: 0}
+  lockRotation: 1
+  currentOccupant: {fileID: 0}
 --- !u!1 &1948494396
 GameObject:
   m_ObjectHideFlags: 0
@@ -14851,6 +16045,520 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 15, y: 5, z: 11}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &2087599567
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 794695629}
+    m_Modifications:
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: npcId
+      value: sundaram_sculptor
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: homeAnchor
+      value: 
+      objectReference: {fileID: 494945161}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: occupation
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: profession
+      value: Master Granite Sculptor
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: workAnchor
+      value: 
+      objectReference: {fileID: 1894909124}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: socialAnchor
+      value: 
+      objectReference: {fileID: 2113916663}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: displayNameEn
+      value: Sundaram Sthapathi
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: displayNameTa
+      value: "\u0B9A\u0BC1\u0BA8\u0BCD\u0BA4\u0BB0\u0BAE\u0BCD \u0BB8\u0BCD\u0BA4\u0BAA\u0BA4\u0BBF"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: profileDescription
+      value: Tunes iron chisels before coastal mist lifts and teaches apprentice carvers Pallava relief proportions.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].nodeIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].state
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].state
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].state
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].state
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].state
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].speakerTextEn
+      value: Vanakkam! I'm Sundaram Sthapathi, Master Granite Sculptor. Tunes iron chisels before coastal mist lifts and teaches apprentice carvers Pallava relief proportions.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].speakerTextTa
+      value: "\u0BB5\u0BA3\u0B95\u0BCD\u0B95\u0BAE\u0BCD! \u0BA8\u0BBE\u0BA9\u0BCD \u0B9A\u0BC1\u0BA8\u0BCD\u0BA4\u0BB0\u0BAE\u0BCD \u0BB8\u0BCD\u0BA4\u0BAA\u0BA4\u0BBF (\u0B95\u0BB2\u0BC8\u0B95\u0BCD \u0B95\u0BB2\u0BCD \u0BB8\u0BCD\u0BA4\u0BAA\u0BA4\u0BBF). \u0B95\u0B9F\u0BB2\u0BCD \u0BAA\u0BA9\u0BBF \u0BB5\u0BBF\u0BB2\u0B95\u0BC1\u0BAE\u0BCD \u0BAE\u0BC1\u0BA9\u0BCD \u0B89\u0BB3\u0BBF\u0B95\u0BB3\u0BC8\u0BA4\u0BCD \u0BA4\u0BC0\u0B9F\u0BCD\u0B9F\u0BBF \u0BAA\u0BB2\u0BCD\u0BB2\u0BB5 \u0B9A\u0BBF\u0BB1\u0BCD\u0BAA \u0B87\u0BB2\u0B95\u0BCD\u0B95\u0BA3\u0BA4\u0BCD\u0BA4\u0BC8\u0B95\u0BCD \u0B95\u0BB1\u0BCD\u0BAA\u0BBF\u0B95\u0BCD\u0B95\u0BBF\u0BB1\u0BBE\u0BB0\u0BCD."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].speakerTextEn
+      value: 'We follow the sun and monsoon together here! Tip: folks say I especially love receiving wood_whetstone as a neighborly gift ([F]).'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].speakerTextTa
+      value: "\u0B9A\u0BC2\u0BB0\u0BBF\u0BAF\u0BA9\u0BC1\u0BAE\u0BCD \u0BAA\u0BB0\u0BC1\u0BB5\u0BAE\u0BB4\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B8E\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0B85\u0BA9\u0BCD\u0BB1\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BC8 \u0BB5\u0BB4\u0BBF\u0BA8\u0B9F\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BBF\u0BA9\u0BCD\u0BB1\u0BA9! \u0B8E\u0BA9\u0B95\u0BCD\u0B95\u0BC1\u0BAA\u0BCD \u0BAA\u0BBF\u0B9F\u0BBF\u0BA4\u0BCD\u0BA4 \u0B85\u0BA9\u0BCD\u0BAA\u0BB3\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1: wood_whetstone ([F])."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].startHour24
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].startHour24
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].startHour24
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].startHour24
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].startHour24
+      value: 21
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].locationName
+      value: Mamallapuram Work Spot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetAnchor
+      value: 
+      objectReference: {fileID: 1894909124}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].locationName
+      value: Mamallapuram Community Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetAnchor
+      value: 
+      objectReference: {fileID: 2113916663}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].locationName
+      value: Mamallapuram Work Spot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetAnchor
+      value: 
+      objectReference: {fileID: 1894909124}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].locationName
+      value: Mamallapuram Community Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetAnchor
+      value: 
+      objectReference: {fileID: 2113916663}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].locationName
+      value: Mamallapuram Shelter Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetAnchor
+      value: 
+      objectReference: {fileID: 494945161}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].durationHours
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].durationHours
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].durationHours
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].durationHours
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].durationHours
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetPosition.x
+      value: -4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetPosition.z
+      value: 26.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetPosition.x
+      value: 3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetPosition.z
+      value: 25.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetPosition.x
+      value: -4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetPosition.z
+      value: 26.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetPosition.x
+      value: 3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetPosition.z
+      value: 25.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetPosition.x
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetPosition.z
+      value: 17
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].activityDescriptionEn
+      value: Master Granite Sculptor (Morning)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].activityDescriptionTa
+      value: "\u0B95\u0BB2\u0BC8\u0B95\u0BCD \u0B95\u0BB2\u0BCD \u0BB8\u0BCD\u0BA4\u0BAA\u0BA4\u0BBF"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].activityDescriptionEn
+      value: Midday meal & tea
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].activityDescriptionTa
+      value: "\u0BAE\u0BA4\u0BBF\u0BAF \u0B89\u0BA3\u0BB5\u0BC1 & \u0B93\u0BAF\u0BCD\u0BB5\u0BC1"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].activityDescriptionEn
+      value: Master Granite Sculptor (Afternoon)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].activityDescriptionTa
+      value: "\u0B95\u0BB2\u0BC8\u0B95\u0BCD \u0B95\u0BB2\u0BCD \u0BB8\u0BCD\u0BA4\u0BAA\u0BA4\u0BBF"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].activityDescriptionEn
+      value: Evening community gathering
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].activityDescriptionTa
+      value: "\u0BAE\u0BBE\u0BB2\u0BC8 \u0B8A\u0BB0\u0BCD \u0B89\u0BB0\u0BC8\u0BAF\u0BBE\u0B9F\u0BB2\u0BCD"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].activityDescriptionEn
+      value: Night rest at home
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].activityDescriptionTa
+      value: "\u0B87\u0BB0\u0BB5\u0BC1 \u0B93\u0BAF\u0BCD\u0BB5\u0BC1"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].choiceId
+      value: social_ask_sundaram_sculptor
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].choiceId
+      value: social_bye_sundaram_sculptor
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].choiceId
+      value: social_close_sundaram_sculptor
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].trustDelta
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].targetNpcId
+      value: sundaram_sculptor
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].choiceTextEn
+      value: How is the community & market today?
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].choiceTextTa
+      value: "\u0B87\u0BA9\u0BCD\u0BB1\u0BC1 \u0B8A\u0BB0\u0BCD \u0BA8\u0BBF\u0BB2\u0BB5\u0BB0\u0BAE\u0BC1\u0BAE\u0BCD \u0B9A\u0BA8\u0BCD\u0BA4\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B8E\u0BAA\u0BCD\u0BAA\u0B9F\u0BBF \u0B89\u0BB3\u0BCD\u0BB3\u0BA4\u0BC1?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].choiceTextEn
+      value: "Take care\u2014I'll check back soon."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].choiceTextTa
+      value: "\u0BA8\u0BA9\u0BCD\u0BB1\u0BBF\u2014\u0BAA\u0BBF\u0BB1\u0B95\u0BC1 \u0B9A\u0BA8\u0BCD\u0BA4\u0BBF\u0B95\u0BCD\u0B95\u0BBF\u0BB1\u0BC7\u0BA9\u0BCD."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].choiceTextEn
+      value: Good to know! See you around the square.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].choiceTextTa
+      value: "\u0BA8\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1! \u0B9A\u0BA8\u0BCD\u0BA4\u0BC8\u0BAF\u0BBF\u0BB2\u0BCD \u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0B9A\u0BA8\u0BCD\u0BA4\u0BBF\u0BAA\u0BCD\u0BAA\u0BCB\u0BAE\u0BCD."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].nextNodeIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].nextNodeIndex
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262141765384025410, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].nextNodeIndex
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5548317930107110820, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: m_Name
+      value: NPC_Sundaram_Sthapathi
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495750222746488258, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495750222746488258, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495750222746488258, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 25.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495750222746488258, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.13052626
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495750222746488258, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495750222746488258, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9914449
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495750222746488258, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495750222746488258, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495750222746488258, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495750222746488258, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5548317930107110820, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2087599571}
+    - targetCorrespondingSourceObject: {fileID: 5548317930107110820, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2087599570}
+  m_SourcePrefab: {fileID: 100100000, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+--- !u!4 &2087599568 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6495750222746488258, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+  m_PrefabInstance: {fileID: 2087599567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2087599569 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5548317930107110820, guid: 85eb46f7ce5902d4a875dcd2c9deb387, type: 3}
+  m_PrefabInstance: {fileID: 2087599567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2087599570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087599569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11cdbb3386a2554418764697ccaa5a49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.NPC.NPCVoiceBarkPlayer
+  speechClip: {fileID: 0}
+  baseVolume: 1
+  minDistance: 2
+  maxDistance: 15
+--- !u!82 &2087599571
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087599569}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!21 &2094643301
 Material:
   serializedVersion: 8
@@ -15290,6 +16998,57 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2106528930}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2113916662
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2113916663}
+  - component: {fileID: 2113916664}
+  m_Layer: 0
+  m_Name: Anchor_mamallapuram_shore_mandapam
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2113916663
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113916662}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.2, y: 0.35, z: 25.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 793611623}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2113916664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113916662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eda6224f68fc6d245832ae960f06e138, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.NPC.NPCActivityAnchor
+  anchorId: mamallapuram_shore_mandapam
+  activityType: 6
+  locationName: Mamallapuram Community Verandah
+  activityPromptTa: "\u0BB5\u0BA3\u0BBF\u0B95\u0BAE\u0BCD \u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BB2\u0BCD"
+  dockPoint: {fileID: 0}
+  lockRotation: 1
+  currentOccupant: {fileID: 0}
 --- !u!21 &2134610631
 Material:
   serializedVersion: 8
@@ -15671,3 +17430,5 @@ SceneRoots:
   - {fileID: 263186766}
   - {fileID: 1799264978}
   - {fileID: 843486227}
+  - {fileID: 793611623}
+  - {fileID: 794695629}

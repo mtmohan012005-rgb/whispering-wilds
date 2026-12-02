@@ -5775,12 +5775,103 @@ MonoBehaviour:
   currentTier: 0
   targetDestination: {x: 0, y: 0, z: 0}
   stateActionTimer: 0
-  structuredSchedule: []
+  structuredSchedule:
+  - startHour24: 6
+    durationHours: 6
+    state: 2
+    activityDescriptionEn: Delta Dairy & Calf Keeper (Morning)
+    activityDescriptionTa: "\u0B9F\u0BC6\u0BB2\u0BCD\u0B9F\u0BBE \u0BAA\u0BBE\u0BB2\u0BCD\u0BAA\u0BA3\u0BCD\u0BA3\u0BC8 \u0BAA\u0BB0\u0BBE\u0BAE\u0BB0\u0BBF\u0BAA\u0BCD\u0BAA\u0BBE\u0BB3\u0BB0\u0BCD"
+    targetPosition: {x: -4, y: 0.5, z: 5}
+    targetAnchor: {fileID: 949962166}
+    locationName: Thanjavur Work Spot
+    isMandatory: 0
+  - startHour24: 12
+    durationHours: 2
+    state: 6
+    activityDescriptionEn: Midday meal & tea
+    activityDescriptionTa: "\u0BAE\u0BA4\u0BBF\u0BAF \u0B89\u0BA3\u0BB5\u0BC1 & \u0B93\u0BAF\u0BCD\u0BB5\u0BC1"
+    targetPosition: {x: 3.2, y: 0.5, z: 3.8}
+    targetAnchor: {fileID: 1478773036}
+    locationName: Thanjavur Community Verandah
+    isMandatory: 0
+  - startHour24: 14
+    durationHours: 4
+    state: 2
+    activityDescriptionEn: Delta Dairy & Calf Keeper (Afternoon)
+    activityDescriptionTa: "\u0B9F\u0BC6\u0BB2\u0BCD\u0B9F\u0BBE \u0BAA\u0BBE\u0BB2\u0BCD\u0BAA\u0BA3\u0BCD\u0BA3\u0BC8 \u0BAA\u0BB0\u0BBE\u0BAE\u0BB0\u0BBF\u0BAA\u0BCD\u0BAA\u0BBE\u0BB3\u0BB0\u0BCD"
+    targetPosition: {x: -4, y: 0.5, z: 5}
+    targetAnchor: {fileID: 949962166}
+    locationName: Thanjavur Work Spot
+    isMandatory: 0
+  - startHour24: 18
+    durationHours: 3
+    state: 7
+    activityDescriptionEn: Evening community gathering
+    activityDescriptionTa: "\u0BAE\u0BBE\u0BB2\u0BC8 \u0B8A\u0BB0\u0BCD \u0B89\u0BB0\u0BC8\u0BAF\u0BBE\u0B9F\u0BB2\u0BCD"
+    targetPosition: {x: 3.2, y: 0.5, z: 3.8}
+    targetAnchor: {fileID: 1478773036}
+    locationName: Thanjavur Community Verandah
+    isMandatory: 0
+  - startHour24: 21
+    durationHours: 9
+    state: 11
+    activityDescriptionEn: Night rest at home
+    activityDescriptionTa: "\u0B87\u0BB0\u0BB5\u0BC1 \u0B93\u0BAF\u0BCD\u0BB5\u0BC1"
+    targetPosition: {x: -6, y: 0.5, z: -4.5}
+    targetAnchor: {fileID: 1215855256}
+    locationName: Thanjavur Shelter Verandah
+    isMandatory: 0
   legacySchedule: []
-  dialogueNodes: []
-  workAnchor: {fileID: 0}
-  homeAnchor: {fileID: 0}
-  socialAnchor: {fileID: 0}
+  dialogueNodes:
+  - nodeIndex: 0
+    speakerTextEn: Vanakkam! I'm Kalaiyarasi, Delta Dairy & Calf Keeper. Tends Umblachery cattle at dawn, churns golden ghee at midday, and sings lullabies on the thinnai at dusk.
+    speakerTextTa: "\u0BB5\u0BA3\u0B95\u0BCD\u0B95\u0BAE\u0BCD! \u0BA8\u0BBE\u0BA9\u0BCD \u0B95\u0BB2\u0BC8\u0BAF\u0BB0\u0B9A\u0BBF (\u0B9F\u0BC6\u0BB2\u0BCD\u0B9F\u0BBE \u0BAA\u0BBE\u0BB2\u0BCD\u0BAA\u0BA3\u0BCD\u0BA3\u0BC8 \u0BAA\u0BB0\u0BBE\u0BAE\u0BB0\u0BBF\u0BAA\u0BCD\u0BAA\u0BBE\u0BB3\u0BB0\u0BCD). \u0B89\u0BAE\u0BCD\u0BAA\u0BB3\u0BBE\u0B9A\u0BCD\u0B9A\u0BC7\u0BB0\u0BBF \u0BAE\u0BBE\u0B9F\u0BC1\u0B95\u0BB3\u0BC8 \u0B85\u0BA4\u0BBF\u0B95\u0BBE\u0BB2\u0BC8\u0BAF\u0BBF\u0BB2\u0BCD \u0BAA\u0BB0\u0BBE\u0BAE\u0BB0\u0BBF\u0BA4\u0BCD\u0BA4\u0BC1 \u0BAE\u0BBE\u0BB2\u0BC8\u0BAF\u0BBF\u0BB2\u0BCD \u0BA4\u0BBF\u0BA3\u0BCD\u0BA3\u0BC8\u0BAF\u0BBF\u0BB2\u0BCD \u0B95\u0BBF\u0BB0\u0BBE\u0BAE\u0BAA\u0BCD \u0BAA\u0BBE\u0B9F\u0BB2\u0BCD\u0B95\u0BB3\u0BCD \u0BAA\u0BBE\u0B9F\u0BC1\u0B95\u0BBF\u0BB1\u0BBE\u0BB0\u0BCD."
+    requiredClueId: 
+    choices:
+    - choiceId: social_ask_kalaiyarasi_herder
+      choiceTextEn: How is the community & market today?
+      choiceTextTa: "\u0B87\u0BA9\u0BCD\u0BB1\u0BC1 \u0B8A\u0BB0\u0BCD \u0BA8\u0BBF\u0BB2\u0BB5\u0BB0\u0BAE\u0BC1\u0BAE\u0BCD \u0B9A\u0BA8\u0BCD\u0BA4\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B8E\u0BAA\u0BCD\u0BAA\u0B9F\u0BBF \u0B89\u0BB3\u0BCD\u0BB3\u0BA4\u0BC1?"
+      nextNodeIndex: 1
+      requiredClueId: 
+      revealClueId: 
+      questTriggerId: 
+      trustDelta: 2
+      targetNpcId: kalaiyarasi_herder
+      memoryFlag: 
+      factionId: 
+      factionDelta: 0
+    - choiceId: social_bye_kalaiyarasi_herder
+      choiceTextEn: "Take care\u2014I'll check back soon."
+      choiceTextTa: "\u0BA8\u0BA9\u0BCD\u0BB1\u0BBF\u2014\u0BAA\u0BBF\u0BB1\u0B95\u0BC1 \u0B9A\u0BA8\u0BCD\u0BA4\u0BBF\u0B95\u0BCD\u0B95\u0BBF\u0BB1\u0BC7\u0BA9\u0BCD."
+      nextNodeIndex: -1
+      requiredClueId: 
+      revealClueId: 
+      questTriggerId: 
+      trustDelta: 0
+      targetNpcId: 
+      memoryFlag: 
+      factionId: 
+      factionDelta: 0
+  - nodeIndex: 1
+    speakerTextEn: 'We follow the sun and monsoon together here! Tip: folks say I especially love receiving dairy_ghee as a neighborly gift ([F]).'
+    speakerTextTa: "\u0B9A\u0BC2\u0BB0\u0BBF\u0BAF\u0BA9\u0BC1\u0BAE\u0BCD \u0BAA\u0BB0\u0BC1\u0BB5\u0BAE\u0BB4\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B8E\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0B85\u0BA9\u0BCD\u0BB1\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BC8 \u0BB5\u0BB4\u0BBF\u0BA8\u0B9F\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BBF\u0BA9\u0BCD\u0BB1\u0BA9! \u0B8E\u0BA9\u0B95\u0BCD\u0B95\u0BC1\u0BAA\u0BCD \u0BAA\u0BBF\u0B9F\u0BBF\u0BA4\u0BCD\u0BA4 \u0B85\u0BA9\u0BCD\u0BAA\u0BB3\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1: dairy_ghee ([F])."
+    requiredClueId: 
+    choices:
+    - choiceId: social_close_kalaiyarasi_herder
+      choiceTextEn: Good to know! See you around the square.
+      choiceTextTa: "\u0BA8\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1! \u0B9A\u0BA8\u0BCD\u0BA4\u0BC8\u0BAF\u0BBF\u0BB2\u0BCD \u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0B9A\u0BA8\u0BCD\u0BA4\u0BBF\u0BAA\u0BCD\u0BAA\u0BCB\u0BAE\u0BCD."
+      nextNodeIndex: -1
+      requiredClueId: 
+      revealClueId: 
+      questTriggerId: 
+      trustDelta: 0
+      targetNpcId: 
+      memoryFlag: 
+      factionId: 
+      factionDelta: 0
+  workAnchor: {fileID: 949962166}
+  homeAnchor: {fileID: 1215855256}
+  socialAnchor: {fileID: 1478773036}
 --- !u!114 &772937007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7104,6 +7195,57 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 889027914}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &949962165
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 949962166}
+  - component: {fileID: 949962167}
+  m_Layer: 0
+  m_Name: Anchor_thanjavur_paddy_anchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &949962166
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 949962165}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4, y: 0.5, z: 5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 979854535}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &949962167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 949962165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eda6224f68fc6d245832ae960f06e138, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.NPC.NPCActivityAnchor
+  anchorId: thanjavur_paddy_anchor
+  activityType: 1
+  locationName: Thanjavur Work Spot
+  activityPromptTa: "\u0BB5\u0BA3\u0BBF\u0B95\u0BAE\u0BCD \u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BB2\u0BCD"
+  dockPoint: {fileID: 0}
+  lockRotation: 1
+  currentOccupant: {fileID: 0}
 --- !u!1 &975147798
 GameObject:
   m_ObjectHideFlags: 0
@@ -7286,6 +7428,41 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!1 &979854534
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 979854535}
+  m_Layer: 0
+  m_Name: Phase4_Thanjavur_CommunityAnchors
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &979854535
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979854534}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 949962166}
+  - {fileID: 1478773036}
+  - {fileID: 1215855256}
+  - {fileID: 2014782621}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1002217106
 GameObject:
   m_ObjectHideFlags: 0
@@ -7707,6 +7884,520 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 160}
   m_SizeDelta: {x: 900, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1001 &1119510213
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1857668423}
+    m_Modifications:
+    - target: {fileID: 2727188238000983662, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.9999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 2727188238000983662, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2727188238000983662, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2727188238000983662, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.3007058
+      objectReference: {fileID: 0}
+    - target: {fileID: 2727188238000983662, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2727188238000983662, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.95371693
+      objectReference: {fileID: 0}
+    - target: {fileID: 2727188238000983662, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2727188238000983662, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2727188238000983662, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2727188238000983662, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: npcId
+      value: annamalai_elder
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: homeAnchor
+      value: 
+      objectReference: {fileID: 1215855256}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: occupation
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: profession
+      value: Temple Granary Elder
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: workAnchor
+      value: 
+      objectReference: {fileID: 2014782621}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: socialAnchor
+      value: 
+      objectReference: {fileID: 1478773036}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: displayNameEn
+      value: Annamalai Thatha
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: displayNameTa
+      value: "\u0B85\u0BA3\u0BCD\u0BA3\u0BBE\u0BAE\u0BB2\u0BC8 \u0BA4\u0BBE\u0BA4\u0BCD\u0BA4\u0BBE"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: profileDescription
+      value: Leads early-morning prayers at the Brihadeeswarar shrine steps and tracks monsoon harvests.
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].nodeIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].state
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].state
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].state
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].state
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].state
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].speakerTextEn
+      value: Vanakkam! I'm Annamalai Thatha, Temple Granary Elder. Leads early-morning prayers at the Brihadeeswarar shrine steps and tracks monsoon harvests.
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].speakerTextTa
+      value: "\u0BB5\u0BA3\u0B95\u0BCD\u0B95\u0BAE\u0BCD! \u0BA8\u0BBE\u0BA9\u0BCD \u0B85\u0BA3\u0BCD\u0BA3\u0BBE\u0BAE\u0BB2\u0BC8 \u0BA4\u0BBE\u0BA4\u0BCD\u0BA4\u0BBE (\u0B95\u0BCB\u0BAF\u0BBF\u0BB2\u0BCD \u0B95\u0BB3\u0B9E\u0BCD\u0B9A\u0BBF\u0BAF\u0BAA\u0BCD \u0BAA\u0BC6\u0BB0\u0BBF\u0BAF\u0BB5\u0BB0\u0BCD). \u0B85\u0BA4\u0BBF\u0B95\u0BBE\u0BB2\u0BC8 \u0B95\u0BCB\u0BAF\u0BBF\u0BB2\u0BCD \u0BB5\u0BB4\u0BBF\u0BAA\u0BBE\u0B9F\u0BCD\u0B9F\u0BC8 \u0BB5\u0BB4\u0BBF\u0BA8\u0B9F\u0BA4\u0BCD\u0BA4\u0BBF \u0BAE\u0BB4\u0BC8\u0B95\u0BCD\u0B95\u0BBE\u0BB2 \u0B85\u0BB1\u0BC1\u0BB5\u0B9F\u0BC8\u0B95\u0BB3\u0BC8\u0B95\u0BCD \u0B95\u0BA3\u0BBF\u0B95\u0BCD\u0B95\u0BBF\u0BB1\u0BBE\u0BB0\u0BCD."
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].speakerTextEn
+      value: 'We follow the sun and monsoon together here! Tip: folks say I especially love receiving dish_banana_payasam as a neighborly gift ([F]).'
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].speakerTextTa
+      value: "\u0B9A\u0BC2\u0BB0\u0BBF\u0BAF\u0BA9\u0BC1\u0BAE\u0BCD \u0BAA\u0BB0\u0BC1\u0BB5\u0BAE\u0BB4\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B8E\u0B99\u0BCD\u0B95\u0BB3\u0BCD \u0B85\u0BA9\u0BCD\u0BB1\u0BBE\u0B9F\u0BA4\u0BCD\u0BA4\u0BC8 \u0BB5\u0BB4\u0BBF\u0BA8\u0B9F\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BBF\u0BA9\u0BCD\u0BB1\u0BA9! \u0B8E\u0BA9\u0B95\u0BCD\u0B95\u0BC1\u0BAA\u0BCD \u0BAA\u0BBF\u0B9F\u0BBF\u0BA4\u0BCD\u0BA4 \u0B85\u0BA9\u0BCD\u0BAA\u0BB3\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1: dish_banana_payasam ([F])."
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].startHour24
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].startHour24
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].startHour24
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].startHour24
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].startHour24
+      value: 21
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].locationName
+      value: Thanjavur Work Spot
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetAnchor
+      value: 
+      objectReference: {fileID: 2014782621}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].locationName
+      value: Thanjavur Community Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetAnchor
+      value: 
+      objectReference: {fileID: 1478773036}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].locationName
+      value: Thanjavur Work Spot
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetAnchor
+      value: 
+      objectReference: {fileID: 2014782621}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].locationName
+      value: Thanjavur Community Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetAnchor
+      value: 
+      objectReference: {fileID: 1478773036}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].locationName
+      value: Thanjavur Shelter Verandah
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetAnchor
+      value: 
+      objectReference: {fileID: 1215855256}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].durationHours
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].durationHours
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].durationHours
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].durationHours
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].durationHours
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetPosition.x
+      value: 0.8000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].targetPosition.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetPosition.x
+      value: 3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].targetPosition.z
+      value: 3.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetPosition.x
+      value: 0.8000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].targetPosition.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetPosition.x
+      value: 3.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].targetPosition.z
+      value: 3.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetPosition.x
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].targetPosition.z
+      value: -4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].activityDescriptionEn
+      value: Temple Granary Elder (Morning)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[0].activityDescriptionTa
+      value: "\u0B95\u0BCB\u0BAF\u0BBF\u0BB2\u0BCD \u0B95\u0BB3\u0B9E\u0BCD\u0B9A\u0BBF\u0BAF\u0BAA\u0BCD \u0BAA\u0BC6\u0BB0\u0BBF\u0BAF\u0BB5\u0BB0\u0BCD"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].activityDescriptionEn
+      value: Midday meal & tea
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[1].activityDescriptionTa
+      value: "\u0BAE\u0BA4\u0BBF\u0BAF \u0B89\u0BA3\u0BB5\u0BC1 & \u0B93\u0BAF\u0BCD\u0BB5\u0BC1"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].activityDescriptionEn
+      value: Temple Granary Elder (Afternoon)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[2].activityDescriptionTa
+      value: "\u0B95\u0BCB\u0BAF\u0BBF\u0BB2\u0BCD \u0B95\u0BB3\u0B9E\u0BCD\u0B9A\u0BBF\u0BAF\u0BAA\u0BCD \u0BAA\u0BC6\u0BB0\u0BBF\u0BAF\u0BB5\u0BB0\u0BCD"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].activityDescriptionEn
+      value: Evening community gathering
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[3].activityDescriptionTa
+      value: "\u0BAE\u0BBE\u0BB2\u0BC8 \u0B8A\u0BB0\u0BCD \u0B89\u0BB0\u0BC8\u0BAF\u0BBE\u0B9F\u0BB2\u0BCD"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].activityDescriptionEn
+      value: Night rest at home
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: structuredSchedule.Array.data[4].activityDescriptionTa
+      value: "\u0B87\u0BB0\u0BB5\u0BC1 \u0B93\u0BAF\u0BCD\u0BB5\u0BC1"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].choiceId
+      value: social_ask_annamalai_elder
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].choiceId
+      value: social_bye_annamalai_elder
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].choiceId
+      value: social_close_annamalai_elder
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].trustDelta
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].targetNpcId
+      value: annamalai_elder
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].choiceTextEn
+      value: How is the community & market today?
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].choiceTextTa
+      value: "\u0B87\u0BA9\u0BCD\u0BB1\u0BC1 \u0B8A\u0BB0\u0BCD \u0BA8\u0BBF\u0BB2\u0BB5\u0BB0\u0BAE\u0BC1\u0BAE\u0BCD \u0B9A\u0BA8\u0BCD\u0BA4\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B8E\u0BAA\u0BCD\u0BAA\u0B9F\u0BBF \u0B89\u0BB3\u0BCD\u0BB3\u0BA4\u0BC1?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].choiceTextEn
+      value: "Take care\u2014I'll check back soon."
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].choiceTextTa
+      value: "\u0BA8\u0BA9\u0BCD\u0BB1\u0BBF\u2014\u0BAA\u0BBF\u0BB1\u0B95\u0BC1 \u0B9A\u0BA8\u0BCD\u0BA4\u0BBF\u0B95\u0BCD\u0B95\u0BBF\u0BB1\u0BC7\u0BA9\u0BCD."
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].choiceTextEn
+      value: Good to know! See you around the square.
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].choiceTextTa
+      value: "\u0BA8\u0BB2\u0BCD\u0BB2\u0BA4\u0BC1! \u0B9A\u0BA8\u0BCD\u0BA4\u0BC8\u0BAF\u0BBF\u0BB2\u0BCD \u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0B9A\u0BA8\u0BCD\u0BA4\u0BBF\u0BAA\u0BCD\u0BAA\u0BCB\u0BAE\u0BCD."
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[0].nextNodeIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[0].choices.Array.data[1].nextNodeIndex
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6060565992534375774, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: dialogueNodes.Array.data[1].choices.Array.data[0].nextNodeIndex
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8257591870301343399, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      propertyPath: m_Name
+      value: NPC_Annamalai_Thatha
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8257591870301343399, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1119510217}
+    - targetCorrespondingSourceObject: {fileID: 8257591870301343399, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1119510216}
+  m_SourcePrefab: {fileID: 100100000, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+--- !u!4 &1119510214 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2727188238000983662, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+  m_PrefabInstance: {fileID: 1119510213}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1119510215 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8257591870301343399, guid: c9a0786e7c76cc443a62cb8fe78a1ae2, type: 3}
+  m_PrefabInstance: {fileID: 1119510213}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1119510216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119510215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11cdbb3386a2554418764697ccaa5a49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.NPC.NPCVoiceBarkPlayer
+  speechClip: {fileID: 0}
+  baseVolume: 1
+  minDistance: 2
+  maxDistance: 15
+--- !u!82 &1119510217
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119510215}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1129927000
 GameObject:
   m_ObjectHideFlags: 0
@@ -8247,6 +8938,57 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1205262047}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1215855255
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1215855256}
+  - component: {fileID: 1215855257}
+  m_Layer: 0
+  m_Name: Anchor_thanjavur_shelter_home
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1215855256
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1215855255}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6, y: 0.5, z: -4.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 979854535}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1215855257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1215855255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eda6224f68fc6d245832ae960f06e138, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.NPC.NPCActivityAnchor
+  anchorId: thanjavur_shelter_home
+  activityType: 0
+  locationName: Thanjavur Shelter Verandah
+  activityPromptTa: "\u0BB5\u0BA3\u0BBF\u0B95\u0BAE\u0BCD \u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BB2\u0BCD"
+  dockPoint: {fileID: 0}
+  lockRotation: 1
+  currentOccupant: {fileID: 0}
 --- !u!1 &1308533047
 GameObject:
   m_ObjectHideFlags: 0
@@ -9396,6 +10138,57 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1456021314}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1478773035
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1478773036}
+  - component: {fileID: 1478773037}
+  m_Layer: 0
+  m_Name: Anchor_thanjavur_thinnai_social
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1478773036
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1478773035}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.2, y: 0.5, z: 3.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 979854535}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1478773037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1478773035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eda6224f68fc6d245832ae960f06e138, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.NPC.NPCActivityAnchor
+  anchorId: thanjavur_thinnai_social
+  activityType: 6
+  locationName: Thanjavur Community Verandah
+  activityPromptTa: "\u0BB5\u0BA3\u0BBF\u0B95\u0BAE\u0BCD \u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BB2\u0BCD"
+  dockPoint: {fileID: 0}
+  lockRotation: 1
+  currentOccupant: {fileID: 0}
 --- !u!21 &1578743474
 Material:
   serializedVersion: 8
@@ -10581,6 +11374,38 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.4, y: 0.12, z: 2.4}
   m_Center: {x: 0, y: 0.06, z: 0}
+--- !u!1 &1857668422
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1857668423}
+  m_Layer: 0
+  m_Name: Phase4_Thanjavur_CommunityNPCs
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1857668423
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1857668422}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1119510214}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1883153610
 GameObject:
   m_ObjectHideFlags: 0
@@ -11355,6 +12180,57 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2001136435}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2014782620
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2014782621}
+  - component: {fileID: 2014782622}
+  m_Layer: 0
+  m_Name: Anchor_thanjavur_temple_mandapam
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2014782621
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2014782620}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.8000002, y: 0.5, z: 5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 979854535}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2014782622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2014782620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eda6224f68fc6d245832ae960f06e138, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.NPC.NPCActivityAnchor
+  anchorId: thanjavur_temple_mandapam
+  activityType: 1
+  locationName: Thanjavur Work Spot
+  activityPromptTa: "\u0BB5\u0BA3\u0BBF\u0B95\u0BAE\u0BCD \u0B9A\u0BC6\u0BAF\u0BCD\u0BA4\u0BB2\u0BCD"
+  dockPoint: {fileID: 0}
+  lockRotation: 1
+  currentOccupant: {fileID: 0}
 --- !u!21 &2015187806
 Material:
   serializedVersion: 8
@@ -13251,3 +14127,5 @@ SceneRoots:
   - {fileID: 6102784}
   - {fileID: 1588816259}
   - {fileID: 83072875}
+  - {fileID: 979854535}
+  - {fileID: 1857668423}

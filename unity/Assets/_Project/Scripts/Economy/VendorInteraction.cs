@@ -171,6 +171,17 @@ namespace WhisperingWilds.Economy
             return stockItem.unitPrice;
         }
 
+        /// <summary>
+        /// Phase 4 community perk: friendly merchants award +3% to +15% neighbor loyalty bonus on sales.
+        /// Preserves base VendorSystem pricing formulas for low-trust strangers and unit tests.
+        /// </summary>
+        public int GetFriendBarterBonusPercent()
+        {
+            if (NPCSocialManager.Instance == null || npcCharacter == null || string.IsNullOrEmpty(npcCharacter.NpcId))
+                return 0;
+            return NPCSocialManager.Instance.GetNpcBarterBonusPercent(npcCharacter.NpcId);
+        }
+
         // Buy from vendor (player pays coins, receives items)
         // ------------------------------------------------------------------
 
@@ -344,16 +355,21 @@ namespace WhisperingWilds.Economy
             // 2. Remove coins from vendor wallet
             wallet.RemoveCoins(totalEarned);
 
-            // 3. Add coins to player
-            inv.AddCurrency(totalEarned);
+            // 3. Add coins to player (+ friendly neighbor favor bonus if trust >= Acquaintance)
+            int bonusPct = GetFriendBarterBonusPercent();
+            int friendshipBonus = bonusPct > 0 ? Mathf.FloorToInt(totalEarned * bonusPct / 100f) : 0;
+            inv.AddCurrency(totalEarned + friendshipBonus);
 
             // 4. Add to vendor stock
             wallet.AddStockPublic(itemId, quantity, int.MaxValue);
 
             isTrading = true;
-            OnItemSold?.Invoke(itemId, quantity, totalEarned);
-            resultMessage = GetLocalizedMessage("vendor.sale_ok");
-            Debug.Log($"<color=#00FF99><b>[Vendor]</b></color> Player sold {quantity}x {itemId} for {totalEarned} coins");
+            OnItemSold?.Invoke(itemId, quantity, totalEarned + friendshipBonus);
+            string baseOk = GetLocalizedMessage("vendor.sale_ok");
+            resultMessage = friendshipBonus > 0
+                ? $"{baseOk} (+{friendshipBonus}c Neighbor Favor)"
+                : baseOk;
+            Debug.Log($"<color=#00FF99><b>[Vendor]</b></color> Player sold {quantity}x {itemId} for {totalEarned} coins (+{friendshipBonus}c trust favor)");
             return true;
         }
 

@@ -1015,6 +1015,33 @@ new LocalizationEntry("talk.resident_12", "Talk to the Fisherman", "மீனவ
             new LocalizationEntry("market.ui.remote_stalls_heading", "CO-OP PLAYER SANTHAI STALLS IN THIS ROOM", "அறையில் உள்ள நண்பர்களின் சந்தைக் கடைகள்"),
             new LocalizationEntry("market.ui.no_remote_stalls",  "No remote player stalls published in this room yet.", "பிற வீரர்களின் கடைகள் இன்னும் திறக்கப்படவில்லை."),
             new LocalizationEntry("market.ui.buy_1_btn",         "Buy x1 ({0}c)", "வாங்கு x1 ({0}க)"),
+
+            // ---- Phase 4: NPC Daily Routines & Living Community --------------
+            new LocalizationEntry("social.no_npc_nearby",        "No villager nearby to greet.", "அருகில் வரவேற்க யாரும் இல்லை."),
+            new LocalizationEntry("social.npc_sleeping",         "{0} is resting for the night.", "{0} இரவு ஓய்வில் உள்ளார்."),
+            new LocalizationEntry("social.greet_success",        "{0} (+{1} Trust • {2} {3}/100)", "{0} (+{1} நம்பிக்கை • {2} {3}/100)"),
+            new LocalizationEntry("social.greet_repeat",         "{0} ({1} {2}/100)", "{0} ({1} {2}/100)"),
+            new LocalizationEntry("social.feed_greeted",         "Exchanged daily greetings with {0} ({1}).", "{0} ({1}) உடன் நலம் விசாரித்தீர்கள்."),
+            new LocalizationEntry("social.inventory_unavailable","Inventory not ready for gifting.", "அன்பளிப்பு வழங்கப் பை தயாராக இல்லை."),
+            new LocalizationEntry("social.no_gift_items",        "No giftable produce, food, or craft carried. ({0} loves {1}!)", "பரிசுப் பொருள் எதுவும் இல்லை. ({0} விரும்புவது: {1}!)"),
+            new LocalizationEntry("social.not_giftable",         "That item isn't suited as a neighborly gift.", "இந்தப் பொருள் அன்பளிப்பிற்கு ஏற்றதல்ல."),
+            new LocalizationEntry("social.missing_gift_item",    "You don't have {0} in your bag.", "உங்கள் பையில் {0} இல்லை."),
+            new LocalizationEntry("social.gift_daily_cap",       "{0} already received your kind gift today.", "{0} இன்று ஏற்கனவே உங்கள் அன்பளிப்பைப் பெற்றுவிட்டார்."),
+            new LocalizationEntry("social.gift_favorite",        "{0} beams warmly at your {1}! \"Just what I hoped for!\" (+{2} Trust • {3} {4}/100)", "{0} உங்கள் {1}-ஐ மகிழ்ச்சியுடன் ஏற்கிறார்! (+{2} நம்பிக்கை • {3} {4}/100)"),
+            new LocalizationEntry("social.gift_liked",           "{0} smiles receiving {1}. \"Romba nandri!\" (+{2} Trust • {3} {4}/100)", "{0} {1}-ஐப் புன்னகையுடன் ஏற்கிறார். \"ரொம்ப நன்றி!\" (+{2} நம்பிக்கை • {3} {4}/100)"),
+            new LocalizationEntry("social.gift_neutral",         "{0} thanks you politely for {1}. (+{2} Trust • {3} {4}/100)", "{0} {1}-க்கு நன்றி கூறுகிறார். (+{2} நம்பிக்கை • {3} {4}/100)"),
+            new LocalizationEntry("social.feed_gifted",          "Gifted {0} to {1} (+{2} Trust).", "{1}-க்கு {0} அன்பளிப்பு வழங்கப்பட்டது (+{2} நம்பிக்கை)."),
+            new LocalizationEntry("social.hud.routine",          "Routine: {0}", "வழக்கம்: {0}"),
+            new LocalizationEntry("social.hud.trust",            "{0} ({1}/100) • Loves: {2}", "{0} ({1}/100) • விருப்பம்: {2}"),
+            new LocalizationEntry("social.hud.greeted_today",    "[E] Talk • [Q] Chat • [F] Gift • [N] Community", "[E] பேசு • [Q] உரையாடு • [F] அன்பளிப்பு • [N] ஊர் மக்கள்"),
+            new LocalizationEntry("social.hud.greet_ready",      "[E] Talk • [Q] Greet (+3) • [F] Gift Best • [N] Community", "[E] பேசு • [Q] வணக்கம் (+3) • [F] பரிசு • [N] ஊர் மக்கள்"),
+            new LocalizationEntry("social.ui.title",             "Tamil Nadu Community & Neighbors [N]", "தமிழ்நாடு ஊர் மக்களும் அயலாரும் [N]"),
+            new LocalizationEntry("social.ui.tab_neighbors",     "Neighbors & Routines", "அயலார் & அன்றாட வழக்கம்"),
+            new LocalizationEntry("social.ui.tab_chatter",       "Village Chatter Feed", "ஊர் உரையாடல் பதிவு"),
+            new LocalizationEntry("social.ui.header_stats",      "Region: {0}  •  Avg Trust: {1:F0}/100  •  Santhai Demand Bonus: +{2}%  •  {3:00}:00 ({4})", "பகுதி: {0}  •  சராசரி நம்பிக்கை: {1:F0}/100  •  சந்தை தேவை போனஸ்: +{2}%  •  {3:00}:00 ({4})"),
+            new LocalizationEntry("social.ui.no_residents",      "No neighbors found in this district yet.", "இந்தப் பகுதியில் அயலார் இன்னும் இல்லை."),
+            new LocalizationEntry("social.ui.out_district",      "Elsewhere in Tamil Nadu", "தமிழ்நாட்டின் பிற பகுதியில்"),
+            new LocalizationEntry("social.ui.empty_feed",        "No village chatter yet. Walk near neighbors or greet villagers with [Q]!", "இன்னும் ஊர் உரையாடல் இல்லை. அயலாரை [Q] மூலம் வரவேற்கவும்!"),
         };
 
         private static readonly Dictionary<string, LocalizationEntry> Lookup = BuildLookup();

@@ -110,6 +110,34 @@ namespace WhisperingWilds.NPC
             }
         }
 
+        public void ConfigureCommunityProfile(
+            string id,
+            string nameEn,
+            string nameTa,
+            NPCOccupation npcOccupation,
+            string prof,
+            string description)
+        {
+            if (!string.IsNullOrWhiteSpace(id)) npcId = id;
+            if (!string.IsNullOrWhiteSpace(nameEn)) displayNameEn = nameEn;
+            if (!string.IsNullOrWhiteSpace(nameTa)) displayNameTa = nameTa;
+            occupation = npcOccupation;
+            if (!string.IsNullOrWhiteSpace(prof)) profession = prof;
+            if (!string.IsNullOrWhiteSpace(description)) profileDescription = description;
+        }
+
+        public void SetAnchors(Transform work, Transform home, Transform social)
+        {
+            workAnchor = work;
+            homeAnchor = home;
+            socialAnchor = social;
+        }
+
+        public void SetStructuredSchedule(List<NPCScheduleAction> schedule)
+        {
+            structuredSchedule = schedule ?? new List<NPCScheduleAction>();
+        }
+
         [Header("State Machine")]
         [SerializeField] private NPCState currentState = NPCState.Idle;
         [SerializeField] private NPCState scheduledState = NPCState.Idle;
@@ -155,12 +183,22 @@ namespace WhisperingWilds.NPC
         public string NpcId => npcId;
         public string DisplayNameEn => displayNameEn;
         public string DisplayNameTa => displayNameTa;
+        public string Profession => profession;
         public NPCOccupation Occupation => occupation;
         public NPCState CurrentState => stateMachine != null ? stateMachine.CurrentState : currentState;
+        public NPCState ScheduledState => scheduledState;
         public NPCTier CurrentTier => currentTier;
         public NPCNavigationController NavController => navController;
         public NPCScheduleAction ActiveSchedule { get; private set; }
         public NPCActivityAnchor CurrentAnchor { get; private set; }
+        public bool HasStructuredSchedule => structuredSchedule != null && structuredSchedule.Count > 0;
+
+        public string GetCurrentActivitySummary(bool tamil)
+        {
+            WeatherType weather = WeatherSystem.Instance != null ? WeatherSystem.Instance.CurrentWeather : WeatherType.Clear;
+            NPCSocialCatalog.GetStateActivitySummary(CurrentState, occupation, weather, out string en, out string ta);
+            return tamil ? ta : en;
+        }
 
         public void InteractWithAnchor(NPCActivityAnchor anchor)
         {
@@ -467,16 +505,39 @@ namespace WhisperingWilds.NPC
             EvaluateScheduleForHour(currentHour);
         }
 
+        private void EnsureStateMachineInitialized()
+        {
+            if (stateMachine == null)
+            {
+                stateMachine = new NPCStateMachine();
+                stateMachine.Initialize(currentState);
+                stateMachine.OnStateTransition += HandleStateTransition;
+            }
+        }
+
         public void EvaluateScheduleForHour(int currentHour)
         {
-            // 1. Check structured schedule actions
+            EnsureStateMachineInitialized();
+
+            WeatherType weather = WeatherSystem.Instance != null ? WeatherSystem.Instance.CurrentWeather : WeatherType.Clear;
+            TamilNaduSeason season = WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.CurrentSeason : TamilNaduSeason.NortheastMonsoon;
+
+            // 1. Check structured schedule actions (with rain/storm shelter adaptation)
             foreach (var action in structuredSchedule)
             {
                 if (action != null && action.IsActiveAtHour(currentHour))
                 {
                     ActiveSchedule = action;
-                    Vector3 dest = action.ResolvedPosition;
-                    scheduledState = action.state;
+                    bool stormOverride = !action.isMandatory
+                        && action.state == NPCState.Working
+                        && (NPCSocialCatalog.IsSevereStorm(weather)
+                            || (weather == WeatherType.LightRain
+                                && (occupation == NPCOccupation.TeaWorker || occupation == NPCOccupation.CraftWorker || occupation == NPCOccupation.Resident)));
+
+                    scheduledState = stormOverride
+                        ? (occupation == NPCOccupation.Elder ? NPCState.Prayer : NPCState.Resting)
+                        : action.state;
+                    Vector3 dest = stormOverride ? GetDestinationForState(scheduledState) : action.ResolvedPosition;
                     stateMachine.SetScheduledState(scheduledState);
 
                     if (Vector3.Distance(transform.position, dest) > 1.5f)
@@ -511,17 +572,19 @@ namespace WhisperingWilds.NPC
                 }
             }
 
-            // 3. Fall back to standard occupation routine
-            NPCState defaultState = GetStandardOccupationState(occupation, currentHour);
+            // 3. Fall back to contextual occupation + weather + season routine
+            NPCState defaultState = NPCSocialCatalog.ResolveContextualScheduleState(occupation, currentHour, weather, season);
             Vector3 fallbackDest = GetDestinationForState(defaultState);
             scheduledState = defaultState;
+            NPCSocialCatalog.GetStateActivitySummary(defaultState, occupation, weather, out string actEn, out string actTa);
             ActiveSchedule = new NPCScheduleAction
             {
                 startHour24 = currentHour,
                 durationHours = 1f,
                 state = defaultState,
                 targetPosition = fallbackDest,
-                activityDescriptionEn = defaultState.ToString()
+                activityDescriptionEn = actEn,
+                activityDescriptionTa = actTa
             };
             stateMachine.SetScheduledState(scheduledState);
 
@@ -535,41 +598,25 @@ namespace WhisperingWilds.NPC
             }
         }
 
-        private NPCState GetStandardOccupationState(NPCOccupation occ, int hour)
-        {
-            // Night hours: Sleep
-            if (hour >= 22 || hour < 5) return NPCState.Sleeping;
-
-            // Early morning commute: 5 AM
-            if (hour == 5) return NPCState.ReturningHome;
-
-            // Afternoon lunch / rest: 12 to 14
-            if (hour >= 12 && hour < 14) return NPCState.Eating;
-
-            // Evening leisure / prayer / socializing: 18 to 21
-            if (hour >= 18 && hour < 21) return NPCState.Socializing;
-
-            // Late evening return: 21
-            if (hour == 21) return NPCState.ReturningHome;
-
-            // Default daytime slot: Work
-            return NPCState.Working;
-        }
-
         private Vector3 GetDestinationForState(NPCState state)
         {
             switch (state)
             {
                 case NPCState.Working:
+                case NPCState.Serving:
                     if (workAnchor != null) return workAnchor.position;
                     break;
                 case NPCState.Sleeping:
                 case NPCState.ReturningHome:
+                case NPCState.Resting:
                     if (homeAnchor != null) return homeAnchor.position;
+                    if (socialAnchor != null) return socialAnchor.position;
                     break;
                 case NPCState.Socializing:
                 case NPCState.Eating:
+                case NPCState.Prayer:
                     if (socialAnchor != null) return socialAnchor.position;
+                    if (workAnchor != null) return workAnchor.position;
                     break;
             }
             return transform.position;
@@ -755,8 +802,15 @@ namespace WhisperingWilds.NPC
             return dialogueNodes[0];
         }
 
-        public void OnFocusEnter() { }
-        public void OnFocusExit() { }
+        public void OnFocusEnter()
+        {
+            UI.NPCSocialHUD.EnsureAttachedToHUDCanvas()?.SetFocusedNpc(this);
+        }
+
+        public void OnFocusExit()
+        {
+            UI.NPCSocialHUD.Instance?.ClearFocusedNpc(this);
+        }
 
 public void RecordMemory(string key)
         {

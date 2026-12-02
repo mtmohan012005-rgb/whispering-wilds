@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using WhisperingWilds.Gameplay;
+using WhisperingWilds.NPC;
 using WhisperingWilds.Persistence;
 using WhisperingWilds.World;
 
@@ -64,6 +65,7 @@ namespace WhisperingWilds.Vegetation
             ArtisanGameplayBootstrap.EnsureActiveRegionOccupations();
             CookingGameplayBootstrap.EnsureActiveRegionKitchen();
             MarketGameplayBootstrap.EnsureActiveRegionMarket();
+            NPCRoutineBootstrap.EnsureActiveRegionCommunity();
             DiscoverVegetationInScene();
             EnsureEventSubscriptions();
         }
@@ -167,6 +169,7 @@ namespace WhisperingWilds.Vegetation
             ArtisanGameplayBootstrap.EnsureActiveRegionOccupations();
             CookingGameplayBootstrap.EnsureActiveRegionKitchen();
             MarketGameplayBootstrap.EnsureActiveRegionMarket();
+            NPCRoutineBootstrap.EnsureActiveRegionCommunity();
             DiscoverVegetationInScene();
 
             if (savedPlots != null)
@@ -412,6 +415,7 @@ namespace WhisperingWilds.Vegetation
             ArtisanGameplayBootstrap.EnsureActiveRegionOccupations();
             CookingGameplayBootstrap.EnsureActiveRegionKitchen();
             MarketGameplayBootstrap.EnsureActiveRegionMarket();
+            NPCRoutineBootstrap.EnsureActiveRegionCommunity();
             DiscoverVegetationInScene();
             WorldPersistenceManager.Instance?.ApplyCachedStateToCurrentScene();
         }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using WhisperingWilds.Core;
 
 namespace WhisperingWilds.Persistence
 {
@@ -197,6 +198,32 @@ namespace WhisperingWilds.Persistence
         public List<string> recentCustomerLogs = new List<string>();
     }
 
+    [Serializable]
+    public class SavedNpcSocialRecord
+    {
+        public string npcId = "";
+        public int lastGreetDayKey = -1;
+        public int lastGiftDayKey = -1;
+        public int giftsGivenCount = 0;
+        public int socialConversationsCount = 0;
+        public int npcToNpcChatsCount = 0;
+        public string lastGiftItemId = "";
+    }
+
+    [Serializable]
+    public class SavedNpcTrustEntry
+    {
+        public string npcId = "";
+        public int trust = 0;
+    }
+
+    [Serializable]
+    public class SavedFactionAffinityEntry
+    {
+        public string factionId = "";
+        public int affinity = 0;
+    }
+
     /// <summary>
     /// Compact, highly structured snapshot of the living Tamil Nadu world state.
     /// Strictly persists logical state only, never thousands of raw GameObject transforms.
@@ -281,5 +308,15 @@ namespace WhisperingWilds.Persistence
         /// Phase 3 Player-owned Santhai shop ledger, stocked stall slots, reputation &amp; wholesale trade orders.
         /// </summary>
         public SavedPlayerShopState playerShop = new SavedPlayerShopState();
+
+        /// <summary>
+        /// Phase 4 NPC social records, relationship trust scores, faction affinities &amp; community buzz.
+        /// </summary>
+        public List<SavedNpcSocialRecord> npcSocialRecords = new List<SavedNpcSocialRecord>();
+        public List<SavedNpcTrustEntry> npcTrustScores = new List<SavedNpcTrustEntry>();
+        public List<SavedFactionAffinityEntry> factionAffinities = new List<SavedFactionAffinityEntry>();
+        public List<SavedNPCMemory> npcMemories = new List<SavedNPCMemory>();
+        public List<string> appliedDialogueChoiceIds = new List<string>();
+        public List<string> npcSocialFeed = new List<string>();
     }
 }
