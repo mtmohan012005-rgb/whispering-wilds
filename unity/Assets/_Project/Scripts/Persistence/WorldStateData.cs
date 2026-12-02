@@ -65,6 +65,26 @@ namespace WhisperingWilds.Persistence
         public int felledWorldDay;
     }
 
+    [Serializable]
+    public class SavedFishingSpotState
+    {
+        public string spotId;
+        public string regionId;
+        public int remainingStock;
+        public float replenishProgress;
+        public int catchSequence;
+    }
+
+    [Serializable]
+    public class SavedCrabTrapState
+    {
+        public string trapId;
+        public string regionId;
+        public int stage; // Cast from WhisperingWilds.Gameplay.CrabTrapStage
+        public float soakProgress;
+        public int caughtCount;
+    }
+
     /// <summary>
     /// Compact, highly structured snapshot of the living Tamil Nadu world state.
     /// Strictly persists logical state only, never thousands of raw GameObject transforms.
@@ -86,6 +106,8 @@ namespace WhisperingWilds.Persistence
         public List<SavedFarmPlotState> farmPlots = new List<SavedFarmPlotState>();
         public List<SavedFruitTreeState> fruitTrees = new List<SavedFruitTreeState>();
         public List<SavedTimberTreeState> timberTrees = new List<SavedTimberTreeState>();
+        public List<SavedFishingSpotState> fishingSpots = new List<SavedFishingSpotState>();
+        public List<SavedCrabTrapState> crabTraps = new List<SavedCrabTrapState>();
         public List<SavedWildlifePopulationState> wildlifePopulations = new List<SavedWildlifePopulationState>();
         public List<SavedVendorState> vendors = new List<SavedVendorState>();
 
@@ -102,5 +124,13 @@ namespace WhisperingWilds.Persistence
         public string woodcutterSelectedToolId = "";
         public float woodcutterAxeSharpness = 1.0f;
         public bool woodcutterResinGripActive = false;
+
+        /// <summary>
+        /// Phase 1D Pichavaram fisherman starter kit, active tackle, bait & line condition.
+        /// </summary>
+        public bool fishermanStarterKitGranted = false;
+        public string equippedFishingGearId = "";
+        public string activeFishingBaitId = "";
+        public float fishingGearCondition = 1.0f;
     }
 }

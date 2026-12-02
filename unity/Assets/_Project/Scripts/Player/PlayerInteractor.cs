@@ -151,6 +151,47 @@ namespace WhisperingWilds.Player
                         input.ConsumeQuickItem();
                     }
                 }
+                else if (currentTarget is WhisperingWilds.Gameplay.FishingSpotInteractable fishingSpot)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        WhisperingWilds.Gameplay.FishermanState.CycleEquippedGear(out string msg, requireOwnedGear: false);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        fishingSpot.TryQuickCare(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.CrabTrapInteractable)
+                {
+                    if (input.QuickItemTriggered)
+                    {
+                        WhisperingWilds.Gameplay.FishermanState.TryQuickCareOrBait(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.FishermanDryingRackInteractable dryingRack)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        dryingRack.CycleRecipe(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        WhisperingWilds.Gameplay.FishermanState.TryQuickCareOrBait(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
             }
         }
 
