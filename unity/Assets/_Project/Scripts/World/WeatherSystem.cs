@@ -215,10 +215,18 @@ namespace WhisperingWilds.World
         }
 
         /// <summary>
+        /// When true, local weather rolls are suppressed and the room-authoritative
+        /// forecast from the multiplayer server is applied instead. Solo play
+        /// leaves this false so the climate simulation runs normally.
+        /// </summary>
+        public bool SuppressAutomaticShifts { get; set; }
+
+        /// <summary>
         /// Rolls for data-driven, climate-appropriate weather changes.
         /// </summary>
         public void EvaluatePeriodicWeatherShift()
         {
+            if (SuppressAutomaticShifts) return;
             if (isTransitioning) return;
 
             RegionalClimateSystem climate = RegionalClimateSystem.Instance;

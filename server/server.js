@@ -183,6 +183,37 @@ const roomManager = new RoomManager();
 const playerManager = new PlayerManager();
 const tradeManager = new TradeManager();
 
+// The room world clock advances on the server. Clients render the resulting
+// authority locally between broadcasts, so a 2 s cadence is enough to keep
+// co-op time and weather aligned without flooding sockets with per-frame data.
+const WORLD_SYNC_INTERVAL_MS = Math.max(
+    500,
+    parseInt(process.env.WORLD_SYNC_INTERVAL_MS, 10) || 2000
+);
+let worldSyncTimer = null;
+
+function startWorldSync() {
+    if (worldSyncTimer) return;
+    worldSyncTimer = setInterval(() => {
+        const now = Date.now();
+        for (const room of roomManager.rooms.values()) {
+            room.worldState.tick(now);
+            io.to(room.code).emit('worldStateUpdated', {
+                roomCode: room.code,
+                worldState: room.worldState.getSnapshot(),
+                serverTime: now
+            });
+        }
+    }, WORLD_SYNC_INTERVAL_MS);
+    if (typeof worldSyncTimer.unref === 'function') worldSyncTimer.unref();
+}
+
+function stopWorldSync() {
+    if (!worldSyncTimer) return;
+    clearInterval(worldSyncTimer);
+    worldSyncTimer = null;
+}
+
 io.use(socketAuthMiddleware);
 
 io.on('connection', (socket) => {
@@ -199,6 +230,7 @@ function start(port = config.PORT) {
             Logger.info(`📡 Server running on port ${port}`);
             Logger.info(`👥 Room Capacity: ${config.DEFAULT_ROOM_CAP}-${config.MAX_PLAYERS_PER_ROOM} Players`);
             Logger.info(`=======================================================`);
+            startWorldSync();
             resolve(server);
         });
     });
@@ -207,6 +239,7 @@ function start(port = config.PORT) {
 // Graceful shutdown
 function shutdown() {
     Logger.info('Initiating graceful shutdown...');
+    stopWorldSync();
     io.close(() => {
         Logger.info('Socket.io server closed.');
         server.close(() => {

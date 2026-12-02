@@ -2,6 +2,46 @@
 // THE WHISPERING WILDS - ROOM-LEVEL STATEFUL WORLD SYNC
 // ============================================================================
 
+const MINUTES_PER_DAY = 1440;
+
+// One full weather transition every four in-game hours. At the default clock
+// rate (one in-game minute per real second) that is a visible change roughly
+// every four real minutes, without spamming clients with weather churn.
+const WEATHER_ROTATION_MINUTES = 240;
+
+// Keep this list in sync with the Unity WeatherSystem.WeatherType enum and
+// RoomWorldStateSnapshot.ToServerWeatherId on the client.
+const ALLOWED_WEATHER = Object.freeze([
+    'clear',
+    'partly_cloudy',
+    'cloudy',
+    'light_rain',
+    'heavy_rain',
+    'thunderstorm',
+    'mist',
+    'fog',
+    'windy',
+    'hot_clear',
+    'cool_clear'
+]);
+
+// A deterministic rotation seeded per room. Two clients that join at different
+// moments therefore observe the same weather history for the whole expedition.
+const WEATHER_ROTATION = Object.freeze([
+    'clear',
+    'partly_cloudy',
+    'light_rain',
+    'clear',
+    'cloudy',
+    'heavy_rain',
+    'clear',
+    'mist',
+    'windy',
+    'partly_cloudy',
+    'thunderstorm',
+    'clear'
+]);
+
 function asIntInRange(min, max) {
     return (value) => {
         const n = Number(value);
@@ -53,11 +93,17 @@ class RoomWorldState {
         this.roomCode = roomCode;
         this.seed = seed;
         this.createdAt = Date.now();
+        this.lastTickAt = this.createdAt;
+        this.minutesPerRealSecond = 1;
+        this.revision = 0;
 
         // Synchronized environmental and puzzle states
         this.state = {
             seed: this.seed,
+            revision: 0,
+            worldDay: 1,
             timeOfDayMinutes: 360, // 06:00 AM Sunrise default
+            minutesPerRealSecond: this.minutesPerRealSecond,
             weather: 'clear',
             mechanisms: {
                 waterwheel: {
@@ -92,10 +138,91 @@ class RoomWorldState {
             unlockedRegions: ['chennai'],
             completedQuests: []
         };
+
+        this.weatherCycle = this.getWeatherCycle();
     }
 
     getSnapshot() {
         return JSON.parse(JSON.stringify(this.state));
+    }
+
+    /**
+     * Total elapsed in-game minutes since the expedition began. Used for the
+     * deterministic weather rotation and for assertions in the sync tests.
+     */
+    getElapsedWorldMinutes() {
+        return (this.state.worldDay - 1) * MINUTES_PER_DAY + this.state.timeOfDayMinutes;
+    }
+
+    getWeatherCycle() {
+        return Math.floor(this.getElapsedWorldMinutes() / WEATHER_ROTATION_MINUTES);
+    }
+
+    pickWeatherForCycle(cycle) {
+        const index = Math.abs((this.seed >>> 0) + cycle * 7) % WEATHER_ROTATION.length;
+        return WEATHER_ROTATION[index];
+    }
+
+    touchRevision() {
+        this.revision += 1;
+        this.state.revision = this.revision;
+    }
+
+    /**
+     * Advance the authoritative room clock. Returns true when day/time or
+     * weather changed, so callers can decide whether to broadcast.
+     */
+    tick(nowMs = Date.now()) {
+        const now = Number(nowMs);
+        if (!Number.isFinite(now)) return false;
+
+        const elapsedMs = Math.max(0, now - this.lastTickAt);
+        this.lastTickAt = now === 0 ? Date.now() : now;
+        if (elapsedMs <= 0) return false;
+
+        const elapsedMinutes = (elapsedMs / 1000) * this.minutesPerRealSecond;
+        if (elapsedMinutes <= 0) return false;
+
+        const totalMinutes = this.getElapsedWorldMinutes() + elapsedMinutes;
+        this.state.worldDay = Math.floor(totalMinutes / MINUTES_PER_DAY) + 1;
+        this.state.timeOfDayMinutes = totalMinutes % MINUTES_PER_DAY;
+        this.touchRevision();
+
+        const cycle = this.getWeatherCycle();
+        if (cycle !== this.weatherCycle) {
+            this.weatherCycle = cycle;
+            this.state.weather = this.pickWeatherForCycle(cycle);
+        }
+
+        return true;
+    }
+
+    /**
+     * Host-authoritative clock override used by sleep, camp rests and debug
+     * fast-travel. Any finite value is normalised into a single day.
+     */
+    setTimeOfDayMinutes(minutes) {
+        const value = Number(minutes);
+        if (!Number.isFinite(value)) {
+            return { valid: false, reason: 'Invalid world time' };
+        }
+
+        const normalized = ((value % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY;
+        this.state.timeOfDayMinutes = normalized;
+        this.weatherCycle = this.getWeatherCycle();
+        this.touchRevision();
+        return { valid: true, timeOfDayMinutes: normalized, state: this.getSnapshot() };
+    }
+
+    setWeather(weatherType) {
+        const value = typeof weatherType === 'string' ? weatherType.trim().toLowerCase() : '';
+        if (!ALLOWED_WEATHER.includes(value)) {
+            return { valid: false, reason: 'Unknown weather type' };
+        }
+
+        this.state.weather = value;
+        this.touchRevision();
+        return { valid: true, weather: value, state: this.getSnapshot() };
     }
 
     /**
@@ -169,23 +296,38 @@ class RoomWorldState {
                 ap.lastStruck = accepted.struckPillar;
             }
         }
+
+        this.touchRevision();
         return { valid: true, state: this.state.mechanisms[mechanismId] };
     }
 
     unlockRegion(regionId) {
-        if (!this.state.unlockedRegions.includes(regionId)) {
-            this.state.unlockedRegions.push(regionId);
+        if (typeof regionId !== 'string') return false;
+        const normalized = regionId.trim().toLowerCase();
+        if (!/^[a-z0-9_]{1,32}$/.test(normalized)) return false;
+        if (!this.state.unlockedRegions.includes(normalized)) {
+            this.state.unlockedRegions.push(normalized);
+            this.touchRevision();
             return true;
         }
         return false;
     }
 
-    setWeather(weatherType) {
-        this.state.weather = weatherType;
+    completeQuest(questId) {
+        if (typeof questId !== 'string') return false;
+        const normalized = questId.trim();
+        if (!/^[a-zA-Z0-9_.:-]{1,64}$/.test(normalized)) return false;
+        if (!this.state.completedQuests.includes(normalized)) {
+            this.state.completedQuests.push(normalized);
+            this.touchRevision();
+            return true;
+        }
+        return false;
     }
 
     setTimeOfDay(minutes) {
-        this.state.timeOfDayMinutes = minutes % 1440;
+        const result = this.setTimeOfDayMinutes(minutes);
+        return result.valid ? result.timeOfDayMinutes : false;
     }
 }
 

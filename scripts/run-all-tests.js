@@ -270,6 +270,14 @@ async function main() {
     results.push(playerTradeResult);
     if (playerTradeResult.code !== 0) hasFailure = true;
 
+    // Phase 5 co-op living-world sync: authoritative clock, weather, snapshots
+    const worldSyncResult = await runTestSuite(
+      'Phase 5 Co-op World Sync Tests',
+      'scripts/test-world-sync.js'
+    );
+    results.push(worldSyncResult);
+    if (worldSyncResult.code !== 0) hasFailure = true;
+
     // Server cleanup regression
     const cleanupResult = await runTestSuite(
       'Server Cleanup Regression',

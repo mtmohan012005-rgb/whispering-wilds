@@ -18,6 +18,9 @@ const fallbackTradeManager = new TradeManager();
 
 function registerSocketHandlers(io, socket, roomManager, playerManager, tradeManager = fallbackTradeManager) {
     let leaving = false;
+    // Socket.IO clears socket.id during disconnect; capture the stable id once
+    // so leave broadcasts can still identify the departing player.
+    const socketId = socket.id;
     const trades = tradeManager || fallbackTradeManager;
 
     const getActiveRoom = () => {
@@ -73,23 +76,33 @@ function registerSocketHandlers(io, socket, roomManager, playerManager, tradeMan
         return payload;
     };
 
+    const worldStatePayload = (room) => ({
+        roomCode: room.code,
+        worldState: room.worldState.getSnapshot(),
+        serverTime: Date.now()
+    });
+
+    const broadcastWorldState = (room) => {
+        io.to(room.code).emit('worldStateUpdated', worldStatePayload(room));
+    };
+
     const leaveCurrentRoom = () => {
         const code = socket.currentRoom;
         if (!code || leaving) return;
         leaving = true;
 
-        const player = playerManager.removePlayer(socket.id);
-        const tradeCleanup = trades.removePlayer(code, socket.id);
-        const leaveRes = roomManager.removePlayer(code, socket.id);
+        const player = playerManager.removePlayer(socketId);
+        const tradeCleanup = trades.removePlayer(code, socketId);
+        const leaveRes = roomManager.removePlayer(code, socketId);
         socket.currentRoom = null;
-        rateLimiter.reset(socket.id);
+        rateLimiter.reset(socketId);
 
         if (tradeCleanup && tradeCleanup.cancelledTrades.length > 0) {
             for (const cancelled of tradeCleanup.cancelledTrades) {
-                const partnerId = cancelled.proposerId === socket.id ? cancelled.targetId : cancelled.proposerId;
+                const partnerId = cancelled.proposerId === socketId ? cancelled.targetId : cancelled.proposerId;
                 io.to(partnerId).emit('tradeCancelled', {
                     tradeId: cancelled.tradeId,
-                    cancelledBy: socket.id,
+                    cancelledBy: socketId,
                     reason: 'Trading partner left the room.'
                 });
             }
@@ -114,7 +127,7 @@ function registerSocketHandlers(io, socket, roomManager, playerManager, tradeMan
                         Logger.info(`[Room ${code}] Host reassigned to: ${newHost.name} (${leaveRes.newHostId})`);
                     }
                 }
-                io.to(code).emit('playerLeft', { id: socket.id });
+                io.to(code).emit('playerLeft', { id: socketId });
                 const snapshot = roomManager.getRoomSnapshot(code, playerManager);
                 if (snapshot) {
                     io.to(code).emit('roomRoster', {
@@ -296,6 +309,59 @@ function registerSocketHandlers(io, socket, roomManager, playerManager, tradeMan
             mechanismId: data.mechanismId,
             state: result.state
         });
+    });
+
+    // 6b. Authoritative co-op world clock, weather and shared living-world state.
+    // The server owns the clock; only the current host may deliberately move it
+    // (sleep, camp rest, fast-travel). Every mutation is broadcast to the room so
+    // a late joiner and a host-migrated client converge on the same world.
+    socket.on('requestWorldState', () => {
+        const room = getActiveRoom();
+        if (!room) return;
+        room.worldState.tick();
+        socket.emit('worldStateUpdated', worldStatePayload(room));
+    });
+
+    socket.on('setWorldTime', (data = {}) => {
+        const room = getActiveRoom();
+        if (!room) return;
+        const payload = data && typeof data === 'object' ? data : {};
+        if (!rateLimiter.check(socket.id, 'world', 10, 10000)) {
+            socket.emit('worldStateRejected', { reason: 'Too many world updates. Please wait.' });
+            return;
+        }
+        if (room.hostId !== socket.id) {
+            socket.emit('worldStateRejected', { reason: 'Only the expedition host can change the shared clock.' });
+            return;
+        }
+
+        const result = room.worldState.setTimeOfDayMinutes(payload.minutes);
+        if (!result.valid) {
+            socket.emit('worldStateRejected', { reason: result.reason });
+            return;
+        }
+        broadcastWorldState(room);
+    });
+
+    socket.on('setWorldWeather', (data = {}) => {
+        const room = getActiveRoom();
+        if (!room) return;
+        const payload = data && typeof data === 'object' ? data : {};
+        if (!rateLimiter.check(socket.id, 'world', 10, 10000)) {
+            socket.emit('worldStateRejected', { reason: 'Too many world updates. Please wait.' });
+            return;
+        }
+        if (room.hostId !== socket.id) {
+            socket.emit('worldStateRejected', { reason: 'Only the expedition host can change the shared weather.' });
+            return;
+        }
+
+        const result = room.worldState.setWeather(payload.weather);
+        if (!result.valid) {
+            socket.emit('worldStateRejected', { reason: result.reason });
+            return;
+        }
+        broadcastWorldState(room);
     });
 
     // 7. Rate-Limited Chat Broadcast.

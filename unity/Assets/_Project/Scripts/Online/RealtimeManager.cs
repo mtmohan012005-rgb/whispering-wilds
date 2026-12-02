@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using UnityEngine;
+using WhisperingWilds.World;
 
 namespace WhisperingWilds.Online
 {
@@ -60,6 +61,7 @@ namespace WhisperingWilds.Online
         public int MaxPlayers { get; private set; } = 5;
         public int PlayerCount => remoteSnapshots.Count + (string.IsNullOrEmpty(LocalPlayerId) ? 0 : 1);
         public string LastError { get; private set; }
+        public RoomWorldStateSnapshot CurrentWorldState { get; private set; }
 
         public event Action<NetworkRole> OnNetworkRoleChanged;
         public event Action<string, bool> OnRoomJoined;
@@ -72,6 +74,8 @@ namespace WhisperingWilds.Online
         public event Action<string, Vector3, float> OnPlayerMoved;
         public event Action<string, string, string> OnChatMessage;
         public event Action<string, Dictionary<string, object>> OnMechanismUpdated;
+        public event Action<RoomWorldStateSnapshot> OnWorldStateUpdated;
+        public event Action<string> OnWorldStateRejected;
         public event Action<Dictionary<string, object>> OnTradeProposed;
         public event Action<Dictionary<string, object>> OnTradeUpdated;
         public event Action<Dictionary<string, object>> OnTradeCompleted;
@@ -161,6 +165,10 @@ namespace WhisperingWilds.Online
                 {
                     foreach (var pair in players) SpawnOrUpdateRemote(pair.Key, MiniJson.AsObject(pair.Value));
                 }
+
+                var worldState = GetObjectField(payload, "worldState");
+                CurrentWorldState = RoomWorldStateSnapshot.FromDictionary(worldState);
+                OnWorldStateUpdated?.Invoke(CurrentWorldState);
 
                 pendingAction = PendingRoomAction.None;
                 pendingSent = false;
@@ -287,6 +295,23 @@ namespace WhisperingWilds.Online
                 string mechanismId = MiniJson.GetString(payload, "mechanismId");
                 var state = GetObjectField(payload, "state");
                 OnMechanismUpdated?.Invoke(mechanismId, state);
+            });
+
+            _socket.On("worldStateUpdated", args =>
+            {
+                var payload = FirstObject(args);
+                if (payload == null) return;
+                var worldState = GetObjectField(payload, "worldState");
+                if (worldState == null) return;
+                CurrentWorldState = RoomWorldStateSnapshot.FromDictionary(worldState);
+                OnWorldStateUpdated?.Invoke(CurrentWorldState);
+            });
+
+            _socket.On("worldStateRejected", args =>
+            {
+                var payload = FirstObject(args);
+                string reason = MiniJson.GetString(payload, "reason", "Shared world update was rejected.");
+                OnWorldStateRejected?.Invoke(reason);
             });
 
             _socket.On("tradeProposed", args => OnTradeProposed?.Invoke(FirstObject(args)));
@@ -515,6 +540,42 @@ namespace WhisperingWilds.Online
             });
         }
 
+        public bool RequestWorldState()
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return false;
+            if (string.IsNullOrEmpty(CurrentRoom)) return false;
+            _socket.Emit("requestWorldState", new Dictionary<string, object>());
+            return true;
+        }
+
+        /// <summary>
+        /// Host-only. Published to the room-authoritative clock; non-hosts are
+        /// rejected by the server rather than silently ignored.
+        /// </summary>
+        public bool SendWorldTime(float hour)
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return false;
+            if (string.IsNullOrEmpty(CurrentRoom)) return false;
+            float normalized = Mathf.Repeat(hour, 24f);
+            _socket.Emit("setWorldTime", new Dictionary<string, object>
+            {
+                { "minutes", (double)(normalized * 60f) }
+            });
+            return true;
+        }
+
+        /// <summary>Host-only. Sets the room-wide weather state.</summary>
+        public bool SendWorldWeather(WeatherType weather)
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return false;
+            if (string.IsNullOrEmpty(CurrentRoom)) return false;
+            _socket.Emit("setWorldWeather", new Dictionary<string, object>
+            {
+                { "weather", RoomWorldStateSnapshot.ToServerWeatherId(weather) }
+            });
+            return true;
+        }
+
         public void SetNetworkRole(NetworkRole newRole)
         {
             SetRole(newRole);
@@ -534,6 +595,7 @@ namespace WhisperingWilds.Online
             LocalPlayerId = null;
             LocalPlayerName = null;
             IsHost = false;
+            CurrentWorldState = null;
             pendingAction = PendingRoomAction.None;
             pendingRoomCode = null;
             pendingPlayerName = null;

@@ -152,6 +152,8 @@ namespace WhisperingWilds.Localization
             new LocalizationEntry("coop.players",         "Explorers",            "ஆய்வாளர்கள்"),
             new LocalizationEntry("coop.host_hint",       "Share this code with your party.", "இந்தக் குறியீட்டை உங்கள் குழுவுடன் பகிரவும்."),
             new LocalizationEntry("coop.joined_hint",     "You joined the expedition.", "நீங்கள் பயணத்தில் இணைந்துள்ளீர்கள்."),
+            new LocalizationEntry("coop.synced_world",    "Shared world {0} · {1}", "பகிரப்பட்ட உலகம் {0} · {1}"),
+            new LocalizationEntry("coop.synced_world_pending", "Shared world synchronizing...", "பகிரப்பட்ட உலகம் ஒத்திசைக்கப்படுகிறது..."),
             new LocalizationEntry("coop.copied",          "Invite code copied.",  "அழைப்புக் குறியீடு நகலெடுக்கப்பட்டது."),
             new LocalizationEntry("coop.invalid_code",    "Enter a valid 4 to 6-digit numeric code.", "செல்லுபடியாகும் 4 முதல் 6 இலக்க எண்ணை உள்ளிடவும்."),
             new LocalizationEntry("coop.join_failed",     "Could not join the expedition.", "பயணத்தில் இணைய முடியவில்லை."),
