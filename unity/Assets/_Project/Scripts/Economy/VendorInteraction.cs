@@ -75,6 +75,51 @@ namespace WhisperingWilds.Economy
             ReinitializeWallet();
         }
 
+        /// <summary>
+        /// Appends additional sell/buy stock lines onto an already-configured vendor without
+        /// overwriting existing occupation inventories or resetting coins.
+        /// </summary>
+        public void AppendStockIfMissing(IReadOnlyList<VendorStockItem> extraSell, IReadOnlyList<VendorStockItem> extraBuy)
+        {
+            if (wallet == null) ReinitializeWallet();
+
+            if (extraSell != null)
+            {
+                for (int i = 0; i < extraSell.Count; i++)
+                {
+                    var item = extraSell[i];
+                    if (item == null || string.IsNullOrEmpty(item.itemId)) continue;
+                    if (HasStockEntry(sellStock, item.itemId)) continue;
+                    sellStock.Add(item);
+                    wallet?.AddStockPublic(item.itemId, item.quantity, item.maxQuantity);
+                }
+            }
+
+            if (extraBuy != null)
+            {
+                for (int i = 0; i < extraBuy.Count; i++)
+                {
+                    var item = extraBuy[i];
+                    if (item == null || string.IsNullOrEmpty(item.itemId)) continue;
+                    if (HasStockEntry(buyStock, item.itemId)) continue;
+                    buyStock.Add(item);
+                    wallet?.AddStockPublic(item.itemId, item.quantity, item.maxQuantity);
+                }
+            }
+        }
+
+        private static bool HasStockEntry(List<VendorStockItem> list, string itemId)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null && string.Equals(list[i].itemId, itemId, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         private void ReinitializeWallet()
         {
             npcCharacter = GetComponent<NPCCharacter>();

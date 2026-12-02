@@ -394,7 +394,8 @@ namespace WhisperingWilds.Player
             }
             else if (input != null && input.IsSprinting)
             {
-                targetSpeed = sprintSpeed;
+                var vitals = WhisperingWilds.Gameplay.PlayerVitalsManager.Instance;
+                targetSpeed = (vitals != null && !vitals.CanSprint) ? runSpeed : sprintSpeed;
             }
             else if (input != null && input.MoveInput.magnitude < 0.6f && input.MoveInput != Vector2.zero)
             {
@@ -404,6 +405,15 @@ namespace WhisperingWilds.Player
             if (input == null || input.MoveInput == Vector2.zero || emoteLocksMovement)
             {
                 targetSpeed = 0.0f;
+            }
+
+            var vitalsMgr = WhisperingWilds.Gameplay.PlayerVitalsManager.Instance;
+            if (vitalsMgr != null)
+            {
+                bool activelySprinting = input != null && input.IsSprinting && !input.IsCrouching &&
+                                         input.MoveInput != Vector2.zero && !emoteLocksMovement && vitalsMgr.CanSprint;
+                vitalsMgr.SpendSprintStamina(dt, activelySprinting);
+                targetSpeed *= vitalsMgr.MovementSprintMultiplier;
             }
 
             // Apply landing impact recovery speed penalty (knees flexing to absorb momentum)

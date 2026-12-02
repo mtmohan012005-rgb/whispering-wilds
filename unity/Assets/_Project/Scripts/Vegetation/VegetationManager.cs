@@ -27,6 +27,8 @@ namespace WhisperingWilds.Vegetation
         [SerializeField] private List<LivestockPenInteractable> registeredLivestockPens = new List<LivestockPenInteractable>();
         [SerializeField] private List<ArtisanResourceNodeInteractable> registeredArtisanNodes = new List<ArtisanResourceNodeInteractable>();
         [SerializeField] private List<ArtisanStationInteractable> registeredArtisanStations = new List<ArtisanStationInteractable>();
+        [SerializeField] private List<CookingHearthInteractable> registeredCookingHearths = new List<CookingHearthInteractable>();
+        [SerializeField] private List<CookingPrepStationInteractable> registeredCookingPrepStations = new List<CookingPrepStationInteractable>();
 
         public int ActivePlotCount => registeredPlots.Count;
         public int ActiveCropCount => registeredCrops.Count;
@@ -37,6 +39,8 @@ namespace WhisperingWilds.Vegetation
         public int ActiveLivestockPenCount => registeredLivestockPens.Count;
         public int ActiveArtisanNodeCount => registeredArtisanNodes.Count;
         public int ActiveArtisanStationCount => registeredArtisanStations.Count;
+        public int ActiveCookingHearthCount => registeredCookingHearths.Count;
+        public int ActiveCookingPrepCount => registeredCookingPrepStations.Count;
 
         private void Awake()
         {
@@ -58,6 +62,7 @@ namespace WhisperingWilds.Vegetation
             WoodcutterGameplayBootstrap.EnsureAgasthyamalaiForest();
             FishermanGameplayBootstrap.EnsurePichavaramFishery();
             ArtisanGameplayBootstrap.EnsureActiveRegionOccupations();
+            CookingGameplayBootstrap.EnsureActiveRegionKitchen();
             DiscoverVegetationInScene();
             EnsureEventSubscriptions();
         }
@@ -66,6 +71,8 @@ namespace WhisperingWilds.Vegetation
         {
             if (WorldTimeSystem.Instance != null)
             {
+                WorldTimeSystem.Instance.OnHourChanged -= HandleHourChanged;
+                WorldTimeSystem.Instance.OnHourChanged += HandleHourChanged;
                 WorldTimeSystem.Instance.OnDayChanged -= HandleDayChanged;
                 WorldTimeSystem.Instance.OnDayChanged += HandleDayChanged;
                 WorldTimeSystem.Instance.OnWorldTimeAdvanced -= HandleBatchTimeAdvanced;
@@ -83,6 +90,7 @@ namespace WhisperingWilds.Vegetation
         {
             if (WorldTimeSystem.Instance != null)
             {
+                WorldTimeSystem.Instance.OnHourChanged -= HandleHourChanged;
                 WorldTimeSystem.Instance.OnDayChanged -= HandleDayChanged;
                 WorldTimeSystem.Instance.OnWorldTimeAdvanced -= HandleBatchTimeAdvanced;
             }
@@ -126,11 +134,17 @@ namespace WhisperingWilds.Vegetation
             registeredArtisanStations.Clear();
             registeredArtisanStations.AddRange(FindObjectsByType<ArtisanStationInteractable>());
 
-            Debug.Log($"<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: {registeredPlots.Count} plots, {registeredCrops.Count} crops, {registeredTrees.Count} fruit trees, {registeredTimberTrees.Count} timber trees, {registeredFishingSpots.Count} fishing spots, {registeredCrabTraps.Count} crab traps, {registeredLivestockPens.Count} livestock pens, {registeredArtisanNodes.Count} artisan nodes, {registeredArtisanStations.Count} artisan stations.");
+            registeredCookingHearths.Clear();
+            registeredCookingHearths.AddRange(FindObjectsByType<CookingHearthInteractable>());
+
+            registeredCookingPrepStations.Clear();
+            registeredCookingPrepStations.AddRange(FindObjectsByType<CookingPrepStationInteractable>());
+
+            Debug.Log($"<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: {registeredPlots.Count} plots, {registeredCrops.Count} crops, {registeredTrees.Count} fruit trees, {registeredTimberTrees.Count} timber trees, {registeredFishingSpots.Count} fishing spots, {registeredCrabTraps.Count} crab traps, {registeredLivestockPens.Count} livestock pens, {registeredArtisanNodes.Count} artisan nodes, {registeredArtisanStations.Count} artisan stations, {registeredCookingHearths.Count} cooking hearths, {registeredCookingPrepStations.Count} prep benches.");
         }
 
         /// <summary>
-        /// Applies saved crop/tree/fishery/livestock/artisan values to the current scene's registered instances. Entries for
+        /// Applies saved crop/tree/fishery/livestock/artisan/cooking values to the current scene's registered instances. Entries for
         /// regions that are not currently loaded stay in the world-state cache for later scenes.
         /// </summary>
         public void ApplyPersistedBotanicalState(List<SavedFarmPlotState> savedPlots, List<SavedFruitTreeState> savedTrees,
@@ -139,15 +153,18 @@ namespace WhisperingWilds.Vegetation
             List<SavedCrabTrapState> savedCrabTraps = null,
             List<SavedLivestockPenState> savedLivestockPens = null,
             List<SavedArtisanNodeState> savedArtisanNodes = null,
-            List<SavedArtisanCuringState> savedArtisanCuring = null)
+            List<SavedArtisanCuringState> savedArtisanCuring = null,
+            List<SavedCookingHearthState> savedCookingHearths = null,
+            List<SavedCookingPrepState> savedCookingPrepStations = null)
         {
             // A direct scene load can ask for saved state before VegetationManager.Start has run.
-            // The bootstraps are idempotent, so ensuring plots/trees/fishery/livestock/artisan here keeps restoration authoritative.
+            // The bootstraps are idempotent, so ensuring plots/trees/fishery/livestock/artisan/cooking here keeps restoration authoritative.
             FarmGameplayBootstrap.EnsureThanjavurFarm();
             LivestockGameplayBootstrap.EnsureThanjavurLivestock();
             WoodcutterGameplayBootstrap.EnsureAgasthyamalaiForest();
             FishermanGameplayBootstrap.EnsurePichavaramFishery();
             ArtisanGameplayBootstrap.EnsureActiveRegionOccupations();
+            CookingGameplayBootstrap.EnsureActiveRegionKitchen();
             DiscoverVegetationInScene();
 
             if (savedPlots != null)
@@ -329,6 +346,44 @@ namespace WhisperingWilds.Vegetation
                 }
             }
 
+            if (savedCookingHearths != null)
+            {
+                for (int s = 0; s < savedCookingHearths.Count; s++)
+                {
+                    var saved = savedCookingHearths[s];
+                    if (saved == null || string.IsNullOrEmpty(saved.hearthId)) continue;
+
+                    for (int i = 0; i < registeredCookingHearths.Count; i++)
+                    {
+                        var hearth = registeredCookingHearths[i];
+                        if (hearth != null && string.Equals(hearth.HearthId, saved.hearthId, StringComparison.OrdinalIgnoreCase))
+                        {
+                            hearth.RestoreState(saved);
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (savedCookingPrepStations != null)
+            {
+                for (int s = 0; s < savedCookingPrepStations.Count; s++)
+                {
+                    var saved = savedCookingPrepStations[s];
+                    if (saved == null || string.IsNullOrEmpty(saved.prepId)) continue;
+
+                    for (int i = 0; i < registeredCookingPrepStations.Count; i++)
+                    {
+                        var prep = registeredCookingPrepStations[i];
+                        if (prep != null && string.Equals(prep.PrepId, saved.prepId, StringComparison.OrdinalIgnoreCase))
+                        {
+                            prep.RestoreState(saved);
+                            break;
+                        }
+                    }
+                }
+            }
+
             if (Application.isPlaying)
             {
                 bool grantedFarm = FarmGameplayBootstrap.GrantStarterKitIfNeeded();
@@ -336,7 +391,8 @@ namespace WhisperingWilds.Vegetation
                 bool grantedWood = WoodcutterGameplayBootstrap.GrantStarterKitIfNeeded();
                 bool grantedFish = FishermanGameplayBootstrap.GrantStarterKitIfNeeded();
                 bool grantedArtisan = ArtisanGameplayBootstrap.GrantStarterKitsIfNeeded();
-                if (grantedFarm || grantedLivestock || grantedWood || grantedFish || grantedArtisan)
+                bool grantedCooking = CookingGameplayBootstrap.GrantStarterKitIfNeeded();
+                if (grantedFarm || grantedLivestock || grantedWood || grantedFish || grantedArtisan || grantedCooking)
                 {
                     // Persist the one-time marker only after all saved values have been applied,
                     // otherwise an early checkpoint would overwrite the state just restored.
@@ -352,8 +408,26 @@ namespace WhisperingWilds.Vegetation
             WoodcutterGameplayBootstrap.EnsureAgasthyamalaiForest();
             FishermanGameplayBootstrap.EnsurePichavaramFishery();
             ArtisanGameplayBootstrap.EnsureActiveRegionOccupations();
+            CookingGameplayBootstrap.EnsureActiveRegionKitchen();
             DiscoverVegetationInScene();
             WorldPersistenceManager.Instance?.ApplyCachedStateToCurrentScene();
+        }
+
+        private void HandleHourChanged(int _)
+        {
+            if (WorldTimeSystem.Instance != null && WorldTimeSystem.Instance.IsBatchAdvancing)
+            {
+                return;
+            }
+
+            WeatherType activeWeather = WeatherSystem.Instance != null ? WeatherSystem.Instance.CurrentWeather : WeatherType.Clear;
+            for (int i = 0; i < registeredCookingHearths.Count; i++)
+            {
+                if (registeredCookingHearths[i] != null)
+                {
+                    registeredCookingHearths[i].AdvanceSimulationHours(1.0f, activeWeather);
+                }
+            }
         }
 
         private void HandleDayChanged(int day, int month, int year)
@@ -374,10 +448,22 @@ namespace WhisperingWilds.Vegetation
             {
                 StepDailyBotanicalSimulation(days);
             }
+            else if (elapsedHours > 0.02)
+            {
+                WeatherType activeWeather = WeatherSystem.Instance != null ? WeatherSystem.Instance.CurrentWeather : WeatherType.Clear;
+                float hrs = (float)elapsedHours;
+                for (int i = 0; i < registeredCookingHearths.Count; i++)
+                {
+                    if (registeredCookingHearths[i] != null)
+                    {
+                        registeredCookingHearths[i].AdvanceSimulationHours(hrs, activeWeather);
+                    }
+                }
+            }
         }
 
         /// <summary>
-        /// Executes a single consolidated simulation step across all flora, fishery spots, livestock pens, and artisan stations.
+        /// Executes a single consolidated simulation step across all flora, fishery spots, livestock pens, artisan stations, and cooking hearths.
         /// </summary>
         public void StepDailyBotanicalSimulation(float daysElapsed)
         {
@@ -469,6 +555,16 @@ namespace WhisperingWilds.Vegetation
                 }
             }
             ArtisanState.AdvanceDailyWear(clampedDays, season, activeWeather);
+
+            // 7. Advance Active Cooking Hearths over elapsed hours
+            float elapsedHours = clampedDays * 24f;
+            for (int i = 0; i < registeredCookingHearths.Count; i++)
+            {
+                if (registeredCookingHearths[i] != null)
+                {
+                    registeredCookingHearths[i].AdvanceSimulationHours(elapsedHours, activeWeather);
+                }
+            }
 
             Debug.Log($"<color=#77DD77><b>[Vegetation]</b></color> Botanical growth simulation advanced by {daysElapsed:F1} days (Season: {season}, RainBonus: {rainBonus:F2}).");
         }

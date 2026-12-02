@@ -28,8 +28,9 @@ namespace WhisperingWilds.Persistence
         // v5 adds Phase 1D fisherman fishing spots, crab traps, gear/bait condition, and starter-kit marker.
         // v6 adds Phase 1E livestock pens, trough water level, and starter-kit marker.
         // v7 adds Phase 1F regional artisan resource nodes, timed curing stations, tool wear & starter kits.
-        // Older v1-v6 files remain loadable safely.
-        private const int CurrentWorldSchemaVersion = 7;
+        // v8 adds Phase 2 cooking hearths, prep stations, carried food quality/freshness, cool-pot storage & player vitals.
+        // Older v1-v7 files remain loadable safely.
+        private const int CurrentWorldSchemaVersion = 8;
 
         /// <summary>
         /// Test-only path override. Production always uses <see cref="SaveSystem.SaveDirectory"/>,
@@ -172,6 +173,14 @@ namespace WhisperingWilds.Persistence
             MarkDirty();
         }
 
+        public bool IsCookingStarterKitGranted => activeWorldState != null && activeWorldState.cookingStarterKitGranted;
+        public void MarkCookingStarterKitGranted()
+        {
+            if (activeWorldState == null) activeWorldState = new WorldStateData();
+            activeWorldState.cookingStarterKitGranted = true;
+            MarkDirty();
+        }
+
         private void HandleDayRollover(int day, int month, int year)
         {
             // Daily automated checkpoint
@@ -202,7 +211,9 @@ namespace WhisperingWilds.Persistence
                     activeWorldState.crabTraps,
                     activeWorldState.livestockPens,
                     activeWorldState.artisanNodes,
-                    activeWorldState.artisanCuringStations);
+                    activeWorldState.artisanCuringStations,
+                    activeWorldState.cookingHearths,
+                    activeWorldState.cookingPrepStations);
             }
 
             ApplyPersistedVendors(activeWorldState.vendors);
@@ -252,17 +263,30 @@ namespace WhisperingWilds.Persistence
                 livestockStarterKitGranted = activeWorldState != null && activeWorldState.livestockStarterKitGranted,
                 artisanCarverKitGranted = activeWorldState != null && activeWorldState.artisanCarverKitGranted,
                 artisanTileKitGranted = activeWorldState != null && activeWorldState.artisanTileKitGranted,
-                artisanWeaverKitGranted = activeWorldState != null && activeWorldState.artisanWeaverKitGranted
+                artisanWeaverKitGranted = activeWorldState != null && activeWorldState.artisanWeaverKitGranted,
+                cookingStarterKitGranted = activeWorldState != null && activeWorldState.cookingStarterKitGranted
             };
 
             WhisperingWilds.Gameplay.WoodcutterState.CaptureToWorldState(data);
             WhisperingWilds.Gameplay.FishermanState.CaptureToWorldState(data);
             WhisperingWilds.Gameplay.LivestockState.CaptureToWorldState(data);
             WhisperingWilds.Gameplay.ArtisanState.CaptureToWorldState(data);
+            WhisperingWilds.Gameplay.CookingState.CaptureToWorldState(data);
+            if (WhisperingWilds.Gameplay.PlayerVitalsManager.Instance != null)
+            {
+                WhisperingWilds.Gameplay.PlayerVitalsManager.Instance.CaptureToWorldState(data);
+            }
+            else if (activeWorldState != null)
+            {
+                data.playerEnergy = activeWorldState.playerEnergy;
+                data.playerHunger = activeWorldState.playerHunger;
+                data.playerHydration = activeWorldState.playerHydration;
+                data.playerWarmthSeconds = activeWorldState.playerWarmthSeconds;
+            }
 
             if (activeWorldState != null)
             {
-                // Crops, fruit trees, timber trees, fishing spots, crab traps, livestock pens, artisan stations, and vendor balances only exist as live objects in the active scene,
+                // Crops, fruit trees, timber trees, fishing spots, crab traps, livestock pens, artisan stations, cooking stations, and vendor balances only exist as live objects in the active scene,
                 // so cached entries from unloaded regions must be carried forward. Wildlife populations are
                 // different: WildlifeManager simulates all logical cells globally, including
                 // distant regions, so its live list is the complete authority and cached rows
@@ -275,6 +299,8 @@ namespace WhisperingWilds.Persistence
                 if (activeWorldState.livestockPens != null) data.livestockPens.AddRange(activeWorldState.livestockPens);
                 if (activeWorldState.artisanNodes != null) data.artisanNodes.AddRange(activeWorldState.artisanNodes);
                 if (activeWorldState.artisanCuringStations != null) data.artisanCuringStations.AddRange(activeWorldState.artisanCuringStations);
+                if (activeWorldState.cookingHearths != null) data.cookingHearths.AddRange(activeWorldState.cookingHearths);
+                if (activeWorldState.cookingPrepStations != null) data.cookingPrepStations.AddRange(activeWorldState.cookingPrepStations);
                 if (activeWorldState.vendors != null) data.vendors.AddRange(activeWorldState.vendors);
             }
 
@@ -348,6 +374,21 @@ namespace WhisperingWilds.Persistence
             {
                 if (station == null || station.Mode != WhisperingWilds.Gameplay.ArtisanStationInteractable.StationMode.TimedCuringStation) continue;
                 UpsertArtisanCuring(data.artisanCuringStations, station.ExportSaveState());
+            }
+
+            // Capture Phase 2 Cooking Hearths & Prep Stations in the currently loaded scene.
+            var hearths = FindObjectsByType<WhisperingWilds.Gameplay.CookingHearthInteractable>();
+            foreach (var hearth in hearths)
+            {
+                if (hearth == null) continue;
+                UpsertCookingHearth(data.cookingHearths, hearth.ExportSaveState());
+            }
+
+            var prepStations = FindObjectsByType<WhisperingWilds.Gameplay.CookingPrepStationInteractable>();
+            foreach (var prep in prepStations)
+            {
+                if (prep == null) continue;
+                UpsertCookingPrep(data.cookingPrepStations, prep.ExportSaveState());
             }
 
             // Capture live Vendors in the currently loaded scene.
@@ -537,6 +578,32 @@ namespace WhisperingWilds.Persistence
             list.Add(state);
         }
 
+        private static void UpsertCookingHearth(System.Collections.Generic.List<SavedCookingHearthState> list, SavedCookingHearthState state)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (string.Equals(list[i].hearthId, state.hearthId, StringComparison.OrdinalIgnoreCase))
+                {
+                    list[i] = state;
+                    return;
+                }
+            }
+            list.Add(state);
+        }
+
+        private static void UpsertCookingPrep(System.Collections.Generic.List<SavedCookingPrepState> list, SavedCookingPrepState state)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (string.Equals(list[i].prepId, state.prepId, StringComparison.OrdinalIgnoreCase))
+                {
+                    list[i] = state;
+                    return;
+                }
+            }
+            list.Add(state);
+        }
+
         public void CaptureAndPersistWorldState() => SaveWorldState();
 
         public void SaveWorldState()
@@ -549,7 +616,7 @@ namespace WhisperingWilds.Persistence
 
                 isDirty = false;
                 lastSavedTime = DateTime.UtcNow.ToString("HH:mm:ss");
-                Debug.Log($"<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to {WorldSaveFilePath} ({data.farmPlots.Count} plots, {data.fruitTrees.Count} trees, {data.timberTrees.Count} timber trees, {data.fishingSpots.Count} fishing spots, {data.crabTraps.Count} crab traps, {data.livestockPens.Count} livestock pens, {data.artisanNodes.Count} artisan nodes, {data.artisanCuringStations.Count} curing stations, {data.currentWeather}).");
+                Debug.Log($"<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to {WorldSaveFilePath} ({data.farmPlots.Count} plots, {data.fruitTrees.Count} trees, {data.timberTrees.Count} timber trees, {data.fishingSpots.Count} fishing spots, {data.crabTraps.Count} crab traps, {data.livestockPens.Count} livestock pens, {data.artisanNodes.Count} artisan nodes, {data.artisanCuringStations.Count} curing stations, {data.cookingHearths.Count} hearths, {data.cookingPrepStations.Count} prep benches, {data.currentWeather}).");
 
                 // Dispatch to Firebase cloud sync if active
                 if (CloudSaveManager.Instance != null)
@@ -577,6 +644,11 @@ namespace WhisperingWilds.Persistence
                 // Fresh saves still need regional identities discovered and starter kits recorded
                 // through the same authoritative restore path.
                 WhisperingWilds.Gameplay.ArtisanState.RestoreFromWorldState(activeWorldState);
+                WhisperingWilds.Gameplay.CookingState.RestoreFromWorldState(activeWorldState);
+                if (WhisperingWilds.Gameplay.PlayerVitalsManager.Instance != null)
+                {
+                    WhisperingWilds.Gameplay.PlayerVitalsManager.Instance.RestoreFromWorldState(activeWorldState);
+                }
                 if (VegetationManager.Instance != null)
                 {
                     VegetationManager.Instance.ApplyPersistedBotanicalState(
@@ -587,7 +659,9 @@ namespace WhisperingWilds.Persistence
                         activeWorldState.crabTraps,
                         activeWorldState.livestockPens,
                         activeWorldState.artisanNodes,
-                        activeWorldState.artisanCuringStations);
+                        activeWorldState.artisanCuringStations,
+                        activeWorldState.cookingHearths,
+                        activeWorldState.cookingPrepStations);
                 }
                 return;
             }
@@ -604,19 +678,24 @@ namespace WhisperingWilds.Persistence
                     return;
                 }
 
-                // Older v1-v6 files simply deserialize missing fields as zero/default. No migration
-                // is required: Clear weather, full sharpness/gear/tool condition, trough 0.85, and zero progress are safe defaults.
+                // Older v1-v7 files simply deserialize missing fields as zero/default. No migration
+                // is required: Clear weather, full sharpness/gear/tool condition, trough 0.85, healthy vitals, and zero progress are safe defaults.
                 Sanitize(data);
                 activeWorldState = data;
                 HasLoadedWorldState = true;
 
                 Debug.Log($"<color=#00D2FF><b>[WorldPersistence]</b></color> Loaded world state from {data.lastSavedTimestampUtc}.");
 
-                // 1. Restore authoritative calendar, weather, region, and occupation tool/gear state.
+                // 1. Restore authoritative calendar, weather, region, and occupation tool/gear/culinary state.
                 WhisperingWilds.Gameplay.WoodcutterState.RestoreFromWorldState(data);
                 WhisperingWilds.Gameplay.FishermanState.RestoreFromWorldState(data);
                 WhisperingWilds.Gameplay.LivestockState.RestoreFromWorldState(data);
                 WhisperingWilds.Gameplay.ArtisanState.RestoreFromWorldState(data);
+                WhisperingWilds.Gameplay.CookingState.RestoreFromWorldState(data);
+                if (WhisperingWilds.Gameplay.PlayerVitalsManager.Instance != null)
+                {
+                    WhisperingWilds.Gameplay.PlayerVitalsManager.Instance.RestoreFromWorldState(data);
+                }
 
                 if (WorldTimeSystem.Instance != null)
                 {
@@ -645,7 +724,9 @@ namespace WhisperingWilds.Persistence
                         data.crabTraps,
                         data.livestockPens,
                         data.artisanNodes,
-                        data.artisanCuringStations);
+                        data.artisanCuringStations,
+                        data.cookingHearths,
+                        data.cookingPrepStations);
                 }
 
                 ApplyPersistedVendors(data.vendors);
@@ -706,6 +787,10 @@ namespace WhisperingWilds.Persistence
             data.livestockPens ??= new System.Collections.Generic.List<SavedLivestockPenState>();
             data.artisanNodes ??= new System.Collections.Generic.List<SavedArtisanNodeState>();
             data.artisanCuringStations ??= new System.Collections.Generic.List<SavedArtisanCuringState>();
+            data.cookingHearths ??= new System.Collections.Generic.List<SavedCookingHearthState>();
+            data.cookingPrepStations ??= new System.Collections.Generic.List<SavedCookingPrepState>();
+            data.carriedFoodBatches ??= new System.Collections.Generic.List<SavedCookedBatchEntry>();
+            data.storedFoodEntries ??= new System.Collections.Generic.List<SavedStoredFoodEntry>();
             data.wildlifePopulations ??= new System.Collections.Generic.List<SavedWildlifePopulationState>();
             data.vendors ??= new System.Collections.Generic.List<SavedVendorState>();
 
@@ -799,6 +884,54 @@ namespace WhisperingWilds.Persistence
                 station.readyOutputCount = Mathf.Max(0, station.readyOutputCount);
             }
 
+            for (int i = 0; i < data.cookingHearths.Count; i++)
+            {
+                var hearth = data.cookingHearths[i];
+                if (hearth == null) continue;
+                hearth.hearthId ??= string.Empty;
+                hearth.regionId = WhisperingWilds.Gameplay.CookingCatalog.NormalizeRegionId(hearth.regionId);
+                hearth.fuelLevel = Mathf.Clamp01(hearth.fuelLevel);
+                hearth.activeRecipeId ??= string.Empty;
+                hearth.activeBatchCount = Mathf.Max(0, hearth.activeBatchCount);
+                hearth.cookProgress = Mathf.Clamp01(hearth.cookProgress);
+                hearth.simmerOvercookHours = Mathf.Max(0f, hearth.simmerOvercookHours);
+                hearth.tendedScore = Mathf.Max(0, hearth.tendedScore);
+                hearth.pendingQuality = Mathf.Clamp(hearth.pendingQuality, 0, (int)WhisperingWilds.Gameplay.CulinaryQuality.Masterwork);
+            }
+
+            for (int i = 0; i < data.cookingPrepStations.Count; i++)
+            {
+                var prep = data.cookingPrepStations[i];
+                if (prep == null) continue;
+                prep.prepId ??= string.Empty;
+                prep.regionId = WhisperingWilds.Gameplay.CookingCatalog.NormalizeRegionId(prep.regionId);
+                prep.selectedRecipeId ??= string.Empty;
+                prep.stepProgress = Mathf.Clamp(prep.stepProgress, 0, 2);
+                prep.readyBatchCount = Mathf.Max(0, prep.readyBatchCount);
+                prep.cleanliness = prep.cleanliness <= 0f ? 1.0f : Mathf.Clamp01(prep.cleanliness);
+            }
+
+            for (int i = 0; i < data.carriedFoodBatches.Count; i++)
+            {
+                var b = data.carriedFoodBatches[i];
+                if (b == null) continue;
+                b.itemId ??= string.Empty;
+                b.quality = Mathf.Clamp(b.quality, 0, (int)WhisperingWilds.Gameplay.CulinaryQuality.Masterwork);
+                b.freshness = Mathf.Clamp01(b.freshness);
+                b.count = Mathf.Max(0, b.count);
+            }
+
+            for (int i = 0; i < data.storedFoodEntries.Count; i++)
+            {
+                var s = data.storedFoodEntries[i];
+                if (s == null) continue;
+                s.storageId ??= string.Empty;
+                s.itemId ??= string.Empty;
+                s.quality = Mathf.Clamp(s.quality, 0, (int)WhisperingWilds.Gameplay.CulinaryQuality.Masterwork);
+                s.freshness = Mathf.Clamp01(s.freshness);
+                s.count = Mathf.Max(0, s.count);
+            }
+
             data.woodcutterSelectedToolId ??= string.Empty;
             if (data.schemaVersion < 4 && data.woodcutterAxeSharpness <= 0f)
             {
@@ -829,6 +962,18 @@ namespace WhisperingWilds.Persistence
             data.artisanChiselSharpness = Mathf.Clamp01(data.artisanChiselSharpness);
             data.artisanMouldCleanliness = Mathf.Clamp01(data.artisanMouldCleanliness);
             data.artisanMistHydration = Mathf.Clamp01(data.artisanMistHydration);
+
+            if (data.schemaVersion < 8)
+            {
+                data.playerEnergy = 100f;
+                data.playerHunger = 88f;
+                data.playerHydration = 90f;
+                data.playerWarmthSeconds = 0f;
+            }
+            data.playerEnergy = Mathf.Clamp(data.playerEnergy, 0f, 100f);
+            data.playerHunger = Mathf.Clamp(data.playerHunger, 0f, 100f);
+            data.playerHydration = Mathf.Clamp(data.playerHydration, 0f, 100f);
+            data.playerWarmthSeconds = Mathf.Max(0f, data.playerWarmthSeconds);
 
             if (!Enum.IsDefined(typeof(WeatherType), data.currentWeather)) data.currentWeather = (int)WeatherType.Clear;
             if (string.IsNullOrWhiteSpace(data.currentRegionId)) data.currentRegionId = "chennai";

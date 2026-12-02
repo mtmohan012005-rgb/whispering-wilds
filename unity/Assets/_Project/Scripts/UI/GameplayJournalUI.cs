@@ -31,7 +31,8 @@ namespace WhisperingWilds.UI
         {
             Closed,
             Journal,
-            Crafting
+            Crafting,
+            Satchel
         }
 
         private const int MaxListedRows = 14;
@@ -63,7 +64,7 @@ namespace WhisperingWilds.UI
         {
             if (input == null) return;
 
-            // The journal and bench are gameplay tools, so they are unavailable outside gameplay.
+            // The journal, satchel and bench are gameplay tools, so they are unavailable outside gameplay.
             bool gameplayActive = GameManager.Instance != null
                                   && GameManager.Instance.CurrentState == GameState.Gameplay;
 
@@ -76,6 +77,11 @@ namespace WhisperingWilds.UI
             {
                 input.ConsumeCrafting();
                 Toggle(PanelMode.Crafting);
+            }
+            else if (input.InventoryTriggered && gameplayActive)
+            {
+                input.ConsumeInventory();
+                Toggle(PanelMode.Satchel);
             }
             else if (input.CancelTriggered && mode != PanelMode.Closed)
             {
@@ -157,11 +163,23 @@ namespace WhisperingWilds.UI
 
             if (titleText != null)
             {
-                titleText.text = Localized(mode == PanelMode.Crafting ? "crafting.title" : "journal.title",
-                    mode == PanelMode.Crafting ? "Crafting" : "Field Journal");
+                if (mode == PanelMode.Crafting)
+                    titleText.text = Localized("crafting.title", "Crafting");
+                else if (mode == PanelMode.Satchel)
+                    titleText.text = Localized("satchel.title", "Carry Satchel & Provisions");
+                else
+                    titleText.text = Localized("journal.title", "Field Journal");
+            }
+
+            if (subtitleText != null)
+            {
+                subtitleText.text = mode == PanelMode.Satchel
+                    ? Localized("satchel.subtitle", "[I] Close  |  [H] Quick Eat/Drink")
+                    : string.Empty;
             }
 
             if (mode == PanelMode.Crafting) BuildCraftingRows();
+            else if (mode == PanelMode.Satchel) BuildSatchelRows();
             else BuildJournalRows();
         }
 
@@ -447,6 +465,75 @@ namespace WhisperingWilds.UI
                 parts.Add($"{requirement.item.itemId} {held}/{requirement.count}");
             }
             return "   " + string.Join(", ", parts);
+        }
+
+        // ---- Satchel & Consumption ------------------------------------------
+
+        private void BuildSatchelRows()
+        {
+            var vm = PlayerVitalsManager.EnsureInstance();
+            AddHeading(Localized("satchel.vitals", "Body & Endurance"));
+            string warmPart = vm.HasWarmthBuff
+                ? "  |  " + CookingState.L("vitals.hud.warm", "Warm {0}s", Mathf.CeilToInt(vm.WarmthBuffSeconds))
+                : string.Empty;
+            AddRow(CookingState.L("satchel.vitals_line",
+                "Energy: {0}/100  |  Fullness: {1}/100  |  Hydration: {2}/100{3}",
+                Mathf.RoundToInt(vm.Energy),
+                Mathf.RoundToInt(vm.Hunger),
+                Mathf.RoundToInt(vm.Hydration),
+                warmPart), new Color(0.76f, 0.96f, 0.80f));
+
+            var inventory = InventoryManager.Instance;
+            if (inventory == null)
+            {
+                AddRow(Localized("satchel.empty", "Satchel is empty."), new Color(0.8f, 0.8f, 0.8f));
+                return;
+            }
+
+            AddHeading(Localized("satchel.provisions", "Provisions & Harvested Goods"));
+            var slots = inventory.Slots;
+            if (slots == null || slots.Count == 0)
+            {
+                AddRow(Localized("satchel.empty", "Satchel is empty."), new Color(0.8f, 0.8f, 0.8f));
+                return;
+            }
+
+            int shown = 0;
+            for (int i = 0; i < slots.Count && shown < MaxListedRows; i++)
+            {
+                var slot = slots[i];
+                if (slot == null || slot.item == null || slot.count <= 0) continue;
+                shown++;
+
+                string name = Resolve(slot.item.itemNameEn, slot.item.itemNameTa);
+                string badge = string.Empty;
+                Color rowColor = new Color(0.90f, 0.92f, 0.96f);
+
+                if (CookingContent.IsCookedDish(slot.item.itemId) || CookingContent.IsPreparedBase(slot.item.itemId))
+                {
+                    CookingState.PeekBestCarriedBatch(slot.item.itemId, out CulinaryQuality q, out float fresh);
+                    int pct = Mathf.RoundToInt(fresh * 100f);
+                    string stateLabel = CookingCatalog.IsSpoiled(fresh)
+                        ? Localized("satchel.spoiled", "Spoiled")
+                        : $"{CookingState.LocalizedQuality(q)} • {pct}%";
+                    badge = $" [{stateLabel}]";
+                    rowColor = CookingCatalog.IsSpoiled(fresh)
+                        ? new Color(0.85f, 0.55f, 0.48f)
+                        : new Color(1f, 0.90f, 0.65f);
+                }
+
+                AddRow($"• {name} x{slot.count}{badge}", rowColor);
+
+                if (slot.item.isConsumable)
+                {
+                    string capturedId = slot.item.itemId;
+                    AddButton(Localized("satchel.eat_btn", "Eat / Drink"), () =>
+                    {
+                        PlayerVitalsManager.EnsureInstance().TryConsumeFromInventory(capturedId, out string msg);
+                        if (!string.IsNullOrEmpty(msg)) HUDManager.Instance?.ShowNotification(msg, 3.2f);
+                    });
+                }
+            }
         }
 
         // ---- Row helpers -----------------------------------------------------

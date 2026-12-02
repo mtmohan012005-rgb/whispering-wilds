@@ -31,7 +31,8 @@ namespace WhisperingWilds.Data
         public static ItemData RegisterItem(string itemId, string nameEn, string nameTa,
             string descEn, string descTa, ItemCategory category,
             int baseValue, int maxStack, float weightKg, bool consumable = false,
-            float staminaRestore = 0f, float hydrationRestore = 0f)
+            float staminaRestore = 0f, float hydrationRestore = 0f,
+            float coldResistanceDuration = 0f)
         {
             if (string.IsNullOrEmpty(itemId))
             {
@@ -59,6 +60,7 @@ namespace WhisperingWilds.Data
             item.isConsumable = consumable;
             item.staminaRestore = staminaRestore;
             item.hydrationRestore = hydrationRestore;
+            item.coldResistanceDuration = Mathf.Max(0f, coldResistanceDuration);
 
             Items[itemId] = item;
             return item;

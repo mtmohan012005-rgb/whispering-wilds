@@ -226,6 +226,33 @@ namespace WhisperingWilds.Inventory
             return remaining <= 0;
         }
 
+        /// <summary>
+        /// Validates and removes one consumable unit from inventory. Returns false if missing or non-consumable.
+        /// </summary>
+        public bool TryConsumeItem(ItemData item, out string reason)
+        {
+            reason = string.Empty;
+            if (item == null)
+            {
+                reason = "cooking.consume.unknown";
+                return false;
+            }
+
+            if (!item.isConsumable)
+            {
+                reason = "cooking.consume.not_edible";
+                return false;
+            }
+
+            if (!HasItem(item, 1))
+            {
+                reason = "cooking.consume.missing";
+                return false;
+            }
+
+            return RemoveItem(item, 1);
+        }
+
         public bool HasItem(ItemData item, int amount = 1)
         {
             return GetItemCount(item) >= amount;

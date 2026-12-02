@@ -90,6 +90,13 @@ namespace WhisperingWilds.Player
 
         private void HandleInteractionInput()
         {
+            if (input.ConsumeFoodTriggered)
+            {
+                WhisperingWilds.Gameplay.PlayerVitalsManager.EnsureInstance().TryConsumeBestAvailableFood(out string eatMsg);
+                ShowFarmToast(eatMsg);
+                input.ConsumeConsumeFood();
+            }
+
             if (input.InteractTriggered && currentTarget != null)
             {
                 if (currentTarget.CanInteract(this))
@@ -238,6 +245,54 @@ namespace WhisperingWilds.Player
                     if (input.QuickItemTriggered)
                     {
                         WhisperingWilds.Gameplay.ArtisanState.TryMaintainTool(artisanStation.Occupation, out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.CookingPrepStationInteractable cookPrep)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        cookPrep.CyclePrepRecipe(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        cookPrep.RinseStation(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.CookingHearthInteractable cookHearth)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        cookHearth.CycleRecipe(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        cookHearth.TryAddFirewoodFuel(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.CookingStorageInteractable cookStorage)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        cookStorage.TryWithdrawNext(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        cookStorage.TryCompostSpoiled(out string msg);
                         ShowFarmToast(msg);
                         input.ConsumeQuickItem();
                     }

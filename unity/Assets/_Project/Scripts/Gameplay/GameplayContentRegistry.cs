@@ -24,6 +24,7 @@ namespace WhisperingWilds.Gameplay
             FishermanContent.EnsureInitialized();
             LivestockContent.EnsureInitialized();
             ArtisanContent.EnsureInitialized();
+            CookingContent.EnsureInitialized();
             PichavaramContent.EnsureInitialized();
             ThanjavurDeltaContent.EnsureInitialized();
             ChettinadMansionContent.EnsureInitialized();
@@ -41,13 +42,14 @@ namespace WhisperingWilds.Gameplay
         {
             ChennaiOpeningContent.EnsureInitialized();
 
-            // Farm produce, forestry supplies, fishing catches, livestock dairy, and regional artisan goods are save-persisted item ids, so they
+            // Farm produce, forestry supplies, fishing catches, livestock dairy, regional artisan goods, and cooking ingredients/dishes are save-persisted item ids, so they
             // must be resolvable in every region before inventory/vendor restoration runs.
             FarmContent.EnsureInitialized();
             WoodcutterContent.EnsureInitialized();
             FishermanContent.EnsureInitialized();
             LivestockContent.EnsureInitialized();
             ArtisanContent.EnsureInitialized();
+            CookingContent.EnsureInitialized();
 
             if (regionId == PichavaramContent.RegionId)
             {

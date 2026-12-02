@@ -121,6 +121,52 @@ namespace WhisperingWilds.Persistence
         public bool shelterCovered = true;
     }
 
+    [Serializable]
+    public class SavedCookingHearthState
+    {
+        public string hearthId;
+        public string regionId;
+        public float fuelLevel = 0.45f;
+        public int stage = 0; // CookingHearthStage: Idle, Cooking, Ready, Burned
+        public string activeRecipeId = "";
+        public int activeBatchCount = 0;
+        public float cookProgress = 0f;
+        public float simmerOvercookHours = 0f;
+        public int tendedScore = 0;
+        public int pendingQuality = 1; // CulinaryQuality
+        public bool shelterCovered = true;
+    }
+
+    [Serializable]
+    public class SavedCookingPrepState
+    {
+        public string prepId;
+        public string regionId;
+        public string selectedRecipeId = "";
+        public int stepProgress = 0; // 0..3
+        public int readyBatchCount = 0;
+        public float cleanliness = 1.0f;
+    }
+
+    [Serializable]
+    public class SavedCookedBatchEntry
+    {
+        public string itemId;
+        public int quality = 1; // CulinaryQuality
+        public float freshness = 1.0f;
+        public int count = 1;
+    }
+
+    [Serializable]
+    public class SavedStoredFoodEntry
+    {
+        public string storageId;
+        public string itemId;
+        public int quality = 1;
+        public float freshness = 1.0f;
+        public int count = 1;
+    }
+
     /// <summary>
     /// Compact, highly structured snapshot of the living Tamil Nadu world state.
     /// Strictly persists logical state only, never thousands of raw GameObject transforms.
@@ -147,6 +193,10 @@ namespace WhisperingWilds.Persistence
         public List<SavedLivestockPenState> livestockPens = new List<SavedLivestockPenState>();
         public List<SavedArtisanNodeState> artisanNodes = new List<SavedArtisanNodeState>();
         public List<SavedArtisanCuringState> artisanCuringStations = new List<SavedArtisanCuringState>();
+        public List<SavedCookingHearthState> cookingHearths = new List<SavedCookingHearthState>();
+        public List<SavedCookingPrepState> cookingPrepStations = new List<SavedCookingPrepState>();
+        public List<SavedCookedBatchEntry> carriedFoodBatches = new List<SavedCookedBatchEntry>();
+        public List<SavedStoredFoodEntry> storedFoodEntries = new List<SavedStoredFoodEntry>();
         public List<SavedWildlifePopulationState> wildlifePopulations = new List<SavedWildlifePopulationState>();
         public List<SavedVendorState> vendors = new List<SavedVendorState>();
 
@@ -157,7 +207,7 @@ namespace WhisperingWilds.Persistence
         public bool farmerStarterKitGranted = false;
 
         /// <summary>
-        /// Phase 1C Agasthyamalai woodcutter starter kit & blade state.
+        /// Phase 1C Agasthyamalai woodcutter starter kit &amp; blade state.
         /// </summary>
         public bool woodcutterStarterKitGranted = false;
         public string woodcutterSelectedToolId = "";
@@ -165,7 +215,7 @@ namespace WhisperingWilds.Persistence
         public bool woodcutterResinGripActive = false;
 
         /// <summary>
-        /// Phase 1D Pichavaram fisherman starter kit, active tackle, bait & line condition.
+        /// Phase 1D Pichavaram fisherman starter kit, active tackle, bait &amp; line condition.
         /// </summary>
         public bool fishermanStarterKitGranted = false;
         public string equippedFishingGearId = "";
@@ -173,13 +223,13 @@ namespace WhisperingWilds.Persistence
         public float fishingGearCondition = 1.0f;
 
         /// <summary>
-        /// Phase 1E Thanjavur livestock starter kit & shared stone trough water level.
+        /// Phase 1E Thanjavur livestock starter kit &amp; shared stone trough water level.
         /// </summary>
         public bool livestockStarterKitGranted = false;
         public float livestockTroughWaterLevel = 0.85f;
 
         /// <summary>
-        /// Phase 1F regional artisan starter kits & tool/care condition across Mamallapuram, Chettinad, Madurai.
+        /// Phase 1F regional artisan starter kits &amp; tool/care condition across Mamallapuram, Chettinad, Madurai.
         /// </summary>
         public bool artisanCarverKitGranted = false;
         public bool artisanTileKitGranted = false;
@@ -187,5 +237,14 @@ namespace WhisperingWilds.Persistence
         public float artisanChiselSharpness = 1.0f;
         public float artisanMouldCleanliness = 1.0f;
         public float artisanMistHydration = 1.0f;
+
+        /// <summary>
+        /// Phase 2 Cooking starter kit, quality/freshness batches, and player survival vitals.
+        /// </summary>
+        public bool cookingStarterKitGranted = false;
+        public float playerEnergy = 100f;
+        public float playerHunger = 88f;
+        public float playerHydration = 90f;
+        public float playerWarmthSeconds = 0f;
     }
 }
