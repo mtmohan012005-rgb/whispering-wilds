@@ -102,6 +102,14 @@ namespace WhisperingWilds.NPC
             npcId = nameEn.ToLowerInvariant().Replace(" ", "_").Replace("(", "").Replace(")", "");
         }
 
+        public void SetDisplayNameTa(string nameTa)
+        {
+            if (!string.IsNullOrWhiteSpace(nameTa))
+            {
+                displayNameTa = nameTa;
+            }
+        }
+
         [Header("State Machine")]
         [SerializeField] private NPCState currentState = NPCState.Idle;
         [SerializeField] private NPCState scheduledState = NPCState.Idle;
@@ -202,6 +210,15 @@ namespace WhisperingWilds.NPC
             navController = GetComponent<NPCNavigationController>();
             animator = GetComponentInChildren<Animator>();
             interactionCollider = GetComponent<Collider>();
+
+            if (!TryGetComponent<Characters.CharacterIdleVariationController>(out _))
+            {
+                gameObject.AddComponent<Characters.CharacterIdleVariationController>();
+            }
+            if (!TryGetComponent<Characters.CharacterLookAtController>(out _))
+            {
+                gameObject.AddComponent<Characters.CharacterLookAtController>();
+            }
 
             stateMachine = new NPCStateMachine();
             stateMachine.Initialize(currentState);
@@ -602,6 +619,44 @@ namespace WhisperingWilds.NPC
                 animator.SetBool("IsSleeping", newState == NPCState.Sleeping);
                 animator.SetBool("IsWorking", newState == NPCState.Working);
                 animator.SetBool("IsTalking", newState == NPCState.Talking);
+
+                // Subtle human gesture beats on key social/state transitions.
+                if (currentTier == NPCTier.Near)
+                {
+                    if (newState == NPCState.Talking || newState == NPCState.Socializing)
+                    {
+                        animator.ResetTrigger("IdleAction");
+                        animator.SetTrigger("IdleAction");
+                    }
+                    else if (newState == NPCState.Working || newState == NPCState.Serving)
+                    {
+                        animator.ResetTrigger("WorkAction");
+                        animator.SetTrigger("WorkAction");
+                    }
+                }
+            }
+
+            // Maintain/clear human eye contact based on social state.
+            var lookAt = GetComponent<Characters.CharacterLookAtController>();
+            if (lookAt != null)
+            {
+                if (newState == NPCState.Talking || newState == NPCState.Socializing)
+                {
+                    if (lookAt.LookTarget == null)
+                    {
+                        var player = GameObject.FindGameObjectWithTag("Player");
+                        if (player != null) lookAt.SetTarget(player.transform, true);
+                    }
+                    else
+                    {
+                        lookAt.EnableLookAt = true;
+                    }
+                }
+                else if (newState != NPCState.Interacting)
+                {
+                    lookAt.ClearTarget();
+                    lookAt.EnableLookAt = false;
+                }
             }
 
             OnStateChanged?.Invoke(this, newState);
@@ -635,6 +690,18 @@ namespace WhisperingWilds.NPC
                 {
                     transform.rotation = Quaternion.LookRotation(toPlayer);
                 }
+            }
+
+            // Human-like acknowledgement gesture and eye contact at conversation start.
+            if (animator != null && currentTier == NPCTier.Near)
+            {
+                animator.ResetTrigger("IdleAction");
+                animator.SetTrigger("IdleAction");
+            }
+            var lookAt = GetComponent<Characters.CharacterLookAtController>();
+            if (lookAt != null && interactor != null)
+            {
+                lookAt.SetTarget(interactor.transform, true);
             }
 
             stateMachine.TransitionTo(NPCState.Talking);

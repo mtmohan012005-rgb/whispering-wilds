@@ -24,13 +24,29 @@ namespace WhisperingWilds.Gameplay
 
         public string RegionId => regionId;
 
+        private void Awake()
+        {
+            EnsurePersistentManagers();
+        }
+
         private void Start()
         {
+            EnsurePersistentManagers();
             GameplayContentRegistry.EnsureRegionInitialized(regionId);
 
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.SetRegion(regionId);
+                if (FindAnyObjectByType<TitleMenuController>() == null &&
+                    (GameManager.Instance.CurrentState == GameState.Boot || GameManager.Instance.CurrentState == GameState.MainMenu))
+                {
+                    GameManager.Instance.SetGameState(GameState.Gameplay);
+                }
+            }
+
+            if (HUDManager.Instance != null && World.TamilNaduGeography.TryGetRegion(regionId, out var geo))
+            {
+                HUDManager.Instance.SetRegionName(geo.englishName, geo.tamilName);
             }
 
             // The region scene owns QuestManager, so the opening quests are seeded once it exists.
@@ -45,8 +61,8 @@ namespace WhisperingWilds.Gameplay
             }
 
             ApplyRegionDialogue();
-            EnsurePersistentManagers();
             EnsureRegionUI();
+            EnsureRegionAudioStarted();
         }
 
         /// <summary>
@@ -105,7 +121,8 @@ namespace WhisperingWilds.Gameplay
                 var pichavaram = PichavaramContent.BuildDialogueFor(npcId);
                 if (pichavaram.Count > 0) return pichavaram;
             }
-            else if (regionId == ThanjavurDeltaContent.RegionId)
+            else if (string.Equals(regionId, ThanjavurDeltaContent.RegionId, System.StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(regionId, "delta", System.StringComparison.OrdinalIgnoreCase))
             {
                 var thanjavur = ThanjavurDeltaContent.BuildDialogueFor(npcId);
                 if (thanjavur.Count > 0) return thanjavur;
@@ -135,6 +152,7 @@ namespace WhisperingWilds.Gameplay
         /// </summary>
         private static void EnsurePersistentManagers()
         {
+            EnsureManager<Localization.LocalizationManager>();
             EnsureManager<SaveManager>();
             EnsureManager<GameManager>();
             EnsureManager<CampaignFlow>();
@@ -148,6 +166,61 @@ namespace WhisperingWilds.Gameplay
             var go = new GameObject(typeof(T).Name);
             go.AddComponent<T>();
             // Each manager marks itself DontDestroyOnLoad in Awake.
+        }
+
+        private void EnsureRegionAudioStarted()
+        {
+            // Ensure core audio systems exist and start the current region's soundscape/BGM.
+            if (FindAnyObjectByType<UnityEngine.AudioListener>() == null)
+            {
+                var mainCam = Camera.main;
+                if (mainCam != null)
+                {
+                    mainCam.gameObject.AddComponent<AudioListener>();
+                }
+                else
+                {
+                    var listenerGo = new GameObject("MainAudioListener");
+                    listenerGo.AddComponent<AudioListener>();
+                }
+            }
+
+            if (Audio.AudioManager.Instance == null)
+            {
+                var audio = FindAnyObjectByType<Audio.AudioManager>();
+                if (audio == null)
+                {
+                    var audioGo = new GameObject("AudioManager");
+                    DontDestroyOnLoad(audioGo);
+                    audioGo.AddComponent<Audio.AudioManager>();
+                }
+            }
+
+            var soundscape = Audio.RegionalSoundscapeManager.Instance;
+            if (soundscape == null)
+            {
+                soundscape = FindAnyObjectByType<Audio.RegionalSoundscapeManager>();
+                if (soundscape == null)
+                {
+                    var soundscapeGo = new GameObject("RegionalSoundscapeManager");
+                    DontDestroyOnLoad(soundscapeGo);
+                    soundscape = soundscapeGo.AddComponent<Audio.RegionalSoundscapeManager>();
+                }
+            }
+
+            soundscape.EnsureInitialized();
+
+            string targetRegion = !string.IsNullOrEmpty(regionId)
+                ? regionId
+                : World.RegionalSceneManager.ResolveRegionIdFromSceneName(gameObject.scene.name);
+
+            if (string.IsNullOrEmpty(targetRegion))
+            {
+                targetRegion = "chennai";
+            }
+
+            // Start or refresh regional BGM/ambience for this scene (idempotent if already active).
+            soundscape.TransitionToRegion(targetRegion, 1.0f);
         }
     }
 }

@@ -1,12 +1,21 @@
 #if UNITY_EDITOR
+using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using WhisperingWilds.Ecology;
 using WhisperingWilds.Atmosphere;
 using WhisperingWilds.Loops;
+using WhisperingWilds.Persistence;
 using WhisperingWilds.Player;
 using WhisperingWilds.UI;
+using WhisperingWilds.Vegetation;
+using WhisperingWilds.Wildlife;
+using WhisperingWilds.World;
+using Object = UnityEngine.Object;
 
 namespace WhisperingWilds.Tests.Editor
 {
@@ -46,6 +55,13 @@ namespace WhisperingWilds.Tests.Editor
             {
                 Object.DestroyImmediate(testHost);
             }
+        }
+
+        private static void ForceSingleton<T>(T instance) where T : Component
+        {
+            PropertyInfo property = typeof(T).GetProperty("Instance", BindingFlags.Static | BindingFlags.Public);
+            MethodInfo setter = property?.GetSetMethod(true);
+            if (setter != null) setter.Invoke(null, new object[] { instance });
         }
 
         // ====================================================================
@@ -227,6 +243,110 @@ namespace WhisperingWilds.Tests.Editor
 
             // Water level should have decreased due to midday sun evaporation
             Assert.Less(agricultureSystem.activeCrop.currentWaterLevel, 50f);
+        }
+
+        // ====================================================================
+        // 5. Authoritative Connected World Tests
+        // ====================================================================
+
+        [Test]
+        public void TestWorldState_RoundTrip_PreservesClockWeatherCropsAndWildlife()
+        {
+            string tempDir = Path.Combine(Path.GetTempPath(), "ww_phase1a_" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(tempDir);
+            string testPath = Path.Combine(tempDir, "world_state.json");
+            WorldPersistenceManager.WorldSaveFilePathOverride = testPath;
+
+            GameObject worldHost = new GameObject("Phase1AWorldHost");
+            try
+            {
+                var time = worldHost.AddComponent<WorldTimeSystem>();
+                var weather = worldHost.AddComponent<WeatherSystem>();
+                var persistence = worldHost.AddComponent<WorldPersistenceManager>();
+                var regions = worldHost.AddComponent<RegionalSceneManager>();
+                var vegetation = worldHost.AddComponent<VegetationManager>();
+                var wildlife = worldHost.AddComponent<WildlifeManager>();
+
+                // Isolate statics from any singleton left behind by earlier editor/test sessions.
+                ForceSingleton(time);
+                ForceSingleton(weather);
+                ForceSingleton(persistence);
+                ForceSingleton(regions);
+                ForceSingleton(vegetation);
+                ForceSingleton(wildlife);
+
+                var cropObject = new GameObject("phase1a_test_plot");
+                cropObject.transform.SetParent(worldHost.transform);
+                var crop = cropObject.AddComponent<WhisperingWilds.Vegetation.CropInstance>();
+                var plot = cropObject.AddComponent<FarmPlot>();
+
+                var plotIdentity = new SerializedObject(plot);
+                plotIdentity.FindProperty("plotId").stringValue = "phase1a_unique_plot";
+                plotIdentity.FindProperty("regionId").stringValue = "chennai";
+                plotIdentity.FindProperty("crop").objectReferenceValue = crop;
+                plotIdentity.FindProperty("hasActiveCrop").boolValue = true;
+                plotIdentity.ApplyModifiedPropertiesWithoutUndo();
+
+                var treeObject = new GameObject("phase1a_test_tree");
+                treeObject.transform.SetParent(worldHost.transform);
+                var tree = treeObject.AddComponent<FruitTreeInstance>();
+
+                time.SetCalendarAndClock(2026, 11, 20, 14.5f);
+                regions.RestoreActiveRegionId("pichavaram");
+                weather.ApplyPersistedWeather(WeatherType.HeavyRain);
+                crop.RestoreState("crop_paddy", 20, GrowthStage.Young, 0.4f, 0.8f);
+                plot.RestoreState(0.42f, true);
+                tree.RestoreState("tree_banana", FruitTreeCycleStage.Flowering, 0.3f);
+                wildlife.RestoreLogicalPopulationState(new List<SavedWildlifePopulationState>
+                {
+                    new SavedWildlifePopulationState
+                    {
+                        cellId = "phase1a_cell",
+                        regionId = "pichavaram",
+                        species = 0,
+                        count = 12
+                    }
+                });
+
+                persistence.SaveWorldState();
+                Assert.IsTrue(File.Exists(testPath), "Isolated world-state save was not written.");
+
+                // Mutate every authoritative value, then reload from the isolated test save.
+                time.SetCalendarAndClock(2030, 1, 2, 3f);
+                regions.RestoreActiveRegionId("chennai");
+                weather.ApplyPersistedWeather(WeatherType.Clear);
+                crop.RestoreState("crop_paddy", 2, GrowthStage.Harvestable, 0.9f, 0.2f);
+                plot.RestoreState(0.95f, true);
+                tree.RestoreState("tree_banana", FruitTreeCycleStage.Harvested, 0.8f);
+                wildlife.RestoreLogicalPopulationState(new List<SavedWildlifePopulationState>
+                {
+                    new SavedWildlifePopulationState { cellId = "phase1a_cell", regionId = "pichavaram", species = 0, count = 1 }
+                });
+
+                persistence.LoadAndApplyWorldState();
+
+                Assert.AreEqual(2026, time.Year);
+                Assert.AreEqual(11, time.Month);
+                Assert.AreEqual(20, time.Day);
+                Assert.AreEqual(14.5f, time.HourOfDay, 0.01f);
+                Assert.AreEqual(TamilNaduSeason.NortheastMonsoon, time.CurrentSeason);
+                Assert.AreEqual("pichavaram", regions.ActiveRegionId);
+                Assert.AreEqual(WeatherType.HeavyRain, weather.CurrentWeather);
+                Assert.AreEqual(GrowthStage.Young, crop.CurrentStage);
+                Assert.AreEqual(0.4f, crop.GrowthProgress, 0.01f);
+                Assert.AreEqual(0.8f, crop.Health, 0.01f);
+                Assert.AreEqual(0.42f, plot.SoilMoisture, 0.01f);
+                Assert.AreEqual(FruitTreeCycleStage.Flowering, tree.CycleStage);
+                Assert.AreEqual(0.3f, tree.StageProgress, 0.01f);
+                Assert.AreEqual(12, wildlife.LogicalPopulationTotal);
+                Assert.IsTrue(persistence.HasLoadedWorldState);
+            }
+            finally
+            {
+                WorldPersistenceManager.WorldSaveFilePathOverride = null;
+                if (worldHost != null) Object.DestroyImmediate(worldHost);
+                if (Directory.Exists(tempDir)) Directory.Delete(tempDir, true);
+            }
         }
     }
 }

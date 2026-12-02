@@ -65,10 +65,7 @@ namespace WhisperingWilds.UI
 
         private void OnEnable()
         {
-            if (LocalizationManager.Instance != null)
-            {
-                LocalizationManager.Instance.OnLanguageChanged += OnLanguageChanged;
-            }
+            SubscribeLanguageEvents();
         }
 
         private void OnDisable()
@@ -79,8 +76,18 @@ namespace WhisperingWilds.UI
             }
         }
 
+        private void SubscribeLanguageEvents()
+        {
+            if (LocalizationManager.Instance != null)
+            {
+                LocalizationManager.Instance.OnLanguageChanged -= OnLanguageChanged;
+                LocalizationManager.Instance.OnLanguageChanged += OnLanguageChanged;
+            }
+        }
+
         private void Start()
         {
+            SubscribeLanguageEvents();
             if (closeButton != null) closeButton.onClick.AddListener(OnCloseClicked);
             SetVisible(false);
         }
@@ -111,6 +118,7 @@ namespace WhisperingWilds.UI
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
+            SubscribeLanguageEvents();
             ApplyLocalizedLabels();
             RefreshDisplay();
 
@@ -150,6 +158,24 @@ namespace WhisperingWilds.UI
             if (vendorPanelRoot != null) vendorPanelRoot.SetActive(visible);
         }
 
+        private void Update()
+        {
+            if (!isOpen) return;
+
+#if ENABLE_INPUT_SYSTEM
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            if (kb != null && kb.escapeKey.wasPressedThisFrame)
+            {
+                Close();
+            }
+#else
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                Close();
+            }
+#endif
+        }
+
         private void OnCloseClicked()
         {
             Close();
@@ -170,13 +196,36 @@ namespace WhisperingWilds.UI
             if (mgr == null) return;
 
             if (sellSectionTitle != null)
+            {
                 sellSectionTitle.text = mgr.Get("vendor.sell_to_player");
+                LocalizedFontProvider.Apply(sellSectionTitle);
+            }
             if (buySectionTitle != null)
+            {
                 buySectionTitle.text = mgr.Get("vendor.buy_from_player");
+                LocalizedFontProvider.Apply(buySectionTitle);
+            }
             if (playerCoinsText != null)
+            {
                 playerCoinsText.text = mgr.Get("hud.currency");
+                LocalizedFontProvider.Apply(playerCoinsText);
+            }
             if (vendorCoinsText != null)
+            {
                 vendorCoinsText.text = mgr.Get("vendor.coins");
+                LocalizedFontProvider.Apply(vendorCoinsText);
+            }
+            if (closeButton != null)
+            {
+                var closeText = closeButton.GetComponentInChildren<Text>();
+                if (closeText != null)
+                {
+                    closeText.text = mgr.CurrentLanguage == Language.Tamil ? "மூடு [Esc]" : "Close [Esc]";
+                    LocalizedFontProvider.Apply(closeText);
+                }
+            }
+            LocalizedFontProvider.Apply(vendorNameText);
+            LocalizedFontProvider.Apply(feedbackText);
         }
 
         /// <summary>
@@ -228,11 +277,7 @@ namespace WhisperingWilds.UI
         {
             if (sellItemsContainer == null || activeVendor == null) return;
 
-            // Clear existing items
-            foreach (Transform child in sellItemsContainer)
-            {
-                GameObject.Destroy(child.gameObject);
-            }
+            ClearContainer(sellItemsContainer);
 
             InventoryManager inv = InventoryManager.Instance;
             foreach (var stockItem in activeVendor.SellStock)
@@ -264,11 +309,7 @@ namespace WhisperingWilds.UI
         {
             if (buyItemsContainer == null || activeVendor == null) return;
 
-            // Clear existing items
-            foreach (Transform child in buyItemsContainer)
-            {
-                GameObject.Destroy(child.gameObject);
-            }
+            ClearContainer(buyItemsContainer);
 
             InventoryManager inv = InventoryManager.Instance;
             foreach (var stockItem in activeVendor.BuyStock)
@@ -290,6 +331,25 @@ namespace WhisperingWilds.UI
             }
         }
 
+        private static void ClearContainer(Transform container)
+        {
+            if (container == null) return;
+            for (int i = container.childCount - 1; i >= 0; i--)
+            {
+                Transform child = container.GetChild(i);
+                child.gameObject.SetActive(false);
+                child.SetParent(null, false);
+                if (Application.isPlaying)
+                {
+                    Destroy(child.gameObject);
+                }
+                else
+                {
+                    DestroyImmediate(child.gameObject);
+                }
+            }
+        }
+
         /// <summary>
         /// Creates a UI entry for a single item in the vendor list.
         /// </summary>
@@ -308,11 +368,12 @@ namespace WhisperingWilds.UI
             if (nameText != null)
             {
                 LocalizationManager mgr = LocalizationManager.Instance;
-                string itemName = (mgr != null && mgr.CurrentLanguage == Language.Tamil)
-                    ? itemData.itemNameTa
-                    : itemData.itemNameEn;
+                bool tamil = mgr != null && mgr.CurrentLanguage == Language.Tamil;
+                string itemName = tamil ? itemData.itemNameTa : itemData.itemNameEn;
+                string coinWord = mgr != null ? mgr.Get("hud.currency") : "Coins";
 
-                nameText.text = $"{itemName} - {price} coins (x{availableCount})";
+                nameText.text = $"{itemName} - {price} {coinWord} (x{availableCount})";
+                LocalizedFontProvider.Apply(nameText);
             }
 
             if (buyButton != null)

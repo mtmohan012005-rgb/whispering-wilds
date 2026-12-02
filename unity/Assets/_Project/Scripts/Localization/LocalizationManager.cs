@@ -44,15 +44,15 @@ namespace WhisperingWilds.Localization
         private static readonly List<LocalizationEntry> Entries = new List<LocalizationEntry>
         {
             // ---- Title menu -------------------------------------------------
-            new LocalizationEntry("menu.login",           "Login",                "உள்நுழைவு"),
-            new LocalizationEntry("menu.new_game",        "New Game",            "புதிய விளையாட்டு"),
-            new LocalizationEntry("menu.continue",        "Continue",             "தொடரவும்"),
+            new LocalizationEntry("menu.login",           "Login",                "\u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8\u0BB5\u0BC1"),
+            new LocalizationEntry("menu.new_game",        "New Game",            "\u0BAA\u0BC1\u0BA4\u0BBF\u0BAF \u0BB5\u0BBF\u0BB3\u0BC8\u0BAF\u0BBE\u0B9F\u0BCD\u0B9F\u0BC1"),
+            new LocalizationEntry("menu.continue",        "Continue",             "\u0BA4\u0BCA\u0B9F\u0BB0\u0BCD"),
             new LocalizationEntry("menu.settings",        "SETTINGS",             "\u0B85\u0BAE\u0BC8\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD"),
             new LocalizationEntry("menu.quit",            "QUIT GAME",            "\u0BB5\u0BC6\u0BB3\u0BBF\u0BAF\u0BC7\u0BB1\u0BC1"),
-            new LocalizationEntry("menu.back",            "Back",                 "பின்செல்"),
-            new LocalizationEntry("menu.apply",           "Apply",                "பயன்படுத்து"),
-            new LocalizationEntry("menu.title",           "THE WHISPERING WILDS", "காட்டு வழி • தடம்"),
-            new LocalizationEntry("menu.subtitle",        "A Living Exploration & Cultural Investigation of Tamil Nadu", "தமிழ்நாட்டின் வாழ்வியல் ஆய்வும் கலாச்சார கண்டறியும் பயணம்"),
+            new LocalizationEntry("menu.back",            "Back",                 "\u0BAA\u0BBF\u0BA9\u0BCD\u0B9A\u0BC6\u0BB2\u0BCD"),
+            new LocalizationEntry("menu.apply",           "Apply",                "\u0B9A\u0BC6\u0BAF\u0BB2\u0BCD\u0BAA\u0B9F\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1"),
+            new LocalizationEntry("menu.title",           "THE WHISPERING WILDS", "\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BC1 \u0BB5\u0BB4\u0BBF \u2022 \u0BA4\u0B9F\u0BAE\u0BCD"),
+            new LocalizationEntry("menu.subtitle",        "A Living Exploration & Cultural Investigation of Tamil Nadu", "\u0BA4\u0BAE\u0BBF\u0BB4\u0BCD\u0BA8\u0BBE\u0B9F\u0BCD\u0B9F\u0BBF\u0BA9\u0BCD \u0B89\u0BAF\u0BBF\u0BB0\u0BCD\u0BAA\u0BCD\u0BAA\u0BC1 \u0B86\u0BAF\u0BCD\u0BB5\u0BC1\u0BAE\u0BCD \u0BAA\u0BA3\u0BCD\u0BAA\u0BBE\u0B9F\u0BCD\u0B9F\u0BC1\u0BAA\u0BCD \u0BAA\u0BAF\u0BA3\u0BAE\u0BC1\u0BAE\u0BCD"),
             new LocalizationEntry("menu.new_game_confirm", "Start a new game? Unsaved progress will be lost.",
                                                         "புதிய ஆட்டத்தைத் தொடங்கவா? சேமிக்கப்படாத முன்னேற்றம் இழக்கப்படும்."),
             new LocalizationEntry("menu.coop",            "Co-op Expedition",     "கூட்டுப் பயணம்"),
@@ -60,20 +60,22 @@ namespace WhisperingWilds.Localization
             new LocalizationEntry("menu.load_game",       "Load Game",            "விளையாட்டை ஏற்று"),
             new LocalizationEntry("menu.exit_game",       "Exit Game",            "வெளியேறு"),
             new LocalizationEntry("menu.credits",         "DEVELOPER CREDITS",    "\u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0B95\u0BCD\u0B95\u0BC1\u0BA8\u0BB0\u0BCD \u0BA8\u0BA9\u0BCD\u0BB1\u0BBF\u0B95\u0BB3\u0BCD"),
-            new LocalizationEntry("menu.guest",           "Play Offline / Guest", "விருந்தினராக தொடரவும்"),
+            new LocalizationEntry("menu.guest",           "Play Offline / Guest", "\u0B86\u0BAB\u0BCD\u0BB2\u0BC8\u0BA9\u0BCD \u0BB5\u0BBF\u0BB3\u0BC8\u0BAF\u0BBE\u0B9F\u0BCD\u0B9F\u0BC1 / \u0BB5\u0BBF\u0BB0\u0BC1\u0BA8\u0BCD\u0BA4\u0BBF\u0BA9\u0BB0\u0BCD"),
             new LocalizationEntry("saved_games.title",    "Saved Campaigns",      "சேமிக்கப்பட்ட பயணங்கள்"),
             new LocalizationEntry("saved_games.no_saves", "No saved campaigns found.", "சேமிக்கப்பட்ட பயணங்கள் ஏதுமில்லை."),
             new LocalizationEntry("saved_games.current_region", "Current Region", "தற்போதைய பகுதி"),
             new LocalizationEntry("saved_games.saved_on", "Saved",                "சேமிக்கப்பட்ட நேரம்"),
             new LocalizationEntry("saved_games.clues_found", "Clues Discovered",  "கண்டறியப்பட்ட குறிப்புகள்"),
             new LocalizationEntry("saved_games.quests_done", "Quests Completed",  "முடிக்கப்பட்ட பணிகள்"),
+            new LocalizationEntry("saved_games.delete_confirm", "Delete this saved campaign? This cannot be undone.",
+                                                        "இந்த சேமிக்கப்பட்ட பயணத்தை நீக்கவா? இதை மீட்டெடுக்க முடியாது."),
             new LocalizationEntry("credits.title",        "Credits & Heritage Acknowledgements", "பங்களிப்பாளர்கள் & கலாச்சார நன்றிகள்"),
             // ---- Redesigned Main Menu, Mode Selection & Management ----------
             new LocalizationEntry("menu.begin_game",       "BEGIN GAME",           "\u0BB5\u0BBF\u0BB3\u0BC8\u0BAF\u0BBE\u0B9F\u0BCD\u0B9F\u0BC8\u0BA4\u0BCD \u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95\u0BC1"),
             new LocalizationEntry("menu.previous_journey", "CONTINUE JOURNEY",     "\u0BAA\u0BAF\u0BA3\u0BA4\u0BCD\u0BA4\u0BC8\u0BA4\u0BCD \u0BA4\u0BCA\u0B9F\u0BB0\u0BB5\u0BC1\u0BAE\u0BCD"),
             new LocalizationEntry("menu.backups_saves",    "BACKUPS & SAVES",      "\u0B95\u0BBE\u0BAA\u0BCD\u0BAA\u0BC1\u0BAA\u0BCD\u0BAA\u0BBF\u0BB0\u0BA4\u0BBF\u0B95\u0BB3\u0BCD & \u0B9A\u0BC7\u0BAE\u0BBF\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD"),
-            new LocalizationEntry("menu.account_signin",   "ACCOUNT / SIGN IN",    "கணக்கு / உள்நுழைவு"),
-            new LocalizationEntry("menu.account_guest",    "Guest (Offline)",      "விருந்தினர் (ஆஃப்லைன்)"),
+            new LocalizationEntry("menu.account_signin",   "ACCOUNT / SIGN IN",    "\u0B95\u0BA3\u0B95\u0BCD\u0B95\u0BC1 / \u0B89\u0BB3\u0BCD\u0BA8\u0BC1\u0BB4\u0BC8"),
+            new LocalizationEntry("menu.account_guest",    "Guest (Offline)",      "\u0BB5\u0BBF\u0BB0\u0BC1\u0BA8\u0BCD\u0BA4\u0BBF\u0BA9\u0BB0\u0BCD (\u0B86\u0BAB\u0BCD\u0BB2\u0BC8\u0BA9\u0BCD)"),
             new LocalizationEntry("gamemode.title",        "EXPEDITION MODE",      "பயண முறை"),
             new LocalizationEntry("gamemode.subtitle",     "Select your journey across Tamil Nadu", "தமிழ்நாட்டில் உங்கள் ஆய்வுப் பயணத்தைத் தேர்ந்தெடுக்கவும்"),
             new LocalizationEntry("gamemode.solo_title",   "SOLO EXPEDITION",      "தனிநபர் பயணம்"),
@@ -92,6 +94,9 @@ namespace WhisperingWilds.Localization
             new LocalizationEntry("backup.restore_confirm","Are you sure you want to restore this backup? Your current active save will be preserved first.", "இந்தக் காப்புப்பிரதியை மீட்டெடுக்கவா? தற்போதைய சேமிப்பு முதலில் பாதுகாக்கப்படும்."),
             new LocalizationEntry("backup.cloud_sync_now", "Sync Now",             "இப்போதே ஒத்திசை"),
             new LocalizationEntry("backup.cloud_download", "Download Cloud Save",  "மேகக்கணி சேமிப்பைப் பதிவிறக்கு"),
+            new LocalizationEntry("backup.active_none",    "Active Save: <b>None</b> (No campaign started)", "செயலில் சேமிப்பு: <b>இல்லை</b> (பயணம் தொடங்கப்படவில்லை)"),
+            new LocalizationEntry("backup.last_saved_na",   "Last Saved: N/A",      "கடைசியாக சேமிக்கப்பட்டது: இல்லை"),
+            new LocalizationEntry("backup.integrity_na",   "Integrity: N/A",       "ஒருமைப்பாடு: இல்லை"),
             new LocalizationEntry("credits.title_main",    "THE WHISPERING WILDS", "காட்டு வழி • தடம்"),
             new LocalizationEntry("credits.solo_developer","SOLO DEVELOPER",       "தனிநபர் உருவாக்குநர்"),
             new LocalizationEntry("credits.developer_name","MOHANRAJ",             "மோகன்ராஜ்"),
@@ -154,29 +159,33 @@ namespace WhisperingWilds.Localization
             new LocalizationEntry("coop.not_found",       "No expedition found with that code.", "அந்தக் குறியீட்டில் பயணம் எதுவும் இல்லை."),
 
             // ---- Confirmation dialog -----------------------------------------
-            new LocalizationEntry("dialog.confirm",       "Confirm",              "உறுதிப்படுத்து"),
-            new LocalizationEntry("dialog.cancel",        "Cancel",               "ரத்துசெய்"),
+            new LocalizationEntry("dialog.confirm",       "Confirm",              "\u0B89\u0BB1\u0BC1\u0BA4\u0BBF\u0BAA\u0BCD\u0BAA\u0B9F\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1"),
+            new LocalizationEntry("dialog.cancel",        "Cancel",               "\u0BB0\u0BA4\u0BCD\u0BA4\u0BC1"),
 
             // ---- Cinematic intro ---------------------------------------------
-            new LocalizationEntry("intro.skip",           "Press Any Key to Skip", "வெளியேறவென எந்த விசையையும் அழுத்தவும்"),
+            new LocalizationEntry("intro.skip",           "Press Any Key to Skip", "\u0BA4\u0BB5\u0BBF\u0BB0\u0BCD\u0B95\u0BCD\u0B95 \u0B8E\u0BA8\u0BCD\u0BA4 \u0BB5\u0BBF\u0B9A\u0BC8\u0BAF\u0BC8\u0BAF\u0BC1\u0BAE\u0BCD \u0B85\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BB5\u0BC1\u0BAE\u0BCD"),
             new LocalizationEntry("intro.skip_btn",       "SKIP INTRO",            "\u0B85\u0BB1\u0BBF\u0BAE\u0BC1\u0B95\u0BA4\u0BCD\u0BA4\u0BC8\u0BA4\u0BCD \u0BA4\u0BB5\u0BBF\u0BB0\u0BCD"),
             new LocalizationEntry("title.start",          "START",                 "\u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95\u0BC1"),
-            new LocalizationEntry("intro.replay",         "Replay Intro",          "மீண்டும் காட்டு"),
+            new LocalizationEntry("intro.replay",         "Replay Intro",          "\u0B85\u0BB1\u0BBF\u0BAE\u0BC1\u0B95\u0BA4\u0BCD\u0BA4\u0BC8 \u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BC1"),
+            new LocalizationEntry("intro.subtitle_tamil",  "காட்டு வழி • தடம்", "\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BC1 \u0BB5\u0BB4\u0BBF \u2022 \u0BA4\u0B9F\u0BAE\u0BCD"),
 
             // ---- Settings ----------------------------------------------------
-            new LocalizationEntry("settings.language",        "Language",           "மொழி"),
-            new LocalizationEntry("settings.language.english", "English",           "ஆங்கிலம்"),
-            new LocalizationEntry("settings.language.tamil",   "Tamil",             "தமிழ்"),
-            new LocalizationEntry("settings.ui_scale",         "UI Scale",           "இடைமுக அளவு"),
+            new LocalizationEntry("settings.language",        "Language",           "\u0BAE\u0BCA\u0BB4\u0BBF"),
+            new LocalizationEntry("settings.language.english", "English",           "\u0B86\u0B99\u0BCD\u0B95\u0BBF\u0BB2\u0BAE\u0BCD"),
+            new LocalizationEntry("settings.language.tamil",   "Tamil",             "\u0BA4\u0BAE\u0BBF\u0BB4\u0BCD"),
+            new LocalizationEntry("settings.ui_scale",         "UI Scale",           "\u0B87\u0B9F\u0BC8\u0BAE\u0BC1\u0B95 \u0B85\u0BB3\u0BB5\u0BC1"),
             new LocalizationEntry("settings.ui_scale.small",   "Small",              "சிறியது"),
             new LocalizationEntry("settings.ui_scale.medium",  "Medium",             "நடுத்தரம்"),
             new LocalizationEntry("settings.ui_scale.large",   "Large",              "பெரியது"),
-            new LocalizationEntry("settings.display",          "Display",            "காட்சி"),
-            new LocalizationEntry("settings.resolution",       "Resolution",         "திரைத் தெளிவு"),
-            new LocalizationEntry("settings.fullscreen",       "Fullscreen",         "முழுத் திரை"),
-            new LocalizationEntry("settings.vsync",            "VSync",              "செங்குத்து ஒத்திசைவு"),
-            new LocalizationEntry("settings.frame_limit",      "Frame Rate Limit",   "படவீதம் வரம்பு"),
-            new LocalizationEntry("settings.quality",          "Graphics Quality",   "வரைகலை தரம்"),
+            new LocalizationEntry("settings.display",          "Display",            "\u0B95\u0BBE\u0B9F\u0BCD\u0B9A\u0BBF"),
+            new LocalizationEntry("settings.resolution",       "Resolution",         "\u0BA4\u0BC6\u0BB3\u0BBF\u0BB5\u0BC1\u0BA4\u0BCD\u0BA4\u0BBF\u0BB1\u0BA9\u0BCD"),
+            new LocalizationEntry("settings.fullscreen",       "Window Mode",        "\u0B9A\u0BBE\u0BB3\u0BB0 \u0BAA\u0BAF\u0BA9\u0BCD\u0BAE\u0BC1\u0BB1\u0BC8"),
+            new LocalizationEntry("settings.windowed",         "Windowed",           "\u0B9A\u0BBE\u0BB3\u0BB0\u0BAE\u0BCD"),
+            new LocalizationEntry("settings.borderless",       "Borderless",         "\u0B8E\u0BB2\u0BCD\u0BB2\u0BC8\u0BAF\u0BB1\u0BCD\u0BB1 \u0B9A\u0BBE\u0BB3\u0BB0\u0BAE\u0BCD"),
+            new LocalizationEntry("settings.fullscreen_exclusive", "Fullscreen",     "\u0BAE\u0BC1\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BBF\u0BB0\u0BC8"),
+            new LocalizationEntry("settings.vsync",            "VSync",              "\u0BB5\u0BBF-\u0B9A\u0BBF\u0B99\u0BCD\u0B95\u0BCD"),
+            new LocalizationEntry("settings.frame_limit",      "Frame Rate Limit",   "\u0BAA\u0BBF\u0BB0\u0BC7\u0BAE\u0BCD \u0BB5\u0BC0\u0BA4 \u0BB5\u0BB0\u0BAE\u0BCD\u0BAA\u0BC1"),
+            new LocalizationEntry("settings.quality",          "Graphics Quality",   "\u0B95\u0BBF\u0BB0\u0BBE\u0BAA\u0BBF\u0B95\u0BCD\u0BB8\u0BCD \u0BA4\u0BB0\u0BAE\u0BCD"),
             new LocalizationEntry("settings.quality.very_low", "Very Low",           "மிகக் குறைந்தது"),
             new LocalizationEntry("settings.quality.low",      "Low",                "குறைவு"),
             new LocalizationEntry("settings.quality.medium",   "Medium",             "நடுத்தரம்"),
@@ -186,16 +195,19 @@ namespace WhisperingWilds.Localization
                                                         "Higher tiers raise shadows, effects, and lighting quality.",
                                                         "அதிக தரம் நிலைகள் நிழல்கள், விளைவுகள் மற்றும் ஒளி தரத்தை அதிகரிக்கும்."),
             new LocalizationEntry("settings.fov",              "Field of View",      "காட்சிப் புலம்"),
-            new LocalizationEntry("settings.on",               "On",                 "இயக்கு"),
-            new LocalizationEntry("settings.off",              "Off",                "நிறுத்து"),
-            new LocalizationEntry("settings.unlimited",        "Unlimited",          "வரம்பற்றது"),
+            new LocalizationEntry("settings.on",               "On",                 "\u0B87\u0BAF\u0B95\u0BCD\u0B95\u0BC1"),
+            new LocalizationEntry("settings.off",              "Off",                "\u0B85\u0BA3\u0BC8"),
+            new LocalizationEntry("settings.unlimited",        "Unlimited",          "\u0BB5\u0BB0\u0BAE\u0BCD\u0BAA\u0BBF\u0BA9\u0BCD\u0BB1\u0BBF"),
             new LocalizationEntry("hud.rule_notice",     "Rule: A strict maximum of 5 permanent character appearance changes is allowed across the entire journey.",
                                                         "விதிமுறை: முழு பயணத்திலும் அதிகபட்சம் 5 நிரந்தர தோற்ற மாற்றங்கள் மட்டுமே அனுமதிக்கப்படும்."),
             new LocalizationEntry("settings.unavailable",      "Not available on this device", "இந்தச் சாதனத்தில் கிடைக்கவில்லை"),
             new LocalizationEntry("settings.disabled",         "Disabled",           "முடக்கப்பட்டது"),
 
             // ---- Audio Settings (6 Channels) -----------------
-            new LocalizationEntry("settings.audio",            "Audio",              "ஒலி"),
+            new LocalizationEntry("settings.audio",            "Audio",              "\u0B92\u0BB2\u0BBF"),
+            new LocalizationEntry("settings.audio.mute",       "Mute",               "\u0B92\u0BB2\u0BBF\u0BAF\u0B9F\u0B95\u0BCD\u0B95\u0BC1"),
+            new LocalizationEntry("settings.audio.unmute",     "Unmute",             "\u0B92\u0BB2\u0BBF\u0BAF\u0BBF\u0BAF\u0B95\u0BCD\u0B95\u0BC1"),
+            new LocalizationEntry("settings.audio.muted",      "Muted",              "\u0B92\u0BB2\u0BBF\u0BAF\u0B9F\u0B95\u0BCD\u0B95\u0BAE\u0BCD"),
             new LocalizationEntry("settings.audio.master",     "Master Volume",      "முதன்மை ஒலி"),
             new LocalizationEntry("settings.audio.music",      "Music",              "இசை"),
             new LocalizationEntry("settings.audio.ambience",   "Ambience",           "சுற்றுப்புற ஒலி"),
@@ -204,7 +216,7 @@ namespace WhisperingWilds.Localization
             new LocalizationEntry("settings.audio.ui",         "UI Sounds",          "இடைமுக ஒலி"),
 
             // ---- Controls & Camera ---------------------------
-            new LocalizationEntry("settings.controls",         "Controls",           "கட்டுப்பாடுகள்"),
+            new LocalizationEntry("settings.controls",         "Controls",           "\u0B95\u0B9F\u0BCD\u0B9F\u0BC1\u0BAA\u0BCD\u0BAA\u0BBE\u0B9F\u0BC1\u0B95\u0BB3\u0BCD"),
             new LocalizationEntry("settings.controls.sensitivity", "Mouse Sensitivity", "சுட்டி உணர்திறன்"),
             new LocalizationEntry("settings.controls.sensitivity_y", "Vertical Sensitivity", "செங்குத்து உணர்திறன்"),
             new LocalizationEntry("settings.controls.invert_y", "Invert Y-Axis",     "செங்குத்து அச்சு தலைகீழ்"),
@@ -217,7 +229,7 @@ namespace WhisperingWilds.Localization
             new LocalizationEntry("settings.controls.reset_defaults", "Reset to Default", "இயல்புநிலைக்கு மீட்டமை"),
 
             // ---- Accessibility -------------------------------
-            new LocalizationEntry("settings.accessibility",    "Accessibility",      "அணுகல்தன்மை"),
+            new LocalizationEntry("settings.accessibility",    "Accessibility",      "\u0B85\u0BA3\u0BC1\u0B95\u0BB2\u0BCD"),
             new LocalizationEntry("settings.accessibility.subtitles", "Subtitles",   "வசனங்கள்"),
             new LocalizationEntry("settings.accessibility.subtitle_bg", "Subtitle Background", "வசன பின்னணி"),
             new LocalizationEntry("settings.accessibility.subtitle_size", "Subtitle Size", "வசன அளவு"),
@@ -310,6 +322,128 @@ new LocalizationEntry("talk.resident_10", "Talk to the Craft Worker", "கைப
 new LocalizationEntry("talk.resident_11", "Talk to the Farmer", "விவசாயி பேசுவதற்கு"),
 new LocalizationEntry("talk.resident_12", "Talk to the Fisherman", "மீனவர் பேசுவதற்கு"),
 
+            // ---- Phase 1B farmer daily life ----------------------------------
+            new LocalizationEntry("farm.plot.claim",       "Claim this plot",             "இந்த வயலை உரிமையாக்கு"),
+            new LocalizationEntry("farm.plot.prepare",     "Prepare the soil",            "மண்ணைத் தயார் செய்"),
+            new LocalizationEntry("farm.plot.plant",       "Plant selected seed",         "தேர்ந்தெடுத்த விதையை நடு"),
+            new LocalizationEntry("farm.plot.water",       "Water the crop",              "பயிருக்கு நீர்ப்பாய்ச்சு"),
+            new LocalizationEntry("farm.plot.maintain",    "Maintain the crop",           "பயிரைப் பராமரி"),
+            new LocalizationEntry("farm.plot.inspect",     "Inspect the plot",            "வயலை ஆய்வு செய்"),
+            new LocalizationEntry("farm.plot.harvest",     "Harvest ripe crop",           "முதிர்ந்த பயிரை அறுவடை செய்"),
+            new LocalizationEntry("farm.plot.no_seed",     "No seed available. Ask Arumugam for field supplies.", "விதை இல்லை. அருமுகத்திடம் வயல் பொருட்களைக் கேள்."),
+            new LocalizationEntry("farm.plot.not_prepared", "The soil must be prepared first.", "முதலில் மண்ணைத் தயார் செய்ய வேண்டும்."),
+            new LocalizationEntry("farm.plot.claimed",     "You now tend this plot.",     "இந்த வயலை நீங்கள் பராமரிக்கிறீர்கள்."),
+            new LocalizationEntry("farm.plot.prepared",    "Soil prepared for planting.",  "நடுவதற்கு மண் தயாரானது."),
+            new LocalizationEntry("farm.plot.planted",     "Planted {0} on day {1}.",     "{1}-ஆம் நாளில் {0} நடப்பட்டது."),
+            new LocalizationEntry("farm.plot.watered",     "Watered the plot; soil moisture is now {0}%.", "வயலுக்கு நீர் பாய்ச்சப்பட்டது; மண் ஈரப்பதம் இப்போது {0}%."),
+            new LocalizationEntry("farm.plot.composted",   "Compost improved soil fertility.", "உரம் மண் வளத்தை மேம்படுத்தியது."),
+            new LocalizationEntry("farm.plot.protected",   "Straw mulch will shield the crop from harsh weather.", "வைக்கோல் மூடு பயிரைக் கடுமையான வானிலையிலிருந்து காப்பதற்கு."),
+            new LocalizationEntry("farm.plot.tended",      "You tended the crop; fertility {0}%.", "பயிரைப் பராமரித்தீர்கள்; வளம் {0}%."),
+            new LocalizationEntry("farm.plot.harvested",   "Stored {0}x {1} in your bag.", "{0}x {1} பையில் சேமிக்கப்பட்டது."),
+            new LocalizationEntry("farm.plot.harvested_none", "Nothing is ready to harvest yet.", "இதுவரை அறுவடைக்குத் தயாரானதில்லை."),
+            new LocalizationEntry("farm.seed.select",      "Select seed: {0}",            "விதை தேர்வு: {0}"),
+            new LocalizationEntry("farm.seed.starter",     "Arumugam gave you starter seeds and field supplies.", "அருமுகம் உங்களுக்கு விதைகளும் வயல் பொருட்களும் கொடுத்தார்."),
+            new LocalizationEntry("farm.sell.crate",       "Sell all produce to Arumugam", "அனைத்து விளைபொருட்களையும் அருமுகத்திற்கு விறு"),
+            new LocalizationEntry("farm.sell.result",      "Sold {0} produce for {1} coins.", "{0} விளைபொருட்களை {1} நாணயங்களுக்கு விற்றீர்கள்."),
+            new LocalizationEntry("farm.sell.none",        "You have no produce to sell.", "விற்க விளைபொருட்கள் இல்லை."),
+            new LocalizationEntry("farm.supply.buy",       "Buy field supplies from Arumugam", "அருமுகத்திடமிருந்து வயல் பொருட்களை வாங்கு"),
+            new LocalizationEntry("farm.supply.bought",    "Bought field supplies from Arumugam.", "அருமுகத்திடமிருந்து வயல் பொருட்கள் வாங்கப்பட்டன."),
+            new LocalizationEntry("farm.supply.none",      "You already carry enough field supplies.", "உங்களிடம் போதுமான வயல் பொருட்கள் உள்ளன."),
+            new LocalizationEntry("farm.plot.harvested_regrow", "Stored {0}x {1}. Plant will regrow.", "{0}x {1} சேமிக்கப்பட்டது. பயிர் மீண்டும் வளரும்."),
+            new LocalizationEntry("farm.plot.protected_yes", "Protected (Mulch)", "பாதுகாக்கப்பட்டது (வைக்கோல்)"),
+            new LocalizationEntry("farm.plot.protected_no",  "Exposed", "பாதுகாப்பில்லை"),
+            new LocalizationEntry("farm.plot.weather_risk",  "Harsh Weather - Apply Mulch [F]!", "கடுமையான வானிலை - வைக்கோல் [F] இடு!"),
+            new LocalizationEntry("farm.plot.water_low",     "Dry Soil (<30%) - Water Needed!", "வறண்ட மண் (<30%) - நீர் தேவை!"),
+            new LocalizationEntry("farm.plot.care_hints",    "[Q] Seed: {0} | [F] Compost/Mulch", "[Q] விதை: {0} | [F] உரம்/வைக்கோல்"),
+            new LocalizationEntry("farm.plot.no_care_needed","Soil fertility is high and crop is already protected.", "மண் வளம் அதிகம்; பயிர் பாதுகாக்கப்பட்டுள்ளது."),
+            new LocalizationEntry("farm.plot.no_supplies_care","Need Field Compost or Straw Mulch for [F] care.", "[F] பராமரிப்புக்கு வயல் உரம் அல்லது வைக்கோல் தேவை."),
+            new LocalizationEntry("farm.seed.cycled",        "Selected seed: {0} ({1} in bag)", "தேர்ந்தெடுத்த விதை: {0} (பையில் {1})"),
+            new LocalizationEntry("farm.seed.none_owned",    "You carry no seeds yet. Visit Arumugam or the paddy bundle.", "உங்களிடம் விதைகள் இல்லை. அருமுகம் அல்லது நெற்கட்டை அணுகவும்."),
+            new LocalizationEntry("farm.sluice.prompt",      "Open irrigation sluice for claimed plots", "உரிமையான வயல்களுக்கு வாய்க்கால் நீர் திற"),
+            new LocalizationEntry("farm.sluice.watered",     "Canal irrigation hydrated {0} claimed plot(s).", "வாய்க்கால் நீர் {0} வயலுக்குப் பாய்ச்சப்பட்டது."),
+            new LocalizationEntry("farm.sluice.no_plots",    "Claim a farmland plot first before opening the sluice.", "வாய்க்கால் திறக்கும் முன் ஒரு வயலை உரிமையாக்கவும்."),
+            new LocalizationEntry("farm.house.afternoon",    "Rest until afternoon tending (14:00)", "மதியப் பராமரிப்பு (14:00) வரை ஓய்வெடு"),
+            new LocalizationEntry("farm.house.evening",      "Rest until evening harvest (18:30)", "மாலை அறுவடை (18:30) வரை ஓய்வெடு"),
+            new LocalizationEntry("farm.house.morning",      "Sleep until tomorrow morning (07:00)", "நாளை காலை (07:00) வரை உறங்கு"),
+            new LocalizationEntry("farm.house.advanced",     "Advanced time to {0} (Day {1}).", "நேரம் {0}-க்கு முன்னேறியது (நாள் {1})."),
+            new LocalizationEntry("farm.routine.morning",    "Morning: Inspect & Water Fields", "காலை: வயலைப் பார்த்து நீர் பாய்ச்சவும்"),
+            new LocalizationEntry("farm.routine.afternoon",  "Afternoon: Tend Soil & Weather Shield", "மதியம்: உரம் மற்றும் வானிலை பாதுகாப்பு"),
+            new LocalizationEntry("farm.routine.evening",    "Evening: Harvest & Sell Produce", "மாலை: அறுவடை செய்து விற்கவும்"),
+            new LocalizationEntry("farm.routine.night",      "Night: Rest at Farmhouse for Dawn", "இரவு: பண்ணை வீட்டில் ஓய்வெடுக்கவும்"),
+            new LocalizationEntry("farm.bundle.prompt",      "Select seed or buy supplies (Arumugam)", "விதை தேர்வு அல்லது பொருள் வாங்குதல் (அருமுகம்)"),
+
+            // ---- Phase 1C Woodcutter Occupation -----------------------------
+            new LocalizationEntry("talk.maruthan_forester", "Talk to Maruthan (Forester)", "மருதனுடன் (வனக்காவலர்) பேசுவதற்கு"),
+            new LocalizationEntry("wood.starter.kit",       "Maruthan handed you a Forest Billhook, whetstones, and resin grip.", "மருதன் உங்களுக்கு காட்டு வெட்டுக்கத்தி, சாணைக்கல் மற்றும் பிசின் கொடுத்தார்."),
+            new LocalizationEntry("wood.tree.prompt_chop",  "Chop {0} ({1}/{2} chops)", "{0} வெட்டு ({1}/{2} வெட்டுகள்)"),
+            new LocalizationEntry("wood.tree.prompt_inspect","Inspect {0} ({1}, {2}%)", "{0} பார்வையிடு ({1}, {2}%)"),
+            new LocalizationEntry("wood.tree.regrowing_status","{0} is regenerating ({1}, {2}% recovered). Rest or pass days to let it mature.", "{0} மீண்டும் வளர்கிறது ({1}, {2}% வளர்ச்சி). முழுமையாக வளர நாட்களைக் கடக்கவும்."),
+            new LocalizationEntry("wood.tree.sap_tended",   "Cleared brush around {0} sapling to speed regrowth.", "{0} கன்றைச் சுற்றிய செடிகளை அகற்றி வளர்ச்சியைத் தூண்டினீர்கள்."),
+            new LocalizationEntry("wood.stage.stump",       "Stump", "மரத்தண்டு"),
+            new LocalizationEntry("wood.stage.sapling",     "Sapling", "இளங்கன்று"),
+            new LocalizationEntry("wood.stage.young",       "Young Tree", "இளம் மரம்"),
+            new LocalizationEntry("wood.stage.mature",      "Mature Timber", "முதிர்ந்த மரம்"),
+            new LocalizationEntry("wood.axe.missing",       "You need a Forest Billhook or Iron Axe. Visit Maruthan's supply rack.", "காட்டு வெட்டுக்கத்தி அல்லது இரும்பு கோடரி தேவை. மருதனின் பொருள் அலமாரியை அணுகவும்."),
+            new LocalizationEntry("wood.axe.equipped",      "Equipped {0} (Sharpness {1}%).", "{0} எடுக்கப்பட்டது (கூர்மை {1}%)."),
+            new LocalizationEntry("wood.sharpen.stone",     "Honed the blade with a whetstone (100% sharpness).", "சாணைக்கல்லால் கூர்மைப்படுத்தப்பட்டது (100% கூர்மை)."),
+            new LocalizationEntry("wood.sharpen.wheel",     "Sharpened axe on the camp whetstone wheel ({0}%).", "முகாம் சாணைச்சக்கரத்தில் கூர்மைப்படுத்தப்பட்டது ({0}%)."),
+            new LocalizationEntry("wood.sharpen.field",     "Field-honed the blade ({0}%). Use a whetstone for full edge.", "களத்திலேயே சிறிது கூர்மையாக்கப்பட்டது ({0}%). முழு கூர்மைக்கு சாணைக்கல் பயன்படுத்தவும்."),
+            new LocalizationEntry("wood.sharpen.already",   "Blade edge is already keen ({0}%).", "கத்தி ஏற்கனவே கூர்மையாக உள்ளது ({0}%)."),
+            new LocalizationEntry("wood.sharpen.no_stone",  "Out of whetstones. Buy Silica Whetstones or use the camp stone.", "சாணைக்கல் இல்லை. மருதனிடம் சாணைக்கல் வாங்கவும் அல்லது முகாம் கல்லைப் பயன்படுத்தவும்."),
+            new LocalizationEntry("wood.resin.applied",     "Applied pine resin grip — handle stays steady in rain and wind.", "பிசின் கைப்பிடியில் தடவப்பட்டது — மழையிலும் காற்றிலும் பிடி நழுவாது."),
+            new LocalizationEntry("wood.resin.already",     "Pine resin grip is already sealed onto your handle.", "பிசின் கைப்பிடி ஏற்கனவே பூசப்பட்டுள்ளது."),
+            new LocalizationEntry("wood.resin.missing",     "No Pine Resin Grip in bag. Buy resin from Maruthan.", "பையில் பிசின் இல்லை. மருதனிடம் வாங்கவும்."),
+            new LocalizationEntry("wood.care.ready",        "Axe edge ({0}%) and grip are ready.", "கோடரி கூர்மை ({0}%) மற்றும் பிடி தயார் நிலையில் உள்ளன."),
+            new LocalizationEntry("wood.chop.slipped",      "Rain-slick handle slipped! Apply Pine Resin Grip [F] or upgrade to an Iron Axe.", "மழை ஈரத்தில் பிடி நழுவியது! பிசின் [F] பூசவும் அல்லது இரும்பு கோடரி பயன்படுத்தவும்."),
+            new LocalizationEntry("wood.chop.too_dull",     "Edge is too dull ({0}%) for {1}. Hone with a Whetstone [F]!", "{1} வெட்ட கூர்மை போதாது ({0}%). சாணைக்கல்லால் [F] தீட்டவும்!"),
+            new LocalizationEntry("wood.chop.struck",       "Struck {0}: {1}/{2} chops remaining.", "{0} வெட்டப்பட்டது: இன்னும் {1}/{2} வெட்டுகள்."),
+            new LocalizationEntry("wood.chop.struck_rain",  "Glancing wet strike on {0}: {1}/{2} chops left (Resin [F] helps).", "{0} ஈர வழுக்கல் வெட்டு: {1}/{2} மீதம் (பிசின் [F] உதவும்)."),
+            new LocalizationEntry("wood.chop.felled",       "Felled {0}! Gathered {1}x {2}.", "{0} சாய்க்கப்பட்டது! {1}x {2} சேகரிக்கப்பட்டது."),
+            new LocalizationEntry("wood.chop.inventory_full","Backpack full or overweight — process or sell logs first.", "பை நிரம்பியுள்ளது அல்லது எடை அதிகம் — முதலில் மரங்களைப் பதப்படுத்தவும் அல்லது விற்கவும்."),
+            new LocalizationEntry("wood.station.prompt",    "Sawhorse: {0} ([Q] switch)", "மர அறுப்பு மேடை: {0} ([Q] மாற்று)"),
+            new LocalizationEntry("wood.station.cycled",    "Sawhorse set to: {0}", "அறுப்பு மேடை தேர்வு: {0}"),
+            new LocalizationEntry("wood.station.need_logs", "Need 2 matching raw logs to process at the sawhorse.", "அறுப்பு மேடையில் பதப்படுத்த 2 ஒத்த மரக்கட்டைகள் தேவை."),
+            new LocalizationEntry("wood.station.crafted",   "Processed {0}x {1} at the sawhorse.", "அறுப்பு மேடையில் {0}x {1} பதப்படுத்தப்பட்டது."),
+            new LocalizationEntry("wood.station.full",      "Not enough bag capacity for processed timber.", "பதப்படுத்திய மரத்தை வைக்கப் பையில் இடமில்லை."),
+            new LocalizationEntry("wood.wheel.prompt",      "Sharpen axe at camp whetstone wheel", "முகாம் சாணைச்சக்கரத்தில் கோடரியைத் தீட்டு"),
+            new LocalizationEntry("wood.camp.afternoon",    "Rest until afternoon sawmill shift (14:00)", "மதிய அறுப்பு வேலை (14:00) வரை ஓய்வெடு"),
+            new LocalizationEntry("wood.camp.evening",      "Rest until evening depot trade (18:30)", "மாலை மரக்களஞ்சிய விற்பனை (18:30) வரை ஓய்வெடு"),
+            new LocalizationEntry("wood.camp.morning",      "Sleep until next morning forest shift (07:00)", "நாளை காலை காட்டுப் பணி (07:00) வரை உறங்கு"),
+            new LocalizationEntry("wood.camp.advanced",     "Forester camp advanced to {0} (Day {1}).", "வன முகாம் நேரம் {0}-க்கு முன்னேறியது (நாள் {1})."),
+            new LocalizationEntry("wood.supply.buy",        "Buy forestry tools & supplies from Maruthan", "மருதனிடமிருந்து காட்டுக் கருவிகள் & பொருட்கள் வாங்கு"),
+            new LocalizationEntry("wood.supply.bought",     "Bought forestry supplies from Maruthan.", "மருதனிடமிருந்து வனப் பொருட்கள் வாங்கப்பட்டன."),
+            new LocalizationEntry("wood.supply.none",       "You already carry enough forestry supplies.", "உங்களிடம் போதுமான வனப் பொருட்கள் உள்ளன."),
+            new LocalizationEntry("wood.sell.depot",        "Sell logs & timber at Maruthan's depot", "மருதனின் மரக்களஞ்சியத்தில் மரங்களை விறு"),
+            new LocalizationEntry("wood.sell.result",       "Sold {0} timber units for {1} coins.", "{0} மர அலகுகள் {1} நாணயங்களுக்கு விற்கப்பட்டன."),
+            new LocalizationEntry("wood.sell.none",         "You have no logs or timber to sell.", "விற்க மரக்கட்டைகளோ பலகைகளோ இல்லை."),
+            new LocalizationEntry("wood.hud.resin_on",      "Resin Grip On", "பிசின் பிடி உள்ளது"),
+            new LocalizationEntry("wood.hud.resin_off",     "No Resin", "பிசின் இல்லை"),
+            new LocalizationEntry("wood.hud.hints",         "[E] Chop/Inspect | [Q] Switch Axe | [F] Hone/Resin/Tend", "[E] வெட்டு/பார் | [Q] கோடரி மாற்று | [F] தீட்டு/பிசின்/பராமரி"),
+            new LocalizationEntry("wood.hud.dull_warn",     "Dull Edge - Use Whetstone [F]!", "மழுங்கிய கூர்மை - சாணைக்கல் [F] பயன்படுத்து!"),
+            new LocalizationEntry("wood.hud.rain_warn",     "Rain Slip Risk - Apply Resin [F]!", "மழை வழுக்கல் - பிசின் [F] தடவு!"),
+            new LocalizationEntry("wood.hud.sawhorse",      "Timber Sawhorse", "மர அறுப்பு மேடை"),
+            new LocalizationEntry("wood.hud.station_hints", "[E] Process 2 Logs | [Q] Next Timber Recipe | [F] Hone/Resin", "[E] 2 மரங்கள் பதப்படுத்து | [Q] அடுத்த முறை | [F] தீட்டு/பிசின்"),
+            new LocalizationEntry("wood.routine.morning",   "Morning: Inspect Timber & Felling Shift", "காலை: மரங்களைப் பார்வையிட்டு வெட்டவும்"),
+            new LocalizationEntry("wood.routine.afternoon", "Afternoon: Sawmill & Blade Care", "மதியம்: மர அறுப்பு மற்றும் கத்தி பராமரிப்பு"),
+            new LocalizationEntry("wood.routine.evening",   "Evening: Deliver Timber & Collect Coins", "மாலை: மரங்களை ஒப்படைத்து நாணயம் பெறவும்"),
+            new LocalizationEntry("wood.routine.night",     "Night: Rest at Forester Camp for Dawn", "இரவு: வன முகாமில் ஓய்வெடுக்கவும்"),
+
+            new LocalizationEntry("season.summer",           "Summer",            "கோடை காலம்"),
+            new LocalizationEntry("season.sw_monsoon",       "SW Monsoon",        "தென்மேற்குப் பருவமழை"),
+            new LocalizationEntry("season.ne_monsoon",       "NE Monsoon",        "வடகிழக்குப் பருவமழை"),
+            new LocalizationEntry("season.winter",           "Winter",            "குளிர்காலம்"),
+            new LocalizationEntry("weather.clear",           "Clear",             "தெளிவு"),
+            new LocalizationEntry("weather.partly_cloudy",   "Partly Cloudy",     "பகுதி மேகம்"),
+            new LocalizationEntry("weather.cloudy",          "Cloudy",            "மேகமூட்டம்"),
+            new LocalizationEntry("weather.light_rain",      "Light Rain",        "லேசான மழை"),
+            new LocalizationEntry("weather.heavy_rain",      "Heavy Rain",        "கனமழை"),
+            new LocalizationEntry("weather.thunderstorm",    "Thunderstorm",      "இடிமின்னல் மழை"),
+            new LocalizationEntry("weather.mist",            "Mist",              "பனிமூட்டம்"),
+            new LocalizationEntry("weather.fog",             "Fog",               "அடர் பனி"),
+            new LocalizationEntry("weather.windy",           "Windy",             "காற்று"),
+            new LocalizationEntry("weather.hot_clear",       "Hot Sun",           "கடும் வெயில்"),
+            new LocalizationEntry("weather.cool_clear",      "Cool Breeze",       "குளிர் தென்றல்"),
+
             // ---- Notifications / save-load -----------------------------------
             new LocalizationEntry("notify.game_saved",    "Game Saved",    "விளையாட்டு சேமிக்கப்பட்டது"),
             new LocalizationEntry("notify.game_loaded",   "Game Loaded",   "விளையாட்டு ஏற்றப்பட்டது"),
@@ -367,7 +501,7 @@ new LocalizationEntry("talk.resident_12", "Talk to the Fisherman", "மீனவ
             // ---- Region display names ----------------------------------------
             new LocalizationEntry("region.chennai",      "Chennai George Town",  "சென்னை ஜார்ஜ் டவுன்"),
             new LocalizationEntry("region.pichavaram",   "Pichavaram Wetlands", "பிச்சாவரம் ஈரநிலங்கள்"),
-            new LocalizationEntry("region.thanjavur",    "Thanjavur Delta",      "தஞ்சாவூர் குடாநாங்கில்"),
+            new LocalizationEntry("region.thanjavur",    "Thanjavur Delta",      "தஞ்சாவூர் டெல்டா"),
             new LocalizationEntry("region.chettinad",    "Chettinad Mansion",    "செட்டிநாடு அரண்மனை"),
             new LocalizationEntry("region.mamallapuram", "Mamallapuram Shore",   "மாமல்லபுரம் கடற்கரை"),
             new LocalizationEntry("region.nilgiris",     "Nilgiris Sanctuary",   "நீலகிரி சரணக் காடு"),
@@ -527,6 +661,14 @@ new LocalizationEntry("talk.resident_12", "Talk to the Fisherman", "மீனவ
             new LocalizationEntry("vendor.not_enough_stock", "Vendor out of stock",      "வணிகர் இருப்பு இல்லை"),
             new LocalizationEntry("vendor.inventory_full",   "Inventory full",           "பொருளடக்கம் நிரம்பியது"),
             new LocalizationEntry("vendor.item_not_bought",  "Vendor does not buy this", "வணிகர் இதை வாங்குவதில்லை"),
+            new LocalizationEntry("vendor.insufficient_stock", "Not enough stock available", "போதுமான இருப்பு இல்லை"),
+            new LocalizationEntry("vendor.insufficient_funds", "Not enough coins", "போதுமான காசுகள் இல்லை"),
+            new LocalizationEntry("vendor.wont_buy_item",     "Vendor won't buy this item", "வணிகர் இந்தப் பொருளை வாங்கமாட்டார்"),
+            new LocalizationEntry("vendor.inventory_unavailable", "Inventory unavailable", "பொருளடக்கம் கிடைக்கவில்லை"),
+            new LocalizationEntry("vendor.insufficient_items", "You do not have enough items.", "உங்களிடம் போதுமான பொருட்கள் இல்லை."),
+            new LocalizationEntry("vendor.insufficient_vendor_funds", "Vendor does not have enough coins.", "வணிகரிடம் போதுமான காசுகள் இல்லை."),
+            new LocalizationEntry("vendor.purchase_ok",     "Purchase complete.",           "வாங்குதல் நிறைவடைந்தது."),
+            new LocalizationEntry("vendor.sale_ok",         "Sale complete.",               "விற்பனை நிறைவடைந்தது."),
             new LocalizationEntry("30", "30", "30"),
             new LocalizationEntry("1366 x 768", "1366 x 768", "1366 x 768"),
         };
@@ -736,5 +878,56 @@ new LocalizationEntry("talk.resident_12", "Talk to the Fisherman", "மீனவ
 
         /// <summary>Clears the missing-key report set. Intended for automated validation tests.</summary>
         public static void ResetMissingKeyReports() => ReportedMissingKeys.Clear();
+    }
+
+    public static class LocalizedWeatherAndSeason
+    {
+        public static string SeasonName(WhisperingWilds.World.TamilNaduSeason season)
+        {
+            string key = season switch
+            {
+                WhisperingWilds.World.TamilNaduSeason.Summer => "season.summer",
+                WhisperingWilds.World.TamilNaduSeason.SouthwestMonsoon => "season.sw_monsoon",
+                WhisperingWilds.World.TamilNaduSeason.NortheastMonsoon => "season.ne_monsoon",
+                WhisperingWilds.World.TamilNaduSeason.Winter => "season.winter",
+                _ => "season.ne_monsoon"
+            };
+            var mgr = LocalizationManager.Instance;
+            return mgr != null ? mgr.GetForDisplay(key, season.ToString()) : season.ToString();
+        }
+
+        public static string WeatherName(WhisperingWilds.World.WeatherType weather)
+        {
+            string key = weather switch
+            {
+                WhisperingWilds.World.WeatherType.Clear => "weather.clear",
+                WhisperingWilds.World.WeatherType.PartlyCloudy => "weather.partly_cloudy",
+                WhisperingWilds.World.WeatherType.Cloudy => "weather.cloudy",
+                WhisperingWilds.World.WeatherType.LightRain => "weather.light_rain",
+                WhisperingWilds.World.WeatherType.HeavyRain => "weather.heavy_rain",
+                WhisperingWilds.World.WeatherType.Thunderstorm => "weather.thunderstorm",
+                WhisperingWilds.World.WeatherType.Mist => "weather.mist",
+                WhisperingWilds.World.WeatherType.Fog => "weather.fog",
+                WhisperingWilds.World.WeatherType.Windy => "weather.windy",
+                WhisperingWilds.World.WeatherType.HotClear => "weather.hot_clear",
+                WhisperingWilds.World.WeatherType.CoolClear => "weather.cool_clear",
+                _ => "weather.clear"
+            };
+            var mgr = LocalizationManager.Instance;
+            return mgr != null ? mgr.GetForDisplay(key, weather.ToString()) : weather.ToString();
+        }
+
+        public static string RoutineName(WhisperingWilds.World.DayPhase phase)
+        {
+            string key = phase switch
+            {
+                WhisperingWilds.World.DayPhase.Dawn or WhisperingWilds.World.DayPhase.Morning => "farm.routine.morning",
+                WhisperingWilds.World.DayPhase.Noon or WhisperingWilds.World.DayPhase.Afternoon => "farm.routine.afternoon",
+                WhisperingWilds.World.DayPhase.Sunset or WhisperingWilds.World.DayPhase.Evening => "farm.routine.evening",
+                _ => "farm.routine.night"
+            };
+            var mgr = LocalizationManager.Instance;
+            return mgr != null ? mgr.GetForDisplay(key, phase.ToString()) : phase.ToString();
+        }
     }
 }

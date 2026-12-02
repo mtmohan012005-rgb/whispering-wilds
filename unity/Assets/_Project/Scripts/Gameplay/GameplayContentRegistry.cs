@@ -19,11 +19,14 @@ namespace WhisperingWilds.Gameplay
         public static void EnsureAllInitialized()
         {
             ChennaiOpeningContent.EnsureInitialized();
+            FarmContent.EnsureInitialized();
+            WoodcutterContent.EnsureInitialized();
             PichavaramContent.EnsureInitialized();
             ThanjavurDeltaContent.EnsureInitialized();
             ChettinadMansionContent.EnsureInitialized();
             MamallapuramShoreContent.EnsureInitialized();
             NilgirisSanctuaryContent.EnsureInitialized();
+            SangamHorizonsContent.EnsureInitialized();
         }
 
         /// <summary>
@@ -35,11 +38,17 @@ namespace WhisperingWilds.Gameplay
         {
             ChennaiOpeningContent.EnsureInitialized();
 
+            // Farm produce, forestry supplies, and timber items are save-persisted item ids, so they
+            // must be resolvable in every region before inventory/vendor restoration runs.
+            FarmContent.EnsureInitialized();
+            WoodcutterContent.EnsureInitialized();
+
             if (regionId == PichavaramContent.RegionId)
             {
                 PichavaramContent.EnsureInitialized();
             }
-            else if (regionId == ThanjavurDeltaContent.RegionId)
+            else if (string.Equals(regionId, ThanjavurDeltaContent.RegionId, System.StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(regionId, "delta", System.StringComparison.OrdinalIgnoreCase))
             {
                 ThanjavurDeltaContent.EnsureInitialized();
             }
@@ -55,6 +64,13 @@ namespace WhisperingWilds.Gameplay
             {
                 NilgirisSanctuaryContent.EnsureInitialized();
             }
+            else if (string.Equals(regionId, SangamHorizonsContent.RegionMadurai, System.StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(regionId, SangamHorizonsContent.RegionKanyakumari, System.StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(regionId, SangamHorizonsContent.RegionAgasthyamalai, System.StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(regionId, "agasthyamalai_wilds", System.StringComparison.OrdinalIgnoreCase))
+            {
+                SangamHorizonsContent.EnsureInitialized();
+            }
         }
 
         /// <summary>
@@ -64,10 +80,21 @@ namespace WhisperingWilds.Gameplay
         {
             if (regionId == ChennaiOpeningContent.RegionId) return ChennaiOpeningContent.QuestFirstDayInGeorgeTown;
             if (regionId == PichavaramContent.RegionId) return PichavaramContent.QuestTheNightCurrent;
-            if (regionId == ThanjavurDeltaContent.RegionId) return ThanjavurDeltaContent.QuestTheTempleRecord;
+            if (string.Equals(regionId, ThanjavurDeltaContent.RegionId, System.StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(regionId, "delta", System.StringComparison.OrdinalIgnoreCase))
+            {
+                return ThanjavurDeltaContent.QuestTheTempleRecord;
+            }
             if (regionId == ChettinadMansionContent.RegionId) return ChettinadMansionContent.QuestTheHouseThatRemembers;
             if (regionId == MamallapuramShoreContent.RegionId) return MamallapuramShoreContent.QuestEchoesAlongTheShore;
             if (regionId == NilgirisSanctuaryContent.RegionId) return NilgirisSanctuaryContent.QuestNilgirisSanctuaryDestiny;
+            if (string.Equals(regionId, SangamHorizonsContent.RegionMadurai, System.StringComparison.OrdinalIgnoreCase)) return SangamHorizonsContent.QuestMaduraiJasmine;
+            if (string.Equals(regionId, SangamHorizonsContent.RegionKanyakumari, System.StringComparison.OrdinalIgnoreCase)) return SangamHorizonsContent.QuestKanyakumariTides;
+            if (string.Equals(regionId, SangamHorizonsContent.RegionAgasthyamalai, System.StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(regionId, "agasthyamalai_wilds", System.StringComparison.OrdinalIgnoreCase))
+            {
+                return SangamHorizonsContent.QuestAgasthyamalaiCodex;
+            }
             return null;
         }
     }

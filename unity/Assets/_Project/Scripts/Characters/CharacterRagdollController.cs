@@ -166,7 +166,7 @@ namespace WhisperingWilds.Characters
             {
                 Rigidbody body = parts[i].body;
                 if (body == null || body.isKinematic) continue;
-                if (body.velocity.sqrMagnitude > restSpeedThreshold * restSpeedThreshold) return false;
+                if (body.linearVelocity.sqrMagnitude > restSpeedThreshold * restSpeedThreshold) return false;
                 if (body.angularVelocity.sqrMagnitude > 1.2f) return false;
             }
             return true;
@@ -193,7 +193,7 @@ namespace WhisperingWilds.Characters
                 body.useGravity = true;
                 body.mass = math.max(0.1f, totalBodyMass * spec.massFraction);
                 body.interpolation = RigidbodyInterpolation.Interpolate;
-                body.angularDrag = 0.6f;
+                body.angularDamping = 0.6f;
                 body.linearDamping = 0.05f;
                 body.maxAngularVelocity = 12f;
                 body.collisionDetectionMode = CollisionDetectionMode.Discrete;

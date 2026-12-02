@@ -10,9 +10,19 @@ namespace WhisperingWilds.Persistence
         public string regionId;
         public string plantId;
         public int growthStage; // Cast from GrowthStage
+        public float growthProgress;
         public float soilMoisture;
         public int plantedWorldDay;
         public float health;
+
+        // Phase 1B farmer routine. Missing fields in older saves default to safe values:
+        // unclaimed, unprepared, fertile, unprotected soil with a paddy seed selected.
+        public string ownerId = "";
+        public float soilFertility = 1f;
+        public bool soilPrepared = false;
+        public bool weatherProtected = false;
+        public string selectedSeedItemId = "";
+        public int lastTendedWorldDay = 0;
     }
 
     [Serializable]
@@ -21,6 +31,7 @@ namespace WhisperingWilds.Persistence
         public string treeId;
         public string plantId;
         public int cycleStage; // Cast from FruitTreeCycleStage
+        public float stageProgress;
         public int lastHarvestDay;
     }
 
@@ -31,6 +42,27 @@ namespace WhisperingWilds.Persistence
         public string regionId;
         public int species; // Cast from WildlifeSpecies
         public int count;
+    }
+
+    [Serializable]
+    public class SavedVendorState
+    {
+        public string vendorId;
+        public int coinBalance;
+        public List<WhisperingWilds.NPC.NPCWallet.StockLine> stockSnapshot = new List<WhisperingWilds.NPC.NPCWallet.StockLine>();
+    }
+
+    [Serializable]
+    public class SavedTimberTreeState
+    {
+        public string treeId;
+        public string regionId;
+        public string speciesId;
+        public int growthStage; // Cast from WhisperingWilds.Vegetation.TimberGrowthStage
+        public int remainingChops;
+        public float regrowthProgress;
+        public bool sapTended;
+        public int felledWorldDay;
     }
 
     /// <summary>
@@ -48,10 +80,27 @@ namespace WhisperingWilds.Persistence
         public int worldDay = 15;
         public float worldHour = 9.0f;
         public int currentSeason = 2; // NortheastMonsoon
+        public int currentWeather = 0; // WhisperingWilds.World.WeatherType; absent in older saves means Clear
         public string currentRegionId = "chennai";
 
         public List<SavedFarmPlotState> farmPlots = new List<SavedFarmPlotState>();
         public List<SavedFruitTreeState> fruitTrees = new List<SavedFruitTreeState>();
+        public List<SavedTimberTreeState> timberTrees = new List<SavedTimberTreeState>();
         public List<SavedWildlifePopulationState> wildlifePopulations = new List<SavedWildlifePopulationState>();
+        public List<SavedVendorState> vendors = new List<SavedVendorState>();
+
+        /// <summary>
+        /// The one-time Thanjavur starter kit must not be granted again after the seeds are used.
+        /// Older saves default to false and receive the kit once on their first delta visit.
+        /// </summary>
+        public bool farmerStarterKitGranted = false;
+
+        /// <summary>
+        /// Phase 1C Agasthyamalai woodcutter starter kit & blade state.
+        /// </summary>
+        public bool woodcutterStarterKitGranted = false;
+        public string woodcutterSelectedToolId = "";
+        public float woodcutterAxeSharpness = 1.0f;
+        public bool woodcutterResinGripActive = false;
     }
 }

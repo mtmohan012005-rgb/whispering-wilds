@@ -2,6 +2,8 @@ using System;
 using System.IO;
 using UnityEngine;
 using WhisperingWilds.Core;
+using WhisperingWilds.Economy;
+using WhisperingWilds.NPC;
 using WhisperingWilds.World;
 using WhisperingWilds.Vegetation;
 using WhisperingWilds.Wildlife;
@@ -11,7 +13,7 @@ namespace WhisperingWilds.Persistence
 {
     /// <summary>
     /// Central governor for world-state persistence and offline simulation catch-up.
-    /// Checkpoints world calendar, agricultural crops, fruit trees, and logical wildlife
+    /// Checkpoints world calendar, weather, agricultural crops, fruit trees, vendor ledgers, and logical wildlife
     /// to local JSON and forwards snapshots to the Firebase persistence backend.
     /// </summary>
     [DisallowMultipleComponent]
@@ -20,13 +22,26 @@ namespace WhisperingWilds.Persistence
         public static WorldPersistenceManager Instance { get; private set; }
 
         private const string WorldSaveFileName = "whispering_wilds_world_state.json";
+        // v2 adds the Phase 1B farmer routine fields and the one-time starter-kit marker.
+        // v3 adds vendor coin/stock persistence.
+        // v4 adds Phase 1C woodcutter timber trees, blade sharpness/resin state, and starter-kit marker.
+        // Older v1/v2/v3 files remain loadable safely.
+        private const int CurrentWorldSchemaVersion = 4;
+
+        /// <summary>
+        /// Test-only path override. Production always uses <see cref="SaveSystem.SaveDirectory"/>,
+        /// which can itself be redirected before startup with -wwSaveDir / WW_SAVE_DIR.
+        /// </summary>
+        public static string WorldSaveFilePathOverride { get; set; }
 
         /// <summary>
         /// Shares <see cref="SaveSystem.SaveDirectory"/> so a QA run that redirects the save
         /// directory also redirects world state, instead of leaving a modified world-state file
         /// behind in the player's real save folder.
         /// </summary>
-        public static string WorldSaveFilePath => Path.Combine(SaveSystem.SaveDirectory, WorldSaveFileName);
+        public static string WorldSaveFilePath => !string.IsNullOrWhiteSpace(WorldSaveFilePathOverride)
+            ? WorldSaveFilePathOverride
+            : Path.Combine(SaveSystem.SaveDirectory, WorldSaveFileName);
 
         [Header("Persistence Status")]
         [SerializeField] private bool isDirty = false;
@@ -34,6 +49,9 @@ namespace WhisperingWilds.Persistence
         [SerializeField] private int savedPlotsCount = 0;
 
         public bool IsDirty => isDirty;
+        public bool HasLoadedWorldState { get; private set; }
+
+        private WorldStateData activeWorldState = new WorldStateData();
 
         private void Awake()
         {
@@ -74,11 +92,35 @@ namespace WhisperingWilds.Persistence
             {
                 RegionalSceneManager.Instance.OnRegionLoadStarted -= HandleRegionDeparting;
             }
+
+            if (Instance == this) Instance = null;
         }
 
         public void MarkDirty()
         {
             isDirty = true;
+        }
+
+        /// <summary>True when Arumugam's one-time starter kit has already been issued.</summary>
+        public bool IsFarmerStarterKitGranted => activeWorldState != null && activeWorldState.farmerStarterKitGranted;
+
+        /// <summary>Records the starter kit in the authoritative world checkpoint.</summary>
+        public void MarkFarmerStarterKitGranted()
+        {
+            if (activeWorldState == null) activeWorldState = new WorldStateData();
+            activeWorldState.farmerStarterKitGranted = true;
+            MarkDirty();
+        }
+
+        /// <summary>True when Maruthan's one-time woodcutter starter kit has already been issued.</summary>
+        public bool IsWoodcutterStarterKitGranted => activeWorldState != null && activeWorldState.woodcutterStarterKitGranted;
+
+        /// <summary>Records the woodcutter starter kit in the authoritative world checkpoint.</summary>
+        public void MarkWoodcutterStarterKitGranted()
+        {
+            if (activeWorldState == null) activeWorldState = new WorldStateData();
+            activeWorldState.woodcutterStarterKitGranted = true;
+            MarkDirty();
         }
 
         private void HandleDayRollover(int day, int month, int year)
@@ -89,61 +131,236 @@ namespace WhisperingWilds.Persistence
 
         private void HandleRegionDeparting(string departingRegionId)
         {
-            // Checkpoint before transitioning scenes
+            // Checkpoint before transitioning scenes so outgoing-scene crops are captured.
             SaveWorldState();
         }
 
         /// <summary>
-        /// Collects logical state from WorldTimeSystem, VegetationManager, and WildlifeManager.
+        /// Re-applies cached logical state after an arriving region has discovered its scene
+        /// objects. The authoritative clock is deliberately not touched during scene travel.
+        /// </summary>
+        public void ApplyCachedStateToCurrentScene()
+        {
+            if (activeWorldState == null) return;
+
+            if (VegetationManager.Instance != null)
+            {
+                VegetationManager.Instance.ApplyPersistedBotanicalState(
+                    activeWorldState.farmPlots,
+                    activeWorldState.fruitTrees,
+                    activeWorldState.timberTrees);
+            }
+
+            ApplyPersistedVendors(activeWorldState.vendors);
+
+            if (WildlifeManager.Instance != null)
+            {
+                WildlifeManager.Instance.RestoreLogicalPopulationState(activeWorldState.wildlifePopulations);
+            }
+
+            if (RegionalClimateSystem.Instance != null)
+            {
+                RegionalClimateSystem.Instance.EvaluateAtmosphere();
+            }
+
+            if (NPCScheduleManager.Instance != null)
+            {
+                NPCScheduleManager.Instance.ForceEvaluateAllSchedules();
+            }
+        }
+
+        /// <summary>
+        /// Collects logical state from WorldTimeSystem, WeatherSystem, VegetationManager, Vendors, and
+        /// WildlifeManager. Existing entries for unloaded regions are preserved by upserting.
         /// </summary>
         public WorldStateData GenerateWorldStateSnapshot()
         {
+            WorldTimeSystem time = WorldTimeSystem.Instance;
             var data = new WorldStateData
             {
-                schemaVersion = 1,
+                schemaVersion = CurrentWorldSchemaVersion,
                 lastSavedTimestampUtc = DateTime.UtcNow.ToString("o"),
-                totalElapsedHours = WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.TotalElapsedInGameHours : 0.0,
-                worldYear = WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.Year : 2026,
-                worldMonth = WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.Month : 10,
-                worldDay = WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.Day : 15,
-                worldHour = WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.HourOfDay : 9.0f,
-                currentSeason = (int)(WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.CurrentSeason : TamilNaduSeason.NortheastMonsoon),
-                currentRegionId = RegionalSceneManager.Instance != null ? RegionalSceneManager.Instance.ActiveRegionId : "chennai"
+                totalElapsedHours = time != null ? time.TotalElapsedInGameHours : 0.0,
+                worldYear = time != null ? time.Year : 2026,
+                worldMonth = time != null ? time.Month : 10,
+                worldDay = time != null ? time.Day : 15,
+                worldHour = time != null ? time.HourOfDay : 9.0f,
+                currentSeason = (int)(time != null ? time.CurrentSeason : TamilNaduSeason.NortheastMonsoon),
+                currentWeather = (int)(WeatherSystem.Instance != null
+                    ? WeatherSystem.Instance.CurrentWeather
+                    : WeatherType.Clear),
+                currentRegionId = RegionalSceneManager.Instance != null
+                    ? RegionalSceneManager.Instance.ActiveRegionId
+                    : "chennai",
+                farmerStarterKitGranted = activeWorldState != null && activeWorldState.farmerStarterKitGranted,
+                woodcutterStarterKitGranted = activeWorldState != null && activeWorldState.woodcutterStarterKitGranted
             };
 
-            // Capture Farm Plots
+            WhisperingWilds.Gameplay.WoodcutterState.CaptureToWorldState(data);
+
+            if (activeWorldState != null)
+            {
+                // Crops, fruit trees, timber trees, and vendor balances only exist as live objects in the active scene,
+                // so cached entries from unloaded regions must be carried forward. Wildlife populations are
+                // different: WildlifeManager simulates all logical cells globally, including
+                // distant regions, so its live list is the complete authority and cached rows
+                // must never be merged back in (that would resurrect stale populations).
+                if (activeWorldState.farmPlots != null) data.farmPlots.AddRange(activeWorldState.farmPlots);
+                if (activeWorldState.fruitTrees != null) data.fruitTrees.AddRange(activeWorldState.fruitTrees);
+                if (activeWorldState.timberTrees != null) data.timberTrees.AddRange(activeWorldState.timberTrees);
+                if (activeWorldState.vendors != null) data.vendors.AddRange(activeWorldState.vendors);
+            }
+
+            // Capture Farm Plots in the currently loaded scene.
             var plots = FindObjectsByType<FarmPlot>();
             foreach (var p in plots)
             {
                 if (p == null) continue;
-                data.farmPlots.Add(new SavedFarmPlotState
-                {
-                    plotId = p.PlotId,
-                    regionId = p.RegionId,
-                    plantId = p.HasActiveCrop ? p.Crop.PlantId : "none",
-                    growthStage = p.HasActiveCrop ? (int)p.Crop.CurrentStage : 0,
-                    soilMoisture = p.SoilMoisture,
-                    plantedWorldDay = 1,
-                    health = p.HasActiveCrop ? p.Crop.Health : 1.0f
-                });
+                UpsertFarmPlot(data.farmPlots, p.CaptureState());
             }
 
-            // Capture Fruit Trees
+            // Capture Fruit Trees in the currently loaded scene.
             var trees = FindObjectsByType<FruitTreeInstance>();
             foreach (var t in trees)
             {
                 if (t == null) continue;
-                data.fruitTrees.Add(new SavedFruitTreeState
+                UpsertFruitTree(data.fruitTrees, new SavedFruitTreeState
                 {
                     treeId = t.gameObject.name,
                     plantId = t.PlantId,
                     cycleStage = (int)t.CycleStage,
-                    lastHarvestDay = 0
+                    stageProgress = t.StageProgress,
+                    lastHarvestDay = t.CycleStage == FruitTreeCycleStage.Harvested && time != null ? time.Day : 0
                 });
             }
 
+            // Capture Timber Trees in the currently loaded scene.
+            var timberTrees = FindObjectsByType<TimberTreeInstance>();
+            foreach (var timber in timberTrees)
+            {
+                if (timber == null) continue;
+                UpsertTimberTree(data.timberTrees, timber.CaptureState());
+            }
+
+            // Capture live Vendors in the currently loaded scene.
+            var liveVendors = FindObjectsByType<VendorInteraction>();
+            foreach (var v in liveVendors)
+            {
+                if (v == null || v.Wallet == null) continue;
+                string vid = ResolveVendorId(v);
+                if (string.IsNullOrEmpty(vid)) continue;
+                var snap = v.Snapshot();
+                UpsertVendor(data.vendors, new SavedVendorState
+                {
+                    vendorId = vid,
+                    coinBalance = snap.coinBalance,
+                    stockSnapshot = snap.stockSnapshot ?? new System.Collections.Generic.List<NPCWallet.StockLine>()
+                });
+            }
+
+            if (WildlifeManager.Instance != null)
+            {
+                data.wildlifePopulations.Clear();
+                data.wildlifePopulations.AddRange(WildlifeManager.Instance.CaptureLogicalPopulationState());
+            }
+            else if (activeWorldState != null && activeWorldState.wildlifePopulations != null)
+            {
+                // No live wildlife authority exists (e.g. a menu-only context); keep the last
+                // known logical populations rather than erasing player progress.
+                data.wildlifePopulations.AddRange(activeWorldState.wildlifePopulations);
+            }
+
             savedPlotsCount = data.farmPlots.Count;
+            activeWorldState = data;
             return data;
+        }
+
+        private static string ResolveVendorId(VendorInteraction vendor)
+        {
+            if (vendor == null) return string.Empty;
+            var npc = vendor.GetComponent<NPCCharacter>();
+            if (npc != null && !string.IsNullOrWhiteSpace(npc.NpcId)) return npc.NpcId;
+            if (vendor.VendorSystem != null && !string.IsNullOrWhiteSpace(vendor.VendorSystem.vendorId)) return vendor.VendorSystem.vendorId;
+            return vendor.gameObject.name;
+        }
+
+        private static void ApplyPersistedVendors(System.Collections.Generic.List<SavedVendorState> savedVendors)
+        {
+            if (savedVendors == null || savedVendors.Count == 0) return;
+
+            var liveVendors = FindObjectsByType<VendorInteraction>();
+            for (int s = 0; s < savedVendors.Count; s++)
+            {
+                var saved = savedVendors[s];
+                if (saved == null || string.IsNullOrEmpty(saved.vendorId)) continue;
+
+                for (int i = 0; i < liveVendors.Length; i++)
+                {
+                    var v = liveVendors[i];
+                    if (v == null) continue;
+                    string vid = ResolveVendorId(v);
+                    if (!string.Equals(vid, saved.vendorId, StringComparison.OrdinalIgnoreCase)) continue;
+
+                    v.Restore(new VendorSaveData
+                    {
+                        coinBalance = saved.coinBalance,
+                        stockSnapshot = saved.stockSnapshot ?? new System.Collections.Generic.List<NPCWallet.StockLine>()
+                    });
+                    break;
+                }
+            }
+        }
+
+        private static void UpsertVendor(System.Collections.Generic.List<SavedVendorState> list, SavedVendorState state)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (string.Equals(list[i].vendorId, state.vendorId, StringComparison.OrdinalIgnoreCase))
+                {
+                    list[i] = state;
+                    return;
+                }
+            }
+            list.Add(state);
+        }
+
+        private static void UpsertFarmPlot(System.Collections.Generic.List<SavedFarmPlotState> list, SavedFarmPlotState state)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (string.Equals(list[i].plotId, state.plotId, StringComparison.OrdinalIgnoreCase))
+                {
+                    list[i] = state;
+                    return;
+                }
+            }
+            list.Add(state);
+        }
+
+        private static void UpsertFruitTree(System.Collections.Generic.List<SavedFruitTreeState> list, SavedFruitTreeState state)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (string.Equals(list[i].treeId, state.treeId, StringComparison.OrdinalIgnoreCase))
+                {
+                    list[i] = state;
+                    return;
+                }
+            }
+            list.Add(state);
+        }
+
+        private static void UpsertTimberTree(System.Collections.Generic.List<SavedTimberTreeState> list, SavedTimberTreeState state)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (string.Equals(list[i].treeId, state.treeId, StringComparison.OrdinalIgnoreCase))
+                {
+                    list[i] = state;
+                    return;
+                }
+            }
+            list.Add(state);
         }
 
         public void CaptureAndPersistWorldState() => SaveWorldState();
@@ -158,7 +375,7 @@ namespace WhisperingWilds.Persistence
 
                 isDirty = false;
                 lastSavedTime = DateTime.UtcNow.ToString("HH:mm:ss");
-                Debug.Log($"<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to {WorldSaveFilePath} ({data.farmPlots.Count} plots, {data.fruitTrees.Count} trees).");
+                Debug.Log($"<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to {WorldSaveFilePath} ({data.farmPlots.Count} plots, {data.fruitTrees.Count} trees, {data.timberTrees.Count} timber trees, {data.currentWeather}).");
 
                 // Dispatch to Firebase cloud sync if active
                 if (CloudSaveManager.Instance != null)
@@ -173,13 +390,23 @@ namespace WhisperingWilds.Persistence
         }
 
         /// <summary>
-        /// Reads world state from local disk and performs offline catch-up simulation if time has lapsed.
+        /// Reads world state from local disk and restores the single authoritative world state.
         /// </summary>
         public void LoadAndApplyWorldState()
         {
             if (!File.Exists(WorldSaveFilePath))
             {
+                activeWorldState = new WorldStateData();
+                HasLoadedWorldState = false;
                 Debug.Log("[WorldPersistence] No existing world state file found. Starting fresh calendar.");
+
+                // Fresh saves still need the Thanjavur plot / Agasthyamalai forest identities
+                // discovered and starter kits recorded through the same authoritative restore path.
+                if (VegetationManager.Instance != null)
+                {
+                    VegetationManager.Instance.ApplyPersistedBotanicalState(
+                        activeWorldState.farmPlots, activeWorldState.fruitTrees, activeWorldState.timberTrees);
+                }
                 return;
             }
 
@@ -189,33 +416,85 @@ namespace WhisperingWilds.Persistence
                 WorldStateData data = JsonUtility.FromJson<WorldStateData>(json);
                 if (data == null) return;
 
-                Debug.Log($"<color=#00D2FF><b>[WorldPersistence]</b></color> Loaded world state from {data.lastSavedTimestampUtc}. Catching up simulation...");
+                if (data.schemaVersion > CurrentWorldSchemaVersion)
+                {
+                    Debug.LogError($"[WorldPersistence] Save schema v{data.schemaVersion} is newer than supported v{CurrentWorldSchemaVersion}; ignoring it to avoid corrupting state.");
+                    return;
+                }
 
-                // 1. Restore authoritative clock
+                // Older v1-v3 files simply deserialize missing fields as zero/default. No migration
+                // is required: Clear weather, full blade sharpness, and zero progress are safe defaults.
+                Sanitize(data);
+                activeWorldState = data;
+                HasLoadedWorldState = true;
+
+                Debug.Log($"<color=#00D2FF><b>[WorldPersistence]</b></color> Loaded world state from {data.lastSavedTimestampUtc}.");
+
+                // 1. Restore authoritative calendar, weather, region, and woodcutter blade state.
+                WhisperingWilds.Gameplay.WoodcutterState.RestoreFromWorldState(data);
+
                 if (WorldTimeSystem.Instance != null)
                 {
                     WorldTimeSystem.Instance.SetCalendarAndClock(data.worldYear, data.worldMonth, data.worldDay, data.worldHour);
                 }
 
-                // 2. Offline real-time calculation
+                if (WeatherSystem.Instance != null)
+                {
+                    WeatherSystem.Instance.ApplyPersistedWeather((WeatherType)data.currentWeather);
+                }
+
+                if (RegionalSceneManager.Instance != null)
+                {
+                    RegionalSceneManager.Instance.RestoreActiveRegionId(data.currentRegionId);
+                }
+
+                // 2. Restore logical world state into managers that exist right now. Region-scene
+                //    managers re-apply the cached entries when their scene finishes loading.
+                if (VegetationManager.Instance != null)
+                {
+                    VegetationManager.Instance.ApplyPersistedBotanicalState(
+                        data.farmPlots, data.fruitTrees, data.timberTrees);
+                }
+
+                ApplyPersistedVendors(data.vendors);
+
+                if (WildlifeManager.Instance != null)
+                {
+                    WildlifeManager.Instance.RestoreLogicalPopulationState(data.wildlifePopulations);
+                }
+
+                if (RegionalClimateSystem.Instance != null)
+                {
+                    RegionalClimateSystem.Instance.EvaluateAtmosphere();
+                }
+
+                if (NPCScheduleManager.Instance != null)
+                {
+                    NPCScheduleManager.Instance.ForceEvaluateAllSchedules();
+                }
+
+                // 3. Offline catch-up is driven through the authoritative clock so every daily
+                //    listener advances once from the same elapsed-time value.
                 if (DateTime.TryParse(data.lastSavedTimestampUtc, out DateTime lastTime))
                 {
                     TimeSpan realTimeDifference = DateTime.UtcNow - lastTime;
                     if (realTimeDifference.TotalMinutes > 5)
                     {
-                        // Simulate proportional time-skip (e.g. 1 real hour offline = 1 in-game day)
                         float elapsedInGameDays = Mathf.Clamp((float)realTimeDifference.TotalHours, 0.5f, 30f);
                         Debug.Log($"<color=#FFCC00><b>[Offline Catch-Up]</b></color> Player was away for {realTimeDifference.TotalHours:F1} real hours -> Advancing world by {elapsedInGameDays:F1} game days.");
 
-                        if (VegetationManager.Instance != null)
+                        if (WorldTimeSystem.Instance != null)
                         {
-                            VegetationManager.Instance.StepDailyBotanicalSimulation(elapsedInGameDays);
+                            WorldTimeSystem.Instance.AdvanceWorldSimulation(elapsedInGameDays * 24f);
+                        }
+                        else
+                        {
+                            VegetationManager.Instance?.StepDailyBotanicalSimulation(elapsedInGameDays);
+                            WildlifeManager.Instance?.AdvanceLogicalEcologySimulation(elapsedInGameDays * 24f);
                         }
 
-                        if (WildlifeManager.Instance != null)
-                        {
-                            WildlifeManager.Instance.AdvanceLogicalEcologySimulation(elapsedInGameDays * 24f);
-                        }
+                        WeatherSystem.Instance?.EvaluatePeriodicWeatherShift();
+                        NPCScheduleManager.Instance?.ForceEvaluateAllSchedules();
                     }
                 }
             }
@@ -223,6 +502,58 @@ namespace WhisperingWilds.Persistence
             {
                 Debug.LogError($"[WorldPersistence] Load error: {ex.Message}");
             }
+        }
+
+        private static void Sanitize(WorldStateData data)
+        {
+            data.farmPlots ??= new System.Collections.Generic.List<SavedFarmPlotState>();
+            data.fruitTrees ??= new System.Collections.Generic.List<SavedFruitTreeState>();
+            data.timberTrees ??= new System.Collections.Generic.List<SavedTimberTreeState>();
+            data.wildlifePopulations ??= new System.Collections.Generic.List<SavedWildlifePopulationState>();
+            data.vendors ??= new System.Collections.Generic.List<SavedVendorState>();
+
+            for (int i = 0; i < data.farmPlots.Count; i++)
+            {
+                var plot = data.farmPlots[i];
+                if (plot == null) continue;
+                plot.ownerId ??= string.Empty;
+                plot.selectedSeedItemId ??= string.Empty;
+                if (plot.soilFertility <= 0f) plot.soilFertility = 1f;
+                plot.soilFertility = Mathf.Clamp01(plot.soilFertility);
+                plot.soilMoisture = Mathf.Clamp01(plot.soilMoisture);
+                plot.lastTendedWorldDay = Mathf.Max(0, plot.lastTendedWorldDay);
+            }
+
+            for (int i = 0; i < data.timberTrees.Count; i++)
+            {
+                var timber = data.timberTrees[i];
+                if (timber == null) continue;
+                timber.treeId ??= string.Empty;
+                timber.regionId ??= "agasthyamalai";
+                timber.speciesId ??= TimberSpeciesCatalog.SpeciesFuelwood;
+                if (!Enum.IsDefined(typeof(TimberGrowthStage), timber.growthStage))
+                {
+                    timber.growthStage = (int)TimberGrowthStage.MatureTimber;
+                }
+                timber.remainingChops = Mathf.Max(0, timber.remainingChops);
+                timber.regrowthProgress = Mathf.Clamp01(timber.regrowthProgress);
+                timber.felledWorldDay = Mathf.Max(0, timber.felledWorldDay);
+            }
+
+            data.woodcutterSelectedToolId ??= string.Empty;
+            if (data.schemaVersion < 4 && data.woodcutterAxeSharpness <= 0f)
+            {
+                data.woodcutterAxeSharpness = 1.0f;
+            }
+            data.woodcutterAxeSharpness = Mathf.Clamp01(data.woodcutterAxeSharpness);
+
+            if (!Enum.IsDefined(typeof(WeatherType), data.currentWeather)) data.currentWeather = (int)WeatherType.Clear;
+            if (string.IsNullOrWhiteSpace(data.currentRegionId)) data.currentRegionId = "chennai";
+            data.worldYear = Mathf.Max(1, data.worldYear);
+            data.worldMonth = Mathf.Clamp(data.worldMonth, 1, 12);
+            data.worldDay = Mathf.Clamp(data.worldDay, 1, 30);
+            data.worldHour = Mathf.Repeat(float.IsNaN(data.worldHour) ? 9f : data.worldHour, 24f);
+            if (!Enum.IsDefined(typeof(TamilNaduSeason), data.currentSeason)) data.currentSeason = (int)TamilNaduSeasonExtensions.GetSeasonForMonth(data.worldMonth);
         }
     }
 }

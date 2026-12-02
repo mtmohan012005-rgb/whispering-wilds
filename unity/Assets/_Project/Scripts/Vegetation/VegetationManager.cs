@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using WhisperingWilds.Gameplay;
+using WhisperingWilds.Persistence;
 using WhisperingWilds.World;
 
 namespace WhisperingWilds.Vegetation
@@ -19,10 +21,12 @@ namespace WhisperingWilds.Vegetation
         [SerializeField] private List<FarmPlot> registeredPlots = new List<FarmPlot>();
         [SerializeField] private List<CropInstance> registeredCrops = new List<CropInstance>();
         [SerializeField] private List<FruitTreeInstance> registeredTrees = new List<FruitTreeInstance>();
+        [SerializeField] private List<TimberTreeInstance> registeredTimberTrees = new List<TimberTreeInstance>();
 
         public int ActivePlotCount => registeredPlots.Count;
         public int ActiveCropCount => registeredCrops.Count;
         public int ActiveTreeCount => registeredTrees.Count;
+        public int ActiveTimberTreeCount => registeredTimberTrees.Count;
 
         private void Awake()
         {
@@ -39,16 +43,25 @@ namespace WhisperingWilds.Vegetation
 
         private void Start()
         {
+            FarmGameplayBootstrap.EnsureThanjavurFarm();
+            WoodcutterGameplayBootstrap.EnsureAgasthyamalaiForest();
             DiscoverVegetationInScene();
+            EnsureEventSubscriptions();
+        }
 
+        private void EnsureEventSubscriptions()
+        {
             if (WorldTimeSystem.Instance != null)
             {
+                WorldTimeSystem.Instance.OnDayChanged -= HandleDayChanged;
                 WorldTimeSystem.Instance.OnDayChanged += HandleDayChanged;
+                WorldTimeSystem.Instance.OnWorldTimeAdvanced -= HandleBatchTimeAdvanced;
                 WorldTimeSystem.Instance.OnWorldTimeAdvanced += HandleBatchTimeAdvanced;
             }
 
             if (RegionalSceneManager.Instance != null)
             {
+                RegionalSceneManager.Instance.OnRegionLoadCompleted -= HandleRegionLoaded;
                 RegionalSceneManager.Instance.OnRegionLoadCompleted += HandleRegionLoaded;
             }
         }
@@ -65,10 +78,14 @@ namespace WhisperingWilds.Vegetation
             {
                 RegionalSceneManager.Instance.OnRegionLoadCompleted -= HandleRegionLoaded;
             }
+
+            if (Instance == this) Instance = null;
         }
 
         public void DiscoverVegetationInScene()
         {
+            EnsureEventSubscriptions();
+
             registeredPlots.Clear();
             registeredPlots.AddRange(FindObjectsByType<FarmPlot>());
 
@@ -78,16 +95,124 @@ namespace WhisperingWilds.Vegetation
             registeredTrees.Clear();
             registeredTrees.AddRange(FindObjectsByType<FruitTreeInstance>());
 
-            Debug.Log($"<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: {registeredPlots.Count} plots, {registeredCrops.Count} crops, {registeredTrees.Count} fruit trees.");
+            registeredTimberTrees.Clear();
+            registeredTimberTrees.AddRange(FindObjectsByType<TimberTreeInstance>());
+
+            Debug.Log($"<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: {registeredPlots.Count} plots, {registeredCrops.Count} crops, {registeredTrees.Count} fruit trees, {registeredTimberTrees.Count} timber trees.");
+        }
+
+        /// <summary>
+        /// Applies saved crop/tree values to the current scene's registered instances. Entries for
+        /// regions that are not currently loaded stay in the world-state cache for later scenes.
+        /// </summary>
+        public void ApplyPersistedBotanicalState(List<SavedFarmPlotState> savedPlots, List<SavedFruitTreeState> savedTrees,
+            List<SavedTimberTreeState> savedTimberTrees = null)
+        {
+            // A direct scene load can ask for saved state before VegetationManager.Start has run.
+            // The bootstraps are idempotent, so ensuring plots/trees here keeps restoration authoritative.
+            FarmGameplayBootstrap.EnsureThanjavurFarm();
+            WoodcutterGameplayBootstrap.EnsureAgasthyamalaiForest();
+            DiscoverVegetationInScene();
+
+            if (savedPlots != null)
+            {
+                for (int s = 0; s < savedPlots.Count; s++)
+                {
+                    var saved = savedPlots[s];
+                    if (saved == null || string.IsNullOrEmpty(saved.plotId)) continue;
+
+                    FarmPlot plot = null;
+                    for (int i = 0; i < registeredPlots.Count; i++)
+                    {
+                        if (registeredPlots[i] != null && string.Equals(registeredPlots[i].PlotId, saved.plotId, StringComparison.OrdinalIgnoreCase))
+                        {
+                            plot = registeredPlots[i];
+                            break;
+                        }
+                    }
+                    if (plot == null) continue;
+
+                    if (!string.Equals(saved.plantId, "none", StringComparison.OrdinalIgnoreCase))
+                    {
+                        plot.EnsureCropInstance();
+                    }
+
+                    // Full plot state includes ownership, seedbed preparation, fertility, mulch,
+                    // selected seed, and the last tended day as well as moisture and crop values.
+                    plot.RestoreState(saved);
+                }
+            }
+
+            if (savedTrees != null)
+            {
+                for (int s = 0; s < savedTrees.Count; s++)
+                {
+                    var saved = savedTrees[s];
+                    if (saved == null || string.IsNullOrEmpty(saved.treeId)) continue;
+
+                    FruitTreeInstance tree = null;
+                    for (int i = 0; i < registeredTrees.Count; i++)
+                    {
+                        if (registeredTrees[i] != null && string.Equals(registeredTrees[i].gameObject.name, saved.treeId, StringComparison.OrdinalIgnoreCase))
+                        {
+                            tree = registeredTrees[i];
+                            break;
+                        }
+                    }
+                    if (tree == null || !Enum.IsDefined(typeof(FruitTreeCycleStage), saved.cycleStage)) continue;
+
+                    tree.RestoreState(saved.plantId, (FruitTreeCycleStage)saved.cycleStage, saved.stageProgress);
+                }
+            }
+
+            if (savedTimberTrees != null)
+            {
+                for (int s = 0; s < savedTimberTrees.Count; s++)
+                {
+                    var saved = savedTimberTrees[s];
+                    if (saved == null || string.IsNullOrEmpty(saved.treeId)) continue;
+
+                    TimberTreeInstance timber = null;
+                    for (int i = 0; i < registeredTimberTrees.Count; i++)
+                    {
+                        if (registeredTimberTrees[i] != null && string.Equals(registeredTimberTrees[i].TreeId, saved.treeId, StringComparison.OrdinalIgnoreCase))
+                        {
+                            timber = registeredTimberTrees[i];
+                            break;
+                        }
+                    }
+                    if (timber == null) continue;
+
+                    timber.RestoreState(saved);
+                }
+            }
+
+            bool grantedFarm = FarmGameplayBootstrap.GrantStarterKitIfNeeded();
+            bool grantedWood = WoodcutterGameplayBootstrap.GrantStarterKitIfNeeded();
+            if ((grantedFarm || grantedWood) && Application.isPlaying)
+            {
+                // Persist the one-time marker only after all saved values have been applied,
+                // otherwise an early checkpoint would overwrite the state just restored.
+                WorldPersistenceManager.Instance?.SaveWorldState();
+            }
         }
 
         private void HandleRegionLoaded(string regionId)
         {
+            FarmGameplayBootstrap.EnsureThanjavurFarm();
+            WoodcutterGameplayBootstrap.EnsureAgasthyamalaiForest();
             DiscoverVegetationInScene();
+            WorldPersistenceManager.Instance?.ApplyCachedStateToCurrentScene();
         }
 
         private void HandleDayChanged(int day, int month, int year)
         {
+            // Batch advances emit OnWorldTimeAdvanced with the exact elapsed day fraction,
+            // so stepping 1.0 full day here would double-advance multi-hour rests and sleeps.
+            if (WorldTimeSystem.Instance != null && WorldTimeSystem.Instance.IsBatchAdvancing)
+            {
+                return;
+            }
             StepDailyBotanicalSimulation(1.0f);
         }
 
@@ -105,26 +230,30 @@ namespace WhisperingWilds.Vegetation
         /// </summary>
         public void StepDailyBotanicalSimulation(float daysElapsed)
         {
+            float clampedDays = Mathf.Max(0f, daysElapsed);
             TamilNaduSeason season = WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.CurrentSeason : TamilNaduSeason.NortheastMonsoon;
             RegionalClimateSystem climate = RegionalClimateSystem.Instance;
             WeatherSystem weather = WeatherSystem.Instance;
 
-            float evaporationRate = climate != null ? climate.SoilEvaporationRate * daysElapsed : 0.05f * daysElapsed;
+            float evaporationRate = climate != null ? climate.SoilEvaporationRate * clampedDays : 0.05f * clampedDays;
             float rainBonus = 0f;
 
             if (weather != null && (weather.CurrentWeather == WeatherType.LightRain || 
                                     weather.CurrentWeather == WeatherType.HeavyRain || 
                                     weather.CurrentWeather == WeatherType.Thunderstorm))
             {
-                rainBonus = (weather.CurrentWeather == WeatherType.HeavyRain ? 0.6f : 0.3f) * daysElapsed;
+                rainBonus = (weather.CurrentWeather == WeatherType.HeavyRain ? 0.6f : 0.3f) * clampedDays;
             }
 
             // 1. Advance Farm Plots
+            WeatherType activeWeather = weather != null ? weather.CurrentWeather : WeatherType.Clear;
+            float growthMult = climate != null ? climate.PlantGrowthMultiplier : 1.0f;
             for (int i = 0; i < registeredPlots.Count; i++)
             {
                 if (registeredPlots[i] != null)
                 {
-                    registeredPlots[i].AdvanceDailySimulation(evaporationRate, rainBonus, season);
+                    registeredPlots[i].AdvanceDailySimulation(evaporationRate, rainBonus, season,
+                        growthMult, activeWeather, clampedDays);
                 }
             }
 
@@ -134,9 +263,19 @@ namespace WhisperingWilds.Vegetation
             {
                 if (registeredTrees[i] != null)
                 {
-                    registeredTrees[i].AdvanceTreeCycle(daysElapsed, season, avgSoil);
+                    registeredTrees[i].AdvanceTreeCycle(clampedDays, season, avgSoil);
                 }
             }
+
+            // 3. Advance Woodcutter Timber Trees & daily resin wear
+            for (int i = 0; i < registeredTimberTrees.Count; i++)
+            {
+                if (registeredTimberTrees[i] != null)
+                {
+                    registeredTimberTrees[i].AdvanceDailySimulation(clampedDays, season, activeWeather);
+                }
+            }
+            WoodcutterState.AdvanceDailyMaintenanceWear(clampedDays);
 
             Debug.Log($"<color=#77DD77><b>[Vegetation]</b></color> Botanical growth simulation advanced by {daysElapsed:F1} days (Season: {season}, RainBonus: {rainBonus:F2}).");
         }

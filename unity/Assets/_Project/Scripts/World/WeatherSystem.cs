@@ -65,8 +65,6 @@ namespace WhisperingWilds.World
         public event Action<float> OnWetnessChanged;
 
         private Coroutine transitionRoutine;
-        private float autoWeatherCheckTimer = 0f;
-        private const float AutoWeatherInterval = 45f; // Check weather shifts periodically
 
         // Shader property IDs for zero-allocation rendering updates
         private static readonly int GlobalWetnessId = Shader.PropertyToID("_GlobalWetness");
@@ -162,6 +160,8 @@ namespace WhisperingWilds.World
                 WorldTimeSystem.Instance.OnHourChanged -= HandleHourTick;
                 WorldTimeSystem.Instance.OnSeasonChanged -= HandleSeasonChanged;
             }
+
+            if (Instance == this) Instance = null;
         }
 
 /// <summary>
@@ -194,14 +194,9 @@ namespace WhisperingWilds.World
 
         private void Update()
         {
-            autoWeatherCheckTimer += Time.deltaTime;
-            if (autoWeatherCheckTimer >= AutoWeatherInterval)
-            {
-                autoWeatherCheckTimer = 0f;
-                EvaluatePeriodicWeatherShift();
-            }
-
-            // Gradually dry surfaces if sunny/dry, or increase wetness during rain
+            // Weather changes are evaluated only from authoritative WorldTimeSystem hour/season
+            // ticks (and climate/region change). This Update handles visual interpolation only,
+            // so there is never a second real-time weather clock competing with the world clock.
             UpdateSurfaceWetness(Time.deltaTime);
         }
 
@@ -285,6 +280,22 @@ namespace WhisperingWilds.World
             {
                 ChangeWeather(nextWeather, transitionDuration);
             }
+        }
+
+        /// <summary>
+        /// Restores a persisted weather state without rolling a new one. Used by world-state load
+        /// so a reloaded campaign continues with exactly the weather it saved.
+        /// </summary>
+        public void ApplyPersistedWeather(WeatherType weather)
+        {
+            if (transitionRoutine != null && Application.isPlaying) StopCoroutine(transitionRoutine);
+            transitionRoutine = null;
+
+            currentWeather = weather;
+            targetWeather = weather;
+            isTransitioning = false;
+            ApplyInstantWeatherVisuals(currentWeather);
+            OnWeatherChanged?.Invoke(currentWeather);
         }
 
         public void ChangeWeather(WeatherType newWeather, float duration = 8.0f)

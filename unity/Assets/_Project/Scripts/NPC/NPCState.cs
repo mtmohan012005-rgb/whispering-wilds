@@ -26,6 +26,7 @@ namespace WhisperingWilds.NPC
         Shopkeeper,
         Elder,
         CraftWorker,
-        Resident
+        Resident,
+        Forester
     }
 }

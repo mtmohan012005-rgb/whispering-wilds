@@ -53,6 +53,30 @@ namespace WhisperingWilds.Economy
 
         private void Awake()
         {
+            ReinitializeWallet();
+        }
+
+        /// <summary>
+        /// Applies a complete stock configuration at runtime and rebuilds the vendor wallet from it.
+        /// Used by the Thanjavur farmer bootstrap so the existing vendor economy can be wired into an
+        /// already-authored NPC without editing a serialized prefab.
+        /// </summary>
+        public void ApplyConfiguration(int coins, int coinCapacity,
+            IReadOnlyList<VendorStockItem> itemsToSell, IReadOnlyList<VendorStockItem> itemsToBuy)
+        {
+            startingCoins = Mathf.Max(0, coins);
+            maxCoins = Mathf.Max(startingCoins, coinCapacity);
+            sellStock = itemsToSell == null
+                ? new List<VendorStockItem>()
+                : new List<VendorStockItem>(itemsToSell);
+            buyStock = itemsToBuy == null
+                ? new List<VendorStockItem>()
+                : new List<VendorStockItem>(itemsToBuy);
+            ReinitializeWallet();
+        }
+
+        private void ReinitializeWallet()
+        {
             npcCharacter = GetComponent<NPCCharacter>();
             vendorSystem = GetComponent<VendorSystem>();
             wallet = new NPCWallet(npcCharacter?.NpcId ?? "vendor", startingCoins, maxCoins);
@@ -197,7 +221,7 @@ namespace WhisperingWilds.Economy
 
             isTrading = true;
             OnItemBought?.Invoke(itemId, quantity, totalCost);
-            resultMessage = GetLocalizedMessage("vendor.purchase_success");
+            resultMessage = GetLocalizedMessage("vendor.purchase_ok");
             Debug.Log($"<color=#00FF99><b>[Vendor]</b></color> Player bought {quantity}x {itemId} for {totalCost} coins");
             return true;
         }
@@ -283,7 +307,7 @@ namespace WhisperingWilds.Economy
 
             isTrading = true;
             OnItemSold?.Invoke(itemId, quantity, totalEarned);
-            resultMessage = GetLocalizedMessage("vendor.sale_success");
+            resultMessage = GetLocalizedMessage("vendor.sale_ok");
             Debug.Log($"<color=#00FF99><b>[Vendor]</b></color> Player sold {quantity}x {itemId} for {totalEarned} coins");
             return true;
         }
@@ -295,7 +319,7 @@ namespace WhisperingWilds.Economy
         private string GetLocalizedMessage(string key)
         {
             var lm = LocalizationManager.Instance;
-            if (lm != null)
+            if (lm != null && lm.HasKey(key))
             {
                 string result = lm.Get(key);
                 if (!string.IsNullOrEmpty(result)) return result;
@@ -310,11 +334,11 @@ namespace WhisperingWilds.Economy
                 case "vendor.insufficient_funds": return "Not enough coins.";
                 case "vendor.inventory_unavailable": return "Inventory unavailable.";
                 case "vendor.inventory_full": return "Inventory is full.";
-                case "vendor.purchase_success": return "Purchase successful.";
+                case "vendor.purchase_ok": return "Purchase successful.";
                 case "vendor.wont_buy_item": return "Vendor won't buy this item.";
                 case "vendor.insufficient_items": return "You don't have enough items.";
                 case "vendor.insufficient_vendor_funds": return "Vendor doesn't have enough coins.";
-                case "vendor.sale_success": return "Sale successful.";
+                case "vendor.sale_ok": return "Sale successful.";
                 default: return key;
             }
         }

@@ -47,6 +47,7 @@ namespace WhisperingWilds.Inventory
         private void EnsureOpeningRecipesKnown()
         {
             ChennaiOpeningContent.EnsureInitialized();
+            WoodcutterContent.EnsureInitialized();
             foreach (var recipe in GameDataCatalog.AllRecipes)
             {
                 LearnRecipe(recipe);

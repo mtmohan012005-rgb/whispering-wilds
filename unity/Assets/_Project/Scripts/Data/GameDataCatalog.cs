@@ -39,12 +39,13 @@ namespace WhisperingWilds.Data
                 return null;
             }
 
-            if (Items.ContainsKey(itemId))
+            if (Items.TryGetValue(itemId, out var existingItem) && existingItem != null)
             {
-                return Items[itemId];
+                return existingItem;
             }
 
             var item = ScriptableObject.CreateInstance<ItemData>();
+            item.hideFlags = HideFlags.HideAndDontSave;
             item.name = itemId;
             item.itemId = itemId;
             item.itemNameEn = nameEn;
@@ -71,10 +72,10 @@ namespace WhisperingWilds.Data
         public static ItemData GetItem(string itemId)
         {
             if (string.IsNullOrEmpty(itemId)) return null;
-            return Items.TryGetValue(itemId, out var item) ? item : null;
+            return Items.TryGetValue(itemId, out var item) && item != null ? item : null;
         }
 
-        public static bool HasItem(string itemId) => !string.IsNullOrEmpty(itemId) && Items.ContainsKey(itemId);
+        public static bool HasItem(string itemId) => GetItem(itemId) != null;
 
         public static IReadOnlyCollection<ItemData> AllItems => Items.Values;
 
@@ -98,12 +99,13 @@ namespace WhisperingWilds.Data
                 return null;
             }
 
-            if (Clues.ContainsKey(clueId))
+            if (Clues.TryGetValue(clueId, out var existingClue) && existingClue != null)
             {
-                return Clues[clueId];
+                return existingClue;
             }
 
             var clue = ScriptableObject.CreateInstance<ClueData>();
+            clue.hideFlags = HideFlags.HideAndDontSave;
             clue.name = clueId;
             clue.clueId = clueId;
             clue.titleEn = titleEn;
@@ -124,10 +126,10 @@ namespace WhisperingWilds.Data
         public static ClueData GetClue(string clueId)
         {
             if (string.IsNullOrEmpty(clueId)) return null;
-            return Clues.TryGetValue(clueId, out var clue) ? clue : null;
+            return Clues.TryGetValue(clueId, out var clue) && clue != null ? clue : null;
         }
 
-        public static bool HasClue(string clueId) => !string.IsNullOrEmpty(clueId) && Clues.ContainsKey(clueId);
+        public static bool HasClue(string clueId) => GetClue(clueId) != null;
 
         public static IReadOnlyCollection<ClueData> AllClues => Clues.Values;
 
@@ -150,12 +152,13 @@ namespace WhisperingWilds.Data
                 return null;
             }
 
-            if (Quests.ContainsKey(questId))
+            if (Quests.TryGetValue(questId, out var existingQuest) && existingQuest != null)
             {
-                return Quests[questId];
+                return existingQuest;
             }
 
             var quest = ScriptableObject.CreateInstance<QuestData>();
+            quest.hideFlags = HideFlags.HideAndDontSave;
             quest.name = questId;
             quest.questId = questId;
             quest.titleEn = titleEn;
@@ -182,10 +185,10 @@ namespace WhisperingWilds.Data
         public static QuestData GetQuest(string questId)
         {
             if (string.IsNullOrEmpty(questId)) return null;
-            return Quests.TryGetValue(questId, out var quest) ? quest : null;
+            return Quests.TryGetValue(questId, out var quest) && quest != null ? quest : null;
         }
 
-        public static bool HasQuest(string questId) => !string.IsNullOrEmpty(questId) && Quests.ContainsKey(questId);
+        public static bool HasQuest(string questId) => GetQuest(questId) != null;
 
         public static IReadOnlyCollection<QuestData> AllQuests => Quests.Values;
 
@@ -207,12 +210,13 @@ namespace WhisperingWilds.Data
                 return null;
             }
 
-            if (Recipes.ContainsKey(recipeId))
+            if (Recipes.TryGetValue(recipeId, out var existingRecipe) && existingRecipe != null)
             {
-                return Recipes[recipeId];
+                return existingRecipe;
             }
 
             var recipe = ScriptableObject.CreateInstance<RecipeData>();
+            recipe.hideFlags = HideFlags.HideAndDontSave;
             recipe.name = recipeId;
             recipe.recipeId = recipeId;
             recipe.titleEn = titleEn;
@@ -251,10 +255,10 @@ namespace WhisperingWilds.Data
         public static RecipeData GetRecipe(string recipeId)
         {
             if (string.IsNullOrEmpty(recipeId)) return null;
-            return Recipes.TryGetValue(recipeId, out var recipe) ? recipe : null;
+            return Recipes.TryGetValue(recipeId, out var recipe) && recipe != null ? recipe : null;
         }
 
-        public static bool HasRecipe(string recipeId) => !string.IsNullOrEmpty(recipeId) && Recipes.ContainsKey(recipeId);
+        public static bool HasRecipe(string recipeId) => GetRecipe(recipeId) != null;
 
         public static IReadOnlyCollection<RecipeData> AllRecipes => Recipes.Values;
     }

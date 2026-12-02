@@ -534,6 +534,13 @@ namespace WhisperingWilds.Core
         /// </summary>
         public static GameSaveData SaveGame(GameObject playerObject = null)
         {
+            // Every filesystem save checkpoints the compact living-world state first, so all save
+            // entry points (HUD, pause menu, travel, diagnostics) stay on one authoritative world.
+            if (WhisperingWilds.Persistence.WorldPersistenceManager.Instance != null)
+            {
+                WhisperingWilds.Persistence.WorldPersistenceManager.Instance.CaptureAndPersistWorldState();
+            }
+
             GameSaveData data;
             try
             {

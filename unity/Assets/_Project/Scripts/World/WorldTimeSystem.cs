@@ -74,8 +74,12 @@ namespace WhisperingWilds.World
         public event Action<DayPhase> OnDayPhaseChanged;
         public event Action<double> OnWorldTimeAdvanced; // elapsed in-game hours
 
+        public bool IsBatchAdvancing { get; private set; }
+
         private int lastRecordedHour = -1;
         private int lastRecordedDay = -1;
+        private int lastRecordedMonth = -1;
+        private int lastRecordedYear = -1;
         private TamilNaduSeason lastRecordedSeason = (TamilNaduSeason)(-1);
         private DayPhase lastRecordedPhase = (DayPhase)(-1);
 
@@ -91,7 +95,14 @@ namespace WhisperingWilds.World
             Instance = this;
             DontDestroyOnLoad(gameObject);
 
-            UpdateSeasonAndPhase(true);
+            UpdateSeasonAndPhase(notifyChanges: true, allowDayChangedEvent: false);
+        }
+
+        private void OnDestroy()
+        {
+            // Never leave a destroyed authoritative clock in the static slot. A stale singleton
+            // would make newly loaded scenes and EditMode runs see a dead time source.
+            if (Instance == this) Instance = null;
         }
 
         private void Update()
@@ -106,7 +117,7 @@ namespace WhisperingWilds.World
         /// <summary>
         /// Increments the world time and handles rollover across hours, days, months, and years.
         /// </summary>
-        private void AdvanceTimeInternal(float deltaHours, bool isBatchSimulation)
+        private void AdvanceTimeInternal(float deltaHours, bool suppressDayEvent)
         {
             if (deltaHours <= 0f) return;
 
@@ -132,14 +143,14 @@ namespace WhisperingWilds.World
                 }
             }
 
-            UpdateSeasonAndPhase(isBatchSimulation);
+            UpdateSeasonAndPhase(notifyChanges: false, allowDayChangedEvent: !suppressDayEvent);
         }
 
-        private void UpdateSeasonAndPhase(bool notifyAll)
+        private void UpdateSeasonAndPhase(bool notifyChanges, bool allowDayChangedEvent)
         {
             // 1. Day Phase
             DayPhase newPhase = CalculateDayPhase(hourOfDay);
-            if (newPhase != lastRecordedPhase || notifyAll)
+            if (newPhase != lastRecordedPhase || notifyChanges)
             {
                 lastRecordedPhase = newPhase;
                 CurrentDayPhase = newPhase;
@@ -148,22 +159,28 @@ namespace WhisperingWilds.World
 
             // 2. Hour Change
             int currentWholeHour = WholeHour;
-            if (currentWholeHour != lastRecordedHour || notifyAll)
+            if (currentWholeHour != lastRecordedHour || notifyChanges)
             {
                 lastRecordedHour = currentWholeHour;
                 OnHourChanged?.Invoke(currentWholeHour);
             }
 
-            // 3. Day Change
-            if (day != lastRecordedDay || notifyAll)
+            // 3. Day Change — only when calendar date actually rolled over
+            bool calendarChanged = day != lastRecordedDay || month != lastRecordedMonth || year != lastRecordedYear;
+            if (calendarChanged)
             {
                 lastRecordedDay = day;
-                OnDayChanged?.Invoke(day, month, year);
+                lastRecordedMonth = month;
+                lastRecordedYear = year;
+                if (allowDayChangedEvent)
+                {
+                    OnDayChanged?.Invoke(day, month, year);
+                }
             }
 
             // 4. Season Change
             TamilNaduSeason newSeason = TamilNaduSeasonExtensions.GetSeasonForMonth(month);
-            if (newSeason != lastRecordedSeason || notifyAll)
+            if (newSeason != lastRecordedSeason || notifyChanges)
             {
                 lastRecordedSeason = newSeason;
                 CurrentSeason = newSeason;
@@ -193,7 +210,15 @@ namespace WhisperingWilds.World
             if (elapsedHours <= 0) return;
 
             Debug.Log($"<color=#00D2FF><b>[WorldTimeSystem]</b></color> Advancing batch world simulation by {elapsedHours:F2} hours...");
-            AdvanceTimeInternal((float)elapsedHours, true);
+            IsBatchAdvancing = true;
+            try
+            {
+                AdvanceTimeInternal((float)elapsedHours, suppressDayEvent: false);
+            }
+            finally
+            {
+                IsBatchAdvancing = false;
+            }
             OnWorldTimeAdvanced?.Invoke(elapsedHours);
         }
 
@@ -203,7 +228,7 @@ namespace WhisperingWilds.World
         public void SetTime(float targetHour)
         {
             hourOfDay = Mathf.Repeat(targetHour, 24f);
-            UpdateSeasonAndPhase(true);
+            UpdateSeasonAndPhase(notifyChanges: true, allowDayChangedEvent: false);
         }
 
         /// <summary>
@@ -216,7 +241,7 @@ namespace WhisperingWilds.World
             day = Mathf.Clamp(targetDay, 1, 30);
             hourOfDay = Mathf.Repeat(targetHour, 24f);
 
-            UpdateSeasonAndPhase(true);
+            UpdateSeasonAndPhase(notifyChanges: true, allowDayChangedEvent: false);
         }
 
         /// <summary>
@@ -231,7 +256,7 @@ namespace WhisperingWilds.World
                 case TamilNaduSeason.NortheastMonsoon: month = 11; break;
                 case TamilNaduSeason.Winter: month = 1; break;
             }
-            UpdateSeasonAndPhase(true);
+            UpdateSeasonAndPhase(notifyChanges: true, allowDayChangedEvent: false);
         }
 
         /// <summary>

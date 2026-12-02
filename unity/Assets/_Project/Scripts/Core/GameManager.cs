@@ -68,23 +68,36 @@ namespace WhisperingWilds.Core
             // still runs in the same frame, so we need this guard.
             if (_isDuplicate) return;
 
-            // The boot scene owns the menu, so start in Boot and let the menu hand over to
-            // Gameplay. Previously this forced Gameplay immediately, which meant the main menu
-            // was reachable only as an overlay on a running campaign.
-            SetGameState(GameState.Boot);
+            // The boot scene owns the menu, so start in Boot there and let the menu hand over to
+            // Gameplay. When a region scene (e.g. 04_Thanjavur_Delta) is launched directly in Editor,
+            // GameplayRegionBootstrap is already present and the player should be able to play immediately.
+            bool isRegionScene = FindAnyObjectByType<Gameplay.GameplayRegionBootstrap>() != null;
+            SetGameState(isRegionScene ? GameState.Gameplay : GameState.Boot);
 
-            if (HUDManager.Instance != null)
+            if (HUDManager.Instance != null && !HUDManager.Instance.HasRegionName)
             {
-                // Sourced from the localization database, never hard-coded, so the HUD region
-                // label stays in the language the player selected (no bilingual mixing).
-                string regionEn = "George Town, Chennai";
-                string regionTa = "சென்னை ஜார்ஜ் டவுன்";
-                if (LocalizationDatabase.TryGetEntry("hud.region_chennai_georgetown", out var regionEntry))
+                string sceneRegion = World.RegionalSceneManager.ResolveRegionIdFromSceneName(
+                    UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+                string effectiveRegion = !string.IsNullOrEmpty(sceneRegion) ? sceneRegion : currentRegion;
+
+                if (string.Equals(effectiveRegion, "chennai", StringComparison.OrdinalIgnoreCase))
                 {
-                    regionEn = regionEntry.english;
-                    regionTa = regionEntry.tamil;
+                    // Sourced from the localization database, never hard-coded, so the HUD region
+                    // label stays in the language the player selected (no bilingual mixing).
+                    string regionEn = "George Town, Chennai";
+                    string regionTa = "சென்னை ஜார்ஜ் டவுன்";
+                    if (LocalizationDatabase.TryGetEntry("hud.region_chennai_georgetown", out var regionEntry))
+                    {
+                        regionEn = regionEntry.english;
+                        regionTa = regionEntry.tamil;
+                    }
+                    HUDManager.Instance.SetRegionName(regionEn, regionTa);
                 }
-                HUDManager.Instance.SetRegionName(regionEn, regionTa);
+                else if (World.TamilNaduGeography.TryGetRegion(effectiveRegion, out var geo))
+                {
+                    SetRegion(effectiveRegion);
+                    HUDManager.Instance.SetRegionName(geo.englishName, geo.tamilName);
+                }
             }
         }
 

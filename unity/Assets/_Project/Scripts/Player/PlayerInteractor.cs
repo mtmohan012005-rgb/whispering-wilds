@@ -99,6 +99,73 @@ namespace WhisperingWilds.Player
                     input.ConsumeInteract();
                 }
             }
+
+            if (currentTarget != null)
+            {
+                var plot = ResolveFocusedPlot(currentTarget);
+                if (plot != null)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        plot.CycleSelectedSeed(out string msg, requireOwnedSeed: false);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        plot.TryQuickCare(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Vegetation.TimberTreeInstance tree)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        WhisperingWilds.Gameplay.WoodcutterState.CycleEquippedTool(out string msg, requireOwnedTool: false);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        tree.TryQuickCare(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.WoodcutterStationInteractable station)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        station.CycleRecipe(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        WhisperingWilds.Gameplay.WoodcutterState.TryQuickCare(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+            }
+        }
+
+        private static WhisperingWilds.Vegetation.FarmPlot ResolveFocusedPlot(IInteractable target)
+        {
+            if (target is WhisperingWilds.Vegetation.FarmPlot plot) return plot;
+            if (target is WhisperingWilds.Vegetation.CropInstance crop) return crop.Plot;
+            return null;
+        }
+
+        private static void ShowFarmToast(string message)
+        {
+            if (string.IsNullOrEmpty(message)) return;
+            var hud = WhisperingWilds.UI.HUDManager.Instance;
+            if (hud != null) hud.ShowNotification(message);
         }
 
         private void OnDrawGizmosSelected()
