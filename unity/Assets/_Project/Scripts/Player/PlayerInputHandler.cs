@@ -80,6 +80,8 @@ namespace WhisperingWilds.Player
         public bool ConsumeFoodTriggered => consumeFoodBufferTimer > 0f || simConsumeFood;
         public bool BazaarTriggered => bazaarBufferTimer > 0f || simBazaar;
         public bool CommunityTriggered => communityBufferTimer > 0f || simCommunity;
+        public bool ChatTriggered => chatBufferTimer > 0f || simChat;
+        public bool PartyHubTriggered => partyHubBufferTimer > 0f || simPartyHub;
         public bool InventoryTriggered => inventoryBufferTimer > 0f || simInventory;
         public bool MapTriggered => mapBufferTimer > 0f || simMap;
 
@@ -110,6 +112,8 @@ namespace WhisperingWilds.Player
         private float consumeFoodBufferTimer = 0f;
         private float bazaarBufferTimer = 0f;
         private float communityBufferTimer = 0f;
+        private float chatBufferTimer = 0f;
+        private float partyHubBufferTimer = 0f;
         private float inventoryBufferTimer = 0f;
         private float mapBufferTimer = 0f;
 
@@ -146,6 +150,8 @@ namespace WhisperingWilds.Player
         private bool simConsumeFood;
         private bool simBazaar;
         private bool simCommunity;
+        private bool simChat;
+        private bool simPartyHub;
         private bool simInventory;
         private bool simMap;
 
@@ -185,6 +191,8 @@ namespace WhisperingWilds.Player
         public void TriggerSimulatedConsumeFood() => simConsumeFood = true;
         public void TriggerSimulatedBazaar() => simBazaar = true;
         public void TriggerSimulatedCommunity() => simCommunity = true;
+        public void TriggerSimulatedChat() => simChat = true;
+        public void TriggerSimulatedPartyHub() => simPartyHub = true;
         public void TriggerSimulatedInventory() => simInventory = true;
         public void TriggerSimulatedMap() => simMap = true;
 
@@ -217,6 +225,8 @@ namespace WhisperingWilds.Player
             simConsumeFood = false;
             simBazaar = false;
             simCommunity = false;
+            simChat = false;
+            simPartyHub = false;
             simInventory = false;
             simMap = false;
 
@@ -251,6 +261,8 @@ namespace WhisperingWilds.Player
             if (consumeFoodBufferTimer > 0f) consumeFoodBufferTimer -= Time.deltaTime;
             if (bazaarBufferTimer > 0f) bazaarBufferTimer -= Time.deltaTime;
             if (communityBufferTimer > 0f) communityBufferTimer -= Time.deltaTime;
+            if (chatBufferTimer > 0f) chatBufferTimer -= Time.deltaTime;
+            if (partyHubBufferTimer > 0f) partyHubBufferTimer -= Time.deltaTime;
             if (inventoryBufferTimer > 0f) inventoryBufferTimer -= Time.deltaTime;
             if (mapBufferTimer > 0f) mapBufferTimer -= Time.deltaTime;
 
@@ -359,6 +371,8 @@ namespace WhisperingWilds.Player
                 if (keyboard.hKey.wasPressedThisFrame) consumeFoodBufferTimer = 0.15f;
                 if (keyboard.bKey.wasPressedThisFrame) bazaarBufferTimer = 0.15f;
                 if (keyboard.nKey.wasPressedThisFrame) communityBufferTimer = 0.15f;
+                if (keyboard.tKey.wasPressedThisFrame) chatBufferTimer = 0.15f;
+                if (keyboard.gKey.wasPressedThisFrame) partyHubBufferTimer = 0.15f;
                 if (keyboard.f5Key.wasPressedThisFrame) quickSaveBufferTimer = 0.15f;
                 if (keyboard.f9Key.wasPressedThisFrame) quickLoadBufferTimer = 0.15f;
 
@@ -443,6 +457,8 @@ namespace WhisperingWilds.Player
             if (Input.GetKeyDown(KeyCode.H)) consumeFoodBufferTimer = 0.15f;
             if (Input.GetKeyDown(KeyCode.B)) bazaarBufferTimer = 0.15f;
             if (Input.GetKeyDown(KeyCode.N)) communityBufferTimer = 0.15f;
+            if (Input.GetKeyDown(KeyCode.T)) chatBufferTimer = 0.15f;
+            if (Input.GetKeyDown(KeyCode.G)) partyHubBufferTimer = 0.15f;
             if (Input.GetKeyDown(KeyCode.I)) inventoryBufferTimer = 0.15f;
             if (Input.GetKeyDown(KeyCode.Escape)) cancelBufferTimer = 0.15f;
             if (Input.GetMouseButtonDown(0)) primaryActionBufferTimer = 0.15f;
@@ -480,6 +496,8 @@ namespace WhisperingWilds.Player
         public void ConsumeConsumeFood() { consumeFoodBufferTimer = 0f; simConsumeFood = false; }
         public void ConsumeBazaar() { bazaarBufferTimer = 0f; simBazaar = false; }
         public void ConsumeCommunity() { communityBufferTimer = 0f; simCommunity = false; }
+        public void ConsumeChat() { chatBufferTimer = 0f; simChat = false; }
+        public void ConsumePartyHub() { partyHubBufferTimer = 0f; simPartyHub = false; }
         public void ConsumeInventory() { inventoryBufferTimer = 0f; simInventory = false; }
         public void ConsumeMap() { mapBufferTimer = 0f; simMap = false; }
 

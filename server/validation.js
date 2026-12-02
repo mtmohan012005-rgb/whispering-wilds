@@ -57,6 +57,28 @@ const Validation = {
     },
 
     /**
+     * Normalize region identifiers cleanly across scenes and backend channels.
+     */
+    sanitizeRegionId(rawRegion) {
+        if (typeof rawRegion !== 'string') return 'chennai';
+        const clean = rawRegion.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+        if (clean === 'delta') return 'thanjavur';
+        return clean.length > 0 ? clean.slice(0, 32) : 'chennai';
+    },
+
+    /**
+     * Normalize chat channel names (defaults to backwards-compatible 'room').
+     */
+    sanitizeChatChannel(rawChannel) {
+        if (typeof rawChannel !== 'string') return 'room';
+        const clean = rawChannel.trim().toLowerCase();
+        if (clean === 'nearby' || clean === 'group' || clean === 'whisper' || clean === 'room') {
+            return clean;
+        }
+        return 'room';
+    },
+
+    /**
      * Validate 3D coordinate vector.
      */
     isValidVector3(vec) {

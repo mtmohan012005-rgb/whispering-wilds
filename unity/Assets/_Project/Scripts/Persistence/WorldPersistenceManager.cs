@@ -31,8 +31,9 @@ namespace WhisperingWilds.Persistence
         // v8 adds Phase 2 cooking hearths, prep stations, carried food quality/freshness, cool-pot storage & player vitals.
         // v9 adds Phase 3 player Santhai shop ledger, stocked stall slots, reputation & wholesale trade contracts.
         // v10 adds Phase 4 NPC daily social records, relationship trust scores, faction affinities & village chatter.
-        // Older v1-v9 files remain loadable safely.
-        private const int CurrentWorldSchemaVersion = 10;
+        // v11 adds Phase 5 multiplayer chat channel preference and persistent explorer friends roster.
+        // Older v1-v10 files remain loadable safely.
+        private const int CurrentWorldSchemaVersion = 11;
 
         /// <summary>
         /// Test-only path override. Production always uses <see cref="SaveSystem.SaveDirectory"/>,
@@ -307,6 +308,16 @@ namespace WhisperingWilds.Persistence
                 if (activeWorldState.npcMemories != null) data.npcMemories.AddRange(activeWorldState.npcMemories);
                 if (activeWorldState.appliedDialogueChoiceIds != null) data.appliedDialogueChoiceIds.AddRange(activeWorldState.appliedDialogueChoiceIds);
                 if (activeWorldState.npcSocialFeed != null) data.npcSocialFeed.AddRange(activeWorldState.npcSocialFeed);
+            }
+
+            if (MultiplayerSocialManager.Instance != null)
+            {
+                MultiplayerSocialManager.Instance.CaptureToWorldState(data);
+            }
+            else if (activeWorldState != null)
+            {
+                data.preferredChatChannel = activeWorldState.preferredChatChannel;
+                if (activeWorldState.savedFriends != null) data.savedFriends.AddRange(activeWorldState.savedFriends);
             }
 
             if (activeWorldState != null)
@@ -682,6 +693,10 @@ namespace WhisperingWilds.Persistence
                 {
                     WhisperingWilds.NPC.NPCSocialManager.Instance.RestoreFromWorldState(activeWorldState);
                 }
+                if (MultiplayerSocialManager.Instance != null)
+                {
+                    MultiplayerSocialManager.Instance.RestoreFromWorldState(activeWorldState);
+                }
                 if (VegetationManager.Instance != null)
                 {
                     VegetationManager.Instance.ApplyPersistedBotanicalState(
@@ -711,8 +726,8 @@ namespace WhisperingWilds.Persistence
                     return;
                 }
 
-                // Older v1-v9 files simply deserialize missing fields as zero/default. No migration
-                // is required: Clear weather, full sharpness/gear/tool condition, trough 0.85, healthy vitals, empty Santhai shop, and neutral social records are safe defaults.
+                // Older v1-v10 files simply deserialize missing fields as zero/default. No migration
+                // is required: Clear weather, full sharpness/gear/tool condition, trough 0.85, healthy vitals, empty Santhai shop, neutral social records, and empty friends list are safe defaults.
                 Sanitize(data);
                 activeWorldState = data;
                 HasLoadedWorldState = true;
@@ -736,6 +751,10 @@ namespace WhisperingWilds.Persistence
                 if (WhisperingWilds.NPC.NPCSocialManager.Instance != null)
                 {
                     WhisperingWilds.NPC.NPCSocialManager.Instance.RestoreFromWorldState(data);
+                }
+                if (MultiplayerSocialManager.Instance != null)
+                {
+                    MultiplayerSocialManager.Instance.RestoreFromWorldState(data);
                 }
 
                 if (WorldTimeSystem.Instance != null)
@@ -840,6 +859,23 @@ namespace WhisperingWilds.Persistence
             data.npcMemories ??= new System.Collections.Generic.List<SavedNPCMemory>();
             data.appliedDialogueChoiceIds ??= new System.Collections.Generic.List<string>();
             data.npcSocialFeed ??= new System.Collections.Generic.List<string>();
+            data.savedFriends ??= new System.Collections.Generic.List<SavedFriendEntry>();
+            if (!Enum.IsDefined(typeof(ChatChannel), data.preferredChatChannel))
+            {
+                data.preferredChatChannel = (int)ChatChannel.Nearby;
+            }
+            for (int i = data.savedFriends.Count - 1; i >= 0; i--)
+            {
+                var f = data.savedFriends[i];
+                if (f == null || string.IsNullOrWhiteSpace(f.handle))
+                {
+                    data.savedFriends.RemoveAt(i);
+                    continue;
+                }
+                f.handle = f.handle.Trim().ToLowerInvariant();
+                f.displayName = string.IsNullOrWhiteSpace(f.displayName) ? f.handle : f.displayName.Trim();
+                f.lastSeenRegionId = RealtimeManager.NormalizeRegionId(f.lastSeenRegionId);
+            }
 
             for (int i = 0; i < data.farmPlots.Count; i++)
             {

@@ -491,7 +491,25 @@ namespace WhisperingWilds.Online
             Place(playersLabel.rectTransform, 20f, 284f, 400f, 24f);
 
             rosterLabel = NewText("Roster", roomGroup.GetComponent<RectTransform>(), "Explorer", 15, FontStyle.Normal, Muted, TextAnchor.UpperLeft);
-            Place(rosterLabel.rectTransform, 20f, 312f, 400f, 170f);
+            Place(rosterLabel.rectTransform, 20f, 312f, 400f, 160f);
+
+            var chatShortcut = NewButton("ChatShortcutButton", roomGroup.GetComponent<RectTransform>(), new Color(0.18f, 0.42f, 0.48f), out var chatBtnLabel);
+            Place(chatShortcut.GetComponent<RectTransform>(), 20f, 496f, 190f, 38f);
+            chatBtnLabel.fontSize = 14;
+            chatBtnLabel.text = "Chat [T]";
+            chatShortcut.onClick.AddListener(() =>
+            {
+                WhisperingWilds.UI.MultiplayerChatHUD.EnsureAttachedToHUDCanvas()?.Open();
+            });
+
+            var socialShortcut = NewButton("SocialShortcutButton", roomGroup.GetComponent<RectTransform>(), new Color(0.24f, 0.44f, 0.32f), out var socialBtnLabel);
+            Place(socialShortcut.GetComponent<RectTransform>(), 230f, 496f, 190f, 38f);
+            socialBtnLabel.fontSize = 14;
+            socialBtnLabel.text = "Friends & Group [G]";
+            socialShortcut.onClick.AddListener(() =>
+            {
+                WhisperingWilds.UI.MultiplayerSocialUI.EnsureInstance().Open();
+            });
 
             ApplyStaticLabels();
             panel.SetActive(false);

@@ -556,7 +556,7 @@ namespace WhisperingWilds.UI
             }
             else
             {
-                var peers = rt.GetRemotePeers();
+                var peers = rt.GetPeerSnapshots();
                 if (peers.Count == 0)
                 {
                     AddTextLine(MarketEconomyManager.L("market.ui.no_peers", "No other players in room {0} yet. Share the invite code to trade!", rt.CurrentRoom),
@@ -564,12 +564,15 @@ namespace WhisperingWilds.UI
                 }
                 else
                 {
-                    foreach (var kv in peers)
+                    for (int i = 0; i < peers.Count; i++)
                     {
-                        string peerId = kv.Key;
-                        string peerName = kv.Value;
+                        var peer = peers[i];
+                        string peerId = peer.id;
+                        string distBadge = peer.isSameRegion
+                            ? $"{peer.regionId} • {peer.distanceMeters:F0}m"
+                            : $"{peer.regionId} • other region";
                         var row = CreateHorizontalRow(34f);
-                        AddRowLabel(row, $"{peerName} ({peerId})", 15, Color.white, 560f);
+                        AddRowLabel(row, $"{peer.name} [{distBadge}]", 15, Color.white, 560f);
                         AddActionButton(row,
                             MarketEconomyManager.L("market.ui.invite_trade_btn", "Propose Trade"),
                             new Color(0.20f, 0.48f, 0.62f),

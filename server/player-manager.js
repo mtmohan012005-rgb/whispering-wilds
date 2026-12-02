@@ -13,13 +13,14 @@ class PlayerManager {
         this.players = new Map();
     }
 
-    createPlayer(socketId, name, role = 'EXPLORER', roomCode = null) {
+    createPlayer(socketId, name, role = 'EXPLORER', roomCode = null, regionId = 'chennai') {
         const sanitizedName = Validation.sanitizePlayerName(name);
         const player = {
             id: socketId,
             name: sanitizedName,
             role: role,
             roomCode: roomCode,
+            regionId: Validation.sanitizeRegionId(regionId),
             position: { x: -250, y: 0, z: 0 },
             rotationY: 0,
             currentAnim: 'idle',
@@ -35,6 +36,13 @@ class PlayerManager {
         };
 
         this.players.set(socketId, player);
+        return player;
+    }
+
+    updateRegion(socketId, regionId) {
+        const player = this.players.get(socketId);
+        if (!player) return null;
+        player.regionId = Validation.sanitizeRegionId(regionId);
         return player;
     }
 

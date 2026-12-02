@@ -278,6 +278,14 @@ async function main() {
     results.push(worldSyncResult);
     if (worldSyncResult.code !== 0) hasFailure = true;
 
+    // Phase 5 nearby spatial chat, friends & expedition groups
+    const socialMultiResult = await runTestSuite(
+      'Phase 5 Nearby Chat, Friends & Groups Tests',
+      'scripts/test-phase5-social-multiplayer.js'
+    );
+    results.push(socialMultiResult);
+    if (socialMultiResult.code !== 0) hasFailure = true;
+
     // Server cleanup regression
     const cleanupResult = await runTestSuite(
       'Server Cleanup Regression',

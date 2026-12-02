@@ -25,6 +25,29 @@ namespace WhisperingWilds.Online
         public double timestamp;
     }
 
+    [Serializable]
+    public struct RemotePeerSnapshot
+    {
+        public string id;
+        public string name;
+        public string regionId;
+        public Vector3 position;
+        public float distanceMeters;
+        public bool isSameRegion;
+    }
+
+    [Serializable]
+    public struct MultiplayerChatPacket
+    {
+        public string senderId;
+        public string senderName;
+        public string channel;
+        public string regionId;
+        public string targetId;
+        public string text;
+        public long timestampMs;
+    }
+
     /// <summary>
     /// Single authoritative Realtime Governor managing multiplayer networking,
     /// interpolation, and server-authoritative validation for cooperative
@@ -58,6 +81,7 @@ namespace WhisperingWilds.Online
         public string CurrentRoom { get; private set; }
         public string LocalPlayerId { get; private set; }
         public string LocalPlayerName { get; private set; }
+        public string LocalRegionId { get; private set; } = "chennai";
         public int MaxPlayers { get; private set; } = 5;
         public int PlayerCount => remoteSnapshots.Count + (string.IsNullOrEmpty(LocalPlayerId) ? 0 : 1);
         public string LastError { get; private set; }
@@ -72,7 +96,9 @@ namespace WhisperingWilds.Online
         public event Action<string> OnPlayerJoined;
         public event Action<string> OnPlayerLeft;
         public event Action<string, Vector3, float> OnPlayerMoved;
+        public event Action<string, string> OnPlayerRegionUpdated;
         public event Action<string, string, string> OnChatMessage;
+        public event Action<MultiplayerChatPacket> OnTypedChatMessage;
         public event Action<string, Dictionary<string, object>> OnMechanismUpdated;
         public event Action<RoomWorldStateSnapshot> OnWorldStateUpdated;
         public event Action<string> OnWorldStateRejected;
@@ -83,11 +109,19 @@ namespace WhisperingWilds.Online
         public event Action<Dictionary<string, object>> OnTradeRejected;
         public event Action<Dictionary<string, object>> OnStallListingsUpdated;
         public event Action<Dictionary<string, object>> OnStallPurchaseCompleted;
+        public event Action<Dictionary<string, object>> OnFriendsUpdated;
+        public event Action<Dictionary<string, object>> OnFriendRequestReceived;
+        public event Action<Dictionary<string, object>> OnRoomInviteReceived;
+        public event Action<Dictionary<string, object>> OnGroupUpdated;
+        public event Action<Dictionary<string, object>> OnGroupInviteReceived;
+        public event Action<Dictionary<string, object>> OnGroupLeft;
+        public event Action<string> OnSocialError;
 
         private float tickInterval;
         private float tickTimer;
         private Dictionary<string, RemoteAvatar> remoteSnapshots = new Dictionary<string, RemoteAvatar>();
         private Dictionary<string, string> remoteNames = new Dictionary<string, string>();
+        private Dictionary<string, string> remoteRegions = new Dictionary<string, string>();
         private SocketIOClient _socket;
         private PendingRoomAction pendingAction = PendingRoomAction.None;
         private string pendingRoomCode;
@@ -112,6 +146,7 @@ namespace WhisperingWilds.Online
             public Vector3 TargetPosition;
             public float TargetRotationY;
             public string TargetAnim = "idle";
+            public string RegionId = "chennai";
             public bool HasSpeedParameter;
             public bool HasMovingParameter;
         }
@@ -154,6 +189,7 @@ namespace WhisperingWilds.Online
                 CurrentRoom = MiniJson.GetString(payload, "roomCode", pendingRoomCode);
                 LocalPlayerId = MiniJson.GetString(payload, "playerId", LocalPlayerId);
                 LocalPlayerName = MiniJson.GetString(payload, "playerName", pendingPlayerName);
+                LocalRegionId = NormalizeRegionId(MiniJson.GetString(payload, "regionId", LocalRegionId));
                 IsHost = MiniJson.GetBool(payload, "isHost", false);
                 MaxPlayers = Mathf.Clamp((int)MiniJson.GetNumber(payload, "maxPlayers", 5), 2, 5);
                 LastError = null;
@@ -265,7 +301,47 @@ namespace WhisperingWilds.Online
                 string senderId = MiniJson.GetString(payload, "senderId", string.Empty);
                 string senderName = MiniJson.GetString(payload, "senderName", "Explorer");
                 string text = MiniJson.GetString(payload, "text", string.Empty);
-                if (text.Length > 0) OnChatMessage?.Invoke(senderId, senderName, text);
+                string channel = MiniJson.GetString(payload, "channel", "room");
+                string regionId = MiniJson.GetString(payload, "regionId", LocalRegionId);
+                string targetId = MiniJson.GetString(payload, "targetId", string.Empty);
+                long timestampMs = (long)MiniJson.GetNumber(payload, "timestamp", 0);
+                if (text.Length > 0)
+                {
+                    OnChatMessage?.Invoke(senderId, senderName, text);
+                    OnTypedChatMessage?.Invoke(new MultiplayerChatPacket
+                    {
+                        senderId = senderId,
+                        senderName = senderName,
+                        channel = channel,
+                        regionId = regionId,
+                        targetId = targetId,
+                        text = text,
+                        timestampMs = timestampMs
+                    });
+                }
+            });
+
+            _socket.On("playerRegionUpdated", args =>
+            {
+                var payload = FirstObject(args);
+                if (payload == null) return;
+                string id = MiniJson.GetString(payload, "id");
+                string region = NormalizeRegionId(MiniJson.GetString(payload, "regionId", "chennai"));
+                if (string.IsNullOrEmpty(id)) return;
+                if (id == LocalPlayerId)
+                {
+                    LocalRegionId = region;
+                }
+                else
+                {
+                    remoteRegions[id] = region;
+                    if (remoteSnapshots.TryGetValue(id, out RemoteAvatar avatar))
+                    {
+                        avatar.RegionId = region;
+                    }
+                }
+                OnPlayerRegionUpdated?.Invoke(id, region);
+                OnRosterChanged?.Invoke();
             });
 
             _socket.On("newHostAssigned", args =>
@@ -321,6 +397,19 @@ namespace WhisperingWilds.Online
             _socket.On("tradeRejected", args => OnTradeRejected?.Invoke(FirstObject(args)));
             _socket.On("stallListingsUpdated", args => OnStallListingsUpdated?.Invoke(FirstObject(args)));
             _socket.On("stallPurchaseCompleted", args => OnStallPurchaseCompleted?.Invoke(FirstObject(args)));
+
+            _socket.On("friendsUpdated", args => OnFriendsUpdated?.Invoke(FirstObject(args)));
+            _socket.On("friendRequestReceived", args => OnFriendRequestReceived?.Invoke(FirstObject(args)));
+            _socket.On("roomInviteReceived", args => OnRoomInviteReceived?.Invoke(FirstObject(args)));
+            _socket.On("groupUpdated", args => OnGroupUpdated?.Invoke(FirstObject(args)));
+            _socket.On("groupInviteReceived", args => OnGroupInviteReceived?.Invoke(FirstObject(args)));
+            _socket.On("groupLeft", args => OnGroupLeft?.Invoke(FirstObject(args)));
+            _socket.On("socialError", args =>
+            {
+                var payload = FirstObject(args);
+                string reason = MiniJson.GetString(payload, "reason", "Social action could not be completed.");
+                OnSocialError?.Invoke(reason);
+            });
 
             _socket.On("leftRoom", args =>
             {
@@ -488,13 +577,15 @@ namespace WhisperingWilds.Online
         {
             if (pendingSent || pendingAction == PendingRoomAction.None) return;
             pendingSent = true;
+            LocalRegionId = ResolveCurrentSceneRegionId();
 
             if (pendingAction == PendingRoomAction.Create)
             {
                 _socket.Emit("createRoom", new Dictionary<string, object>
                 {
                     { "playerName", pendingPlayerName },
-                    { "maxPlayers", pendingMaxPlayers }
+                    { "maxPlayers", pendingMaxPlayers },
+                    { "regionId", LocalRegionId }
                 });
             }
             else if (pendingAction == PendingRoomAction.Join)
@@ -502,7 +593,8 @@ namespace WhisperingWilds.Online
                 _socket.Emit("joinRoom", new Dictionary<string, object>
                 {
                     { "roomCode", pendingRoomCode },
-                    { "playerName", pendingPlayerName }
+                    { "playerName", pendingPlayerName },
+                    { "regionId", LocalRegionId }
                 });
             }
         }
@@ -530,14 +622,42 @@ namespace WhisperingWilds.Online
             if (_socket != null) _socket.Disconnect();
         }
 
+        public void SetLocalRegion(string regionId)
+        {
+            string normalized = NormalizeRegionId(regionId);
+            if (string.Equals(LocalRegionId, normalized, StringComparison.OrdinalIgnoreCase)) return;
+            LocalRegionId = normalized;
+            if (IsConnected && _socket != null)
+            {
+                _socket.Emit("setRegion", new Dictionary<string, object>
+                {
+                    { "regionId", LocalRegionId }
+                });
+            }
+        }
+
         public void SendChatMessage(string text)
+        {
+            SendChatMessage(text, "room", string.Empty, 25f);
+        }
+
+        public void SendChatMessage(string text, string channel, string targetId = "", float radius = 25f)
         {
             if (string.IsNullOrWhiteSpace(text)) return;
             if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return;
-            _socket.Emit("chatMessage", new Dictionary<string, object>
+
+            string safeChannel = string.IsNullOrWhiteSpace(channel) ? "room" : channel.Trim().ToLowerInvariant();
+            var payload = new Dictionary<string, object>
             {
-                { "text", text.Trim() }
-            });
+                { "text", text.Trim() },
+                { "channel", safeChannel },
+                { "radius", Mathf.Clamp(radius, 5f, 60f) }
+            };
+            if (!string.IsNullOrEmpty(targetId))
+            {
+                payload["targetId"] = targetId;
+            }
+            _socket.Emit("chatMessage", payload);
         }
 
         public bool RequestWorldState()
@@ -610,7 +730,9 @@ namespace WhisperingWilds.Online
             if (string.IsNullOrEmpty(id) || id == LocalPlayerId || player == null) return;
 
             string displayName = MiniJson.GetString(player, "name", "Explorer");
+            string region = NormalizeRegionId(MiniJson.GetString(player, "regionId", LocalRegionId));
             remoteNames[id] = displayName;
+            remoteRegions[id] = region;
             Vector3 position = ReadPosition(player);
             float rotationY = (float)MiniJson.GetNumber(player, "rotationY", 0);
 
@@ -618,6 +740,7 @@ namespace WhisperingWilds.Online
             {
                 existing.TargetPosition = position;
                 existing.TargetRotationY = rotationY;
+                existing.RegionId = region;
                 return;
             }
 
@@ -642,7 +765,8 @@ namespace WhisperingWilds.Online
                 Animator = root.GetComponentInChildren<Animator>(true),
                 TargetPosition = position,
                 TargetRotationY = rotationY,
-                TargetAnim = "idle"
+                TargetAnim = "idle",
+                RegionId = region
             };
 
             if (avatar.Animator != null)
@@ -708,10 +832,13 @@ namespace WhisperingWilds.Online
 
         private void RemoveRemote(string id)
         {
-            if (!remoteSnapshots.TryGetValue(id, out RemoteAvatar avatar)) return;
-            if (avatar.Root != null) Destroy(avatar.Root);
-            remoteSnapshots.Remove(id);
+            if (remoteSnapshots.TryGetValue(id, out RemoteAvatar avatar))
+            {
+                if (avatar.Root != null) Destroy(avatar.Root);
+                remoteSnapshots.Remove(id);
+            }
             remoteNames.Remove(id);
+            remoteRegions.Remove(id);
         }
 
         private void ClearRemotePlayers()
@@ -722,6 +849,7 @@ namespace WhisperingWilds.Online
             }
             remoteSnapshots.Clear();
             remoteNames.Clear();
+            remoteRegions.Clear();
         }
 
         /// <summary>
@@ -736,6 +864,68 @@ namespace WhisperingWilds.Online
         }
 
         public IReadOnlyDictionary<string, string> GetRemotePeers() => remoteNames;
+
+        public bool TryGetRemotePosition(string peerId, out Vector3 position)
+        {
+            if (!string.IsNullOrEmpty(peerId) && remoteSnapshots.TryGetValue(peerId, out var avatar))
+            {
+                position = avatar.Root != null ? avatar.Root.transform.position : avatar.TargetPosition;
+                return true;
+            }
+            position = Vector3.zero;
+            return false;
+        }
+
+        public string GetRemotePeerRegion(string peerId)
+        {
+            if (!string.IsNullOrEmpty(peerId) && remoteRegions.TryGetValue(peerId, out string region))
+            {
+                return region;
+            }
+            return "chennai";
+        }
+
+        public List<RemotePeerSnapshot> GetPeerSnapshots(float nearbyRadius = 25f, bool onlyWithinRadius = false)
+        {
+            var results = new List<RemotePeerSnapshot>();
+            Vector3 localPos = GetLocalPlayerPosition();
+            string myRegion = NormalizeRegionId(LocalRegionId);
+
+            foreach (var kv in remoteNames)
+            {
+                string id = kv.Key;
+                string peerRegion = GetRemotePeerRegion(id);
+                bool sameRegion = string.Equals(peerRegion, myRegion, StringComparison.OrdinalIgnoreCase);
+                Vector3 pos = TryGetRemotePosition(id, out var p) ? p : localPos;
+                float dist = sameRegion ? Vector3.Distance(localPos, pos) : float.PositiveInfinity;
+                if (onlyWithinRadius && (!sameRegion || dist > nearbyRadius)) continue;
+
+                results.Add(new RemotePeerSnapshot
+                {
+                    id = id,
+                    name = kv.Value,
+                    regionId = peerRegion,
+                    position = pos,
+                    distanceMeters = dist,
+                    isSameRegion = sameRegion
+                });
+            }
+
+            results.Sort((a, b) => a.distanceMeters.CompareTo(b.distanceMeters));
+            return results;
+        }
+
+        public List<RemotePeerSnapshot> GetNearbyPeers(float maxDistance = 25f) => GetPeerSnapshots(maxDistance, true);
+
+        public Vector3 GetLocalPlayerPosition()
+        {
+            if (localPlayerTransform == null)
+            {
+                GameObject local = GameObject.FindWithTag("Player");
+                if (local != null) localPlayerTransform = local.transform;
+            }
+            return localPlayerTransform != null ? localPlayerTransform.position : Vector3.zero;
+        }
 
         public void PlayOffline()
         {
@@ -824,6 +1014,157 @@ namespace WhisperingWilds.Online
                 { "quantity", Mathf.Clamp(quantity, 1, 99) },
                 { "offeredTotalCoins", Mathf.Max(1, offeredTotalCoins) }
             });
+        }
+
+        public void SendIdentifyExplorer(string playerName, string regionId = null)
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return;
+            string region = NormalizeRegionId(string.IsNullOrEmpty(regionId) ? LocalRegionId : regionId);
+            LocalRegionId = region;
+            _socket.Emit("identifyExplorer", new Dictionary<string, object>
+            {
+                { "playerName", SanitizeName(playerName) },
+                { "regionId", region }
+            });
+        }
+
+        public void SendRequestFriendList()
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return;
+            _socket.Emit("requestFriendList", new Dictionary<string, object>());
+        }
+
+        public void SendFriendRequest(string targetNameOrId)
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return;
+            if (string.IsNullOrWhiteSpace(targetNameOrId)) return;
+            _socket.Emit("sendFriendRequest", new Dictionary<string, object>
+            {
+                { "targetName", targetNameOrId.Trim() },
+                { "playerName", string.IsNullOrWhiteSpace(LocalPlayerName) ? "Explorer" : LocalPlayerName }
+            });
+        }
+
+        public void SendRespondFriendRequest(string fromNameOrHandle, bool accept)
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return;
+            if (string.IsNullOrWhiteSpace(fromNameOrHandle)) return;
+            _socket.Emit("respondFriendRequest", new Dictionary<string, object>
+            {
+                { "fromName", fromNameOrHandle.Trim() },
+                { "accept", accept }
+            });
+        }
+
+        public void SendRemoveFriend(string targetNameOrHandle)
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return;
+            if (string.IsNullOrWhiteSpace(targetNameOrHandle)) return;
+            _socket.Emit("removeFriend", new Dictionary<string, object>
+            {
+                { "targetName", targetNameOrHandle.Trim() }
+            });
+        }
+
+        public void SendInviteFriendToRoom(string friendNameOrHandle)
+        {
+            if (!IsConnected || string.IsNullOrEmpty(CurrentRoom) || string.IsNullOrWhiteSpace(friendNameOrHandle)) return;
+            _socket.Emit("inviteFriendToRoom", new Dictionary<string, object>
+            {
+                { "friendName", friendNameOrHandle.Trim() }
+            });
+        }
+
+        public void SendCreateGroup(string groupName, string regionId, string objective)
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return;
+            _socket.Emit("createGroup", new Dictionary<string, object>
+            {
+                { "playerName", string.IsNullOrWhiteSpace(LocalPlayerName) ? "Explorer" : LocalPlayerName },
+                { "groupName", string.IsNullOrWhiteSpace(groupName) ? "Tamil Nadu Expedition" : groupName.Trim() },
+                { "regionId", NormalizeRegionId(string.IsNullOrEmpty(regionId) ? LocalRegionId : regionId) },
+                { "objective", objective ?? string.Empty }
+            });
+        }
+
+        public void SendInviteToGroup(string targetIdOrName)
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return;
+            if (string.IsNullOrWhiteSpace(targetIdOrName)) return;
+            _socket.Emit("inviteToGroup", new Dictionary<string, object>
+            {
+                { "targetId", targetIdOrName.Trim() },
+                { "targetName", targetIdOrName.Trim() }
+            });
+        }
+
+        public void SendRespondGroupInvite(string groupId, bool accept)
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return;
+            if (string.IsNullOrWhiteSpace(groupId)) return;
+            _socket.Emit("respondGroupInvite", new Dictionary<string, object>
+            {
+                { "groupId", groupId.Trim() },
+                { "accept", accept },
+                { "playerName", string.IsNullOrWhiteSpace(LocalPlayerName) ? "Explorer" : LocalPlayerName }
+            });
+        }
+
+        public void SendLeaveGroup()
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return;
+            _socket.Emit("leaveGroup", new Dictionary<string, object>());
+        }
+
+        public void SendSetGroupReady(bool ready)
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return;
+            _socket.Emit("setGroupReady", new Dictionary<string, object>
+            {
+                { "ready", ready }
+            });
+        }
+
+        public void SendUpdateGroupObjective(string regionId, string objective)
+        {
+            if (_socket == null || _socket.State != SocketIOClient.ConnectionState.Connected) return;
+            _socket.Emit("updateGroupObjective", new Dictionary<string, object>
+            {
+                { "regionId", NormalizeRegionId(regionId) },
+                { "objective", objective ?? string.Empty }
+            });
+        }
+
+        public static string ResolveCurrentSceneRegionId()
+        {
+            string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (!string.IsNullOrEmpty(sceneName))
+            {
+                if (sceneName.IndexOf("Thanjavur", StringComparison.OrdinalIgnoreCase) >= 0 || sceneName.IndexOf("delta", StringComparison.OrdinalIgnoreCase) >= 0) return "thanjavur";
+                if (sceneName.IndexOf("Pichavaram", StringComparison.OrdinalIgnoreCase) >= 0) return "pichavaram";
+                if (sceneName.IndexOf("Chettinad", StringComparison.OrdinalIgnoreCase) >= 0) return "chettinad";
+                if (sceneName.IndexOf("Mamallapuram", StringComparison.OrdinalIgnoreCase) >= 0) return "mamallapuram";
+                if (sceneName.IndexOf("Nilgiris", StringComparison.OrdinalIgnoreCase) >= 0) return "nilgiris";
+                if (sceneName.IndexOf("Madurai", StringComparison.OrdinalIgnoreCase) >= 0) return "madurai";
+                if (sceneName.IndexOf("Agasthyamalai", StringComparison.OrdinalIgnoreCase) >= 0) return "agasthyamalai";
+                if (sceneName.IndexOf("Kanyakumari", StringComparison.OrdinalIgnoreCase) >= 0) return "kanyakumari";
+                if (sceneName.IndexOf("Chennai", StringComparison.OrdinalIgnoreCase) >= 0) return "chennai";
+            }
+
+            if (RegionalSceneManager.Instance != null && !string.IsNullOrEmpty(RegionalSceneManager.Instance.ActiveRegionId))
+            {
+                return NormalizeRegionId(RegionalSceneManager.Instance.ActiveRegionId);
+            }
+
+            return "chennai";
+        }
+
+        public static string NormalizeRegionId(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw)) return "chennai";
+            string clean = raw.Trim().ToLowerInvariant();
+            if (clean == "delta" || clean == "thanjavur_delta") return "thanjavur";
+            return clean;
         }
 
         private void FailJoin(Dictionary<string, object> payload, string fallback)

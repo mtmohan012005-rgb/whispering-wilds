@@ -32,18 +32,21 @@ namespace WhisperingWilds.NPC
             string regionId = ResolveActiveRegionId();
             if (string.IsNullOrEmpty(regionId)) return false;
 
-            EnsureManagersAndSocialUI();
+            EnsureManagersAndSocialUI(regionId);
             var anchors = EnsureRegionalAnchors(regionId);
             EnsureRegionalVillagersAndSchedules(regionId, anchors);
             return true;
         }
 
-        private static void EnsureManagersAndSocialUI()
+        private static void EnsureManagersAndSocialUI(string regionId)
         {
             if (!Application.isPlaying) return;
 
             NPCScheduleManager.EnsureInstance();
             NPCSocialManager.EnsureInstance();
+            WhisperingWilds.Online.PlayerTradeManager.EnsureInstance();
+            WhisperingWilds.Online.MultiplayerSocialManager.EnsureInstance();
+            WhisperingWilds.Online.RealtimeManager.Instance?.SetLocalRegion(regionId);
 
             if (NPCPerformanceTierManager.Instance == null && UnityEngine.Object.FindAnyObjectByType<NPCPerformanceTierManager>() == null)
             {
@@ -54,6 +57,8 @@ namespace WhisperingWilds.NPC
 
             NPCSocialHUD.EnsureAttachedToHUDCanvas();
             NPCSocialUI.EnsureInstance();
+            MultiplayerChatHUD.EnsureAttachedToHUDCanvas();
+            MultiplayerSocialUI.EnsureInstance();
         }
 
         public static string ResolveActiveRegionId()

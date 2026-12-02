@@ -13,6 +13,7 @@ const Logger = require('./logger');
 const RoomManager = require('./room-manager');
 const PlayerManager = require('./player-manager');
 const TradeManager = require('./trade-manager');
+const SocialManager = require('./social-manager');
 const { registerSocketHandlers } = require('./connection-handler');
 const authRoutes = require('./auth/auth-routes');
 const profileRoutes = require('./profile/profile-routes');
@@ -182,6 +183,7 @@ const io = new Server(server, {
 const roomManager = new RoomManager();
 const playerManager = new PlayerManager();
 const tradeManager = new TradeManager();
+const socialManager = new SocialManager();
 
 // The room world clock advances on the server. Clients render the resulting
 // authority locally between broadcasts, so a 2 s cadence is enough to keep
@@ -219,7 +221,7 @@ io.use(socketAuthMiddleware);
 io.on('connection', (socket) => {
     const authDesc = socket.user ? `[Authenticated: ${socket.user.email} (${socket.accountId})]` : '[Guest]';
     Logger.info(`[Socket] Connected: ${socket.id} ${authDesc}`);
-    registerSocketHandlers(io, socket, roomManager, playerManager, tradeManager);
+    registerSocketHandlers(io, socket, roomManager, playerManager, tradeManager, socialManager);
 });
 
 function start(port = config.PORT) {
@@ -267,6 +269,7 @@ module.exports = {
     roomManager,
     playerManager,
     tradeManager,
+    socialManager,
     start,
     shutdown
 };

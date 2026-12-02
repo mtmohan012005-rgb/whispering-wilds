@@ -224,6 +224,15 @@ namespace WhisperingWilds.Persistence
         public int affinity = 0;
     }
 
+    [Serializable]
+    public class SavedFriendEntry
+    {
+        public string handle = "";
+        public string displayName = "";
+        public string lastSeenRegionId = "chennai";
+        public long addedUtcMs = 0;
+    }
+
     /// <summary>
     /// Compact, highly structured snapshot of the living Tamil Nadu world state.
     /// Strictly persists logical state only, never thousands of raw GameObject transforms.
@@ -305,7 +314,7 @@ namespace WhisperingWilds.Persistence
         public float playerWarmthSeconds = 0f;
 
         /// <summary>
-        /// Phase 3 Player-owned Santhai shop ledger, stocked stall slots, reputation &amp; wholesale trade orders.
+        /// Phase 3 Player-owned Santhai shop ledger, stocked stall slots, reputation &amp; wholesale trade contracts.
         /// </summary>
         public SavedPlayerShopState playerShop = new SavedPlayerShopState();
 
@@ -318,5 +327,11 @@ namespace WhisperingWilds.Persistence
         public List<SavedNPCMemory> npcMemories = new List<SavedNPCMemory>();
         public List<string> appliedDialogueChoiceIds = new List<string>();
         public List<string> npcSocialFeed = new List<string>();
+
+        /// <summary>
+        /// Phase 5 Multiplayer chat preferences and persistent co-op explorer friends roster.
+        /// </summary>
+        public int preferredChatChannel = 0;
+        public List<SavedFriendEntry> savedFriends = new List<SavedFriendEntry>();
     }
 }
