@@ -23,6 +23,7 @@ namespace WhisperingWilds.Gameplay
             WoodcutterContent.EnsureInitialized();
             FishermanContent.EnsureInitialized();
             LivestockContent.EnsureInitialized();
+            ArtisanContent.EnsureInitialized();
             PichavaramContent.EnsureInitialized();
             ThanjavurDeltaContent.EnsureInitialized();
             ChettinadMansionContent.EnsureInitialized();
@@ -40,12 +41,13 @@ namespace WhisperingWilds.Gameplay
         {
             ChennaiOpeningContent.EnsureInitialized();
 
-            // Farm produce, forestry supplies, fishing catches, and livestock dairy are save-persisted item ids, so they
+            // Farm produce, forestry supplies, fishing catches, livestock dairy, and regional artisan goods are save-persisted item ids, so they
             // must be resolvable in every region before inventory/vendor restoration runs.
             FarmContent.EnsureInitialized();
             WoodcutterContent.EnsureInitialized();
             FishermanContent.EnsureInitialized();
             LivestockContent.EnsureInitialized();
+            ArtisanContent.EnsureInitialized();
 
             if (regionId == PichavaramContent.RegionId)
             {
@@ -69,7 +71,9 @@ namespace WhisperingWilds.Gameplay
                 NilgirisSanctuaryContent.EnsureInitialized();
             }
             else if (string.Equals(regionId, SangamHorizonsContent.RegionMadurai, System.StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(regionId, "madurai_meenakshi", System.StringComparison.OrdinalIgnoreCase) ||
                      string.Equals(regionId, SangamHorizonsContent.RegionKanyakumari, System.StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(regionId, "kanyakumari_cape", System.StringComparison.OrdinalIgnoreCase) ||
                      string.Equals(regionId, SangamHorizonsContent.RegionAgasthyamalai, System.StringComparison.OrdinalIgnoreCase) ||
                      string.Equals(regionId, "agasthyamalai_wilds", System.StringComparison.OrdinalIgnoreCase))
             {

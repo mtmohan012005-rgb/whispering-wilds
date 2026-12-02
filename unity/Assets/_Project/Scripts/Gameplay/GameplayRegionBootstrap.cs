@@ -142,6 +142,12 @@ namespace WhisperingWilds.Gameplay
                 var nilgiris = NilgirisSanctuaryContent.BuildDialogueFor(npcId);
                 if (nilgiris.Count > 0) return nilgiris;
             }
+            else if (string.Equals(regionId, SangamHorizonsContent.RegionMadurai, System.StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(regionId, "madurai_meenakshi", System.StringComparison.OrdinalIgnoreCase))
+            {
+                var madurai = ArtisanGameplayBootstrap.BuildMaduraiDialogueFor(npcId);
+                if (madurai.Count > 0) return madurai;
+            }
 
             return ChennaiOpeningContent.BuildDialogueFor(npcId);
         }

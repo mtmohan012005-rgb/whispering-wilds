@@ -50,6 +50,7 @@ namespace WhisperingWilds.Inventory
             WoodcutterContent.EnsureInitialized();
             FishermanContent.EnsureInitialized();
             LivestockContent.EnsureInitialized();
+            ArtisanContent.EnsureInitialized();
             foreach (var recipe in GameDataCatalog.AllRecipes)
             {
                 LearnRecipe(recipe);

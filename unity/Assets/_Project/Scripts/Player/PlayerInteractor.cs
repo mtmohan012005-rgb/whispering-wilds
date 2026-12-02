@@ -217,6 +217,31 @@ namespace WhisperingWilds.Player
                         input.ConsumeSwapTool();
                     }
                 }
+                else if (currentTarget is WhisperingWilds.Gameplay.ArtisanResourceNodeInteractable artisanNode)
+                {
+                    if (input.QuickItemTriggered)
+                    {
+                        artisanNode.TryQuickCare(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.ArtisanStationInteractable artisanStation)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        artisanStation.CycleRecipe(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        WhisperingWilds.Gameplay.ArtisanState.TryMaintainTool(artisanStation.Occupation, out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
             }
         }
 

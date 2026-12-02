@@ -25,6 +25,8 @@ namespace WhisperingWilds.Vegetation
         [SerializeField] private List<FishingSpotInteractable> registeredFishingSpots = new List<FishingSpotInteractable>();
         [SerializeField] private List<CrabTrapInteractable> registeredCrabTraps = new List<CrabTrapInteractable>();
         [SerializeField] private List<LivestockPenInteractable> registeredLivestockPens = new List<LivestockPenInteractable>();
+        [SerializeField] private List<ArtisanResourceNodeInteractable> registeredArtisanNodes = new List<ArtisanResourceNodeInteractable>();
+        [SerializeField] private List<ArtisanStationInteractable> registeredArtisanStations = new List<ArtisanStationInteractable>();
 
         public int ActivePlotCount => registeredPlots.Count;
         public int ActiveCropCount => registeredCrops.Count;
@@ -33,6 +35,8 @@ namespace WhisperingWilds.Vegetation
         public int ActiveFishingSpotCount => registeredFishingSpots.Count;
         public int ActiveCrabTrapCount => registeredCrabTraps.Count;
         public int ActiveLivestockPenCount => registeredLivestockPens.Count;
+        public int ActiveArtisanNodeCount => registeredArtisanNodes.Count;
+        public int ActiveArtisanStationCount => registeredArtisanStations.Count;
 
         private void Awake()
         {
@@ -53,6 +57,7 @@ namespace WhisperingWilds.Vegetation
             LivestockGameplayBootstrap.EnsureThanjavurLivestock();
             WoodcutterGameplayBootstrap.EnsureAgasthyamalaiForest();
             FishermanGameplayBootstrap.EnsurePichavaramFishery();
+            ArtisanGameplayBootstrap.EnsureActiveRegionOccupations();
             DiscoverVegetationInScene();
             EnsureEventSubscriptions();
         }
@@ -115,25 +120,34 @@ namespace WhisperingWilds.Vegetation
             registeredLivestockPens.Clear();
             registeredLivestockPens.AddRange(FindObjectsByType<LivestockPenInteractable>());
 
-            Debug.Log($"<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: {registeredPlots.Count} plots, {registeredCrops.Count} crops, {registeredTrees.Count} fruit trees, {registeredTimberTrees.Count} timber trees, {registeredFishingSpots.Count} fishing spots, {registeredCrabTraps.Count} crab traps, {registeredLivestockPens.Count} livestock pens.");
+            registeredArtisanNodes.Clear();
+            registeredArtisanNodes.AddRange(FindObjectsByType<ArtisanResourceNodeInteractable>());
+
+            registeredArtisanStations.Clear();
+            registeredArtisanStations.AddRange(FindObjectsByType<ArtisanStationInteractable>());
+
+            Debug.Log($"<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: {registeredPlots.Count} plots, {registeredCrops.Count} crops, {registeredTrees.Count} fruit trees, {registeredTimberTrees.Count} timber trees, {registeredFishingSpots.Count} fishing spots, {registeredCrabTraps.Count} crab traps, {registeredLivestockPens.Count} livestock pens, {registeredArtisanNodes.Count} artisan nodes, {registeredArtisanStations.Count} artisan stations.");
         }
 
         /// <summary>
-        /// Applies saved crop/tree/fishery/livestock values to the current scene's registered instances. Entries for
+        /// Applies saved crop/tree/fishery/livestock/artisan values to the current scene's registered instances. Entries for
         /// regions that are not currently loaded stay in the world-state cache for later scenes.
         /// </summary>
         public void ApplyPersistedBotanicalState(List<SavedFarmPlotState> savedPlots, List<SavedFruitTreeState> savedTrees,
             List<SavedTimberTreeState> savedTimberTrees = null,
             List<SavedFishingSpotState> savedFishingSpots = null,
             List<SavedCrabTrapState> savedCrabTraps = null,
-            List<SavedLivestockPenState> savedLivestockPens = null)
+            List<SavedLivestockPenState> savedLivestockPens = null,
+            List<SavedArtisanNodeState> savedArtisanNodes = null,
+            List<SavedArtisanCuringState> savedArtisanCuring = null)
         {
             // A direct scene load can ask for saved state before VegetationManager.Start has run.
-            // The bootstraps are idempotent, so ensuring plots/trees/fishery/livestock here keeps restoration authoritative.
+            // The bootstraps are idempotent, so ensuring plots/trees/fishery/livestock/artisan here keeps restoration authoritative.
             FarmGameplayBootstrap.EnsureThanjavurFarm();
             LivestockGameplayBootstrap.EnsureThanjavurLivestock();
             WoodcutterGameplayBootstrap.EnsureAgasthyamalaiForest();
             FishermanGameplayBootstrap.EnsurePichavaramFishery();
+            ArtisanGameplayBootstrap.EnsureActiveRegionOccupations();
             DiscoverVegetationInScene();
 
             if (savedPlots != null)
@@ -275,13 +289,54 @@ namespace WhisperingWilds.Vegetation
                 }
             }
 
+            if (savedArtisanNodes != null)
+            {
+                for (int s = 0; s < savedArtisanNodes.Count; s++)
+                {
+                    var saved = savedArtisanNodes[s];
+                    if (saved == null || string.IsNullOrEmpty(saved.nodeId)) continue;
+
+                    for (int i = 0; i < registeredArtisanNodes.Count; i++)
+                    {
+                        var node = registeredArtisanNodes[i];
+                        if (node != null && string.Equals(node.NodeId, saved.nodeId, StringComparison.OrdinalIgnoreCase))
+                        {
+                            node.RestoreState(saved);
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (savedArtisanCuring != null)
+            {
+                for (int s = 0; s < savedArtisanCuring.Count; s++)
+                {
+                    var saved = savedArtisanCuring[s];
+                    if (saved == null || string.IsNullOrEmpty(saved.stationId)) continue;
+
+                    for (int i = 0; i < registeredArtisanStations.Count; i++)
+                    {
+                        var station = registeredArtisanStations[i];
+                        if (station != null &&
+                            station.Mode == ArtisanStationInteractable.StationMode.TimedCuringStation &&
+                            string.Equals(station.StationId, saved.stationId, StringComparison.OrdinalIgnoreCase))
+                        {
+                            station.RestoreState(saved);
+                            break;
+                        }
+                    }
+                }
+            }
+
             if (Application.isPlaying)
             {
                 bool grantedFarm = FarmGameplayBootstrap.GrantStarterKitIfNeeded();
                 bool grantedLivestock = LivestockGameplayBootstrap.GrantStarterKitIfNeeded();
                 bool grantedWood = WoodcutterGameplayBootstrap.GrantStarterKitIfNeeded();
                 bool grantedFish = FishermanGameplayBootstrap.GrantStarterKitIfNeeded();
-                if (grantedFarm || grantedLivestock || grantedWood || grantedFish)
+                bool grantedArtisan = ArtisanGameplayBootstrap.GrantStarterKitsIfNeeded();
+                if (grantedFarm || grantedLivestock || grantedWood || grantedFish || grantedArtisan)
                 {
                     // Persist the one-time marker only after all saved values have been applied,
                     // otherwise an early checkpoint would overwrite the state just restored.
@@ -296,6 +351,7 @@ namespace WhisperingWilds.Vegetation
             LivestockGameplayBootstrap.EnsureThanjavurLivestock();
             WoodcutterGameplayBootstrap.EnsureAgasthyamalaiForest();
             FishermanGameplayBootstrap.EnsurePichavaramFishery();
+            ArtisanGameplayBootstrap.EnsureActiveRegionOccupations();
             DiscoverVegetationInScene();
             WorldPersistenceManager.Instance?.ApplyCachedStateToCurrentScene();
         }
@@ -321,7 +377,7 @@ namespace WhisperingWilds.Vegetation
         }
 
         /// <summary>
-        /// Executes a single consolidated simulation step across all flora, fishery spots, and livestock pens.
+        /// Executes a single consolidated simulation step across all flora, fishery spots, livestock pens, and artisan stations.
         /// </summary>
         public void StepDailyBotanicalSimulation(float daysElapsed)
         {
@@ -396,6 +452,23 @@ namespace WhisperingWilds.Vegetation
                     registeredLivestockPens[i].AdvanceDailySimulation(clampedDays, season, activeWeather);
                 }
             }
+
+            // 6. Advance Regional Artisan Nodes & Timed Curing Stations
+            for (int i = 0; i < registeredArtisanNodes.Count; i++)
+            {
+                if (registeredArtisanNodes[i] != null)
+                {
+                    registeredArtisanNodes[i].AdvanceDailySimulation(clampedDays, season, activeWeather);
+                }
+            }
+            for (int i = 0; i < registeredArtisanStations.Count; i++)
+            {
+                if (registeredArtisanStations[i] != null)
+                {
+                    registeredArtisanStations[i].AdvanceDailySimulation(clampedDays, season, activeWeather);
+                }
+            }
+            ArtisanState.AdvanceDailyWear(clampedDays, season, activeWeather);
 
             Debug.Log($"<color=#77DD77><b>[Vegetation]</b></color> Botanical growth simulation advanced by {daysElapsed:F1} days (Season: {season}, RainBonus: {rainBonus:F2}).");
         }

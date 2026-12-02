@@ -101,6 +101,26 @@ namespace WhisperingWilds.Persistence
         public bool inShed = true;
     }
 
+    [Serializable]
+    public class SavedArtisanNodeState
+    {
+        public string nodeId;
+        public string regionId;
+        public int remainingStock = 4;
+        public float replenishProgress = 0f;
+    }
+
+    [Serializable]
+    public class SavedArtisanCuringState
+    {
+        public string stationId;
+        public string regionId;
+        public int activeBatchCount = 0;
+        public float curingProgress = 0f;
+        public int readyOutputCount = 0;
+        public bool shelterCovered = true;
+    }
+
     /// <summary>
     /// Compact, highly structured snapshot of the living Tamil Nadu world state.
     /// Strictly persists logical state only, never thousands of raw GameObject transforms.
@@ -125,6 +145,8 @@ namespace WhisperingWilds.Persistence
         public List<SavedFishingSpotState> fishingSpots = new List<SavedFishingSpotState>();
         public List<SavedCrabTrapState> crabTraps = new List<SavedCrabTrapState>();
         public List<SavedLivestockPenState> livestockPens = new List<SavedLivestockPenState>();
+        public List<SavedArtisanNodeState> artisanNodes = new List<SavedArtisanNodeState>();
+        public List<SavedArtisanCuringState> artisanCuringStations = new List<SavedArtisanCuringState>();
         public List<SavedWildlifePopulationState> wildlifePopulations = new List<SavedWildlifePopulationState>();
         public List<SavedVendorState> vendors = new List<SavedVendorState>();
 
@@ -155,5 +177,15 @@ namespace WhisperingWilds.Persistence
         /// </summary>
         public bool livestockStarterKitGranted = false;
         public float livestockTroughWaterLevel = 0.85f;
+
+        /// <summary>
+        /// Phase 1F regional artisan starter kits & tool/care condition across Mamallapuram, Chettinad, Madurai.
+        /// </summary>
+        public bool artisanCarverKitGranted = false;
+        public bool artisanTileKitGranted = false;
+        public bool artisanWeaverKitGranted = false;
+        public float artisanChiselSharpness = 1.0f;
+        public float artisanMouldCleanliness = 1.0f;
+        public float artisanMistHydration = 1.0f;
     }
 }
