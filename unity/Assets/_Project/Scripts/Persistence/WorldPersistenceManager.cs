@@ -29,8 +29,9 @@ namespace WhisperingWilds.Persistence
         // v6 adds Phase 1E livestock pens, trough water level, and starter-kit marker.
         // v7 adds Phase 1F regional artisan resource nodes, timed curing stations, tool wear & starter kits.
         // v8 adds Phase 2 cooking hearths, prep stations, carried food quality/freshness, cool-pot storage & player vitals.
-        // Older v1-v7 files remain loadable safely.
-        private const int CurrentWorldSchemaVersion = 8;
+        // v9 adds Phase 3 player Santhai shop ledger, stocked stall slots, reputation & wholesale trade contracts.
+        // Older v1-v8 files remain loadable safely.
+        private const int CurrentWorldSchemaVersion = 9;
 
         /// <summary>
         /// Test-only path override. Production always uses <see cref="SaveSystem.SaveDirectory"/>,
@@ -282,6 +283,15 @@ namespace WhisperingWilds.Persistence
                 data.playerHunger = activeWorldState.playerHunger;
                 data.playerHydration = activeWorldState.playerHydration;
                 data.playerWarmthSeconds = activeWorldState.playerWarmthSeconds;
+            }
+
+            if (WhisperingWilds.Gameplay.MarketEconomyManager.Instance != null)
+            {
+                WhisperingWilds.Gameplay.MarketEconomyManager.Instance.CaptureToWorldState(data);
+            }
+            else if (activeWorldState != null && activeWorldState.playerShop != null)
+            {
+                data.playerShop = activeWorldState.playerShop;
             }
 
             if (activeWorldState != null)
@@ -649,6 +659,10 @@ namespace WhisperingWilds.Persistence
                 {
                     WhisperingWilds.Gameplay.PlayerVitalsManager.Instance.RestoreFromWorldState(activeWorldState);
                 }
+                if (WhisperingWilds.Gameplay.MarketEconomyManager.Instance != null)
+                {
+                    WhisperingWilds.Gameplay.MarketEconomyManager.Instance.RestoreFromWorldState(activeWorldState);
+                }
                 if (VegetationManager.Instance != null)
                 {
                     VegetationManager.Instance.ApplyPersistedBotanicalState(
@@ -678,8 +692,8 @@ namespace WhisperingWilds.Persistence
                     return;
                 }
 
-                // Older v1-v7 files simply deserialize missing fields as zero/default. No migration
-                // is required: Clear weather, full sharpness/gear/tool condition, trough 0.85, healthy vitals, and zero progress are safe defaults.
+                // Older v1-v8 files simply deserialize missing fields as zero/default. No migration
+                // is required: Clear weather, full sharpness/gear/tool condition, trough 0.85, healthy vitals, and empty Santhai shop are safe defaults.
                 Sanitize(data);
                 activeWorldState = data;
                 HasLoadedWorldState = true;
@@ -695,6 +709,10 @@ namespace WhisperingWilds.Persistence
                 if (WhisperingWilds.Gameplay.PlayerVitalsManager.Instance != null)
                 {
                     WhisperingWilds.Gameplay.PlayerVitalsManager.Instance.RestoreFromWorldState(data);
+                }
+                if (WhisperingWilds.Gameplay.MarketEconomyManager.Instance != null)
+                {
+                    WhisperingWilds.Gameplay.MarketEconomyManager.Instance.RestoreFromWorldState(data);
                 }
 
                 if (WorldTimeSystem.Instance != null)
@@ -974,6 +992,33 @@ namespace WhisperingWilds.Persistence
             data.playerHunger = Mathf.Clamp(data.playerHunger, 0f, 100f);
             data.playerHydration = Mathf.Clamp(data.playerHydration, 0f, 100f);
             data.playerWarmthSeconds = Mathf.Max(0f, data.playerWarmthSeconds);
+
+            data.playerShop ??= new SavedPlayerShopState();
+            data.playerShop.shopName ??= string.Empty;
+            data.playerShop.shopTier = Mathf.Clamp(data.playerShop.shopTier, 0, 3);
+            data.playerShop.reputation = Mathf.Max(0, data.playerShop.reputation);
+            data.playerShop.pendingRevenueCoins = Mathf.Max(0, data.playerShop.pendingRevenueCoins);
+            data.playerShop.lifetimeSalesCount = Mathf.Max(0, data.playerShop.lifetimeSalesCount);
+            data.playerShop.lifetimeRevenueCoins = Mathf.Max(0, data.playerShop.lifetimeRevenueCoins);
+            data.playerShop.dailyTransactionCount = Mathf.Max(0, data.playerShop.dailyTransactionCount);
+            data.playerShop.stallSlots ??= new System.Collections.Generic.List<SavedPlayerShopSlot>();
+            data.playerShop.fulfilledOrderIds ??= new System.Collections.Generic.List<string>();
+            data.playerShop.activeOrderIds ??= new System.Collections.Generic.List<string>();
+            data.playerShop.recentCustomerLogs ??= new System.Collections.Generic.List<string>();
+
+            for (int i = 0; i < data.playerShop.stallSlots.Count; i++)
+            {
+                var slot = data.playerShop.stallSlots[i];
+                if (slot == null) continue;
+                slot.itemId ??= string.Empty;
+                slot.quantity = Mathf.Clamp(slot.quantity, 0, 99);
+                slot.unitPrice = Mathf.Max(0, slot.unitPrice);
+                slot.pricingTier = Mathf.Clamp(slot.pricingTier, 0, 2);
+                slot.culinaryQuality = Mathf.Clamp(slot.culinaryQuality, 0, (int)WhisperingWilds.Gameplay.CulinaryQuality.Masterwork);
+                slot.freshness = Mathf.Clamp01(slot.freshness);
+                slot.listedDay = Mathf.Max(0, slot.listedDay);
+                slot.regionId = WhisperingWilds.Gameplay.MarketCatalog.NormalizeRegionId(slot.regionId);
+            }
 
             if (!Enum.IsDefined(typeof(WeatherType), data.currentWeather)) data.currentWeather = (int)WeatherType.Clear;
             if (string.IsNullOrWhiteSpace(data.currentRegionId)) data.currentRegionId = "chennai";

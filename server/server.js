@@ -12,6 +12,7 @@ const config = require('./config');
 const Logger = require('./logger');
 const RoomManager = require('./room-manager');
 const PlayerManager = require('./player-manager');
+const TradeManager = require('./trade-manager');
 const { registerSocketHandlers } = require('./connection-handler');
 const authRoutes = require('./auth/auth-routes');
 const profileRoutes = require('./profile/profile-routes');
@@ -180,13 +181,14 @@ const io = new Server(server, {
 
 const roomManager = new RoomManager();
 const playerManager = new PlayerManager();
+const tradeManager = new TradeManager();
 
 io.use(socketAuthMiddleware);
 
 io.on('connection', (socket) => {
     const authDesc = socket.user ? `[Authenticated: ${socket.user.email} (${socket.accountId})]` : '[Guest]';
     Logger.info(`[Socket] Connected: ${socket.id} ${authDesc}`);
-    registerSocketHandlers(io, socket, roomManager, playerManager);
+    registerSocketHandlers(io, socket, roomManager, playerManager, tradeManager);
 });
 
 function start(port = config.PORT) {
@@ -231,6 +233,7 @@ module.exports = {
     io,
     roomManager,
     playerManager,
+    tradeManager,
     start,
     shutdown
 };

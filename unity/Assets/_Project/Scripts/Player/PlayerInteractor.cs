@@ -297,6 +297,37 @@ namespace WhisperingWilds.Player
                         input.ConsumeQuickItem();
                     }
                 }
+                else if (currentTarget is WhisperingWilds.Gameplay.PlayerShopStallInteractable marketStall)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        marketStall.TryCycleFirstSlotPricing(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        marketStall.TryQuickStockOrCollect(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.WholesaleOrderBoardInteractable orderBoard)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        orderBoard.CycleOrder(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        orderBoard.OpenLedgerUI();
+                        input.ConsumeQuickItem();
+                    }
+                }
             }
         }
 

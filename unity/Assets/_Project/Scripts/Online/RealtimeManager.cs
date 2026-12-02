@@ -72,6 +72,13 @@ namespace WhisperingWilds.Online
         public event Action<string, Vector3, float> OnPlayerMoved;
         public event Action<string, string, string> OnChatMessage;
         public event Action<string, Dictionary<string, object>> OnMechanismUpdated;
+        public event Action<Dictionary<string, object>> OnTradeProposed;
+        public event Action<Dictionary<string, object>> OnTradeUpdated;
+        public event Action<Dictionary<string, object>> OnTradeCompleted;
+        public event Action<Dictionary<string, object>> OnTradeCancelled;
+        public event Action<Dictionary<string, object>> OnTradeRejected;
+        public event Action<Dictionary<string, object>> OnStallListingsUpdated;
+        public event Action<Dictionary<string, object>> OnStallPurchaseCompleted;
 
         private float tickInterval;
         private float tickTimer;
@@ -281,6 +288,14 @@ namespace WhisperingWilds.Online
                 var state = GetObjectField(payload, "state");
                 OnMechanismUpdated?.Invoke(mechanismId, state);
             });
+
+            _socket.On("tradeProposed", args => OnTradeProposed?.Invoke(FirstObject(args)));
+            _socket.On("tradeUpdated", args => OnTradeUpdated?.Invoke(FirstObject(args)));
+            _socket.On("tradeCompleted", args => OnTradeCompleted?.Invoke(FirstObject(args)));
+            _socket.On("tradeCancelled", args => OnTradeCancelled?.Invoke(FirstObject(args)));
+            _socket.On("tradeRejected", args => OnTradeRejected?.Invoke(FirstObject(args)));
+            _socket.On("stallListingsUpdated", args => OnStallListingsUpdated?.Invoke(FirstObject(args)));
+            _socket.On("stallPurchaseCompleted", args => OnStallPurchaseCompleted?.Invoke(FirstObject(args)));
 
             _socket.On("leftRoom", args =>
             {
@@ -658,6 +673,8 @@ namespace WhisperingWilds.Online
             return names;
         }
 
+        public IReadOnlyDictionary<string, string> GetRemotePeers() => remoteNames;
+
         public void PlayOffline()
         {
             EnterSoloMode();
@@ -671,6 +688,79 @@ namespace WhisperingWilds.Online
             {
                 { "mechanismId", mechanismId },
                 { "payload", payload ?? new Dictionary<string, object>() }
+            });
+        }
+
+        public void SendProposeTrade(string targetId, List<object> items, int coins)
+        {
+            if (!IsConnected || string.IsNullOrEmpty(CurrentRoom) || string.IsNullOrEmpty(targetId)) return;
+            _socket.Emit("proposeTrade", new Dictionary<string, object>
+            {
+                { "targetId", targetId },
+                { "items", items ?? new List<object>() },
+                { "coins", Mathf.Max(0, coins) }
+            });
+        }
+
+        public void SendRespondTrade(string tradeId, bool accept)
+        {
+            if (!IsConnected || string.IsNullOrEmpty(CurrentRoom) || string.IsNullOrEmpty(tradeId)) return;
+            _socket.Emit("respondTrade", new Dictionary<string, object>
+            {
+                { "tradeId", tradeId },
+                { "accept", accept }
+            });
+        }
+
+        public void SendUpdateTradeOffer(string tradeId, List<object> items, int coins)
+        {
+            if (!IsConnected || string.IsNullOrEmpty(CurrentRoom) || string.IsNullOrEmpty(tradeId)) return;
+            _socket.Emit("updateTradeOffer", new Dictionary<string, object>
+            {
+                { "tradeId", tradeId },
+                { "items", items ?? new List<object>() },
+                { "coins", Mathf.Max(0, coins) }
+            });
+        }
+
+        public void SendConfirmTrade(string tradeId)
+        {
+            if (!IsConnected || string.IsNullOrEmpty(CurrentRoom) || string.IsNullOrEmpty(tradeId)) return;
+            _socket.Emit("confirmTrade", new Dictionary<string, object>
+            {
+                { "tradeId", tradeId }
+            });
+        }
+
+        public void SendCancelTrade(string tradeId)
+        {
+            if (!IsConnected || string.IsNullOrEmpty(CurrentRoom)) return;
+            _socket.Emit("cancelTrade", new Dictionary<string, object>
+            {
+                { "tradeId", tradeId ?? string.Empty }
+            });
+        }
+
+        public void SendPublishStallListing(string shopName, int shopTier, List<object> slots)
+        {
+            if (!IsConnected || string.IsNullOrEmpty(CurrentRoom)) return;
+            _socket.Emit("publishStallListing", new Dictionary<string, object>
+            {
+                { "shopName", shopName ?? "Santhai Stall" },
+                { "shopTier", Mathf.Clamp(shopTier, 0, 3) },
+                { "slots", slots ?? new List<object>() }
+            });
+        }
+
+        public void SendBuyFromPlayerStall(string sellerId, string itemId, int quantity, int offeredTotalCoins)
+        {
+            if (!IsConnected || string.IsNullOrEmpty(CurrentRoom) || string.IsNullOrEmpty(sellerId) || string.IsNullOrEmpty(itemId)) return;
+            _socket.Emit("buyFromPlayerStall", new Dictionary<string, object>
+            {
+                { "sellerId", sellerId },
+                { "itemId", itemId },
+                { "quantity", Mathf.Clamp(quantity, 1, 99) },
+                { "offeredTotalCoins", Mathf.Max(1, offeredTotalCoins) }
             });
         }
 

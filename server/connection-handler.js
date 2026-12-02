@@ -12,8 +12,13 @@ const rateLimiter = require('./rate-limiter');
 const Logger = require('./logger');
 const config = require('./config');
 
-function registerSocketHandlers(io, socket, roomManager, playerManager) {
+const TradeManager = require('./trade-manager');
+
+const fallbackTradeManager = new TradeManager();
+
+function registerSocketHandlers(io, socket, roomManager, playerManager, tradeManager = fallbackTradeManager) {
     let leaving = false;
+    const trades = tradeManager || fallbackTradeManager;
 
     const getActiveRoom = () => {
         const code = socket.currentRoom;
@@ -61,6 +66,10 @@ function registerSocketHandlers(io, socket, roomManager, playerManager) {
             playerCount: snapshot.playerCount,
             players: snapshot.players
         });
+        const stalls = trades.getRoomStallsSnapshot(room.code);
+        if (stalls.length > 0) {
+            socket.emit('stallListingsUpdated', { roomCode: room.code, stalls });
+        }
         return payload;
     };
 
@@ -70,14 +79,30 @@ function registerSocketHandlers(io, socket, roomManager, playerManager) {
         leaving = true;
 
         const player = playerManager.removePlayer(socket.id);
+        const tradeCleanup = trades.removePlayer(code, socket.id);
         const leaveRes = roomManager.removePlayer(code, socket.id);
         socket.currentRoom = null;
         rateLimiter.reset(socket.id);
 
+        if (tradeCleanup && tradeCleanup.cancelledTrades.length > 0) {
+            for (const cancelled of tradeCleanup.cancelledTrades) {
+                const partnerId = cancelled.proposerId === socket.id ? cancelled.targetId : cancelled.proposerId;
+                io.to(partnerId).emit('tradeCancelled', {
+                    tradeId: cancelled.tradeId,
+                    cancelledBy: socket.id,
+                    reason: 'Trading partner left the room.'
+                });
+            }
+        }
+
         if (leaveRes) {
             if (leaveRes.disbanded) {
+                trades.clearRoom(code);
                 Logger.info(`[Room ${code}] Disbanded (0 players remaining).`);
             } else {
+                if (tradeCleanup && tradeCleanup.stallsUpdated) {
+                    io.to(code).emit('stallListingsUpdated', { roomCode: code, stalls: tradeCleanup.stalls });
+                }
                 if (leaveRes.newHostId) {
                     const newHost = playerManager.getPlayer(leaveRes.newHostId);
                     if (newHost) {
@@ -302,6 +327,194 @@ function registerSocketHandlers(io, socket, roomManager, playerManager) {
         socket.emit('pongCheck', {
             clientTime: clientTime,
             serverTime: Date.now()
+        });
+    });
+
+    // 8b. Player-to-Player Trading & Santhai Co-op Stall Listings (Room-Authoritative).
+    socket.on('proposeTrade', (data = {}) => {
+        const room = getActiveRoom();
+        if (!room) {
+            socket.emit('tradeRejected', { reason: 'Join an expedition room before trading.' });
+            return;
+        }
+        if (!rateLimiter.check(socket.id, 'trade', 10, 10000)) {
+            socket.emit('tradeRejected', { reason: 'Too many trade requests. Please wait.' });
+            return;
+        }
+
+        const targetId = typeof data.targetId === 'string' ? data.targetId.trim() : '';
+        if (!targetId || !room.players.has(targetId)) {
+            socket.emit('tradeRejected', { reason: 'Target explorer is not in your room.' });
+            return;
+        }
+
+        const proposer = playerManager.getPlayer(socket.id);
+        const target = playerManager.getPlayer(targetId);
+        const res = trades.proposeTrade(
+            room.code,
+            socket.id,
+            proposer ? proposer.name : 'Explorer',
+            targetId,
+            target ? target.name : 'Explorer',
+            data.items,
+            data.coins
+        );
+
+        if (!res.valid) {
+            socket.emit('tradeRejected', { reason: res.reason });
+            return;
+        }
+
+        io.to(socket.id).emit('tradeProposed', res.trade);
+        io.to(targetId).emit('tradeProposed', res.trade);
+    });
+
+    socket.on('respondTrade', (data = {}) => {
+        const room = getActiveRoom();
+        if (!room) return;
+        if (!rateLimiter.check(socket.id, 'trade', 15, 10000)) return;
+
+        const tradeId = typeof data.tradeId === 'string' ? data.tradeId : '';
+        const accept = !!data.accept;
+        const res = trades.respondTrade(room.code, tradeId, socket.id, accept);
+        if (!res.valid) {
+            socket.emit('tradeRejected', { tradeId, reason: res.reason });
+            return;
+        }
+
+        if (res.declined) {
+            io.to(res.trade.proposerId).emit('tradeCancelled', {
+                tradeId: res.trade.tradeId,
+                cancelledBy: socket.id,
+                reason: 'Trade offer declined.'
+            });
+            io.to(res.trade.targetId).emit('tradeCancelled', {
+                tradeId: res.trade.tradeId,
+                cancelledBy: socket.id,
+                reason: 'Trade offer declined.'
+            });
+            return;
+        }
+
+        io.to(res.trade.proposerId).emit('tradeUpdated', res.trade);
+        io.to(res.trade.targetId).emit('tradeUpdated', res.trade);
+    });
+
+    socket.on('updateTradeOffer', (data = {}) => {
+        const room = getActiveRoom();
+        if (!room) return;
+        if (!rateLimiter.check(socket.id, 'trade', 20, 10000)) return;
+
+        const tradeId = typeof data.tradeId === 'string' ? data.tradeId : '';
+        const res = trades.updateOffer(room.code, tradeId, socket.id, data.items, data.coins);
+        if (!res.valid) {
+            socket.emit('tradeRejected', { tradeId, reason: res.reason });
+            return;
+        }
+
+        io.to(res.trade.proposerId).emit('tradeUpdated', res.trade);
+        io.to(res.trade.targetId).emit('tradeUpdated', res.trade);
+    });
+
+    socket.on('confirmTrade', (data = {}) => {
+        const room = getActiveRoom();
+        if (!room) return;
+        if (!rateLimiter.check(socket.id, 'trade', 15, 10000)) return;
+
+        const tradeId = typeof data.tradeId === 'string' ? data.tradeId : '';
+        const res = trades.confirmTrade(room.code, tradeId, socket.id);
+        if (!res.valid) {
+            socket.emit('tradeRejected', { tradeId, reason: res.reason });
+            return;
+        }
+
+        if (res.completed) {
+            io.to(res.trade.proposerId).emit('tradeCompleted', res.trade);
+            io.to(res.trade.targetId).emit('tradeCompleted', res.trade);
+        } else {
+            io.to(res.trade.proposerId).emit('tradeUpdated', res.trade);
+            io.to(res.trade.targetId).emit('tradeUpdated', res.trade);
+        }
+    });
+
+    socket.on('cancelTrade', (data = {}) => {
+        const room = getActiveRoom();
+        if (!room) return;
+
+        const tradeId = typeof data.tradeId === 'string' ? data.tradeId : '';
+        const res = trades.cancelTrade(room.code, tradeId, socket.id, 'Trade cancelled by participant.');
+        if (!res.valid) return;
+
+        io.to(res.trade.proposerId).emit('tradeCancelled', {
+            tradeId: res.trade.tradeId,
+            cancelledBy: socket.id,
+            reason: res.reason
+        });
+        io.to(res.trade.targetId).emit('tradeCancelled', {
+            tradeId: res.trade.tradeId,
+            cancelledBy: socket.id,
+            reason: res.reason
+        });
+    });
+
+    socket.on('publishStallListing', (data = {}) => {
+        const room = getActiveRoom();
+        if (!room) return;
+        if (!rateLimiter.check(socket.id, 'trade', 15, 10000)) return;
+
+        const player = playerManager.getPlayer(socket.id);
+        const res = trades.publishStallListing(
+            room.code,
+            socket.id,
+            player ? player.name : 'Merchant',
+            data.shopName,
+            data.shopTier,
+            data.slots
+        );
+
+        if (!res.valid) {
+            socket.emit('tradeRejected', { reason: res.reason });
+            return;
+        }
+
+        io.to(room.code).emit('stallListingsUpdated', {
+            roomCode: room.code,
+            stalls: res.stalls
+        });
+    });
+
+    socket.on('buyFromPlayerStall', (data = {}) => {
+        const room = getActiveRoom();
+        if (!room) return;
+        if (!rateLimiter.check(socket.id, 'trade', 15, 10000)) return;
+
+        const sellerId = typeof data.sellerId === 'string' ? data.sellerId.trim() : '';
+        if (!sellerId || !room.players.has(sellerId)) {
+            socket.emit('tradeRejected', { reason: 'Seller is not connected to this room.' });
+            return;
+        }
+
+        const buyer = playerManager.getPlayer(socket.id);
+        const res = trades.buyFromPlayerStall(
+            room.code,
+            socket.id,
+            buyer ? buyer.name : 'Explorer',
+            sellerId,
+            data.itemId,
+            data.quantity,
+            data.offeredTotalCoins
+        );
+
+        if (!res.valid) {
+            socket.emit('tradeRejected', { reason: res.reason });
+            return;
+        }
+
+        io.to(socket.id).emit('stallPurchaseCompleted', res.receipt);
+        io.to(sellerId).emit('stallPurchaseCompleted', res.receipt);
+        io.to(room.code).emit('stallListingsUpdated', {
+            roomCode: room.code,
+            stalls: res.stalls
         });
     });
 

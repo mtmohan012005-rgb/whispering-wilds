@@ -262,6 +262,14 @@ async function main() {
     results.push(roomLifecycleResult);
     if (roomLifecycleResult.code !== 0) hasFailure = true;
 
+    // Multiplayer P2P player trading & co-op Santhai stalls
+    const playerTradeResult = await runTestSuite(
+      'Multiplayer P2P Trading & Stall Sync Tests',
+      'scripts/test-player-trade.js'
+    );
+    results.push(playerTradeResult);
+    if (playerTradeResult.code !== 0) hasFailure = true;
+
     // Server cleanup regression
     const cleanupResult = await runTestSuite(
       'Server Cleanup Regression',

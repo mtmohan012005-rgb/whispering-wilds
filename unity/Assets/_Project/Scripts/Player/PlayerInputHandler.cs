@@ -78,6 +78,7 @@ namespace WhisperingWilds.Player
         public bool SwapToolTriggered => swapToolBufferTimer > 0f || simSwapTool;
         public bool QuickItemTriggered => quickItemBufferTimer > 0f || simQuickItem;
         public bool ConsumeFoodTriggered => consumeFoodBufferTimer > 0f || simConsumeFood;
+        public bool BazaarTriggered => bazaarBufferTimer > 0f || simBazaar;
         public bool InventoryTriggered => inventoryBufferTimer > 0f || simInventory;
         public bool MapTriggered => mapBufferTimer > 0f || simMap;
 
@@ -106,6 +107,7 @@ namespace WhisperingWilds.Player
         private float swapToolBufferTimer = 0f;
         private float quickItemBufferTimer = 0f;
         private float consumeFoodBufferTimer = 0f;
+        private float bazaarBufferTimer = 0f;
         private float inventoryBufferTimer = 0f;
         private float mapBufferTimer = 0f;
 
@@ -140,6 +142,7 @@ namespace WhisperingWilds.Player
         private bool simSwapTool;
         private bool simQuickItem;
         private bool simConsumeFood;
+        private bool simBazaar;
         private bool simInventory;
         private bool simMap;
 
@@ -177,6 +180,7 @@ namespace WhisperingWilds.Player
         public void TriggerSimulatedSwapTool() => simSwapTool = true;
         public void TriggerSimulatedQuickItem() => simQuickItem = true;
         public void TriggerSimulatedConsumeFood() => simConsumeFood = true;
+        public void TriggerSimulatedBazaar() => simBazaar = true;
         public void TriggerSimulatedInventory() => simInventory = true;
         public void TriggerSimulatedMap() => simMap = true;
 
@@ -207,6 +211,7 @@ namespace WhisperingWilds.Player
             simSwapTool = false;
             simQuickItem = false;
             simConsumeFood = false;
+            simBazaar = false;
             simInventory = false;
             simMap = false;
 
@@ -239,6 +244,7 @@ namespace WhisperingWilds.Player
             if (swapToolBufferTimer > 0f) swapToolBufferTimer -= Time.deltaTime;
             if (quickItemBufferTimer > 0f) quickItemBufferTimer -= Time.deltaTime;
             if (consumeFoodBufferTimer > 0f) consumeFoodBufferTimer -= Time.deltaTime;
+            if (bazaarBufferTimer > 0f) bazaarBufferTimer -= Time.deltaTime;
             if (inventoryBufferTimer > 0f) inventoryBufferTimer -= Time.deltaTime;
             if (mapBufferTimer > 0f) mapBufferTimer -= Time.deltaTime;
 
@@ -339,12 +345,13 @@ namespace WhisperingWilds.Player
                 if (keyboard.fKey.wasPressedThisFrame) quickItemBufferTimer = 0.15f;
             }
 
-            // Keyboard direct shortcuts for photo mode, crafting, quick eat, quick save/load, and emotes
+            // Keyboard direct shortcuts for photo mode, crafting, quick eat, market bazaar, quick save/load, and emotes
             if (keyboard != null)
             {
                 if (keyboard.pKey.wasPressedThisFrame) photoBufferTimer = 0.15f;
                 if (keyboard.kKey.wasPressedThisFrame) craftingBufferTimer = 0.15f;
                 if (keyboard.hKey.wasPressedThisFrame) consumeFoodBufferTimer = 0.15f;
+                if (keyboard.bKey.wasPressedThisFrame) bazaarBufferTimer = 0.15f;
                 if (keyboard.f5Key.wasPressedThisFrame) quickSaveBufferTimer = 0.15f;
                 if (keyboard.f9Key.wasPressedThisFrame) quickLoadBufferTimer = 0.15f;
 
@@ -427,6 +434,7 @@ namespace WhisperingWilds.Player
             if (Input.GetKeyDown(KeyCode.E)) interactBufferTimer = 0.15f;
             if (Input.GetKeyDown(KeyCode.J)) journalBufferTimer = 0.15f;
             if (Input.GetKeyDown(KeyCode.H)) consumeFoodBufferTimer = 0.15f;
+            if (Input.GetKeyDown(KeyCode.B)) bazaarBufferTimer = 0.15f;
             if (Input.GetKeyDown(KeyCode.I)) inventoryBufferTimer = 0.15f;
             if (Input.GetKeyDown(KeyCode.Escape)) cancelBufferTimer = 0.15f;
             if (Input.GetMouseButtonDown(0)) primaryActionBufferTimer = 0.15f;
@@ -462,6 +470,7 @@ namespace WhisperingWilds.Player
         public void ConsumeSwapTool() { swapToolBufferTimer = 0f; simSwapTool = false; }
         public void ConsumeQuickItem() { quickItemBufferTimer = 0f; simQuickItem = false; }
         public void ConsumeConsumeFood() { consumeFoodBufferTimer = 0f; simConsumeFood = false; }
+        public void ConsumeBazaar() { bazaarBufferTimer = 0f; simBazaar = false; }
         public void ConsumeInventory() { inventoryBufferTimer = 0f; simInventory = false; }
         public void ConsumeMap() { mapBufferTimer = 0f; simMap = false; }
 

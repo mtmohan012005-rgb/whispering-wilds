@@ -167,6 +167,36 @@ namespace WhisperingWilds.Persistence
         public int count = 1;
     }
 
+    [Serializable]
+    public class SavedPlayerShopSlot
+    {
+        public string itemId = "";
+        public int quantity = 0;
+        public int unitPrice = 0;
+        public int pricingTier = 1; // MarketCatalog PricingTier (Fair = 1)
+        public int culinaryQuality = 1; // CulinaryQuality
+        public float freshness = 1.0f;
+        public int listedDay = 0;
+        public string regionId = "chennai";
+    }
+
+    [Serializable]
+    public class SavedPlayerShopState
+    {
+        public bool shopOwned = false;
+        public string shopName = "";
+        public int shopTier = 0; // ShopTier.StreetBasket
+        public int reputation = 0;
+        public int pendingRevenueCoins = 0;
+        public int lifetimeSalesCount = 0;
+        public int lifetimeRevenueCoins = 0;
+        public int dailyTransactionCount = 0;
+        public List<SavedPlayerShopSlot> stallSlots = new List<SavedPlayerShopSlot>();
+        public List<string> fulfilledOrderIds = new List<string>();
+        public List<string> activeOrderIds = new List<string>();
+        public List<string> recentCustomerLogs = new List<string>();
+    }
+
     /// <summary>
     /// Compact, highly structured snapshot of the living Tamil Nadu world state.
     /// Strictly persists logical state only, never thousands of raw GameObject transforms.
@@ -246,5 +276,10 @@ namespace WhisperingWilds.Persistence
         public float playerHunger = 88f;
         public float playerHydration = 90f;
         public float playerWarmthSeconds = 0f;
+
+        /// <summary>
+        /// Phase 3 Player-owned Santhai shop ledger, stocked stall slots, reputation &amp; wholesale trade orders.
+        /// </summary>
+        public SavedPlayerShopState playerShop = new SavedPlayerShopState();
     }
 }

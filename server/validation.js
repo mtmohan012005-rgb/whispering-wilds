@@ -121,6 +121,89 @@ const Validation = {
             return { valid: false, reason: 'Insufficient funds' };
         }
         return { valid: true };
+    },
+
+    /**
+     * Sanitize an item identifier for trade/market payloads.
+     */
+    sanitizeTradeItemId(rawId) {
+        if (typeof rawId !== 'string') return '';
+        const clean = rawId.trim().toLowerCase();
+        return /^[a-z0-9_]{2,64}$/.test(clean) ? clean : '';
+    },
+
+    /**
+     * Clamp integer coin offers for P2P trading and stall prices.
+     */
+    sanitizeTradeCoins(rawCoins, maxCoins = 100000) {
+        const parsed = Number(rawCoins);
+        if (!Number.isFinite(parsed) || parsed < 0) return 0;
+        return Math.min(maxCoins, Math.floor(parsed));
+    },
+
+    /**
+     * Sanitize and merge a P2P trade item list (max 6 unique item lines, 1..99 qty each).
+     */
+    sanitizeTradeItems(rawItems) {
+        if (!Array.isArray(rawItems)) return { valid: true, items: [] };
+        if (rawItems.length > 16) return { valid: false, reason: 'Too many trade item entries.' };
+
+        const merged = new Map();
+        for (const entry of rawItems) {
+            if (!entry || typeof entry !== 'object') continue;
+            const itemId = this.sanitizeTradeItemId(entry.itemId);
+            if (!itemId) return { valid: false, reason: 'Invalid item id in trade offer.' };
+
+            const qtyNum = Number(entry.quantity);
+            if (!Number.isInteger(qtyNum) || qtyNum <= 0 || qtyNum > 99) {
+                return { valid: false, reason: `Invalid quantity for item ${itemId}.` };
+            }
+
+            const prev = merged.get(itemId) || 0;
+            const total = prev + qtyNum;
+            if (total > 99) return { valid: false, reason: `Quantity exceeds cap for ${itemId}.` };
+            merged.set(itemId, total);
+        }
+
+        if (merged.size > 6) {
+            return { valid: false, reason: 'Trade offer supports at most 6 distinct items per trader.' };
+        }
+
+        const items = [];
+        for (const [itemId, quantity] of merged.entries()) {
+            items.push({ itemId, quantity });
+        }
+        return { valid: true, items };
+    },
+
+    /**
+     * Sanitize an array of player stall slots advertised to room peers.
+     */
+    sanitizeStallSlots(rawSlots) {
+        if (!Array.isArray(rawSlots)) return { valid: false, reason: 'Stall slots must be an array.' };
+        if (rawSlots.length > 10) return { valid: false, reason: 'Stall exceeds maximum 10 slots.' };
+
+        const slots = [];
+        for (const raw of rawSlots) {
+            if (!raw || typeof raw !== 'object') continue;
+            const itemId = this.sanitizeTradeItemId(raw.itemId);
+            const qty = Number(raw.quantity);
+            const unitPrice = Number(raw.unitPrice);
+            if (!itemId || !Number.isInteger(qty) || qty <= 0 || qty > 99) {
+                return { valid: false, reason: 'Invalid item or quantity in stall listing.' };
+            }
+            if (!Number.isInteger(unitPrice) || unitPrice <= 0 || unitPrice > 25000) {
+                return { valid: false, reason: 'Invalid unit price in stall listing.' };
+            }
+            slots.push({
+                itemId,
+                quantity: qty,
+                unitPrice,
+                freshness: Math.max(0, Math.min(1, Number.isFinite(Number(raw.freshness)) ? Number(raw.freshness) : 1)),
+                quality: Math.max(0, Math.min(2, Number.isInteger(Number(raw.quality)) ? Number(raw.quality) : 1))
+            });
+        }
+        return { valid: true, slots };
     }
 };
 

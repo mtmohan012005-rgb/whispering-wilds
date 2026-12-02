@@ -63,6 +63,7 @@ namespace WhisperingWilds.Vegetation
             FishermanGameplayBootstrap.EnsurePichavaramFishery();
             ArtisanGameplayBootstrap.EnsureActiveRegionOccupations();
             CookingGameplayBootstrap.EnsureActiveRegionKitchen();
+            MarketGameplayBootstrap.EnsureActiveRegionMarket();
             DiscoverVegetationInScene();
             EnsureEventSubscriptions();
         }
@@ -165,6 +166,7 @@ namespace WhisperingWilds.Vegetation
             FishermanGameplayBootstrap.EnsurePichavaramFishery();
             ArtisanGameplayBootstrap.EnsureActiveRegionOccupations();
             CookingGameplayBootstrap.EnsureActiveRegionKitchen();
+            MarketGameplayBootstrap.EnsureActiveRegionMarket();
             DiscoverVegetationInScene();
 
             if (savedPlots != null)
@@ -409,6 +411,7 @@ namespace WhisperingWilds.Vegetation
             FishermanGameplayBootstrap.EnsurePichavaramFishery();
             ArtisanGameplayBootstrap.EnsureActiveRegionOccupations();
             CookingGameplayBootstrap.EnsureActiveRegionKitchen();
+            MarketGameplayBootstrap.EnsureActiveRegionMarket();
             DiscoverVegetationInScene();
             WorldPersistenceManager.Instance?.ApplyCachedStateToCurrentScene();
         }
