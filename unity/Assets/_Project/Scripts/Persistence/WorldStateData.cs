@@ -85,6 +85,22 @@ namespace WhisperingWilds.Persistence
         public int caughtCount;
     }
 
+    [Serializable]
+    public class SavedLivestockPenState
+    {
+        public string penId;
+        public string regionId;
+        public string speciesId;
+        public float satiety = 0.45f;
+        public float hydration = 0.55f;
+        public float health = 0.92f;
+        public float cleanliness = 0.82f;
+        public float productionProgress = 0f;
+        public int readyYieldCount = 0;
+        public int manureReadyCount = 0;
+        public bool inShed = true;
+    }
+
     /// <summary>
     /// Compact, highly structured snapshot of the living Tamil Nadu world state.
     /// Strictly persists logical state only, never thousands of raw GameObject transforms.
@@ -108,6 +124,7 @@ namespace WhisperingWilds.Persistence
         public List<SavedTimberTreeState> timberTrees = new List<SavedTimberTreeState>();
         public List<SavedFishingSpotState> fishingSpots = new List<SavedFishingSpotState>();
         public List<SavedCrabTrapState> crabTraps = new List<SavedCrabTrapState>();
+        public List<SavedLivestockPenState> livestockPens = new List<SavedLivestockPenState>();
         public List<SavedWildlifePopulationState> wildlifePopulations = new List<SavedWildlifePopulationState>();
         public List<SavedVendorState> vendors = new List<SavedVendorState>();
 
@@ -132,5 +149,11 @@ namespace WhisperingWilds.Persistence
         public string equippedFishingGearId = "";
         public string activeFishingBaitId = "";
         public float fishingGearCondition = 1.0f;
+
+        /// <summary>
+        /// Phase 1E Thanjavur livestock starter kit & shared stone trough water level.
+        /// </summary>
+        public bool livestockStarterKitGranted = false;
+        public float livestockTroughWaterLevel = 0.85f;
     }
 }

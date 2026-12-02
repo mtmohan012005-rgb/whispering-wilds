@@ -192,6 +192,31 @@ namespace WhisperingWilds.Player
                         input.ConsumeQuickItem();
                     }
                 }
+                else if (currentTarget is WhisperingWilds.Gameplay.LivestockPenInteractable pen)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        pen.ToggleShelter(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        pen.TryQuickCare(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.DairyChurnInteractable churn)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        churn.CycleRecipe(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+                }
             }
         }
 

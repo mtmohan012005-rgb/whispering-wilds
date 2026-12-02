@@ -83,6 +83,9 @@ namespace WhisperingWilds.Diagnostics
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            if (mode == LoadSceneMode.Additive) return;
+            var rsm = WhisperingWilds.World.RegionalSceneManager.Instance;
+            if (rsm != null && (rsm.IsLoadingRegion || rsm.IsAwaitingArrivalStateRestore)) return;
             RunAudit();
         }
 
@@ -504,8 +507,10 @@ namespace WhisperingWilds.Diagnostics
         {
             try
             {
-                var saveData = SaveSystem.SaveProgress(1, "chennai_veshti", 1, Vector3.zero);
-                bool saveSuccess = (saveData != null);
+                var snapshot = SaveSystem.CaptureSnapshot();
+                string json = snapshot != null ? JsonUtility.ToJson(snapshot, false) : string.Empty;
+                var roundTrip = !string.IsNullOrEmpty(json) ? JsonUtility.FromJson<GameSaveData>(json) : null;
+                bool saveSuccess = (snapshot != null && roundTrip != null);
                 if (saveSuccess)
                 {
                     report.results.Add(new RuntimeFeatureCheckResult

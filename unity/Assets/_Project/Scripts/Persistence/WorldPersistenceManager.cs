@@ -26,8 +26,9 @@ namespace WhisperingWilds.Persistence
         // v3 adds vendor coin/stock persistence.
         // v4 adds Phase 1C woodcutter timber trees, blade sharpness/resin state, and starter-kit marker.
         // v5 adds Phase 1D fisherman fishing spots, crab traps, gear/bait condition, and starter-kit marker.
-        // Older v1-v4 files remain loadable safely.
-        private const int CurrentWorldSchemaVersion = 5;
+        // v6 adds Phase 1E livestock pens, trough water level, and starter-kit marker.
+        // Older v1-v5 files remain loadable safely.
+        private const int CurrentWorldSchemaVersion = 6;
 
         /// <summary>
         /// Test-only path override. Production always uses <see cref="SaveSystem.SaveDirectory"/>,
@@ -135,6 +136,17 @@ namespace WhisperingWilds.Persistence
             MarkDirty();
         }
 
+        /// <summary>True when Kalaiyarasi's one-time livestock starter kit has already been issued.</summary>
+        public bool IsLivestockStarterKitGranted => activeWorldState != null && activeWorldState.livestockStarterKitGranted;
+
+        /// <summary>Records the livestock starter kit in the authoritative world checkpoint.</summary>
+        public void MarkLivestockStarterKitGranted()
+        {
+            if (activeWorldState == null) activeWorldState = new WorldStateData();
+            activeWorldState.livestockStarterKitGranted = true;
+            MarkDirty();
+        }
+
         private void HandleDayRollover(int day, int month, int year)
         {
             // Daily automated checkpoint
@@ -162,7 +174,8 @@ namespace WhisperingWilds.Persistence
                     activeWorldState.fruitTrees,
                     activeWorldState.timberTrees,
                     activeWorldState.fishingSpots,
-                    activeWorldState.crabTraps);
+                    activeWorldState.crabTraps,
+                    activeWorldState.livestockPens);
             }
 
             ApplyPersistedVendors(activeWorldState.vendors);
@@ -208,15 +221,17 @@ namespace WhisperingWilds.Persistence
                     : "chennai",
                 farmerStarterKitGranted = activeWorldState != null && activeWorldState.farmerStarterKitGranted,
                 woodcutterStarterKitGranted = activeWorldState != null && activeWorldState.woodcutterStarterKitGranted,
-                fishermanStarterKitGranted = activeWorldState != null && activeWorldState.fishermanStarterKitGranted
+                fishermanStarterKitGranted = activeWorldState != null && activeWorldState.fishermanStarterKitGranted,
+                livestockStarterKitGranted = activeWorldState != null && activeWorldState.livestockStarterKitGranted
             };
 
             WhisperingWilds.Gameplay.WoodcutterState.CaptureToWorldState(data);
             WhisperingWilds.Gameplay.FishermanState.CaptureToWorldState(data);
+            WhisperingWilds.Gameplay.LivestockState.CaptureToWorldState(data);
 
             if (activeWorldState != null)
             {
-                // Crops, fruit trees, timber trees, fishing spots, crab traps, and vendor balances only exist as live objects in the active scene,
+                // Crops, fruit trees, timber trees, fishing spots, crab traps, livestock pens, and vendor balances only exist as live objects in the active scene,
                 // so cached entries from unloaded regions must be carried forward. Wildlife populations are
                 // different: WildlifeManager simulates all logical cells globally, including
                 // distant regions, so its live list is the complete authority and cached rows
@@ -226,16 +241,20 @@ namespace WhisperingWilds.Persistence
                 if (activeWorldState.timberTrees != null) data.timberTrees.AddRange(activeWorldState.timberTrees);
                 if (activeWorldState.fishingSpots != null) data.fishingSpots.AddRange(activeWorldState.fishingSpots);
                 if (activeWorldState.crabTraps != null) data.crabTraps.AddRange(activeWorldState.crabTraps);
+                if (activeWorldState.livestockPens != null) data.livestockPens.AddRange(activeWorldState.livestockPens);
                 if (activeWorldState.vendors != null) data.vendors.AddRange(activeWorldState.vendors);
             }
 
-            // Capture Farm Plots in the currently loaded scene.
-            var plots = FindObjectsByType<FarmPlot>();
-            foreach (var p in plots)
+            bool awaitingArrivalRestore = RegionalSceneManager.Instance != null && RegionalSceneManager.Instance.IsAwaitingArrivalStateRestore;
+            if (!awaitingArrivalRestore)
             {
-                if (p == null) continue;
-                UpsertFarmPlot(data.farmPlots, p.CaptureState());
-            }
+                // Capture Farm Plots in the currently loaded scene.
+                var plots = FindObjectsByType<FarmPlot>();
+                foreach (var p in plots)
+                {
+                    if (p == null) continue;
+                    UpsertFarmPlot(data.farmPlots, p.CaptureState());
+                }
 
             // Capture Fruit Trees in the currently loaded scene.
             var trees = FindObjectsByType<FruitTreeInstance>();
@@ -275,6 +294,14 @@ namespace WhisperingWilds.Persistence
                 UpsertCrabTrap(data.crabTraps, trap.ExportSaveState());
             }
 
+            // Capture Livestock Pens in the currently loaded scene.
+            var livestockPens = FindObjectsByType<WhisperingWilds.Gameplay.LivestockPenInteractable>();
+            foreach (var pen in livestockPens)
+            {
+                if (pen == null) continue;
+                UpsertLivestockPen(data.livestockPens, pen.ExportSaveState());
+            }
+
             // Capture live Vendors in the currently loaded scene.
             var liveVendors = FindObjectsByType<VendorInteraction>();
             foreach (var v in liveVendors)
@@ -289,6 +316,7 @@ namespace WhisperingWilds.Persistence
                     coinBalance = snap.coinBalance,
                     stockSnapshot = snap.stockSnapshot ?? new System.Collections.Generic.List<NPCWallet.StockLine>()
                 });
+            }
             }
 
             if (WildlifeManager.Instance != null)
@@ -422,6 +450,19 @@ namespace WhisperingWilds.Persistence
             list.Add(state);
         }
 
+        private static void UpsertLivestockPen(System.Collections.Generic.List<SavedLivestockPenState> list, SavedLivestockPenState state)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (string.Equals(list[i].penId, state.penId, StringComparison.OrdinalIgnoreCase))
+                {
+                    list[i] = state;
+                    return;
+                }
+            }
+            list.Add(state);
+        }
+
         public void CaptureAndPersistWorldState() => SaveWorldState();
 
         public void SaveWorldState()
@@ -434,7 +475,7 @@ namespace WhisperingWilds.Persistence
 
                 isDirty = false;
                 lastSavedTime = DateTime.UtcNow.ToString("HH:mm:ss");
-                Debug.Log($"<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to {WorldSaveFilePath} ({data.farmPlots.Count} plots, {data.fruitTrees.Count} trees, {data.timberTrees.Count} timber trees, {data.fishingSpots.Count} fishing spots, {data.crabTraps.Count} crab traps, {data.currentWeather}).");
+                Debug.Log($"<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to {WorldSaveFilePath} ({data.farmPlots.Count} plots, {data.fruitTrees.Count} trees, {data.timberTrees.Count} timber trees, {data.fishingSpots.Count} fishing spots, {data.crabTraps.Count} crab traps, {data.livestockPens.Count} livestock pens, {data.currentWeather}).");
 
                 // Dispatch to Firebase cloud sync if active
                 if (CloudSaveManager.Instance != null)
@@ -468,7 +509,8 @@ namespace WhisperingWilds.Persistence
                         activeWorldState.fruitTrees,
                         activeWorldState.timberTrees,
                         activeWorldState.fishingSpots,
-                        activeWorldState.crabTraps);
+                        activeWorldState.crabTraps,
+                        activeWorldState.livestockPens);
                 }
                 return;
             }
@@ -485,8 +527,8 @@ namespace WhisperingWilds.Persistence
                     return;
                 }
 
-                // Older v1-v4 files simply deserialize missing fields as zero/default. No migration
-                // is required: Clear weather, full sharpness/gear condition, and zero progress are safe defaults.
+                // Older v1-v5 files simply deserialize missing fields as zero/default. No migration
+                // is required: Clear weather, full sharpness/gear condition, trough 0.85, and zero progress are safe defaults.
                 Sanitize(data);
                 activeWorldState = data;
                 HasLoadedWorldState = true;
@@ -496,6 +538,7 @@ namespace WhisperingWilds.Persistence
                 // 1. Restore authoritative calendar, weather, region, and occupation tool/gear state.
                 WhisperingWilds.Gameplay.WoodcutterState.RestoreFromWorldState(data);
                 WhisperingWilds.Gameplay.FishermanState.RestoreFromWorldState(data);
+                WhisperingWilds.Gameplay.LivestockState.RestoreFromWorldState(data);
 
                 if (WorldTimeSystem.Instance != null)
                 {
@@ -521,7 +564,8 @@ namespace WhisperingWilds.Persistence
                         data.fruitTrees,
                         data.timberTrees,
                         data.fishingSpots,
-                        data.crabTraps);
+                        data.crabTraps,
+                        data.livestockPens);
                 }
 
                 ApplyPersistedVendors(data.vendors);
@@ -579,6 +623,7 @@ namespace WhisperingWilds.Persistence
             data.timberTrees ??= new System.Collections.Generic.List<SavedTimberTreeState>();
             data.fishingSpots ??= new System.Collections.Generic.List<SavedFishingSpotState>();
             data.crabTraps ??= new System.Collections.Generic.List<SavedCrabTrapState>();
+            data.livestockPens ??= new System.Collections.Generic.List<SavedLivestockPenState>();
             data.wildlifePopulations ??= new System.Collections.Generic.List<SavedWildlifePopulationState>();
             data.vendors ??= new System.Collections.Generic.List<SavedVendorState>();
 
@@ -635,6 +680,22 @@ namespace WhisperingWilds.Persistence
                 trap.caughtCount = Mathf.Max(0, trap.caughtCount);
             }
 
+            for (int i = 0; i < data.livestockPens.Count; i++)
+            {
+                var pen = data.livestockPens[i];
+                if (pen == null) continue;
+                pen.penId ??= string.Empty;
+                pen.regionId ??= "delta";
+                pen.speciesId ??= WhisperingWilds.Gameplay.LivestockCatalog.DefaultSpeciesForPen(pen.penId);
+                pen.satiety = Mathf.Clamp01(pen.satiety);
+                pen.hydration = Mathf.Clamp01(pen.hydration);
+                pen.health = Mathf.Clamp01(pen.health);
+                pen.cleanliness = Mathf.Clamp01(pen.cleanliness);
+                pen.productionProgress = Mathf.Clamp01(pen.productionProgress);
+                pen.readyYieldCount = Mathf.Max(0, pen.readyYieldCount);
+                pen.manureReadyCount = Mathf.Max(0, pen.manureReadyCount);
+            }
+
             data.woodcutterSelectedToolId ??= string.Empty;
             if (data.schemaVersion < 4 && data.woodcutterAxeSharpness <= 0f)
             {
@@ -649,6 +710,12 @@ namespace WhisperingWilds.Persistence
                 data.fishingGearCondition = 1.0f;
             }
             data.fishingGearCondition = Mathf.Clamp01(data.fishingGearCondition);
+
+            if (data.schemaVersion < 6 && data.livestockTroughWaterLevel <= 0f)
+            {
+                data.livestockTroughWaterLevel = 0.85f;
+            }
+            data.livestockTroughWaterLevel = Mathf.Clamp01(data.livestockTroughWaterLevel);
 
             if (!Enum.IsDefined(typeof(WeatherType), data.currentWeather)) data.currentWeather = (int)WeatherType.Clear;
             if (string.IsNullOrWhiteSpace(data.currentRegionId)) data.currentRegionId = "chennai";

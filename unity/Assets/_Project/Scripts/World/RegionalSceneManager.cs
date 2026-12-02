@@ -26,6 +26,7 @@ namespace WhisperingWilds.World
 
         public string ActiveRegionId => activeRegionId;
         public bool IsLoadingRegion => isLoadingRegion;
+        public bool IsAwaitingArrivalStateRestore { get; private set; }
 
         /// <summary>
         /// Restores the persisted region id without triggering a scene load or travel events.
@@ -259,6 +260,7 @@ namespace WhisperingWilds.World
             // 3. Preload target region scene additively
             string targetSceneName = targetGeo.sceneName;
             string currentSceneName = SceneManager.GetActiveScene().name;
+            IsAwaitingArrivalStateRestore = true;
 
             AsyncOperation preloadOp = null;
             try
@@ -269,6 +271,7 @@ namespace WhisperingWilds.World
             {
                 string err = $"Failed to load scene '{targetSceneName}': {ex.Message}";
                 Debug.LogError($"[RegionalSceneManager] {err}. Keeping active region {previousRegionId}.");
+                IsAwaitingArrivalStateRestore = false;
                 isLoadingRegion = false;
                 OnRegionLoadFailed?.Invoke(targetGeo.regionId, err);
                 yield break;
@@ -278,6 +281,7 @@ namespace WhisperingWilds.World
             {
                 string err = $"Could not initiate asynchronous load for scene '{targetSceneName}'.";
                 Debug.LogError($"[RegionalSceneManager] {err}. Keeping active region {previousRegionId}.");
+                IsAwaitingArrivalStateRestore = false;
                 isLoadingRegion = false;
                 OnRegionLoadFailed?.Invoke(targetGeo.regionId, err);
                 yield break;
@@ -357,6 +361,7 @@ namespace WhisperingWilds.World
             }
 
             activeRegionId = targetGeo.regionId;
+            IsAwaitingArrivalStateRestore = false;
             isLoadingRegion = false;
 
             // Transition regional soundscape to match the new region

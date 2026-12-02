@@ -24,6 +24,7 @@ namespace WhisperingWilds.Vegetation
         [SerializeField] private List<TimberTreeInstance> registeredTimberTrees = new List<TimberTreeInstance>();
         [SerializeField] private List<FishingSpotInteractable> registeredFishingSpots = new List<FishingSpotInteractable>();
         [SerializeField] private List<CrabTrapInteractable> registeredCrabTraps = new List<CrabTrapInteractable>();
+        [SerializeField] private List<LivestockPenInteractable> registeredLivestockPens = new List<LivestockPenInteractable>();
 
         public int ActivePlotCount => registeredPlots.Count;
         public int ActiveCropCount => registeredCrops.Count;
@@ -31,6 +32,7 @@ namespace WhisperingWilds.Vegetation
         public int ActiveTimberTreeCount => registeredTimberTrees.Count;
         public int ActiveFishingSpotCount => registeredFishingSpots.Count;
         public int ActiveCrabTrapCount => registeredCrabTraps.Count;
+        public int ActiveLivestockPenCount => registeredLivestockPens.Count;
 
         private void Awake()
         {
@@ -48,6 +50,7 @@ namespace WhisperingWilds.Vegetation
         private void Start()
         {
             FarmGameplayBootstrap.EnsureThanjavurFarm();
+            LivestockGameplayBootstrap.EnsureThanjavurLivestock();
             WoodcutterGameplayBootstrap.EnsureAgasthyamalaiForest();
             FishermanGameplayBootstrap.EnsurePichavaramFishery();
             DiscoverVegetationInScene();
@@ -109,21 +112,26 @@ namespace WhisperingWilds.Vegetation
             registeredCrabTraps.Clear();
             registeredCrabTraps.AddRange(FindObjectsByType<CrabTrapInteractable>());
 
-            Debug.Log($"<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: {registeredPlots.Count} plots, {registeredCrops.Count} crops, {registeredTrees.Count} fruit trees, {registeredTimberTrees.Count} timber trees, {registeredFishingSpots.Count} fishing spots, {registeredCrabTraps.Count} crab traps.");
+            registeredLivestockPens.Clear();
+            registeredLivestockPens.AddRange(FindObjectsByType<LivestockPenInteractable>());
+
+            Debug.Log($"<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: {registeredPlots.Count} plots, {registeredCrops.Count} crops, {registeredTrees.Count} fruit trees, {registeredTimberTrees.Count} timber trees, {registeredFishingSpots.Count} fishing spots, {registeredCrabTraps.Count} crab traps, {registeredLivestockPens.Count} livestock pens.");
         }
 
         /// <summary>
-        /// Applies saved crop/tree/fishery values to the current scene's registered instances. Entries for
+        /// Applies saved crop/tree/fishery/livestock values to the current scene's registered instances. Entries for
         /// regions that are not currently loaded stay in the world-state cache for later scenes.
         /// </summary>
         public void ApplyPersistedBotanicalState(List<SavedFarmPlotState> savedPlots, List<SavedFruitTreeState> savedTrees,
             List<SavedTimberTreeState> savedTimberTrees = null,
             List<SavedFishingSpotState> savedFishingSpots = null,
-            List<SavedCrabTrapState> savedCrabTraps = null)
+            List<SavedCrabTrapState> savedCrabTraps = null,
+            List<SavedLivestockPenState> savedLivestockPens = null)
         {
             // A direct scene load can ask for saved state before VegetationManager.Start has run.
-            // The bootstraps are idempotent, so ensuring plots/trees/fishery here keeps restoration authoritative.
+            // The bootstraps are idempotent, so ensuring plots/trees/fishery/livestock here keeps restoration authoritative.
             FarmGameplayBootstrap.EnsureThanjavurFarm();
+            LivestockGameplayBootstrap.EnsureThanjavurLivestock();
             WoodcutterGameplayBootstrap.EnsureAgasthyamalaiForest();
             FishermanGameplayBootstrap.EnsurePichavaramFishery();
             DiscoverVegetationInScene();
@@ -245,20 +253,47 @@ namespace WhisperingWilds.Vegetation
                 }
             }
 
-            bool grantedFarm = FarmGameplayBootstrap.GrantStarterKitIfNeeded();
-            bool grantedWood = WoodcutterGameplayBootstrap.GrantStarterKitIfNeeded();
-            bool grantedFish = FishermanGameplayBootstrap.GrantStarterKitIfNeeded();
-            if ((grantedFarm || grantedWood || grantedFish) && Application.isPlaying)
+            if (savedLivestockPens != null)
             {
-                // Persist the one-time marker only after all saved values have been applied,
-                // otherwise an early checkpoint would overwrite the state just restored.
-                WorldPersistenceManager.Instance?.SaveWorldState();
+                for (int s = 0; s < savedLivestockPens.Count; s++)
+                {
+                    var saved = savedLivestockPens[s];
+                    if (saved == null || string.IsNullOrEmpty(saved.penId)) continue;
+
+                    LivestockPenInteractable pen = null;
+                    for (int i = 0; i < registeredLivestockPens.Count; i++)
+                    {
+                        if (registeredLivestockPens[i] != null && string.Equals(registeredLivestockPens[i].PenId, saved.penId, StringComparison.OrdinalIgnoreCase))
+                        {
+                            pen = registeredLivestockPens[i];
+                            break;
+                        }
+                    }
+                    if (pen == null) continue;
+
+                    pen.RestoreState(saved);
+                }
+            }
+
+            if (Application.isPlaying)
+            {
+                bool grantedFarm = FarmGameplayBootstrap.GrantStarterKitIfNeeded();
+                bool grantedLivestock = LivestockGameplayBootstrap.GrantStarterKitIfNeeded();
+                bool grantedWood = WoodcutterGameplayBootstrap.GrantStarterKitIfNeeded();
+                bool grantedFish = FishermanGameplayBootstrap.GrantStarterKitIfNeeded();
+                if (grantedFarm || grantedLivestock || grantedWood || grantedFish)
+                {
+                    // Persist the one-time marker only after all saved values have been applied,
+                    // otherwise an early checkpoint would overwrite the state just restored.
+                    WorldPersistenceManager.Instance?.SaveWorldState();
+                }
             }
         }
 
         private void HandleRegionLoaded(string regionId)
         {
             FarmGameplayBootstrap.EnsureThanjavurFarm();
+            LivestockGameplayBootstrap.EnsureThanjavurLivestock();
             WoodcutterGameplayBootstrap.EnsureAgasthyamalaiForest();
             FishermanGameplayBootstrap.EnsurePichavaramFishery();
             DiscoverVegetationInScene();
@@ -286,7 +321,7 @@ namespace WhisperingWilds.Vegetation
         }
 
         /// <summary>
-        /// Executes a single consolidated simulation step across all flora and fishery spots.
+        /// Executes a single consolidated simulation step across all flora, fishery spots, and livestock pens.
         /// </summary>
         public void StepDailyBotanicalSimulation(float daysElapsed)
         {
@@ -350,6 +385,15 @@ namespace WhisperingWilds.Vegetation
                 if (registeredCrabTraps[i] != null)
                 {
                     registeredCrabTraps[i].AdvanceDailySimulation(clampedDays, season, activeWeather);
+                }
+            }
+
+            // 5. Advance Thanjavur Livestock Pens
+            for (int i = 0; i < registeredLivestockPens.Count; i++)
+            {
+                if (registeredLivestockPens[i] != null)
+                {
+                    registeredLivestockPens[i].AdvanceDailySimulation(clampedDays, season, activeWeather);
                 }
             }
 
