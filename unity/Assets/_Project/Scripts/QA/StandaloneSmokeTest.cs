@@ -305,9 +305,18 @@ namespace WhisperingWilds.QA
 
             if (!clicked)
             {
-                var gm0 = GameManager.Instance;
-                if (gm0 != null) gm0.SetGameState(GameState.Gameplay);
-                _log.AppendLine("    (no New Game button found; drove GameManager directly)");
+                var title = FindAnyObjectByType<TitleMenuController>();
+                if (title != null)
+                {
+                    title.OnNewGameClicked();
+                    _log.AppendLine("    (no New Game button found; drove TitleMenuController.OnNewGameClicked)");
+                }
+                else
+                {
+                    var gm0 = GameManager.Instance;
+                    if (gm0 != null) gm0.SetGameState(GameState.Gameplay);
+                    _log.AppendLine("    (no New Game button found; drove GameManager directly)");
+                }
             }
 
             bool reached = false;
@@ -1058,6 +1067,7 @@ namespace WhisperingWilds.QA
             float origGamepad = settings.gamepadSensitivity;
             bool origInvert = settings.invertY;
             float origFov = settings.fov;
+            bool origMuteMaster = settings.muteMaster;
             float origMaster = settings.masterVolume;
             float origMusic = settings.musicVolume;
             float origSfx = settings.sfxVolume;
@@ -1073,6 +1083,7 @@ namespace WhisperingWilds.QA
             settings.invertY = true;
 
             // 2. audio: every bus the mixer owns is pushed from the settings.
+            settings.muteMaster = false;
             settings.masterVolume = 0.35f;
             settings.musicVolume = 0.25f;
             settings.sfxVolume = 0.45f;
@@ -1192,6 +1203,7 @@ namespace WhisperingWilds.QA
             settings.gamepadSensitivity = origGamepad;
             settings.invertY = origInvert;
             settings.fov = origFov;
+            settings.muteMaster = origMuteMaster;
             settings.masterVolume = origMaster;
             settings.musicVolume = origMusic;
             settings.sfxVolume = origSfx;
