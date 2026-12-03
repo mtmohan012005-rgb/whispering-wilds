@@ -313,6 +313,34 @@ namespace WhisperingWilds.Gameplay
             return changed;
         }
 
+        /// <summary>
+        /// Phase 6 occupational Fisherman routine: casts & lands 1 regional catch ONLY when spot stock > 1
+        /// so the spot respects natural population bounds and never steals the player's last fish.
+        /// </summary>
+        public bool NPCPerformFishingWork(out string producedItemId, out int producedQty)
+        {
+            FishermanContent.EnsureInitialized();
+            producedItemId = string.Empty;
+            producedQty = 0;
+            if (remainingStock <= 1) return false;
+
+            var def = Definition;
+            TidePhase tide = FishermanState.GetCurrentTidePhase();
+            TamilNaduSeason season = WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.CurrentSeason : TamilNaduSeason.NortheastMonsoon;
+            WeatherType weather = WeatherSystem.Instance != null ? WeatherSystem.Instance.CurrentWeather : WeatherType.Clear;
+
+            string gear = def.requiresCastNetInChannel ? FishermanContent.GearCastNet : FishermanContent.GearBambooRod;
+            producedItemId = FishingWaterCatalog.ResolveCatchItemId(def, tide, season, weather, gear, string.Empty, catchSequence);
+            if (string.IsNullOrEmpty(producedItemId)) producedItemId = FishermanContent.FishPearlspot;
+
+            remainingStock = Mathf.Max(0, remainingStock - 1);
+            catchSequence++;
+            producedQty = 1;
+            if (remainingStock <= 0) spotStage = FishingSpotStage.Depleted;
+            OnAnyFishingSpotChanged?.Invoke(this);
+            return true;
+        }
+
         public void AdvanceDailySimulation(float daysElapsed, TamilNaduSeason season, WeatherType weather)
         {
             var def = Definition;

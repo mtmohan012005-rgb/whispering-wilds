@@ -616,6 +616,56 @@ namespace WhisperingWilds.Gameplay
             }
         }
 
+        /// <summary>
+        /// Phase 6 occupational Cook routine: closes rain hood if raining, tends hearth embers safely
+        /// when idle (never confiscating an active player cooking pot), and yields a regional dish
+        /// into the cook's bounded shop/wallet.
+        /// </summary>
+        public bool NPCPerformCookingWork(WeatherType weather, string npcPreferredDishId, out string producedItemId, out int producedQty)
+        {
+            CookingContent.EnsureInitialized();
+            producedItemId = string.Empty;
+            producedQty = 0;
+
+            bool raining = weather == WeatherType.LightRain || weather == WeatherType.HeavyRain || weather == WeatherType.Thunderstorm;
+            bool acted = false;
+            if (raining && !shelterCovered)
+            {
+                shelterCovered = true;
+                acted = true;
+            }
+
+            if (stage == CookingHearthStage.Idle)
+            {
+                if (fuelLevel < 0.30f)
+                {
+                    fuelLevel = Mathf.Clamp01(fuelLevel + 0.30f);
+                    acted = true;
+                }
+
+                string dishId = !string.IsNullOrEmpty(npcPreferredDishId) ? npcPreferredDishId : string.Empty;
+                if (string.IsNullOrEmpty(dishId))
+                {
+                    RecipeData r = GameDataCatalog.GetRecipe(ActiveRecipeId);
+                    dishId = r != null && r.resultItem != null ? r.resultItem.itemId : CookingContent.DishIdliSambar;
+                }
+
+                if ((!raining || shelterCovered) && fuelLevel >= 0.25f)
+                {
+                    fuelLevel = Mathf.Clamp01(fuelLevel - 0.15f);
+                    producedItemId = dishId;
+                    producedQty = 1;
+                    acted = true;
+                }
+            }
+
+            if (acted)
+            {
+                OnHearthChanged?.Invoke(this);
+            }
+            return acted;
+        }
+
         private string ResolveActiveDishName()
         {
             var r = GameDataCatalog.GetRecipe(ActiveRecipeId);

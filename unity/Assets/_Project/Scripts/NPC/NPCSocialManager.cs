@@ -390,15 +390,17 @@ namespace WhisperingWilds.NPC
 
         public void ScanAndTriggerNpcSocialPairs(float nowSeconds)
         {
-            var npcs = FindObjectsByType<NPCCharacter>();
-            if (npcs == null || npcs.Length < 2) return;
+            IReadOnlyList<NPCCharacter> npcs = NPCScheduleManager.Instance != null && NPCScheduleManager.Instance.RegisteredNPCs.Count >= 2
+                ? NPCScheduleManager.Instance.RegisteredNPCs
+                : FindObjectsByType<NPCCharacter>();
+            if (npcs == null || npcs.Count < 2) return;
 
-            for (int i = 0; i < npcs.Length; i++)
+            for (int i = 0; i < npcs.Count; i++)
             {
                 var a = npcs[i];
                 if (!IsAvailableForNpcChat(a)) continue;
 
-                for (int j = i + 1; j < npcs.Length; j++)
+                for (int j = i + 1; j < npcs.Count; j++)
                 {
                     var b = npcs[j];
                     if (!IsAvailableForNpcChat(b)) continue;

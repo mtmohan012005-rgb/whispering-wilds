@@ -485,6 +485,36 @@ namespace WhisperingWilds.Vegetation
             OnStageChanged?.Invoke(currentStage);
             return true;
         }
+
+        /// <summary>
+        /// Harvests a ripe crop on an unclaimed village plot for an NPC farmer without
+        /// adding produce into the player's inventory.
+        /// </summary>
+        public bool HarvestForNpc(out string harvestedItemId, out int yieldCount, float soilFertility = 0.75f)
+        {
+            harvestedItemId = string.Empty;
+            yieldCount = 0;
+            if (!IsHarvestable) return false;
+
+            FarmContent.EnsureInitialized();
+            if (definition == null) definition = PlantCatalog.GetDefinition(plantId);
+
+            harvestedItemId = definition != null && !string.IsNullOrEmpty(definition.harvestItemId)
+                ? definition.harvestItemId
+                : FarmContent.ProduceRice;
+
+            float conditionFactor = Mathf.Clamp01(0.55f * plantHealth + 0.45f * Mathf.Clamp01(soilFertility));
+            int maxNpcYield = definition != null ? Mathf.Clamp(definition.maxHarvestYield, 1, 2) : 1;
+            yieldCount = conditionFactor >= 0.65f ? maxNpcYield : 1;
+
+            bool canRegrow = definition != null && definition.canRegrow;
+            currentStage = canRegrow ? GrowthStage.Regrowing : GrowthStage.Harvested;
+            growthProgress = 0f;
+            visualsVisible = canRegrow;
+            UpdateVisualStage();
+            OnStageChanged?.Invoke(currentStage);
+            return true;
+        }
     }
 
     internal static class FarmVisualPalette

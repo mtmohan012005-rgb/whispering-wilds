@@ -32,8 +32,9 @@ namespace WhisperingWilds.Persistence
         // v9 adds Phase 3 player Santhai shop ledger, stocked stall slots, reputation & wholesale trade contracts.
         // v10 adds Phase 4 NPC daily social records, relationship trust scores, faction affinities & village chatter.
         // v11 adds Phase 5 multiplayer chat channel preference and persistent explorer friends roster.
-        // Older v1-v10 files remain loadable safely.
-        private const int CurrentWorldSchemaVersion = 11;
+        // v12 adds Phase 6 living NPC society bounded wallets, schedules, vitals, and deduplicated town ledger.
+        // Older v1-v11 files remain loadable safely.
+        private const int CurrentWorldSchemaVersion = 12;
 
         /// <summary>
         /// Test-only path override. Production always uses <see cref="SaveSystem.SaveDirectory"/>,
@@ -318,6 +319,17 @@ namespace WhisperingWilds.Persistence
             {
                 data.preferredChatChannel = activeWorldState.preferredChatChannel;
                 if (activeWorldState.savedFriends != null) data.savedFriends.AddRange(activeWorldState.savedFriends);
+            }
+
+            if (WhisperingWilds.NPC.NPCSocietyManager.Instance != null)
+            {
+                WhisperingWilds.NPC.NPCSocietyManager.Instance.CaptureToWorldState(data);
+            }
+            else if (activeWorldState != null)
+            {
+                if (activeWorldState.npcSocietyAgents != null) data.npcSocietyAgents.AddRange(activeWorldState.npcSocietyAgents);
+                if (activeWorldState.npcSocietyTransactions != null) data.npcSocietyTransactions.AddRange(activeWorldState.npcSocietyTransactions);
+                if (activeWorldState.processedNpcTransactionIds != null) data.processedNpcTransactionIds.AddRange(activeWorldState.processedNpcTransactionIds);
             }
 
             if (activeWorldState != null)
@@ -697,6 +709,10 @@ namespace WhisperingWilds.Persistence
                 {
                     MultiplayerSocialManager.Instance.RestoreFromWorldState(activeWorldState);
                 }
+                if (WhisperingWilds.NPC.NPCSocietyManager.Instance != null)
+                {
+                    WhisperingWilds.NPC.NPCSocietyManager.Instance.RestoreFromWorldState(activeWorldState);
+                }
                 if (VegetationManager.Instance != null)
                 {
                     VegetationManager.Instance.ApplyPersistedBotanicalState(
@@ -726,8 +742,8 @@ namespace WhisperingWilds.Persistence
                     return;
                 }
 
-                // Older v1-v10 files simply deserialize missing fields as zero/default. No migration
-                // is required: Clear weather, full sharpness/gear/tool condition, trough 0.85, healthy vitals, empty Santhai shop, neutral social records, and empty friends list are safe defaults.
+                // Older v1-v11 files simply deserialize missing fields as zero/default. No migration
+                // is required: Clear weather, full sharpness/gear/tool condition, trough 0.85, healthy vitals, empty Santhai shop, neutral social records, empty friends list, and fresh NPC society rosters are safe defaults.
                 Sanitize(data);
                 activeWorldState = data;
                 HasLoadedWorldState = true;
@@ -755,6 +771,10 @@ namespace WhisperingWilds.Persistence
                 if (MultiplayerSocialManager.Instance != null)
                 {
                     MultiplayerSocialManager.Instance.RestoreFromWorldState(data);
+                }
+                if (WhisperingWilds.NPC.NPCSocietyManager.Instance != null)
+                {
+                    WhisperingWilds.NPC.NPCSocietyManager.Instance.RestoreFromWorldState(data);
                 }
 
                 if (WorldTimeSystem.Instance != null)
@@ -860,6 +880,9 @@ namespace WhisperingWilds.Persistence
             data.appliedDialogueChoiceIds ??= new System.Collections.Generic.List<string>();
             data.npcSocialFeed ??= new System.Collections.Generic.List<string>();
             data.savedFriends ??= new System.Collections.Generic.List<SavedFriendEntry>();
+            data.npcSocietyAgents ??= new System.Collections.Generic.List<SavedNpcSocietyAgentState>();
+            data.npcSocietyTransactions ??= new System.Collections.Generic.List<SavedNpcSocietyTransaction>();
+            data.processedNpcTransactionIds ??= new System.Collections.Generic.List<string>();
             if (!Enum.IsDefined(typeof(ChatChannel), data.preferredChatChannel))
             {
                 data.preferredChatChannel = (int)ChatChannel.Nearby;
@@ -875,6 +898,60 @@ namespace WhisperingWilds.Persistence
                 f.handle = f.handle.Trim().ToLowerInvariant();
                 f.displayName = string.IsNullOrWhiteSpace(f.displayName) ? f.handle : f.displayName.Trim();
                 f.lastSeenRegionId = RealtimeManager.NormalizeRegionId(f.lastSeenRegionId);
+            }
+
+            for (int i = data.npcSocietyAgents.Count - 1; i >= 0; i--)
+            {
+                var agent = data.npcSocietyAgents[i];
+                if (agent == null || string.IsNullOrWhiteSpace(agent.npcId))
+                {
+                    data.npcSocietyAgents.RemoveAt(i);
+                    continue;
+                }
+                agent.npcId = agent.npcId.Trim().ToLowerInvariant();
+                agent.regionId = WhisperingWilds.Gameplay.MarketCatalog.NormalizeRegionId(agent.regionId);
+                agent.maxCoins = Mathf.Clamp(agent.maxCoins, 100, 50000);
+                agent.coins = Mathf.Clamp(agent.coins, 0, agent.maxCoins);
+                agent.hunger = Mathf.Clamp(agent.hunger, 0f, 100f);
+                agent.energy = Mathf.Clamp(agent.energy, 0f, 100f);
+                agent.dailyProductionCount = Mathf.Clamp(agent.dailyProductionCount, 0, WhisperingWilds.NPC.NPCSocietyManager.MaxDailyProductionPerNpc);
+                agent.dailyMealsEaten = Mathf.Max(0, agent.dailyMealsEaten);
+                agent.lastWorkWorldDay = Mathf.Max(0, agent.lastWorkWorldDay);
+                agent.statusNoteEn ??= string.Empty;
+                agent.statusNoteTa ??= string.Empty;
+                agent.stockLines ??= new System.Collections.Generic.List<WhisperingWilds.NPC.NPCWallet.StockLine>();
+                for (int s = agent.stockLines.Count - 1; s >= 0; s--)
+                {
+                    var line = agent.stockLines[s];
+                    if (string.IsNullOrWhiteSpace(line.itemId) || line.count <= 0)
+                    {
+                        agent.stockLines.RemoveAt(s);
+                        continue;
+                    }
+                    line.maxCount = Mathf.Clamp(line.maxCount <= 0 ? 50 : line.maxCount, 1, 50);
+                    line.count = Mathf.Clamp(line.count, 1, line.maxCount);
+                    agent.stockLines[s] = line;
+                }
+            }
+
+            for (int i = data.npcSocietyTransactions.Count - 1; i >= 0; i--)
+            {
+                var tx = data.npcSocietyTransactions[i];
+                if (tx == null || string.IsNullOrWhiteSpace(tx.txId))
+                {
+                    data.npcSocietyTransactions.RemoveAt(i);
+                    continue;
+                }
+                tx.regionId = WhisperingWilds.Gameplay.MarketCatalog.NormalizeRegionId(tx.regionId);
+                tx.buyerId ??= string.Empty;
+                tx.sellerId ??= string.Empty;
+                tx.itemId ??= string.Empty;
+                tx.reason ??= string.Empty;
+                tx.worldDay = Mathf.Max(1, tx.worldDay);
+                tx.hour = Mathf.Clamp(tx.hour, 0, 23);
+                tx.quantity = Mathf.Clamp(tx.quantity, 1, 50);
+                tx.unitPrice = Mathf.Clamp(tx.unitPrice, 1, 5000);
+                tx.totalCoins = Mathf.Clamp(tx.totalCoins, 1, 250000);
             }
 
             for (int i = 0; i < data.farmPlots.Count; i++)

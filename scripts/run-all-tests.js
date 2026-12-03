@@ -286,6 +286,14 @@ async function main() {
     results.push(socialMultiResult);
     if (socialMultiResult.code !== 0) hasFailure = true;
 
+    // Phase 6 living NPC society economy, duplicate tx guards & schedule sync
+    const npcSocietyResult = await runTestSuite(
+      'Phase 6 Living NPC Society Multiplayer Tests',
+      'scripts/test-phase6-npc-society.js'
+    );
+    results.push(npcSocietyResult);
+    if (npcSocietyResult.code !== 0) hasFailure = true;
+
     // Server cleanup regression
     const cleanupResult = await runTestSuite(
       'Server Cleanup Regression',

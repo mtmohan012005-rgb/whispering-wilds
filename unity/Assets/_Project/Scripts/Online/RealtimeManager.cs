@@ -116,6 +116,9 @@ namespace WhisperingWilds.Online
         public event Action<Dictionary<string, object>> OnGroupInviteReceived;
         public event Action<Dictionary<string, object>> OnGroupLeft;
         public event Action<string> OnSocialError;
+        public event Action<Dictionary<string, object>> OnNpcSocietyUpdated;
+        public event Action<Dictionary<string, object>> OnNpcTransactionApplied;
+        public event Action<Dictionary<string, object>> OnNpcTransactionRejected;
 
         private float tickInterval;
         private float tickTimer;
@@ -205,6 +208,10 @@ namespace WhisperingWilds.Online
                 var worldState = GetObjectField(payload, "worldState");
                 CurrentWorldState = RoomWorldStateSnapshot.FromDictionary(worldState);
                 OnWorldStateUpdated?.Invoke(CurrentWorldState);
+                if (CurrentWorldState.NpcSociety.Count > 0)
+                {
+                    OnNpcSocietyUpdated?.Invoke(CurrentWorldState.NpcSociety);
+                }
 
                 pendingAction = PendingRoomAction.None;
                 pendingSent = false;
@@ -381,6 +388,10 @@ namespace WhisperingWilds.Online
                 if (worldState == null) return;
                 CurrentWorldState = RoomWorldStateSnapshot.FromDictionary(worldState);
                 OnWorldStateUpdated?.Invoke(CurrentWorldState);
+                if (CurrentWorldState.NpcSociety.Count > 0)
+                {
+                    OnNpcSocietyUpdated?.Invoke(CurrentWorldState.NpcSociety);
+                }
             });
 
             _socket.On("worldStateRejected", args =>
@@ -409,6 +420,34 @@ namespace WhisperingWilds.Online
                 var payload = FirstObject(args);
                 string reason = MiniJson.GetString(payload, "reason", "Social action could not be completed.");
                 OnSocialError?.Invoke(reason);
+            });
+
+            _socket.On("npcSocietyUpdated", args =>
+            {
+                var payload = FirstObject(args);
+                var society = GetObjectField(payload, "npcSociety") ?? payload;
+                if (society != null)
+                {
+                    OnNpcSocietyUpdated?.Invoke(society);
+                }
+            });
+
+            _socket.On("npcTransactionApplied", args =>
+            {
+                var payload = FirstObject(args);
+                if (payload != null)
+                {
+                    OnNpcTransactionApplied?.Invoke(payload);
+                }
+            });
+
+            _socket.On("npcTransactionRejected", args =>
+            {
+                var payload = FirstObject(args);
+                if (payload != null)
+                {
+                    OnNpcTransactionRejected?.Invoke(payload);
+                }
             });
 
             _socket.On("leftRoom", args =>
@@ -1133,6 +1172,81 @@ namespace WhisperingWilds.Online
                 { "regionId", NormalizeRegionId(regionId) },
                 { "objective", objective ?? string.Empty }
             });
+        }
+
+        public bool SendRequestNpcSociety()
+        {
+            if (!IsConnected || string.IsNullOrEmpty(CurrentRoom) || _socket == null) return false;
+            _socket.Emit("requestNpcSociety", new Dictionary<string, object>());
+            return true;
+        }
+
+        public bool SendNpcTransaction(
+            string txId,
+            string buyerId,
+            string sellerId,
+            string itemId,
+            int quantity,
+            int unitPrice,
+            string regionId,
+            string reason = "market_purchase",
+            int buyerInitialCoins = 220,
+            int buyerMaxCoins = 2500,
+            int sellerInitialCoins = 420,
+            int sellerMaxCoins = 3500,
+            Dictionary<string, object> sellerInitialStock = null)
+        {
+            if (!IsConnected || string.IsNullOrEmpty(CurrentRoom) || _socket == null) return false;
+            if (string.IsNullOrEmpty(txId) || string.IsNullOrEmpty(buyerId) || string.IsNullOrEmpty(sellerId) || string.IsNullOrEmpty(itemId))
+            {
+                return false;
+            }
+
+            var payload = new Dictionary<string, object>
+            {
+                { "txId", txId },
+                { "buyerId", buyerId },
+                { "sellerId", sellerId },
+                { "itemId", itemId },
+                { "quantity", Mathf.Clamp(quantity, 1, 50) },
+                { "unitPrice", Mathf.Clamp(unitPrice, 1, 5000) },
+                { "regionId", NormalizeRegionId(regionId) },
+                { "reason", string.IsNullOrEmpty(reason) ? "market_purchase" : reason },
+                { "buyerInitialCoins", buyerInitialCoins },
+                { "buyerMaxCoins", buyerMaxCoins },
+                { "sellerInitialCoins", sellerInitialCoins },
+                { "sellerMaxCoins", sellerMaxCoins }
+            };
+            if (sellerInitialStock != null && sellerInitialStock.Count > 0)
+            {
+                payload["sellerInitialStock"] = sellerInitialStock;
+            }
+
+            _socket.Emit("npcTransaction", payload);
+            return true;
+        }
+
+        public bool SendSyncNpcSchedule(
+            string npcId,
+            string regionId,
+            string occupation,
+            string activity,
+            int initialCoins = 220,
+            int maxCoins = 2500)
+        {
+            if (!IsConnected || string.IsNullOrEmpty(CurrentRoom) || _socket == null) return false;
+            if (string.IsNullOrEmpty(npcId)) return false;
+
+            _socket.Emit("syncNpcSchedule", new Dictionary<string, object>
+            {
+                { "npcId", npcId },
+                { "regionId", NormalizeRegionId(regionId) },
+                { "occupation", string.IsNullOrEmpty(occupation) ? "Resident" : occupation },
+                { "activity", string.IsNullOrEmpty(activity) ? "Idle" : activity },
+                { "coins", initialCoins },
+                { "maxCoins", maxCoins }
+            });
+            return true;
         }
 
         public static string ResolveCurrentSceneRegionId()

@@ -7,6 +7,7 @@ using WhisperingWilds.World;
 using WhisperingWilds.Vegetation;
 using WhisperingWilds.Localization;
 using WhisperingWilds.Economy;
+using WhisperingWilds.Gameplay;
 
 namespace WhisperingWilds.NPC
 {
@@ -176,6 +177,16 @@ namespace WhisperingWilds.NPC
         private Animator animator;
         private Collider interactionCollider;
 
+        // Cached nearby work interactables (resolved once on Start to avoid per-frame FindObjectsByType)
+        private FarmPlot cachedFarmPlot;
+        private TimberTreeInstance cachedTimberTree;
+        private FishingSpotInteractable cachedFishingSpot;
+        private LivestockPenInteractable cachedLivestockPen;
+        private ArtisanStationInteractable cachedArtisanStation;
+        private CookingHearthInteractable cachedCookingHearth;
+        private bool stationsCached;
+        private float lastOccupationWorkTime = -999f;
+
         // NPC Memory: Stores choices, favors, clues discussed
         private readonly HashSet<string> memoryFlags = new HashSet<string>();
 
@@ -277,9 +288,17 @@ namespace WhisperingWilds.NPC
 
         private void Start()
         {
+            RefreshNearbyStations();
+
             if (NPCScheduleManager.Instance != null)
             {
                 NPCScheduleManager.Instance.RegisterNPC(this);
+            }
+
+            if (NPCSocietyManager.Instance != null)
+            {
+                string reg = NPCRoutineBootstrap.ResolveActiveRegionId();
+                NPCSocietyManager.Instance.GetOrRegisterAgent(npcId, occupation, reg);
             }
 
             if (WorldTimeSystem.Instance != null)
@@ -296,6 +315,39 @@ namespace WhisperingWilds.NPC
             {
                 EvaluateScheduleForHour(8);
             }
+        }
+
+        public void RefreshNearbyStations()
+        {
+            stationsCached = true;
+            Vector3 anchorPos = workAnchor != null ? workAnchor.position : transform.position;
+            const float radius = 16.0f;
+
+            cachedFarmPlot = GetComponentInParent<FarmPlot>() ?? FindClosestComponent<FarmPlot>(anchorPos, radius);
+            cachedTimberTree = GetComponentInParent<TimberTreeInstance>() ?? FindClosestComponent<TimberTreeInstance>(anchorPos, radius);
+            cachedFishingSpot = GetComponentInParent<FishingSpotInteractable>() ?? FindClosestComponent<FishingSpotInteractable>(anchorPos, radius);
+            cachedLivestockPen = GetComponentInParent<LivestockPenInteractable>() ?? FindClosestComponent<LivestockPenInteractable>(anchorPos, radius);
+            cachedArtisanStation = GetComponentInParent<ArtisanStationInteractable>() ?? FindClosestComponent<ArtisanStationInteractable>(anchorPos, radius);
+            cachedCookingHearth = GetComponentInParent<CookingHearthInteractable>() ?? FindClosestComponent<CookingHearthInteractable>(anchorPos, radius);
+        }
+
+        private T FindClosestComponent<T>(Vector3 origin, float maxDist) where T : Component
+        {
+            var items = FindObjectsByType<T>();
+            T closest = null;
+            float bestDist = maxDist;
+            for (int i = 0; i < items.Length; i++)
+            {
+                var item = items[i];
+                if (item == null) continue;
+                float d = Vector3.Distance(origin, item.transform.position);
+                if (d < bestDist)
+                {
+                    bestDist = d;
+                    closest = item;
+                }
+            }
+            return closest;
         }
 
         private void OnDestroy()
@@ -351,7 +403,20 @@ namespace WhisperingWilds.NPC
                     break;
 
                 case NPCState.Working:
+                case NPCState.Serving:
                     PerformOccupationWork(dt);
+                    break;
+
+                case NPCState.Shopping:
+                    if (stateActionTimer - lastOccupationWorkTime >= 18f)
+                    {
+                        lastOccupationWorkTime = stateActionTimer;
+                        var society = NPCSocietyManager.EnsureInstance();
+                        var agent = society.GetOrRegisterAgent(npcId, occupation, NPCRoutineBootstrap.ResolveActiveRegionId());
+                        int hour = WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.WholeHour : 16;
+                        int day = WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.Day : 15;
+                        society.TryNpcShopForNeeds(agent, hour, day, forceFoodNeed: false);
+                    }
                     break;
 
                 case NPCState.Talking:
@@ -447,37 +512,28 @@ namespace WhisperingWilds.NPC
 
         private void PerformOccupationWork(float dt)
         {
-            switch (occupation)
+            if (stateActionTimer < 15.0f || stateActionTimer - lastOccupationWorkTime < 15.0f)
             {
-                case NPCOccupation.Farmer:
-                    // Tending local farm plot
-                    if (stateActionTimer > 15.0f)
-                    {
-                        var plot = GetComponentInParent<FarmPlot>() ?? FindNearbyFarmPlot();
-                        if (plot != null)
-                        {
-                            plot.NPCPerformFarmTending();
-                        }
-                    }
-                    break;
+                return;
+            }
 
-                case NPCOccupation.Fisherman:
-                case NPCOccupation.TeaWorker:
-                case NPCOccupation.CraftWorker:
-                    if (stateActionTimer > 14.0f)
-                    {
-                        if (animator != null && currentTier == NPCTier.Near)
-                        {
-                            animator.SetTrigger("WorkAction");
-                        }
-                    }
-                    break;
+            lastOccupationWorkTime = stateActionTimer;
+            if (!stationsCached) RefreshNearbyStations();
 
-                case NPCOccupation.Shopkeeper:
-                case NPCOccupation.Elder:
-                case NPCOccupation.Resident:
-                default:
-                    break;
+            var society = NPCSocietyManager.EnsureInstance();
+            bool worked = society.TryExecuteOccupationTask(
+                this,
+                cachedFarmPlot,
+                cachedTimberTree,
+                cachedFishingSpot,
+                cachedLivestockPen,
+                cachedArtisanStation,
+                cachedCookingHearth,
+                out _);
+
+            if ((worked || occupation == NPCOccupation.TeaWorker) && animator != null && currentTier == NPCTier.Near)
+            {
+                animator.SetTrigger("WorkAction");
             }
         }
 
@@ -487,17 +543,6 @@ namespace WhisperingWilds.NPC
             {
                 animator.SetTrigger("IdleAction");
             }
-        }
-
-        private FarmPlot FindNearbyFarmPlot()
-        {
-            var plots = FindObjectsByType<FarmPlot>();
-            foreach (var p in plots)
-            {
-                if (p != null && Vector3.Distance(transform.position, p.transform.position) < 10.0f)
-                    return p;
-            }
-            return null;
         }
 
         public void HandleHourChanged(int currentHour)
@@ -518,26 +563,45 @@ namespace WhisperingWilds.NPC
         public void EvaluateScheduleForHour(int currentHour)
         {
             EnsureStateMachineInitialized();
+            lastOccupationWorkTime = -999f;
 
             WeatherType weather = WeatherSystem.Instance != null ? WeatherSystem.Instance.CurrentWeather : WeatherType.Clear;
             TamilNaduSeason season = WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.CurrentSeason : TamilNaduSeason.NortheastMonsoon;
+            string activeRegion = NPCRoutineBootstrap.ResolveActiveRegionId();
 
-            // 1. Check structured schedule actions (with rain/storm shelter adaptation)
+            // 1. Check structured schedule actions (with rain/storm shelter & midday heat siesta adaptation)
             foreach (var action in structuredSchedule)
             {
                 if (action != null && action.IsActiveAtHour(currentHour))
                 {
                     ActiveSchedule = action;
+                    bool isOutdoorWorker = occupation == NPCOccupation.Farmer
+                        || occupation == NPCOccupation.Woodcutter
+                        || occupation == NPCOccupation.Fisherman
+                        || occupation == NPCOccupation.LivestockFarmer
+                        || occupation == NPCOccupation.CraftWorker
+                        || occupation == NPCOccupation.TeaWorker
+                        || occupation == NPCOccupation.Resident
+                        || occupation == NPCOccupation.Elder;
+
                     bool stormOverride = !action.isMandatory
                         && action.state == NPCState.Working
                         && (NPCSocialCatalog.IsSevereStorm(weather)
                             || (weather == WeatherType.LightRain
-                                && (occupation == NPCOccupation.TeaWorker || occupation == NPCOccupation.CraftWorker || occupation == NPCOccupation.Resident)));
+                                && (occupation == NPCOccupation.TeaWorker || occupation == NPCOccupation.CraftWorker || occupation == NPCOccupation.Woodcutter || occupation == NPCOccupation.Resident)));
 
-                    scheduledState = stormOverride
-                        ? (occupation == NPCOccupation.Elder ? NPCState.Prayer : NPCState.Resting)
+                    bool heatSiestaOverride = !action.isMandatory
+                        && action.state == NPCState.Working
+                        && isOutdoorWorker
+                        && occupation != NPCOccupation.Resident
+                        && occupation != NPCOccupation.Elder
+                        && NPCSocialCatalog.IsMiddayHeatRisk(weather, season, currentHour);
+
+                    bool shouldShelter = stormOverride || heatSiestaOverride;
+                    scheduledState = shouldShelter
+                        ? (stormOverride && occupation == NPCOccupation.Elder ? NPCState.Prayer : NPCState.Resting)
                         : action.state;
-                    Vector3 dest = stormOverride ? GetDestinationForState(scheduledState) : action.ResolvedPosition;
+                    Vector3 dest = shouldShelter ? GetDestinationForState(scheduledState) : action.ResolvedPosition;
                     stateMachine.SetScheduledState(scheduledState);
 
                     if (Vector3.Distance(transform.position, dest) > 1.5f)
@@ -548,6 +612,7 @@ namespace WhisperingWilds.NPC
                     {
                         stateMachine.TransitionTo(scheduledState);
                     }
+                    NPCSocietyManager.Instance?.RecordNpcScheduleState(this, scheduledState);
                     return;
                 }
             }
@@ -568,12 +633,13 @@ namespace WhisperingWilds.NPC
                     };
                     stateMachine.SetScheduledState(scheduledState);
                     NavigateToDestination(waypoint.position, scheduledState);
+                    NPCSocietyManager.Instance?.RecordNpcScheduleState(this, scheduledState);
                     return;
                 }
             }
 
-            // 3. Fall back to contextual occupation + weather + season routine
-            NPCState defaultState = NPCSocialCatalog.ResolveContextualScheduleState(occupation, currentHour, weather, season);
+            // 3. Fall back to contextual occupation + weather + season + region routine
+            NPCState defaultState = NPCSocialCatalog.ResolveContextualScheduleState(occupation, currentHour, weather, season, activeRegion, false);
             Vector3 fallbackDest = GetDestinationForState(defaultState);
             scheduledState = defaultState;
             NPCSocialCatalog.GetStateActivitySummary(defaultState, occupation, weather, out string actEn, out string actTa);
@@ -596,6 +662,7 @@ namespace WhisperingWilds.NPC
             {
                 stateMachine.TransitionTo(defaultState);
             }
+            NPCSocietyManager.Instance?.RecordNpcScheduleState(this, scheduledState);
         }
 
         private Vector3 GetDestinationForState(NPCState state)
@@ -613,6 +680,7 @@ namespace WhisperingWilds.NPC
                     if (socialAnchor != null) return socialAnchor.position;
                     break;
                 case NPCState.Socializing:
+                case NPCState.Shopping:
                 case NPCState.Eating:
                 case NPCState.Prayer:
                     if (socialAnchor != null) return socialAnchor.position;

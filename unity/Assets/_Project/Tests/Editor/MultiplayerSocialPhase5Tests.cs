@@ -158,11 +158,13 @@ namespace WhisperingWilds.Tests.Editor
 
             socialManager.SetPreferredChannel(ChatChannel.Group);
 
-            // Save v11 snapshot
+            // Save v11+ snapshot
             worldPersistence.SaveWorldState();
             Assert.IsTrue(File.Exists(tempWorldFile));
             string savedJson = File.ReadAllText(tempWorldFile);
-            StringAssert.Contains("\"schemaVersion\": 11", savedJson);
+            var parsedWorld = JsonUtility.FromJson<WorldStateData>(savedJson);
+            Assert.IsNotNull(parsedWorld);
+            Assert.GreaterOrEqual(parsedWorld.schemaVersion, 11);
             StringAssert.Contains("kavitha", savedJson);
 
             // Reset & restore

@@ -282,6 +282,37 @@ namespace WhisperingWilds.Vegetation
             OnAnyTimberTreeChanged?.Invoke(this);
         }
 
+        /// <summary>
+        /// Phase 6 occupational Woodcutter/Forester routine:
+        /// nurtures regenerating saplings/stumps (sapTended) or gathers 1 fallen firewood/bamboo bundle
+        /// from a mature stand without felling the player's living trees.
+        /// </summary>
+        public bool NPCPerformForestryWork(out string producedItemId, out int producedQty)
+        {
+            EnsureConfiguration();
+            producedItemId = string.Empty;
+            producedQty = 0;
+
+            if (!IsMature)
+            {
+                if (!sapTended)
+                {
+                    sapTended = true;
+                    OnAnyTimberTreeChanged?.Invoke(this);
+                    return true;
+                }
+                return false;
+            }
+
+            var def = Definition;
+            producedItemId = def != null && !string.IsNullOrEmpty(def.logItemId)
+                ? def.logItemId
+                : WoodcutterContent.TimberFirewoodBundle;
+            producedQty = 1;
+            OnAnyTimberTreeChanged?.Invoke(this);
+            return true;
+        }
+
         public SavedTimberTreeState CaptureState()
         {
             EnsureConfiguration();

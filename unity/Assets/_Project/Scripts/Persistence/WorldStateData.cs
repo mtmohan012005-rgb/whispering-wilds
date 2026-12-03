@@ -233,6 +233,42 @@ namespace WhisperingWilds.Persistence
         public long addedUtcMs = 0;
     }
 
+    [Serializable]
+    public class SavedNpcSocietyAgentState
+    {
+        public string npcId = "";
+        public string regionId = "chennai";
+        public int occupation = 6; // NPCOccupation
+        public int coins = 220;
+        public int maxCoins = 2500;
+        public float hunger = 82f;
+        public float energy = 90f;
+        public int currentActivity = 0; // NPCState
+        public int lastWorkWorldDay = 0;
+        public int dailyProductionCount = 0;
+        public int dailyMealsEaten = 0;
+        public int lastEvaluatedHour = -1;
+        public string statusNoteEn = "";
+        public string statusNoteTa = "";
+        public List<WhisperingWilds.NPC.NPCWallet.StockLine> stockLines = new List<WhisperingWilds.NPC.NPCWallet.StockLine>();
+    }
+
+    [Serializable]
+    public class SavedNpcSocietyTransaction
+    {
+        public string txId = "";
+        public int worldDay = 1;
+        public int hour = 9;
+        public string regionId = "chennai";
+        public string buyerId = "";
+        public string sellerId = "";
+        public string itemId = "";
+        public int quantity = 1;
+        public int unitPrice = 1;
+        public int totalCoins = 1;
+        public string reason = "";
+    }
+
     /// <summary>
     /// Compact, highly structured snapshot of the living Tamil Nadu world state.
     /// Strictly persists logical state only, never thousands of raw GameObject transforms.
@@ -333,5 +369,12 @@ namespace WhisperingWilds.Persistence
         /// </summary>
         public int preferredChatChannel = 0;
         public List<SavedFriendEntry> savedFriends = new List<SavedFriendEntry>();
+
+        /// <summary>
+        /// Phase 6 Living NPC society bounded wallets, needs/vitals, schedules &amp; deduplicated transaction ledger.
+        /// </summary>
+        public List<SavedNpcSocietyAgentState> npcSocietyAgents = new List<SavedNpcSocietyAgentState>();
+        public List<SavedNpcSocietyTransaction> npcSocietyTransactions = new List<SavedNpcSocietyTransaction>();
+        public List<string> processedNpcTransactionIds = new List<string>();
     }
 }

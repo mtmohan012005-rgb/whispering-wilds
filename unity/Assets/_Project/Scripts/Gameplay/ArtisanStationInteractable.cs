@@ -284,6 +284,63 @@ namespace WhisperingWilds.Gameplay
             return true;
         }
 
+        /// <summary>
+        /// Phase 6 occupational CraftWorker/Artisan routine:
+        /// closes protective curing tarp during rain/storms, helps cure/collect village batches,
+        /// or shapes 1 regional craft piece when working at a workbench.
+        /// </summary>
+        public bool NPCPerformArtisanWork(WeatherType weather, out string producedItemId, out int producedQty)
+        {
+            ArtisanContent.EnsureInitialized();
+            producedItemId = string.Empty;
+            producedQty = 0;
+
+            bool rain = ArtisanState.IsRainWeather(weather);
+            if (mode == StationMode.TimedCuringStation)
+            {
+                var def = ArtisanCatalog.GetCuringStation(stationId);
+                bool acted = false;
+                if (rain && !shelterCovered)
+                {
+                    shelterCovered = true;
+                    acted = true;
+                }
+                if (readyOutputCount > 0 && def != null)
+                {
+                    int take = Mathf.Min(readyOutputCount, 1);
+                    readyOutputCount -= take;
+                    producedItemId = def.outputItemId;
+                    producedQty = take;
+                    acted = true;
+                }
+                else if (activeBatchCount > 0 && def != null && (!rain || shelterCovered))
+                {
+                    curingProgress = Mathf.Clamp01(curingProgress + 0.18f);
+                    if (curingProgress >= 1.0f)
+                    {
+                        readyOutputCount += activeBatchCount;
+                        activeBatchCount = 0;
+                        curingProgress = 0f;
+                    }
+                    acted = true;
+                }
+                if (acted) OnStationChanged?.Invoke(this);
+                return acted;
+            }
+
+            // ImmediateBench: shape 1 regional craft output if recipe exists
+            RecipeData recipe = GameDataCatalog.GetRecipe(ActiveRecipeId);
+            if (recipe != null && recipe.resultItem != null)
+            {
+                producedItemId = recipe.resultItem.itemId;
+                producedQty = 1;
+                OnStationChanged?.Invoke(this);
+                return true;
+            }
+
+            return false;
+        }
+
         public void AdvanceDailySimulation(float daysElapsed, TamilNaduSeason season, WeatherType weather)
         {
             if (mode != StationMode.TimedCuringStation || daysElapsed <= 0f || activeBatchCount <= 0) return;

@@ -44,6 +44,7 @@ namespace WhisperingWilds.NPC
 
             NPCScheduleManager.EnsureInstance();
             NPCSocialManager.EnsureInstance();
+            NPCSocietyManager.EnsureInstance().EnsureRegionRosterRegistered(regionId);
             WhisperingWilds.Online.PlayerTradeManager.EnsureInstance();
             WhisperingWilds.Online.MultiplayerSocialManager.EnsureInstance();
             WhisperingWilds.Online.RealtimeManager.Instance?.SetLocalRegion(regionId);
@@ -236,6 +237,7 @@ namespace WhisperingWilds.NPC
                 {
                     NPCScheduleManager.Instance?.RegisterNPC(npc);
                     NPCPerformanceTierManager.Instance?.RegisterNPC(npc);
+                    NPCSocietyManager.EnsureInstance().GetOrRegisterAgent(npc.NpcId, npc.Occupation, regionId);
                 }
             }
         }
@@ -291,10 +293,11 @@ namespace WhisperingWilds.NPC
             Vector3 hPos = hT != null ? hT.position : fallbackPos;
             Vector3 sPos = sT != null ? sT.position : fallbackPos;
 
+            bool isMerchant = NPCSocialCatalog.IsMerchantOccupation(tmpl.occupation);
             NPCState morningState = tmpl.occupation == NPCOccupation.Elder ? NPCState.Prayer :
-                (tmpl.occupation == NPCOccupation.Shopkeeper ? NPCState.Serving : NPCState.Working);
+                (isMerchant ? NPCState.Serving : NPCState.Working);
 
-            return new List<NPCScheduleAction>
+            var actions = new List<NPCScheduleAction>
             {
                 new NPCScheduleAction
                 {
@@ -311,34 +314,63 @@ namespace WhisperingWilds.NPC
                     locationName = socialA != null ? socialA.LocationName : "Verandah",
                     activityDescriptionEn = "Midday meal & tea",
                     activityDescriptionTa = "மதிய உணவு & ஓய்வு"
-                },
-                new NPCScheduleAction
+                }
+            };
+
+            if (!isMerchant && tmpl.occupation != NPCOccupation.Cook)
+            {
+                actions.Add(new NPCScheduleAction
                 {
-                    startHour24 = 14, durationHours = 4f,
-                    state = tmpl.occupation == NPCOccupation.Shopkeeper ? NPCState.Serving : NPCState.Working,
+                    startHour24 = 14, durationHours = 2f,
+                    state = NPCState.Working,
                     targetAnchor = wT, targetPosition = wPos,
                     locationName = workA != null ? workA.LocationName : "Workplace",
                     activityDescriptionEn = tmpl.professionEn + " (Afternoon)",
                     activityDescriptionTa = tmpl.professionTa
-                },
-                new NPCScheduleAction
+                });
+                actions.Add(new NPCScheduleAction
                 {
-                    startHour24 = 18, durationHours = 3f,
-                    state = tmpl.occupation == NPCOccupation.Elder ? NPCState.Prayer : NPCState.Socializing,
+                    startHour24 = 16, durationHours = 2f,
+                    state = NPCState.Shopping,
                     targetAnchor = sT, targetPosition = sPos,
-                    locationName = socialA != null ? socialA.LocationName : "Village Square",
-                    activityDescriptionEn = "Evening community gathering",
-                    activityDescriptionTa = "மாலை ஊர் உரையாடல்"
-                },
-                new NPCScheduleAction
+                    locationName = socialA != null ? socialA.LocationName : "Santhai Market",
+                    activityDescriptionEn = "Visiting Santhai market stalls",
+                    activityDescriptionTa = "சந்தையில் பொருட்கள் வாங்குகிறார்"
+                });
+            }
+            else
+            {
+                actions.Add(new NPCScheduleAction
                 {
-                    startHour24 = 21, durationHours = 9f, state = NPCState.Sleeping,
-                    targetAnchor = hT, targetPosition = hPos,
-                    locationName = homeA != null ? homeA.LocationName : "Home",
-                    activityDescriptionEn = "Night rest at home",
-                    activityDescriptionTa = "இரவு ஓய்வு"
-                }
-            };
+                    startHour24 = 14, durationHours = 4f,
+                    state = isMerchant ? NPCState.Serving : NPCState.Working,
+                    targetAnchor = wT, targetPosition = wPos,
+                    locationName = workA != null ? workA.LocationName : "Workplace",
+                    activityDescriptionEn = tmpl.professionEn + " (Afternoon)",
+                    activityDescriptionTa = tmpl.professionTa
+                });
+            }
+
+            actions.Add(new NPCScheduleAction
+            {
+                startHour24 = 18, durationHours = 3f,
+                state = tmpl.occupation == NPCOccupation.Elder ? NPCState.Prayer : NPCState.Socializing,
+                targetAnchor = sT, targetPosition = sPos,
+                locationName = socialA != null ? socialA.LocationName : "Village Square",
+                activityDescriptionEn = "Evening community gathering",
+                activityDescriptionTa = "மாலை ஊர் உரையாடல்"
+            });
+
+            actions.Add(new NPCScheduleAction
+            {
+                startHour24 = 21, durationHours = 9f, state = NPCState.Sleeping,
+                targetAnchor = hT, targetPosition = hPos,
+                locationName = homeA != null ? homeA.LocationName : "Home",
+                activityDescriptionEn = "Night rest at home",
+                activityDescriptionTa = "இரவு ஓய்வு"
+            });
+
+            return actions;
         }
 
         private static List<DialogueNode> BuildConversationalDialogue(RegionalVillagerTemplate tmpl)

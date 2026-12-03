@@ -150,13 +150,47 @@ namespace WhisperingWilds.NPC
             RegisterRegionalTemplate("chennai", Profiles["velu"]);
             RegisterRegionalTemplate("chennai", Profiles["meenakshi"]);
             RegisterRegionalTemplate("chennai", Profiles["selvam"]);
+            RegisterRegionalTemplate("chennai", new RegionalVillagerTemplate
+            {
+                npcId = "anitha_cook",
+                displayNameEn = "Anitha Akka",
+                displayNameTa = "அனிதா அக்கா",
+                occupation = NPCOccupation.Cook,
+                professionEn = "George Town Tiffin Cook",
+                professionTa = "ஜார்ஜ் டவுன் டிபன் சமையல்காரர்",
+                modelKey = "meenakshi",
+                workAnchorId = "chennai_tea_kadai",
+                socialAnchorId = "chennai_social_bench_east",
+                homeAnchorId = "chennai_home_meenakshi",
+                favoriteGifts = new[] { FarmContent.ProduceRice, LivestockContent.FreshMilk, WoodcutterContent.TimberFirewoodBundle },
+                likedGifts = new[] { FarmContent.ProduceBanana, LivestockContent.GoldenGhee, CookingContent.DishMasalaChai },
+                bioEn = "Steams idlis before sunrise on clay stoves and shuts the thatched rain hood the moment Bay showers blow in.",
+                bioTa = "சூரிய உதயத்திற்கு முன் மண் அடுப்பில் இட்லி அவித்து மழை மேகம் வந்தால் கூரையை மூடுகிறார்."
+            });
+            RegisterRegionalTemplate("chennai", new RegionalVillagerTemplate
+            {
+                npcId = "karthik_seller",
+                displayNameEn = "Karthik",
+                displayNameTa = "கார்த்திக்",
+                occupation = NPCOccupation.MarketSeller,
+                professionEn = "Kothawal Bazaar Provision Seller",
+                professionTa = "கொத்தவால் சாவடி சந்தை வியாபாரி",
+                modelKey = "velu",
+                workAnchorId = "chennai_fish_market",
+                socialAnchorId = "chennai_tea_kadai",
+                homeAnchorId = "chennai_home_velu",
+                favoriteGifts = new[] { CookingContent.DishCurdRice, FarmContent.ProduceRice, FishermanContent.FishPearlspot },
+                likedGifts = new[] { CookingContent.DishIdliSambar, FarmContent.ProducePalmyra, ArtisanContent.MalliGarland },
+                bioEn = "Tracks wholesale grain baskets across Kothawal Chavadi and adjusts stall prices by daily monsoon supply.",
+                bioTa = "கொத்தவால் சாவடியில் தினசரி வரத்தைப் பொறுத்து நியாய விலையில் காய்கறி தானியங்களை விற்கிறார்."
+            });
 
             RegisterRegionalTemplate("thanjavur", new RegionalVillagerTemplate
             {
                 npcId = "kalaiyarasi_herder",
                 displayNameEn = "Kalaiyarasi",
                 displayNameTa = "கலையரசி",
-                occupation = NPCOccupation.Farmer,
+                occupation = NPCOccupation.LivestockFarmer,
                 professionEn = "Delta Dairy & Calf Keeper",
                 professionTa = "டெல்டா பால்பண்ணை பராமரிப்பாளர்",
                 modelKey = "meenakshi",
@@ -165,8 +199,8 @@ namespace WhisperingWilds.NPC
                 homeAnchorId = "thanjavur_shelter_home",
                 favoriteGifts = new[] { LivestockContent.GoldenGhee, CookingContent.DishVenPongal, LivestockContent.FodderBundle },
                 likedGifts = new[] { FarmContent.ProduceRice, CookingContent.DishCurdRice, ArtisanContent.MalliGarland },
-                bioEn = "Tends Umblachery cattle at dawn, churns golden ghee at midday, and sings lullabies on the thinnai at dusk.",
-                bioTa = "உம்பளாச்சேரி மாடுகளை அதிகாலையில் பராமரித்து மாலையில் திண்ணையில் கிராமப் பாடல்கள் பாடுகிறார்."
+                bioEn = "Tends Umblachery cattle at dawn, churns golden ghee at midday, and shelters calves inside during heat or squalls.",
+                bioTa = "உம்பளாச்சேரி மாடுகளை அதிகாலையில் பராமரித்து வெயில் அல்லது மழையில் கொட்டிலில் பாதுகாக்கிறார்."
             });
             RegisterRegionalTemplate("thanjavur", new RegionalVillagerTemplate
             {
@@ -202,6 +236,23 @@ namespace WhisperingWilds.NPC
                 bioEn = "Leads early-morning prayers at the Brihadeeswarar shrine steps and tracks monsoon harvests.",
                 bioTa = "அதிகாலை கோயில் வழிபாட்டை வழிநடத்தி மழைக்கால அறுவடைகளைக் கணிக்கிறார்."
             });
+            RegisterRegionalTemplate("thanjavur", new RegionalVillagerTemplate
+            {
+                npcId = "lakshmi_cook",
+                displayNameEn = "Lakshmi Amma",
+                displayNameTa = "லட்சுமி அம்மா",
+                occupation = NPCOccupation.Cook,
+                professionEn = "Delta Kitchen & Meal Cook",
+                professionTa = "டெல்டா அன்னதான சமையல்காரர்",
+                modelKey = "meenakshi",
+                workAnchorId = "thanjavur_thinnai_social",
+                socialAnchorId = "thanjavur_thinnai_social",
+                homeAnchorId = "thanjavur_shelter_home",
+                favoriteGifts = new[] { FarmContent.ProduceRice, LivestockContent.GoldenGhee, WoodcutterContent.TimberFirewoodBundle },
+                likedGifts = new[] { LivestockContent.ClayPotCurd, FarmContent.ProduceBanana, CookingContent.DishCurdRice },
+                bioEn = "Simmers banana-leaf delta lunches from fresh Samba grain and feeds farmers after morning field shifts.",
+                bioTa = "சம்பா அரிசியால் மதிய உணவு சமைத்து காலை வயல் பணி முடிந்த விவசாயிகளுக்குப் பரிமாறுகிறார்."
+            });
 
             RegisterRegionalTemplate("pichavaram", new RegionalVillagerTemplate
             {
@@ -225,17 +276,17 @@ namespace WhisperingWilds.NPC
                 npcId = "kaveri_fisher",
                 displayNameEn = "Kaveri Akka",
                 displayNameTa = "காவிரி அக்கா",
-                occupation = NPCOccupation.Shopkeeper,
-                professionEn = "Solar Salt & Dry-Fish Trader",
-                professionTa = "உப்பு & கருவாடு வியாபாரி",
+                occupation = NPCOccupation.MarketSeller,
+                professionEn = "Solar Salt & Dry-Fish Seller",
+                professionTa = "உப்பு & கருவாடு சந்தை வியாபாரி",
                 modelKey = "artisan",
                 workAnchorId = "pichavaram_jetty_anchor",
                 socialAnchorId = "pichavaram_social_verandah",
                 homeAnchorId = "pichavaram_shelter_hut",
                 favoriteGifts = new[] { CookingContent.DishThanjavurMeal, FarmContent.ProduceRice, CookingContent.DishCurdRice },
                 likedGifts = new[] { FishermanContent.SaltPack, CookingContent.DishMasalaChai, LivestockContent.ClayPotCurd },
-                bioEn = "Dries pearlspot fillets on woven bamboo racks and brews ginger tea for returning boats.",
-                bioTa = "மூங்கில் தட்டுகளில் மீன்களை உலர்த்தி படகோட்டிகளுக்கு சுக்கு தேநீர் வழங்குகிறார்."
+                bioEn = "Dries pearlspot fillets on woven bamboo racks and sells cured fish beside the jetty stalls.",
+                bioTa = "மூங்கில் தட்டுகளில் மீன்களை உலர்த்தி துறைமுக சந்தையில் விற்கிறார்."
             });
             RegisterRegionalTemplate("pichavaram", new RegionalVillagerTemplate
             {
@@ -450,9 +501,9 @@ namespace WhisperingWilds.NPC
                 npcId = "thangam_vendor",
                 displayNameEn = "Thangam",
                 displayNameTa = "தங்கம்",
-                occupation = NPCOccupation.Shopkeeper,
-                professionEn = "Jigarthanda & Spice Stall",
-                professionTa = "ஜிகர்தண்டா & மசாலா கடை",
+                occupation = NPCOccupation.MarketSeller,
+                professionEn = "Jigarthanda & Flower Stall Seller",
+                professionTa = "ஜிகர்தண்டா & பூ சந்தை வியாபாரி",
                 modelKey = "murugan",
                 workAnchorId = "madurai_flower_market_anchor",
                 socialAnchorId = "madurai_temple_gopuram_steps",
@@ -468,9 +519,9 @@ namespace WhisperingWilds.NPC
                 npcId = "maruthan_woodcutter",
                 displayNameEn = "Maruthan",
                 displayNameTa = "மருதன்",
-                occupation = NPCOccupation.Forester,
-                professionEn = "Western Ghats Forester",
-                professionTa = "மேற்குத் தொடர்ச்சி வனக்காப்பாளர்",
+                occupation = NPCOccupation.Woodcutter,
+                professionEn = "Western Ghats Woodcutter & Forester",
+                professionTa = "மேற்குத் தொடர்ச்சி மரவெட்டி & காப்பாளர்",
                 modelKey = "forest-guide",
                 workAnchorId = "agasthya_grove_anchor",
                 socialAnchorId = "agasthya_ranger_hearth",
@@ -630,9 +681,10 @@ namespace WhisperingWilds.NPC
             switch (occupation)
             {
                 case NPCOccupation.Farmer:
+                case NPCOccupation.LivestockFarmer:
                     if (itemId == CookingContent.DishVenPongal || itemId == FarmContent.FertilizerCompost || itemId == LivestockContent.GoldenGhee)
                         return GiftAffinity.Favorite;
-                    if (itemId == FarmContent.ProduceRice || itemId == CookingContent.DishCurdRice)
+                    if (itemId == FarmContent.ProduceRice || itemId == CookingContent.DishCurdRice || itemId == LivestockContent.FodderBundle)
                         return GiftAffinity.Liked;
                     break;
                 case NPCOccupation.Fisherman:
@@ -643,6 +695,7 @@ namespace WhisperingWilds.NPC
                     break;
                 case NPCOccupation.TeaWorker:
                 case NPCOccupation.Forester:
+                case NPCOccupation.Woodcutter:
                     if (itemId == CookingContent.DishMasalaChai || itemId == FarmContent.ProduceTea || itemId == WoodcutterContent.Whetstone)
                         return GiftAffinity.Favorite;
                     if (itemId == CookingContent.DishIdliSambar || itemId == FarmContent.ProduceBanana)
@@ -654,6 +707,12 @@ namespace WhisperingWilds.NPC
                     if (itemId == CookingContent.DishVenPongal || itemId == CookingContent.DishMasalaChai)
                         return GiftAffinity.Liked;
                     break;
+                case NPCOccupation.Cook:
+                    if (itemId == FarmContent.ProduceRice || itemId == LivestockContent.GoldenGhee || itemId == WoodcutterContent.TimberFirewoodBundle)
+                        return GiftAffinity.Favorite;
+                    if (itemId == LivestockContent.FreshMilk || itemId == FarmContent.ProduceBanana)
+                        return GiftAffinity.Liked;
+                    break;
                 case NPCOccupation.Elder:
                     if (itemId == CookingContent.DishPanchamirtham || itemId == ArtisanContent.MalliGarland)
                         return GiftAffinity.Favorite;
@@ -661,6 +720,7 @@ namespace WhisperingWilds.NPC
                         return GiftAffinity.Liked;
                     break;
                 case NPCOccupation.Shopkeeper:
+                case NPCOccupation.MarketSeller:
                     if (itemId == CookingContent.DishMasalaChai || itemId == CookingContent.DishThanjavurMeal)
                         return GiftAffinity.Favorite;
                     if (itemId == FarmContent.ProduceRice || itemId == LivestockContent.FreshMilk)
@@ -686,6 +746,7 @@ namespace WhisperingWilds.NPC
                 || itemId == WoodcutterContent.ResinGrip
                 || itemId == WoodcutterContent.TimberBambooPoles
                 || itemId == WoodcutterContent.TimberTeakPlank
+                || itemId == WoodcutterContent.TimberFirewoodBundle
                 || itemId == FarmContent.FertilizerCompost
                 || itemId == FishermanContent.GearCastNet
                 || itemId == ArtisanContent.MalliBuds;
@@ -718,8 +779,11 @@ namespace WhisperingWilds.NPC
             switch (occupation)
             {
                 case NPCOccupation.Fisherman: return MarketCatalog.GetItemDisplayName(GameDataCatalog.GetItem(CookingContent.DishMeenKuzhambu), "Meen Kuzhambu");
-                case NPCOccupation.Farmer: return MarketCatalog.GetItemDisplayName(GameDataCatalog.GetItem(CookingContent.DishVenPongal), "Ven Pongal");
+                case NPCOccupation.Farmer:
+                case NPCOccupation.LivestockFarmer: return MarketCatalog.GetItemDisplayName(GameDataCatalog.GetItem(CookingContent.DishVenPongal), "Ven Pongal");
                 case NPCOccupation.CraftWorker: return MarketCatalog.GetItemDisplayName(GameDataCatalog.GetItem(ArtisanContent.MalliGarland), "Madurai Malli Garland");
+                case NPCOccupation.Woodcutter: return MarketCatalog.GetItemDisplayName(GameDataCatalog.GetItem(WoodcutterContent.Whetstone), "Grit Whetstone");
+                case NPCOccupation.Cook: return MarketCatalog.GetItemDisplayName(GameDataCatalog.GetItem(FarmContent.ProduceRice), "Ponni Samba Rice");
                 case NPCOccupation.Elder: return MarketCatalog.GetItemDisplayName(GameDataCatalog.GetItem(CookingContent.DishPanchamirtham), "Banana Payasam");
                 default: return MarketCatalog.GetItemDisplayName(GameDataCatalog.GetItem(CookingContent.DishMasalaChai), "Nilgiris Masala Chai");
             }
@@ -735,9 +799,20 @@ namespace WhisperingWilds.NPC
             return weather == WeatherType.HeavyRain || weather == WeatherType.Thunderstorm;
         }
 
+        public static bool IsMiddayHeatRisk(WeatherType weather, TamilNaduSeason season, int hour24)
+        {
+            int h = ((hour24 % 24) + 24) % 24;
+            return h >= 14 && h < 16 && (weather == WeatherType.HotClear || (season == TamilNaduSeason.Summer && weather == WeatherType.Clear));
+        }
+
+        public static bool IsMerchantOccupation(NPCOccupation occupation)
+        {
+            return occupation == NPCOccupation.Shopkeeper || occupation == NPCOccupation.MarketSeller;
+        }
+
         /// <summary>
         /// Resolves contextual state for an NPC accounting for hour of day, rain/storm shelter,
-        /// morning/evening temple bells, midday meal, and evening community gathering.
+        /// summer heat siesta, market shopping visits, temple bells, midday meal, and socializing.
         /// </summary>
         public static NPCState ResolveContextualScheduleState(
             NPCOccupation occupation,
@@ -746,7 +821,19 @@ namespace WhisperingWilds.NPC
             TamilNaduSeason season,
             bool isMandatorySlot = false)
         {
+            return ResolveContextualScheduleState(occupation, hour24, weather, season, null, isMandatorySlot);
+        }
+
+        public static NPCState ResolveContextualScheduleState(
+            NPCOccupation occupation,
+            int hour24,
+            WeatherType weather,
+            TamilNaduSeason season,
+            string regionId,
+            bool isMandatorySlot = false)
+        {
             int h = ((hour24 % 24) + 24) % 24;
+            string region = string.IsNullOrEmpty(regionId) ? string.Empty : MarketCatalog.NormalizeRegionId(regionId);
 
             // Night rest (22:00 - 04:59)
             if (h >= 22 || h < 5)
@@ -754,23 +841,28 @@ namespace WhisperingWilds.NPC
 
             // Early morning waking commute (05:00)
             if (h == 5)
-                return occupation == NPCOccupation.Fisherman || occupation == NPCOccupation.Shopkeeper ? NPCState.Working : NPCState.ReturningHome;
+            {
+                bool earlyShift = occupation == NPCOccupation.Fisherman
+                    || occupation == NPCOccupation.Shopkeeper
+                    || occupation == NPCOccupation.MarketSeller
+                    || occupation == NPCOccupation.Cook
+                    || ((region == "thanjavur" || region == "pichavaram") && (occupation == NPCOccupation.Farmer || occupation == NPCOccupation.LivestockFarmer));
+                return earlyShift ? NPCState.Working : NPCState.ReturningHome;
+            }
 
             // Rain / Monsoon shelter reactions during active hours
             if (!isMandatorySlot && IsSevereStorm(weather))
             {
-                // Heavy storms pull outdoor workers indoors to shelter / rest / prayer
-                if (occupation != NPCOccupation.Elder && occupation != NPCOccupation.Shopkeeper)
-                {
-                    return NPCState.Resting;
-                }
-                return occupation == NPCOccupation.Elder ? NPCState.Prayer : NPCState.Serving;
+                if (occupation == NPCOccupation.Elder) return NPCState.Prayer;
+                if (occupation == NPCOccupation.Shopkeeper || occupation == NPCOccupation.MarketSeller) return NPCState.Serving;
+                if (occupation == NPCOccupation.Cook) return NPCState.Working;
+                return NPCState.Resting;
             }
 
             if (!isMandatorySlot && weather == WeatherType.LightRain && h >= 7 && h < 18)
             {
-                // Light showers cause TeaWorkers & CraftWorkers to step into covered verandahs
-                if (occupation == NPCOccupation.TeaWorker || occupation == NPCOccupation.CraftWorker || occupation == NPCOccupation.Resident)
+                if (occupation == NPCOccupation.TeaWorker || occupation == NPCOccupation.CraftWorker ||
+                    occupation == NPCOccupation.Resident || occupation == NPCOccupation.Woodcutter)
                 {
                     return NPCState.Resting;
                 }
@@ -786,6 +878,35 @@ namespace WhisperingWilds.NPC
             if (h >= 12 && h < 14)
                 return NPCState.Eating;
 
+            // Scorching Summer / HotClear midday siesta indoors (14:00 - 15:59) for outdoor manual occupations
+            if (!isMandatorySlot && IsMiddayHeatRisk(weather, season, h))
+            {
+                if (occupation == NPCOccupation.Farmer || occupation == NPCOccupation.Woodcutter ||
+                    occupation == NPCOccupation.LivestockFarmer || occupation == NPCOccupation.Fisherman ||
+                    occupation == NPCOccupation.CraftWorker || occupation == NPCOccupation.TeaWorker)
+                {
+                    return NPCState.Resting;
+                }
+            }
+
+            // Afternoon Santhai market shopping errand (16:00 for manual/resident villagers, 11:00 for Elders)
+            if (!isMandatorySlot)
+            {
+                if (occupation == NPCOccupation.Elder && h == 11)
+                    return NPCState.Shopping;
+                if (!IsMerchantOccupation(occupation) && occupation != NPCOccupation.Cook && h == 16)
+                    return NPCState.Shopping;
+            }
+
+            // Regional Bazaar extensions: Chennai & Madurai merchants stay serving till 19:59
+            if (IsMerchantOccupation(occupation))
+            {
+                int marketClose = (region == "chennai" || region == "madurai") ? 20 : (season == TamilNaduSeason.Winter ? 17 : 18);
+                if (h < marketClose) return NPCState.Serving;
+                if (h < 21) return NPCState.Socializing;
+                return NPCState.ReturningHome;
+            }
+
             // Winter / Harvest evening (Pongal season) extends socializing earlier at 17:00
             int eveningStart = season == TamilNaduSeason.Winter ? 17 : 18;
             if (h >= eveningStart && h < 21)
@@ -794,10 +915,6 @@ namespace WhisperingWilds.NPC
             // Winding home at 21:00
             if (h == 21)
                 return NPCState.ReturningHome;
-
-            // Shopkeepers actively serve during market hours
-            if (occupation == NPCOccupation.Shopkeeper)
-                return NPCState.Serving;
 
             return NPCState.Working;
         }
@@ -810,34 +927,54 @@ namespace WhisperingWilds.NPC
                 ta = "மழைக்கால நிழலில் ஓய்வெடுக்கிறார்";
                 return;
             }
+            if (state == NPCState.Resting && weather == WeatherType.HotClear)
+            {
+                en = "Taking midday shade against heat";
+                ta = "மதிய வெயிலிலிருந்து நிழலில் ஓய்வெடுக்கிறார்";
+                return;
+            }
 
             switch (state)
             {
                 case NPCState.Working:
                     en = occupation switch
                     {
-                        NPCOccupation.Farmer => "Tending fields & livestock",
+                        NPCOccupation.Farmer => "Tending paddy plots & soil",
+                        NPCOccupation.LivestockFarmer => "Tending cattle & dairy shed",
+                        NPCOccupation.Woodcutter => "Clearing deadwood & tending groves",
                         NPCOccupation.Fisherman => "Casting nets & mending lines",
                         NPCOccupation.TeaWorker => "Plucking hillside tea leaves",
                         NPCOccupation.CraftWorker => "Crafting traditional wares",
+                        NPCOccupation.Cook => "Simmering fresh village dishes",
                         NPCOccupation.Forester => "Watching woodland trails",
                         NPCOccupation.Elder => "Guarding heritage records",
                         _ => "Working at district duties"
                     };
                     ta = occupation switch
                     {
-                        NPCOccupation.Farmer => "வயல் & கால்நடைப் பணியில்",
+                        NPCOccupation.Farmer => "வயல் & பயிர் பராமரிப்பில்",
+                        NPCOccupation.LivestockFarmer => "கால்நடை & பால்பண்ணை பணியில்",
+                        NPCOccupation.Woodcutter => "மரம் & வனக் கழிவு சேகரிப்பில்",
                         NPCOccupation.Fisherman => "மீன்பிடி & வலைப் பணியில்",
                         NPCOccupation.TeaWorker => "தேயிலை பறிக்கும் பணியில்",
                         NPCOccupation.CraftWorker => "கைவினைப் பணியில்",
+                        NPCOccupation.Cook => "மண் அடுப்பு சமையல் பணியில்",
                         NPCOccupation.Forester => "வனப் பாதுகாப்பு பணியில்",
                         NPCOccupation.Elder => "மரபுப் பதிவேடு பணியில்",
                         _ => "வழக்கப் பணியில்"
                     };
                     break;
                 case NPCState.Serving:
-                    en = "Tending market stall";
-                    ta = "சந்தைக் கடையில் சேவை செய்கிறார்";
+                    en = occupation == NPCOccupation.MarketSeller
+                        ? "Selling regional market wares"
+                        : "Tending shop & pantry stall";
+                    ta = occupation == NPCOccupation.MarketSeller
+                        ? "சந்தைக் கடையில் பொருட்கள் விற்கிறார்"
+                        : "கடையில் சேவை செய்கிறார்";
+                    break;
+                case NPCState.Shopping:
+                    en = "Visiting market stalls for supplies";
+                    ta = "சந்தையில் பொருட்கள் வாங்குகிறார்";
                     break;
                 case NPCState.Eating:
                     en = "Having midday meal";

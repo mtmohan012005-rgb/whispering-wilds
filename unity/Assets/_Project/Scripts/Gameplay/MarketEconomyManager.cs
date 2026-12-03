@@ -572,8 +572,127 @@ namespace WhisperingWilds.Gameplay
         }
 
         /// <summary>
+        /// Fulfills a purchase by a real living-society NPC from the player's Santhai stall using
+        /// the NPC's bounded <see cref="WhisperingWilds.NPC.NPCWallet"/>, regional demand, freshness,
+        /// and price-fairness checks.
+        /// </summary>
+        public bool TryFulfillNpcBuyerPurchase(
+            string buyerNpcId,
+            string buyerDisplayName,
+            WhisperingWilds.NPC.NPCWallet buyerWallet,
+            string regionId,
+            out string boughtItemId,
+            out int qtyMoved,
+            out int unitPrice,
+            out int netCoins)
+        {
+            boughtItemId = null;
+            qtyMoved = 0;
+            unitPrice = 0;
+            netCoins = 0;
+
+            if (!shopOwned || stallSlots.Count == 0 || buyerWallet == null || buyerWallet.CoinBalance <= 0)
+            {
+                return false;
+            }
+
+            string region = MarketCatalog.NormalizeRegionId(regionId);
+            var time = WorldTimeSystem.Instance;
+            TamilNaduSeason season = time != null ? time.CurrentSeason : TamilNaduSeason.NortheastMonsoon;
+            WeatherType weather = WeatherSystem.Instance != null ? WeatherSystem.Instance.CurrentWeather : WeatherType.Clear;
+            int worldDay = time != null ? time.Day : 15;
+            float repFactor = Mathf.Clamp(reputation / 150f, 0f, 0.35f);
+
+            int chosenIndex = -1;
+            float bestScore = -1f;
+
+            for (int s = 0; s < stallSlots.Count; s++)
+            {
+                var slot = stallSlots[s];
+                if (slot == null || slot.quantity <= 0 || slot.unitPrice <= 0) continue;
+                if (buyerWallet.CoinBalance < slot.unitPrice) continue;
+
+                if ((CookingContent.IsCookedDish(slot.itemId) || CookingContent.IsPreparedBase(slot.itemId)) &&
+                    CookingCatalog.IsSpoiled(slot.freshness))
+                {
+                    continue;
+                }
+
+                int fairValue = ComputeSuggestedUnitPrice(slot.itemId, region, slot.culinaryQuality, slot.freshness, PricingTier.Fair);
+                float demandMult = MarketCatalog.ComputeRegionalDemandMultiplier(slot.itemId, region, season, weather, worldDay);
+                float priceRatio = fairValue > 0 ? (float)slot.unitPrice / fairValue : 1.0f;
+
+                float maxToleratedRatio = 1.22f + repFactor * 0.40f;
+                if (priceRatio > maxToleratedRatio) continue;
+
+                float score = demandMult * 1.4f - priceRatio;
+                if (slot.pricingTier == PricingTier.Bargain) score += 0.35f;
+                else if (slot.pricingTier == PricingTier.Boutique && reputation < 20) score -= 0.25f;
+
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    chosenIndex = s;
+                }
+            }
+
+            if (chosenIndex < 0 || bestScore <= 0.10f) return false;
+
+            var chosen = stallSlots[chosenIndex];
+            int maxAffordable = chosen.unitPrice > 0 ? (buyerWallet.CoinBalance / chosen.unitPrice) : 0;
+            if (maxAffordable <= 0) return false;
+
+            int maxWant = chosen.pricingTier == PricingTier.Bargain ? 3 : 2;
+            int qtyToBuy = Mathf.Clamp(Mathf.Min(chosen.quantity, Mathf.Min(maxWant, maxAffordable)), 1, chosen.quantity);
+
+            var offer = new WhisperingWilds.NPC.TradeOffer(chosen.itemId, qtyToBuy, chosen.unitPrice);
+            var buyRes = buyerWallet.Buy(offer);
+            if (!buyRes.success) return false;
+
+            int gross = offer.Total;
+            float taxRate = MarketCatalog.GetMarketTaxRate(shopTier);
+            int tax = Mathf.RoundToInt(gross * taxRate);
+            int net = Mathf.Max(1, gross - tax);
+
+            boughtItemId = chosen.itemId;
+            qtyMoved = qtyToBuy;
+            unitPrice = chosen.unitPrice;
+            netCoins = net;
+
+            chosen.quantity -= qtyToBuy;
+            pendingRevenueCoins += net;
+            lifetimeSalesCount += qtyToBuy;
+            lifetimeRevenueCoins += net;
+            dailyTransactionCount++;
+
+            int repGain = chosen.pricingTier == PricingTier.Bargain
+                ? 2 * qtyToBuy
+                : (chosen.pricingTier == PricingTier.Fair ? qtyToBuy : Mathf.Max(1, qtyToBuy / 2));
+            reputation += repGain;
+
+            var itemData = GameDataCatalog.GetItem(chosen.itemId);
+            string itemName = MarketCatalog.GetItemDisplayName(itemData, chosen.itemId);
+            string label = string.IsNullOrWhiteSpace(buyerDisplayName) ? buyerNpcId : buyerDisplayName;
+
+            RecordCustomerLog($"{label}: {itemName} x{qtyToBuy} (+{net}c)");
+            OnNpcCustomerBought?.Invoke(label, chosen.itemId, qtyToBuy, net);
+
+            if (chosen.quantity <= 0)
+            {
+                stallSlots.RemoveAt(chosenIndex);
+            }
+
+            WorldPersistenceManager.Instance?.MarkDirty();
+            PublishOnlineStallIfConnected();
+            NotifyMarketChanged();
+            return true;
+        }
+
+        /// <summary>
         /// Simulates realistic NPC shoppers browsing and buying from player stall slots based on
         /// region demand, pricing fairness, freshness, shop tier footfall, and market hours.
+        /// Prioritizes live <see cref="WhisperingWilds.NPC.NPCSocietyManager"/> shoppers before
+        /// falling back to passing district footfall.
         /// </summary>
         public int SimulateCustomerWave(string regionId, int buyerCount, int hourOfDay = 10)
         {
@@ -598,8 +717,45 @@ namespace WhisperingWilds.Gameplay
             float overallAppetite = Mathf.Clamp(peakBonus * weatherFootfall * tierFootfall * socialBoost * (1f + repFactor), 0.3f, 2.8f);
             int effectiveBuyers = buyerCount + (socialBoost >= 1.12f ? 1 : 0);
             int totalSoldUnits = 0;
+            int remainingBuyerSlots = effectiveBuyers;
 
-            for (int b = 0; b < effectiveBuyers && stallSlots.Count > 0; b++)
+            var society = WhisperingWilds.NPC.NPCSocietyManager.Instance;
+            if (society != null && society.Agents.Count > 0)
+            {
+                bool tamil = LocalizationManager.Instance != null && LocalizationManager.Instance.CurrentLanguage == Language.Tamil;
+                var candidateList = new List<WhisperingWilds.NPC.NPCSocietyManager.NPCSocietyAgentState>(society.Agents.Values);
+                for (int c = 0; c < candidateList.Count && remainingBuyerSlots > 0 && stallSlots.Count > 0; c++)
+                {
+                    var agent = candidateList[c];
+                    if (agent == null || agent.Wallet == null || agent.currentActivity == WhisperingWilds.NPC.NPCState.Sleeping) continue;
+                    if (!string.Equals(agent.regionId, region, StringComparison.OrdinalIgnoreCase)) continue;
+
+                    var profile = WhisperingWilds.NPC.NPCSocialCatalog.GetProfile(agent.npcId);
+                    string buyerDisplay = profile != null
+                        ? (tamil && !string.IsNullOrEmpty(profile.displayNameTa) ? profile.displayNameTa : profile.displayNameEn)
+                        : agent.npcId;
+
+                    if (TryFulfillNpcBuyerPurchase(
+                        agent.npcId,
+                        buyerDisplay,
+                        agent.Wallet,
+                        region,
+                        out string itemId,
+                        out int moved,
+                        out int price,
+                        out _))
+                    {
+                        totalSoldUnits += moved;
+                        remainingBuyerSlots--;
+                        string txId = $"wave_{worldDay}_{hourOfDay}_{agent.npcId}_{itemId}_{lifetimeSalesCount}";
+                        society.TryRecordOrApplyTransaction(
+                            txId, agent.npcId, "player_stall", itemId, moved, price, region,
+                            "santhai_stall_purchase", out _, walletsAlreadyAdjusted: true);
+                    }
+                }
+            }
+
+            for (int b = 0; b < remainingBuyerSlots && stallSlots.Count > 0; b++)
             {
                 // Pick the highest-attractiveness slot
                 int chosenIndex = -1;

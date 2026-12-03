@@ -666,15 +666,69 @@ namespace WhisperingWilds.Vegetation
         /// </summary>
         public void NPCPerformFarmTending()
         {
-            if (IsClaimedByPlayer) return; // The player's plot routine owns its moisture and crop.
+            NPCPerformFarmTending(out _, out _);
+        }
 
-            WaterPlot(0.35f);
+        /// <summary>
+        /// Phase 6 occupational farmer routine on unclaimed village plots:
+        /// prepares fallow soil, waters dry soil, plants regional seeds, and harvests ripe crops
+        /// into the NPC's own wallet without mutating any player-owned plot.
+        /// </summary>
+        public bool NPCPerformFarmTending(out string producedItemId, out int producedQty)
+        {
+            producedItemId = string.Empty;
+            producedQty = 0;
+            if (IsClaimedByPlayer) return false; // The player's plot routine owns its moisture and crop.
+
+            EnsureConfiguration();
+            if (!soilPrepared)
+            {
+                PrepareSoil();
+            }
+
+            bool acted = false;
+            if (soilMoisture < 0.72f)
+            {
+                WaterPlot(0.35f);
+                acted = true;
+            }
 
             if (crop != null && crop.CurrentStage == GrowthStage.Harvestable)
             {
-                crop.Harvest(out _, out _);
-                Debug.Log($"<color=#FFCC00><b>[NPC Farming]</b></color> Farmer harvested ready yield from {plotId}");
+                string activePlantId = crop.PlantId;
+                if (crop.HarvestForNpc(out producedItemId, out producedQty, soilFertility))
+                {
+                    var def = PlantCatalog.GetDefinition(activePlantId);
+                    if (def == null || !def.canRegrow)
+                    {
+                        hasActiveCrop = false;
+                        crop.SetVisualVisible(false);
+                    }
+                    RefreshVisualBed();
+                    OnAnyPlotChanged?.Invoke(this);
+                    return true;
+                }
             }
+
+            if (!HasActiveCrop)
+            {
+                string plantId = FarmContent.GetPlantIdForSeed(selectedSeedItemId);
+                if (string.IsNullOrEmpty(plantId)) plantId = "crop_paddy";
+                var cropInst = EnsureCropInstance();
+                if (cropInst != null)
+                {
+                    int day = WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.Day : 1;
+                    cropInst.Initialize(plantId, day, GrowthStage.Seed);
+                    cropInst.Plot = this;
+                    hasActiveCrop = true;
+                    cropInst.SetVisualVisible(true);
+                    RefreshVisualBed();
+                    OnAnyPlotChanged?.Invoke(this);
+                    acted = true;
+                }
+            }
+
+            return acted;
         }
 
         private void RefreshVisualBed()

@@ -328,6 +328,61 @@ namespace WhisperingWilds.Gameplay
             return groomed;
         }
 
+        /// <summary>
+        /// Phase 6 occupational LivestockFarmer routine:
+        /// shelters livestock under thatched roof during storm or scorching summer heat,
+        /// hydrates/grooms animals, and collects ready yield into the herder's bounded wallet.
+        /// </summary>
+        public bool NPCPerformHusbandryWork(WeatherType weather, out string producedItemId, out int producedQty)
+        {
+            LivestockContent.EnsureInitialized();
+            producedItemId = string.Empty;
+            producedQty = 0;
+
+            bool harsh = LivestockState.IsStormWeather(weather) || weather == WeatherType.HotClear;
+            bool acted = false;
+            if (harsh && !inShed)
+            {
+                inShed = true;
+                acted = true;
+            }
+            else if (!harsh && inShed && weather == WeatherType.Clear && satiety < 0.7f)
+            {
+                inShed = false;
+                acted = true;
+            }
+
+            if (hydration < 0.65f && LivestockState.TroughWaterLevel >= 0.10f)
+            {
+                LivestockState.ConsumeTroughWater(0.10f);
+                hydration = Mathf.Clamp01(hydration + 0.45f);
+                acted = true;
+            }
+
+            if (cleanliness < 0.70f)
+            {
+                cleanliness = Mathf.Clamp01(cleanliness + 0.30f);
+                health = Mathf.Clamp01(health + 0.04f);
+                acted = true;
+            }
+
+            if (readyYieldCount > 0)
+            {
+                var def = Definition;
+                int take = Mathf.Min(readyYieldCount, Mathf.Max(1, def.yieldPerHarvest));
+                readyYieldCount -= take;
+                producedItemId = def.primaryProductId;
+                producedQty = take;
+                acted = true;
+            }
+
+            if (acted)
+            {
+                OnAnyPenChanged?.Invoke(this);
+            }
+            return acted;
+        }
+
         public void AdvanceDailySimulation(float daysElapsed, TamilNaduSeason season, WeatherType weather)
         {
             float remainingDays = Mathf.Max(0f, daysElapsed);

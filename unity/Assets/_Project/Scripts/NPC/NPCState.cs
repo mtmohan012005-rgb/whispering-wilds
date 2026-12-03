@@ -15,7 +15,8 @@ namespace WhisperingWilds.NPC
         ReturningHome,
         Sleeping,
         Interrupted,
-        RecoveringFromPathFailure
+        RecoveringFromPathFailure,
+        Shopping
     }
 
     public enum NPCOccupation
@@ -27,6 +28,10 @@ namespace WhisperingWilds.NPC
         Elder,
         CraftWorker,
         Resident,
-        Forester
+        Forester,
+        Woodcutter,
+        LivestockFarmer,
+        Cook,
+        MarketSeller
     }
 }

@@ -407,6 +407,64 @@ function registerSocketHandlers(io, socket, roomManager, playerManager, tradeMan
         broadcastWorldState(room);
     });
 
+    // 6c. Phase 6 Living NPC Society (server-authoritative transactions & schedule sync).
+    socket.on('requestNpcSociety', () => {
+        const room = getActiveRoom();
+        if (!room) return;
+        socket.emit('npcSocietyUpdated', {
+            roomCode: room.code,
+            npcSociety: room.worldState.getNpcSocietySnapshot()
+        });
+    });
+
+    socket.on('npcTransaction', (data = {}) => {
+        const room = getActiveRoom();
+        if (!room) return;
+        const payload = data && typeof data === 'object' ? data : {};
+        if (!rateLimiter.check(socket.id, 'npc_economy', 25, 10000)) {
+            socket.emit('npcTransactionRejected', {
+                txId: typeof payload.txId === 'string' ? payload.txId : '',
+                code: 'RATE_LIMITED',
+                reason: 'Too many NPC transactions. Please wait.'
+            });
+            return;
+        }
+
+        const res = room.worldState.processNpcTransaction(payload);
+        if (!res.valid) {
+            socket.emit('npcTransactionRejected', {
+                txId: typeof payload.txId === 'string' ? payload.txId : '',
+                code: res.code || 'INVALID_TX',
+                duplicate: Boolean(res.duplicate),
+                reason: res.reason
+            });
+            return;
+        }
+
+        io.to(room.code).emit('npcTransactionApplied', res.transaction);
+        io.to(room.code).emit('npcSocietyUpdated', {
+            roomCode: room.code,
+            npcSociety: res.npcSociety
+        });
+    });
+
+    socket.on('syncNpcSchedule', (data = {}) => {
+        const room = getActiveRoom();
+        if (!room) return;
+        const payload = data && typeof data === 'object' ? data : {};
+        if (!rateLimiter.check(socket.id, 'npc_schedule', 30, 10000)) {
+            return;
+        }
+
+        const res = room.worldState.updateNpcScheduleState(payload);
+        if (!res.valid) return;
+
+        io.to(room.code).emit('npcSocietyUpdated', {
+            roomCode: room.code,
+            npcSociety: res.npcSociety
+        });
+    });
+
     // 7. Rate-Limited Chat Broadcast (supports Room, Nearby <= 25m same-region, Group, and Whisper).
     socket.on('chatMessage', (data = {}) => {
         const room = getActiveRoom();

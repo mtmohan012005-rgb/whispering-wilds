@@ -42,6 +42,7 @@ namespace WhisperingWilds.Online
 
         public readonly List<string> UnlockedRegions = new List<string>();
         public readonly Dictionary<string, object> Mechanisms = new Dictionary<string, object>();
+        public readonly Dictionary<string, object> NpcSociety = new Dictionary<string, object>();
 
         public static RoomWorldStateSnapshot FromDictionary(Dictionary<string, object> state)
         {
@@ -80,6 +81,18 @@ namespace WhisperingWilds.Online
                     foreach (KeyValuePair<string, object> pair in mechanisms)
                     {
                         snapshot.Mechanisms[pair.Key] = pair.Value;
+                    }
+                }
+            }
+
+            if (state.TryGetValue("npcSociety", out object npcSocietyValue))
+            {
+                Dictionary<string, object> npcSociety = MiniJson.AsObject(npcSocietyValue);
+                if (npcSociety != null)
+                {
+                    foreach (KeyValuePair<string, object> pair in npcSociety)
+                    {
+                        snapshot.NpcSociety[pair.Key] = pair.Value;
                     }
                 }
             }

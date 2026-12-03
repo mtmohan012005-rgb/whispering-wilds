@@ -1100,6 +1100,14 @@ new LocalizationEntry("talk.resident_12", "Talk to the Fisherman", "மீனவ
             new LocalizationEntry("social.friend_btn",           "Add Friend", "நண்பர்"),
             new LocalizationEntry("social.party_btn",            "Invite Group", "குழு அழை"),
             new LocalizationEntry("social.trade_opened",         "Opened Player Trade guild desk—select or adjust your offer.", "நேரடி வீரர் வணிக மேசை திறக்கப்பட்டது."),
+
+            // ---- Phase 6: Living NPC Society & Town Economy -----------------
+            new LocalizationEntry("social.society.ui_tab",       "Town Economy", "ஊர் பொருளாதாரம்"),
+            new LocalizationEntry("social.society.hud_line",     "Wallet: {0}c  •  Hunger: {1:F0}%  •  Energy: {2:F0}%", "பணப்பை: {0} நாணயம்  •  பசி: {1:F0}%  •  ஆற்றல்: {2:F0}%"),
+            new LocalizationEntry("social.society.economy_summary", "Active Villagers: {0}  •  Village Coins: {1}c  •  Daily Ledger Entries: {2}", "செயலில் உள்ள ஊரார்கள்: {0}  •  ஊர் நாணயம்: {1}  •  பரிவர்த்தனைகள்: {2}"),
+            new LocalizationEntry("social.society.no_transactions", "No village market transactions recorded yet today. Villagers shop as shifts change!", "இன்று ஊர் சந்தை பரிவர்த்தனைகள் ஏதுமில்லை. பணி நேர மாற்றத்தில் ஊரார்கள் வாங்குவார்கள்!"),
+            new LocalizationEntry("social.society.tx_row",       "Day {0} {1:00}:00  •  {2} bought {3} x{4} from {5} for {6}c ({7})", "நாள் {0} {1:00}:00  •  {2}, {5}-இடமிருந்து {3} x{4} ({6} நாணயம்) வாங்கினார்"),
+            new LocalizationEntry("social.society.shift_summary", "Shift Focus ({0}): {1}", "பணி நிலை ({0}): {1}"),
         };
 
         private static readonly Dictionary<string, LocalizationEntry> Lookup = BuildLookup();

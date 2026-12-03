@@ -22,6 +22,7 @@ namespace WhisperingWilds.UI
         private Text titleText;
         private Text activityText;
         private Text trustText;
+        private Text societyText;
         private Image trustFill;
         private Text hintText;
         private Text chatterBannerText;
@@ -78,6 +79,10 @@ namespace WhisperingWilds.UI
                 NPCSocialManager.Instance.OnSocialStateChanged += Refresh;
                 NPCSocialManager.Instance.OnCommunityChatter += HandleCommunityChatter;
             }
+            if (NPCSocietyManager.Instance != null)
+            {
+                NPCSocietyManager.Instance.OnSocietyStateChanged += Refresh;
+            }
             if (LocalizationManager.Instance != null)
             {
                 LocalizationManager.Instance.OnLanguageChanged += OnLanguageChanged;
@@ -90,6 +95,10 @@ namespace WhisperingWilds.UI
             {
                 NPCSocialManager.Instance.OnSocialStateChanged -= Refresh;
                 NPCSocialManager.Instance.OnCommunityChatter -= HandleCommunityChatter;
+            }
+            if (NPCSocietyManager.Instance != null)
+            {
+                NPCSocietyManager.Instance.OnSocietyStateChanged -= Refresh;
             }
             if (LocalizationManager.Instance != null)
             {
@@ -113,6 +122,11 @@ namespace WhisperingWilds.UI
                 NPCSocialManager.Instance.OnSocialStateChanged += Refresh;
                 NPCSocialManager.Instance.OnCommunityChatter -= HandleCommunityChatter;
                 NPCSocialManager.Instance.OnCommunityChatter += HandleCommunityChatter;
+            }
+            if (NPCSocietyManager.Instance != null)
+            {
+                NPCSocietyManager.Instance.OnSocietyStateChanged -= Refresh;
+                NPCSocietyManager.Instance.OnSocietyStateChanged += Refresh;
             }
             Refresh();
         }
@@ -169,6 +183,28 @@ namespace WhisperingWilds.UI
             titleText.text = $"{name} • {prof}";
             activityText.text = NPCSocialManager.L("social.hud.routine", "Routine: {0}", activity);
             trustText.text = NPCSocialManager.L("social.hud.trust", "{0} ({1}/100) • Loves: {2}", tierLabel, trust, favHint);
+
+            if (societyText != null)
+            {
+                var agent = NPCSocietyManager.Instance != null ? NPCSocietyManager.Instance.GetAgent(focusedNpc.NpcId) : null;
+                if (agent != null && agent.Wallet != null)
+                {
+                    societyText.text = NPCSocialManager.L(
+                        "social.society.hud_line",
+                        "Wallet: {0}c  •  Hunger: {1:F0}%  •  Energy: {2:F0}%",
+                        agent.Wallet.CoinBalance,
+                        agent.hunger,
+                        agent.energy);
+                    societyText.gameObject.SetActive(true);
+                    LocalizedFontProvider.Apply(societyText);
+                }
+                else
+                {
+                    societyText.text = string.Empty;
+                    societyText.gameObject.SetActive(false);
+                }
+            }
+
             if (trustFill != null) trustFill.fillAmount = Mathf.Clamp01(trust / 100f);
 
             string greetHint = mgr.HasGreetedToday(focusedNpc.NpcId)
@@ -189,7 +225,7 @@ namespace WhisperingWilds.UI
             rt.anchorMax = new Vector2(0.5f, 0f);
             rt.pivot = new Vector2(0.5f, 0f);
             rt.anchoredPosition = new Vector2(0f, 128f);
-            rt.sizeDelta = new Vector2(540f, 136f);
+            rt.sizeDelta = new Vector2(540f, 154f);
 
             cardRoot = new GameObject("SocialCard", typeof(RectTransform), typeof(Image));
             cardRoot.transform.SetParent(transform, false);
@@ -211,7 +247,11 @@ namespace WhisperingWilds.UI
                 new Vector2(14f, -34f), new Vector2(512f, 20f));
 
             trustText = CreateText(cardRoot.transform, "Trust", font, 13, FontStyle.Normal, Color.white,
-                new Vector2(14f, -56f), new Vector2(512f, 20f));
+                new Vector2(14f, -55f), new Vector2(512f, 20f));
+
+            societyText = CreateText(cardRoot.transform, "Society", font, 12, FontStyle.Normal, new Color(0.95f, 0.86f, 0.62f),
+                new Vector2(14f, -75f), new Vector2(512f, 18f));
+            societyText.gameObject.SetActive(false);
 
             // Trust progress bar
             var barBgGo = new GameObject("TrustBarBg", typeof(RectTransform), typeof(Image));
@@ -220,7 +260,7 @@ namespace WhisperingWilds.UI
             barBgRt.anchorMin = new Vector2(0f, 1f);
             barBgRt.anchorMax = new Vector2(0f, 1f);
             barBgRt.pivot = new Vector2(0f, 1f);
-            barBgRt.anchoredPosition = new Vector2(14f, -80f);
+            barBgRt.anchoredPosition = new Vector2(14f, -97f);
             barBgRt.sizeDelta = new Vector2(512f, 8f);
             barBgGo.GetComponent<Image>().color = new Color(0.16f, 0.22f, 0.28f, 1f);
 
@@ -237,7 +277,7 @@ namespace WhisperingWilds.UI
             trustFill.fillMethod = Image.FillMethod.Horizontal;
 
             hintText = CreateText(cardRoot.transform, "Hint", font, 12, FontStyle.Bold, new Color(0.84f, 0.90f, 0.98f),
-                new Vector2(14f, -96f), new Vector2(512f, 28f));
+                new Vector2(14f, -112f), new Vector2(512f, 28f));
 
             // Floating ambient community chatter toast
             var chatterGo = new GameObject("ChatterToast", typeof(RectTransform), typeof(Text));
