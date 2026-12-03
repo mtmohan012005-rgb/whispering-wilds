@@ -70,9 +70,13 @@ namespace WhisperingWilds.UI
         [SerializeField] private float titleFadeInEnd = 3f;
         [Tooltip("Time when start button appears")]
         [SerializeField] private float startButtonRevealTime = 7.8f;
-        [Tooltip("Time when intro fades to main menu if automatic")]
+        // Legacy serialized values retained for scene compatibility.
+        // No automatic main-menu transition uses these fields.
+        // Title screen starts at startButtonRevealTime; totalDuration sets TitleScreenReady.
+        // The title-to-menu transition runs only from OnStartButtonClicked -> TransitionTitleToMenu (0.45s).
+        [Tooltip("Unused legacy value retained for serialized scene compatibility. No automatic menu fade uses this.")]
         [SerializeField] private float menuFadeStart = 7.8f;
-        [Tooltip("Time when intro completes and menu appears")]
+        [Tooltip("Unused legacy value retained for serialized scene compatibility. No automatic menu fade uses this.")]
         [SerializeField] private float menuFadeEnd = 9.5f;
 
         [Header("Camera Movement")]
@@ -120,6 +124,7 @@ namespace WhisperingWilds.UI
         private Coroutine _introCoroutine;
         private Coroutine _titleTransitionCoroutine;
         private Coroutine _introSafetyCoroutine;
+        private int _ignoreSkipUntilFrame = -1;
         private Vector3 _originalCameraPos;
         private Quaternion _originalCameraRot;
         private Vector2 _initialTitleCardPos = Vector2.zero;
@@ -285,7 +290,8 @@ namespace WhisperingWilds.UI
         private void Update()
         {
             // During intro: allow skipping to title screen
-            if (_isPlaying && _currentPhase == IntroPhase.PlayingIntro && !_skipped && IsAnyKeyOrButtonPressed())
+            if (_isPlaying && _currentPhase == IntroPhase.PlayingIntro && !_skipped &&
+                Time.frameCount > _ignoreSkipUntilFrame && IsAnyKeyOrButtonPressed())
             {
                 SkipIntro();
                 return;
@@ -1102,8 +1108,8 @@ namespace WhisperingWilds.UI
         {
             if (_currentPhase == IntroPhase.PlayingIntro || _currentPhase == IntroPhase.TransitioningToMenu) return;
 
-            PlayerPrefs.SetInt("WW_PlayIntroOnStartup", 1);
-            PlayerPrefs.Save();
+            // Replay once must not alter the saved startup preference.
+            // WW_PlayIntroOnStartup is read only by Start()/ReplayIntro restart persistence.
 
             if (_introCoroutine != null)
             {
@@ -1126,6 +1132,7 @@ namespace WhisperingWilds.UI
             _elapsedTime = 0f;
             _bellPlayed = false;
             _currentPhase = IntroPhase.PlayingIntro;
+            _ignoreSkipUntilFrame = Time.frameCount;
 
             if (menuRoot != null)
             {

@@ -483,10 +483,9 @@ namespace WhisperingWilds.Tests.Editor
         }
 
         [Test]
-        public void CinematicIntroController_ReplayIntro_SetsPlayIntroPreference()
+        public void CinematicIntroController_ReplayIntro_PreservesPlayIntroPreference()
         {
-            // STEP 61: ReplayIntro must set WW_PlayIntroOnStartup to 1 so a subsequent
-            // launch shows the intro again.
+            // Replay once must not silently rewrite WW_PlayIntroOnStartup.
             var assetsPath = Application.dataPath;
             var sourcePath = Path.Combine(assetsPath, "_Project/Scripts/UI/CinematicIntroController.cs");
 
@@ -504,8 +503,10 @@ namespace WhisperingWilds.Tests.Editor
             var nextMethodInReplay = FindNextMethodOrEnd(replayBody, "private", "public", "protected");
             var replayMethodText = replayBody.Substring(0, nextMethodInReplay);
 
-            Assert.IsTrue(replayMethodText.Contains("WW_PlayIntroOnStartup"),
-                "ReplayIntro() must set WW_PlayIntroOnStartup preference");
+            Assert.IsFalse(replayMethodText.Contains("PlayerPrefs.SetInt"),
+                "ReplayIntro() must not rewrite WW_PlayIntroOnStartup");
+            Assert.IsFalse(replayMethodText.Contains("PlayerPrefs.Save"),
+                "ReplayIntro() must not persist a one-time replay preference change");
         }
 
         [Test]

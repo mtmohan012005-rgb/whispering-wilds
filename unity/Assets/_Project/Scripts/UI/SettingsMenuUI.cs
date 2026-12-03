@@ -39,6 +39,10 @@ namespace WhisperingWilds.UI
         [SerializeField] private Button englishOptionButton;
         [SerializeField] private Button tamilOptionButton;
 
+        [Header("Cinematic Intro")]
+        [Tooltip("Replays CinematicIntroController.ReplayIntro after closing Settings. Preserves WW_PlayIntroOnStartup.")]
+        [SerializeField] private Button replayIntroButton;
+
         [Header("Display Page")]
         [SerializeField] private GameObject displayPage;
         [SerializeField] private Text displayTitleText;
@@ -208,6 +212,7 @@ namespace WhisperingWilds.UI
                 DisplaySettingsManager.Instance.OnDisplaySettingsChanged += RefreshAll;
             }
 
+            EnsureReplayIntroButton();
             if (!_buttonsHooked)
             {
                 HookButtons();
@@ -315,13 +320,30 @@ namespace WhisperingWilds.UI
             // Language options may be plain Images/Texts in scene; wire Buttons if present, else try to add/find.
             WireLanguageOptionButton(ref englishOptionButton, englishOptionBackground, englishOptionText, _onSelectEnglish);
             WireLanguageOptionButton(ref tamilOptionButton, tamilOptionBackground, tamilOptionText, _onSelectTamil);
-            if (englishOptionButton != null) englishOptionButton.onClick.AddListener(_onSelectEnglish);
-            if (tamilOptionButton != null) tamilOptionButton.onClick.AddListener(_onSelectTamil);
+            if (englishOptionButton != null)
+            {
+                englishOptionButton.onClick.RemoveListener(_onSelectEnglish);
+                englishOptionButton.onClick.AddListener(_onSelectEnglish);
+            }
+            if (tamilOptionButton != null)
+            {
+                tamilOptionButton.onClick.RemoveListener(_onSelectTamil);
+                tamilOptionButton.onClick.AddListener(_onSelectTamil);
+            }
+
+            EnsureReplayIntroButton();
+            if (replayIntroButton != null)
+            {
+                replayIntroButton.onClick.RemoveListener(OnReplayIntroClicked);
+                replayIntroButton.onClick.AddListener(OnReplayIntroClicked);
+            }
         }
 
         private void UnhookButtons()
         {
-            if (languageTabButton != null) languageTabButton.onClick.RemoveListener(_onLanguageTab);
+            if (!_buttonsHooked) return;
+
+            if (languageTabButton != null && _onLanguageTab != null) languageTabButton.onClick.RemoveListener(_onLanguageTab);
             if (displayTabButton != null) displayTabButton.onClick.RemoveListener(_onDisplayTab);
             if (qualityTabButton != null) qualityTabButton.onClick.RemoveListener(_onQualityTab);
             if (audioTabButton != null) audioTabButton.onClick.RemoveListener(_onAudioTab);
@@ -358,8 +380,85 @@ namespace WhisperingWilds.UI
 
             if (englishOptionButton != null) englishOptionButton.onClick.RemoveListener(_onSelectEnglish);
             if (tamilOptionButton != null) tamilOptionButton.onClick.RemoveListener(_onSelectTamil);
+            if (replayIntroButton != null) replayIntroButton.onClick.RemoveListener(OnReplayIntroClicked);
 
             _buttonsHooked = false;
+        }
+
+        private void EnsureReplayIntroButton()
+        {
+            Button existing = null;
+            foreach (Button button in GetComponentsInChildren<Button>(true))
+            {
+                if (button != null && button.name == "Btn_ReplayIntro")
+                {
+                    existing = button;
+                    break;
+                }
+            }
+
+            if (existing != null)
+            {
+                replayIntroButton = existing;
+            }
+            else if (replayIntroButton == null)
+            {
+                Transform parent = languagePage != null
+                    ? languagePage.transform
+                    : (panelRoot != null ? panelRoot.transform : transform);
+
+                var go = new GameObject("Btn_ReplayIntro", typeof(RectTransform), typeof(Image), typeof(Button));
+                go.transform.SetParent(parent, false);
+                go.transform.SetAsLastSibling();
+
+                var rect = go.GetComponent<RectTransform>();
+                rect.sizeDelta = new Vector2(220f, 36f);
+
+                var image = go.GetComponent<Image>();
+                image.color = new Color(0.08f, 0.09f, 0.10f, 0.72f);
+
+                var button = go.GetComponent<Button>();
+                button.targetGraphic = image;
+                button.transition = Selectable.Transition.ColorTint;
+                replayIntroButton = button;
+
+                var layout = go.AddComponent<LayoutElement>();
+                layout.minHeight = 32f;
+                layout.preferredHeight = 36f;
+
+                var textGo = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+                textGo.transform.SetParent(go.transform, false);
+                var textRect = textGo.GetComponent<RectTransform>();
+                textRect.anchorMin = Vector2.zero;
+                textRect.anchorMax = Vector2.one;
+                textRect.offsetMin = Vector2.zero;
+                textRect.offsetMax = Vector2.zero;
+
+                var text = textGo.GetComponent<Text>();
+                text.alignment = TextAnchor.MiddleCenter;
+                text.color = new Color(0.949f, 0.910f, 0.835f, 0.96f);
+                text.fontSize = 18;
+                text.font = languageTitleText != null && languageTitleText.font != null
+                    ? languageTitleText.font
+                    : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                text.raycastTarget = false;
+            }
+
+            replayIntroButton.interactable = true;
+            Navigation nav = replayIntroButton.navigation;
+            nav.mode = Navigation.Mode.Automatic;
+            replayIntroButton.navigation = nav;
+            replayIntroButton.gameObject.SetActive(true);
+        }
+
+        public void OnReplayIntroClicked()
+        {
+            var intro = FindAnyObjectByType<CinematicIntroController>();
+            if (intro == null) return;
+
+            // Close settings and every other modal first; ReplayIntro then hides menuRoot for the intro.
+            SetVisible(false);
+            intro.ReplayIntro();
         }
 
         private static void WireLanguageOptionButton(ref Button buttonRef, Image background, Text label, UnityEngine.Events.UnityAction fallbackAction)
@@ -856,6 +955,7 @@ namespace WhisperingWilds.UI
             SetText(languageTitleText, "settings.language");
             SetText(englishOptionText, "settings.language.english");
             SetText(tamilOptionText, "settings.language.tamil");
+            SetText(replayIntroButton != null ? replayIntroButton.GetComponentInChildren<Text>(true) : null, "intro.replay");
             SetText(displayTitleText, "settings.display");
             SetText(uiScaleLabelText, "settings.ui_scale");
             SetText(fullscreenLabelText, "settings.fullscreen");
