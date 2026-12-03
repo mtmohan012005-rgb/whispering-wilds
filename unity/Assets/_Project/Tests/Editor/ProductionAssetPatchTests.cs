@@ -32,7 +32,7 @@ namespace WhisperingWilds.Tests.Editor
         [Test]
         public void WildlifeAudioFiles_ThreePlaceholderWavsExist()
         {
-            string wildDir = "Assets/_Project/Audio/Wildlife";
+            string wildDir = "Assets/_Project/Resources/Audio/Wildlife";
             string[] calls = { "call_nilgiri_tahr.wav", "call_elephant.wav", "call_peafowl.wav" };
 
             foreach (var c in calls)

@@ -33,11 +33,11 @@ namespace WhisperingWilds.Tests.Editor
         {
             string[] requiredWavs = new string[]
             {
-                "Assets/_Project/Audio/Footsteps/footstep_stone.wav",
-                "Assets/_Project/Audio/Footsteps/footstep_mud.wav",
-                "Assets/_Project/Audio/Footsteps/footstep_grass.wav",
-                "Assets/_Project/Audio/Footsteps/footstep_water.wav",
-                "Assets/_Project/Audio/Footsteps/footstep_sand.wav"
+                "Assets/_Project/Resources/Audio/Footsteps/footstep_stone.wav",
+                "Assets/_Project/Resources/Audio/Footsteps/footstep_mud.wav",
+                "Assets/_Project/Resources/Audio/Footsteps/footstep_grass.wav",
+                "Assets/_Project/Resources/Audio/Footsteps/footstep_water.wav",
+                "Assets/_Project/Resources/Audio/Footsteps/footstep_sand.wav"
             };
 
             foreach (var relPath in requiredWavs)

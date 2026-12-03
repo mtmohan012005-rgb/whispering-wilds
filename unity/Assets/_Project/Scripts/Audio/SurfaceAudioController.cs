@@ -47,12 +47,18 @@ namespace WhisperingWilds.Audio
         public void LoadClipsIfMissing()
         {
 #if UNITY_EDITOR
-            if (stoneClip == null) stoneClip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/Footsteps/footstep_stone.wav");
-            if (mudClip == null) mudClip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/Footsteps/footstep_mud.wav");
-            if (grassClip == null) grassClip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/Footsteps/footstep_grass.wav");
-            if (waterClip == null) waterClip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/Footsteps/footstep_water.wav");
-            if (sandClip == null) sandClip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Audio/Footsteps/footstep_sand.wav");
+            if (stoneClip == null) stoneClip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Resources/Audio/Footsteps/footstep_stone.wav");
+            if (mudClip == null) mudClip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Resources/Audio/Footsteps/footstep_mud.wav");
+            if (grassClip == null) grassClip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Resources/Audio/Footsteps/footstep_grass.wav");
+            if (waterClip == null) waterClip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Resources/Audio/Footsteps/footstep_water.wav");
+            if (sandClip == null) sandClip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Resources/Audio/Footsteps/footstep_sand.wav");
 #endif
+            // Runtime fallback: load from Resources folder
+            if (stoneClip == null) stoneClip = Resources.Load<AudioClip>("Audio/Footsteps/footstep_stone");
+            if (mudClip == null) mudClip = Resources.Load<AudioClip>("Audio/Footsteps/footstep_mud");
+            if (grassClip == null) grassClip = Resources.Load<AudioClip>("Audio/Footsteps/footstep_grass");
+            if (waterClip == null) waterClip = Resources.Load<AudioClip>("Audio/Footsteps/footstep_water");
+            if (sandClip == null) sandClip = Resources.Load<AudioClip>("Audio/Footsteps/footstep_sand");
         }
 
         /// <summary>
