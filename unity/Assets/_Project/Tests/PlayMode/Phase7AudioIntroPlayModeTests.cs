@@ -114,5 +114,39 @@ namespace WhisperingWilds.Tests.PlayMode
             yield return null;
             Object.Destroy(npcObj);
         }
+
+        [UnityTest]
+        public IEnumerator PlayMode_ReplayIntro_RestartsAndReturnsToCompleteMenuEveryTime()
+        {
+            var asyncLoad = SceneManager.LoadSceneAsync("00_Boot", LoadSceneMode.Single);
+            while (asyncLoad != null && !asyncLoad.isDone)
+            {
+                yield return null;
+            }
+
+            yield return null;
+
+            var intro = Object.FindAnyObjectByType<CinematicIntroController>();
+            Assert.IsNotNull(intro, "CinematicIntroController must be active in 00_Boot.");
+
+            intro.SkipIntro();
+            intro.OnStartButtonClicked();
+            yield return new WaitForSecondsRealtime(0.6f);
+            Assert.AreEqual(CinematicIntroController.IntroPhase.Completed, intro.CurrentPhase);
+
+            intro.ReplayIntro();
+            yield return null;
+            Assert.AreEqual(CinematicIntroController.IntroPhase.PlayingIntro, intro.CurrentPhase);
+            Assert.IsTrue(intro.IsPlaying);
+
+            intro.SkipIntro();
+            intro.OnStartButtonClicked();
+            yield return new WaitForSecondsRealtime(0.6f);
+
+            Assert.AreEqual(CinematicIntroController.IntroPhase.Completed, intro.CurrentPhase);
+            GameObject menuRoot = GameObject.Find("MenuRoot");
+            Assert.IsNotNull(menuRoot, "Main menu root should exist.");
+            Assert.IsTrue(menuRoot.activeSelf, "Replay must return to the complete main menu every time.");
+        }
     }
 }

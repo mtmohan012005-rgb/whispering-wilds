@@ -86,6 +86,8 @@ namespace WhisperingWilds.UI
         private RectTransform _lightRaysRect;
         private Vector2 _initialTitlePos;
         private Vector2 _initialSubtitlePos;
+        private bool _hasCachedInitialTitlePos;
+        private bool _hasCachedInitialSubtitlePos;
 
         private void Awake()
         {
@@ -118,8 +120,16 @@ namespace WhisperingWilds.UI
             if (menuMistLayer2 != null) _mist2Rect = menuMistLayer2.GetComponent<RectTransform>();
             if (menuFireflies != null) _firefliesRect = menuFireflies.GetComponent<RectTransform>();
             if (menuLightRays != null) _lightRaysRect = menuLightRays.GetComponent<RectTransform>();
-            if (titleText != null) _initialTitlePos = titleText.rectTransform.anchoredPosition;
-            if (subtitleText != null) _initialSubtitlePos = subtitleText.rectTransform.anchoredPosition;
+            if (titleText != null && !_hasCachedInitialTitlePos)
+            {
+                _initialTitlePos = titleText.rectTransform.anchoredPosition;
+                _hasCachedInitialTitlePos = true;
+            }
+            if (subtitleText != null && !_hasCachedInitialSubtitlePos)
+            {
+                _initialSubtitlePos = subtitleText.rectTransform.anchoredPosition;
+                _hasCachedInitialSubtitlePos = true;
+            }
 
             if (accountControl == null && menuContainer != null && menuContainer.parent != null)
             {

@@ -119,6 +119,7 @@ namespace WhisperingWilds.UI
         private bool _bellPlayed = false;
         private Coroutine _introCoroutine;
         private Coroutine _titleTransitionCoroutine;
+        private Coroutine _introSafetyCoroutine;
         private Vector3 _originalCameraPos;
         private Quaternion _originalCameraRot;
         private Vector2 _initialTitleCardPos = Vector2.zero;
@@ -161,17 +162,17 @@ namespace WhisperingWilds.UI
             EnsureAudioClips();
             SetupIntroVisuals();
 
-            // Wire Start Button listener
+            // Wire Start Button listener without stripping MenuButtonAnimator or scene-authored listeners.
             if (startButton != null)
             {
-                startButton.onClick.RemoveAllListeners();
+                startButton.onClick.RemoveListener(OnStartButtonClicked);
                 startButton.onClick.AddListener(OnStartButtonClicked);
             }
 
-            // Wire Skip Button listener
+            // Wire Skip Button listener without stripping button animation/audio listeners.
             if (introSkipButton != null)
             {
-                introSkipButton.onClick.RemoveAllListeners();
+                introSkipButton.onClick.RemoveListener(SkipIntro);
                 introSkipButton.onClick.AddListener(SkipIntro);
             }
 
@@ -204,7 +205,8 @@ namespace WhisperingWilds.UI
             }
 
             // Safety timeout to prevent any soft-lock
-            StartCoroutine(IntroSafetyTimeout());
+            if (_introSafetyCoroutine != null) StopCoroutine(_introSafetyCoroutine);
+            _introSafetyCoroutine = StartCoroutine(IntroSafetyTimeout());
         }
 
         private void EnsureAudioClips()
@@ -272,6 +274,7 @@ namespace WhisperingWilds.UI
                 timeout -= Time.unscaledDeltaTime;
             }
 
+            _introSafetyCoroutine = null;
             if (_isPlaying && _currentPhase == IntroPhase.PlayingIntro)
             {
                 Debug.LogWarning("<color=#FF6666><b>[CinematicIntro]</b></color> Intro safety timeout reached — showing title screen");
@@ -1024,6 +1027,17 @@ namespace WhisperingWilds.UI
             _isPlaying = false;
             _currentPhase = IntroPhase.Completed;
 
+            if (_introCoroutine != null)
+            {
+                StopCoroutine(_introCoroutine);
+                _introCoroutine = null;
+            }
+            if (_introSafetyCoroutine != null)
+            {
+                StopCoroutine(_introSafetyCoroutine);
+                _introSafetyCoroutine = null;
+            }
+
             // Stop ambient intro loop (ambience source only; music bus hands off via AudioManager crossfade)
             if (introAudioSource != null && introAudioSource.isPlaying)
             {
@@ -1086,11 +1100,28 @@ namespace WhisperingWilds.UI
 
         public void ReplayIntro()
         {
-            if (_isPlaying) return;
+            if (_currentPhase == IntroPhase.PlayingIntro || _currentPhase == IntroPhase.TransitioningToMenu) return;
 
             PlayerPrefs.SetInt("WW_PlayIntroOnStartup", 1);
             PlayerPrefs.Save();
 
+            if (_introCoroutine != null)
+            {
+                StopCoroutine(_introCoroutine);
+                _introCoroutine = null;
+            }
+            if (_titleTransitionCoroutine != null)
+            {
+                StopCoroutine(_titleTransitionCoroutine);
+                _titleTransitionCoroutine = null;
+            }
+            if (_introSafetyCoroutine != null)
+            {
+                StopCoroutine(_introSafetyCoroutine);
+                _introSafetyCoroutine = null;
+            }
+
+            _isPlaying = false;
             _skipped = false;
             _elapsedTime = 0f;
             _bellPlayed = false;
@@ -1101,8 +1132,26 @@ namespace WhisperingWilds.UI
                 menuRoot.SetActive(false);
             }
 
+            titleMenuController?.ResetForReplay();
+
+            // Restore original authored layout before measuring title card position again.
+            if (titleCardContainer != null)
+            {
+                var titleRect = titleCardContainer.GetComponent<RectTransform>();
+                if (titleRect != null) titleRect.anchoredPosition = _initialTitleCardPos;
+            }
+            if (titleCardCanvasGroup != null)
+            {
+                titleCardCanvasGroup.alpha = 1f;
+                titleCardCanvasGroup.interactable = true;
+                titleCardCanvasGroup.blocksRaycasts = true;
+            }
+
             SetupIntroVisuals();
             StartIntro();
+
+            if (_introSafetyCoroutine != null) StopCoroutine(_introSafetyCoroutine);
+            _introSafetyCoroutine = StartCoroutine(IntroSafetyTimeout());
         }
 
         private void OnEnable()
@@ -1184,6 +1233,11 @@ namespace WhisperingWilds.UI
             {
                 StopCoroutine(_titleTransitionCoroutine);
                 _titleTransitionCoroutine = null;
+            }
+            if (_introSafetyCoroutine != null)
+            {
+                StopCoroutine(_introSafetyCoroutine);
+                _introSafetyCoroutine = null;
             }
             _isPlaying = false;
             RenderSettings.fog = false;

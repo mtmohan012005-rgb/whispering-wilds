@@ -97,6 +97,7 @@ namespace WhisperingWilds.UI
         {
             if (_button != null)
             {
+                _button.onClick.RemoveListener(OnButtonClicked);
                 _button.onClick.AddListener(OnButtonClicked);
             }
             _isHovered = false;

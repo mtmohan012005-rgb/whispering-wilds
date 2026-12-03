@@ -88,6 +88,22 @@ namespace WhisperingWilds.UI
             Instance = this;
         }
 
+        private void OnEnable()
+        {
+            if (LocalizationManager.Instance != null)
+            {
+                LocalizationManager.Instance.OnLanguageChanged += OnLanguageChanged;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (LocalizationManager.Instance != null)
+            {
+                LocalizationManager.Instance.OnLanguageChanged -= OnLanguageChanged;
+            }
+        }
+
         private void Start()
         {
             campaignFlow = CampaignFlow.Instance;
@@ -206,7 +222,7 @@ namespace WhisperingWilds.UI
             Button btnBegin = beginGameButton != null ? beginGameButton : newGameButton;
             if (btnBegin != null)
             {
-                btnBegin.onClick.RemoveAllListeners();
+                btnBegin.onClick.RemoveListener(OnBeginGameClicked);
                 btnBegin.onClick.AddListener(OnBeginGameClicked);
             }
 
@@ -214,7 +230,7 @@ namespace WhisperingWilds.UI
             Button btnPrev = previousJourneyButton != null ? previousJourneyButton : continueButton;
             if (btnPrev != null)
             {
-                btnPrev.onClick.RemoveAllListeners();
+                btnPrev.onClick.RemoveListener(OnPreviousJourneyClicked);
                 btnPrev.onClick.AddListener(OnPreviousJourneyClicked);
             }
 
@@ -222,28 +238,28 @@ namespace WhisperingWilds.UI
             Button btnBackups = backupsSavesButton != null ? backupsSavesButton : savedGamesButton;
             if (btnBackups != null)
             {
-                btnBackups.onClick.RemoveAllListeners();
+                btnBackups.onClick.RemoveListener(OnBackupsSavesClicked);
                 btnBackups.onClick.AddListener(OnBackupsSavesClicked);
             }
 
             // 4. Settings
             if (settingsButton != null)
             {
-                settingsButton.onClick.RemoveAllListeners();
+                settingsButton.onClick.RemoveListener(OnSettingsClicked);
                 settingsButton.onClick.AddListener(OnSettingsClicked);
             }
 
             // 5. Credits
             if (creditsButton != null)
             {
-                creditsButton.onClick.RemoveAllListeners();
+                creditsButton.onClick.RemoveListener(OnCreditsClicked);
                 creditsButton.onClick.AddListener(OnCreditsClicked);
             }
 
             // 6. Quit Game
             if (quitButton != null)
             {
-                quitButton.onClick.RemoveAllListeners();
+                quitButton.onClick.RemoveListener(OnQuitClicked);
                 quitButton.onClick.AddListener(OnQuitClicked);
             }
 
@@ -251,7 +267,7 @@ namespace WhisperingWilds.UI
             Button btnAcc = accountButton != null ? accountButton : loginButton;
             if (btnAcc != null)
             {
-                btnAcc.onClick.RemoveAllListeners();
+                btnAcc.onClick.RemoveListener(OnAccountClicked);
                 btnAcc.onClick.AddListener(OnAccountClicked);
             }
         }
@@ -302,6 +318,11 @@ namespace WhisperingWilds.UI
             {
                 loginUI.OnBackToMenu -= OnLoginClosed;
             }
+            if (LocalizationManager.Instance != null)
+            {
+                LocalizationManager.Instance.OnLanguageChanged -= OnLanguageChanged;
+            }
+            if (Instance == this) Instance = null;
         }
 
         private System.Collections.IEnumerator StartMenuAnimationDelayed()
@@ -360,6 +381,23 @@ namespace WhisperingWilds.UI
                 animator.ResetAnimationState();
                 animator.PlayEntrance();
             }
+        }
+
+        public void ResetForReplay()
+        {
+            _hasPlayedEntrance = false;
+            CloseAllModals(restoreMainMenu: false);
+            SetMainMenuVisible(false, instant: true);
+        }
+
+        private void OnLanguageChanged(Language language)
+        {
+            ApplyLocalizedLabels();
+            gameModeSelectionUI?.ApplyLocalizedLabels();
+            savedGamesUI?.ApplyLocalizedLabels();
+            saveManagementUI?.ApplyLocalizedLabels();
+            creditsUI?.ApplyLocalizedLabels();
+            loginUI?.ApplyLocalizedLabels();
         }
 
         private void PlayClickSound()
@@ -459,7 +497,11 @@ namespace WhisperingWilds.UI
         {
             // Defer one frame to allow panel SetActive(false) to apply.
             if (isActiveAndEnabled) StartCoroutine(RestoreMenuIfNoSubmenuOpen());
-            else if (!IsSubmenuOpen()) SetMainMenuVisible(true, instant: true);
+            else if (!IsSubmenuOpen())
+            {
+                SetMainMenuVisible(true, instant: true);
+                ApplyLocalizedLabels();
+            }
         }
 
         private System.Collections.IEnumerator RestoreMenuIfNoSubmenuOpen()
@@ -469,6 +511,7 @@ namespace WhisperingWilds.UI
             {
                 SetMainMenuVisible(true, instant: true);
                 UpdateJourneyButtonsInteractable();
+                ApplyLocalizedLabels();
                 RestoreFocus();
             }
         }
