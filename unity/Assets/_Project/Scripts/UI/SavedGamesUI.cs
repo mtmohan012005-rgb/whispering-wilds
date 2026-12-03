@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 using UnityEngine.UI;
 using WhisperingWilds.Core;
@@ -37,6 +37,27 @@ namespace WhisperingWilds.UI
         }
 
         public bool IsVisible() => gameObject.activeInHierarchy;
+
+        private void Update()
+        {
+            if (!IsVisible()) return;
+
+            // TitleMenuController centrally manages ESC/back for menu modals in boot flow.
+            if (TitleMenuController.Instance != null) return;
+
+#if ENABLE_INPUT_SYSTEM
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            if (kb != null && kb.escapeKey.wasPressedThisFrame)
+            {
+                SetVisible(false);
+            }
+#else
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                SetVisible(false);
+            }
+#endif
+        }
 
         public void SetVisible(bool visible)
         {
@@ -158,7 +179,7 @@ namespace WhisperingWilds.UI
             ConfirmationDialog dialog = ConfirmationDialog.Instance;
             if (dialog != null)
             {
-                dialog.Show("menu.new_game_confirm", () =>
+                dialog.Show("saved_games.delete_confirm", () =>
                 {
                     SaveSystem.DeleteSave();
                     RefreshSaveInfo();
@@ -179,3 +200,4 @@ namespace WhisperingWilds.UI
         }
     }
 }
+

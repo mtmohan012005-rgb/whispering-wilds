@@ -229,7 +229,7 @@ namespace WhisperingWilds.NPC
                 GameplayEventBus.ReportTalkedToNpc(npcId);
             }
 
-            npc.GetComponent<NPCVoiceBarkPlayer>()?.PlayGreetingBark();
+            PlayNpcVoiceCue(npc, greeting: true, ambient: false);
             TriggerFriendlyAck(npc);
 
             int trust = GetTrust(npcId);
@@ -338,7 +338,7 @@ namespace WhisperingWilds.NPC
             AdjustTrust(npc.NpcId, gain);
             npc.RecordMemory($"gifted_{itemId}");
 
-            npc.GetComponent<NPCVoiceBarkPlayer>()?.PlayGreetingBark();
+            PlayNpcVoiceCue(npc, greeting: true, ambient: false);
             TriggerFriendlyAck(npc);
 
             string npcName = ResolveNpcName(npc);
@@ -432,6 +432,7 @@ namespace WhisperingWilds.NPC
 
             // Gently orient nearby neighbors toward each other without blocking nav paths
             FaceEachOther(a.transform, b.transform);
+            PlayNpcVoiceCue(a, greeting: false, ambient: true);
             TriggerFriendlyAck(a);
             TriggerFriendlyAck(b);
 
@@ -747,6 +748,32 @@ namespace WhisperingWilds.NPC
                 }
             }
             OnSocialStateChanged?.Invoke();
+        }
+
+        private static void PlayNpcVoiceCue(NPCCharacter npc, bool greeting, bool ambient)
+        {
+            if (npc == null) return;
+            bool tamil = LocalizationManager.Instance != null && LocalizationManager.Instance.CurrentLanguage == Language.Tamil;
+            var barkPlayer = npc.GetComponent<NPCVoiceBarkPlayer>();
+            if (barkPlayer != null)
+            {
+                if (ambient) barkPlayer.PlayAmbientChatter(npc.Occupation, tamil);
+                else if (greeting) barkPlayer.PlayGreetingBark(npc.Occupation, tamil);
+                else barkPlayer.PlayDialogueCue(npc.Occupation, tamil);
+                return;
+            }
+
+            if (WhisperingWilds.Audio.AudioManager.Instance == null) return;
+            string key = ambient
+                ? "chatter_murmur"
+                : (greeting
+                    ? "greet_warm"
+                    : (npc.Occupation == NPCOccupation.Elder ? "dialogue_elder" : "dialogue_artisan"));
+            AudioClip clip = NPCVoiceBarkPlayer.LoadLocalizedCueClip(key, tamil);
+            if (clip != null)
+            {
+                WhisperingWilds.Audio.AudioManager.Instance.PlayDialogue(clip, ambient ? 0.55f : 0.8f);
+            }
         }
     }
 }

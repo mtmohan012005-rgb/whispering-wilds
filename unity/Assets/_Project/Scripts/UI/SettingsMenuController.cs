@@ -58,6 +58,7 @@ if (_instance == null)
         public float ambienceVolume = 0.85f;
         public float sfxVolume = 1.0f;
         public float dialogueVolume = 1.0f;
+        public float cinematicVolume = 0.9f;
         public float uiVolume = 0.85f;
 
         [Header("Audio Mutes")]
@@ -65,6 +66,9 @@ if (_instance == null)
         public bool muteMusic = false;
         public bool muteAmbience = false;
         public bool muteSfx = false;
+        public bool muteDialogue = false;
+        public bool muteCinematic = false;
+        public bool muteUi = false;
 
         [Header("Controls & Camera")]
         public float mouseSensitivity = 1.0f;
@@ -119,12 +123,16 @@ if (_instance == null)
             ambienceVolume = PlayerPrefs.GetFloat("WW_VolAmbience", 0.85f);
             sfxVolume = PlayerPrefs.GetFloat("WW_VolSFX", 1.0f);
             dialogueVolume = PlayerPrefs.GetFloat("WW_VolDialogue", 1.0f);
+            cinematicVolume = PlayerPrefs.GetFloat("WW_VolCinematic", 0.9f);
             uiVolume = PlayerPrefs.GetFloat("WW_VolUI", 0.85f);
 
             muteMaster = PlayerPrefs.GetInt("WW_MuteMaster", 0) == 1;
             muteMusic = PlayerPrefs.GetInt("WW_MuteMusic", 0) == 1;
             muteAmbience = PlayerPrefs.GetInt("WW_MuteAmbience", 0) == 1;
             muteSfx = PlayerPrefs.GetInt("WW_MuteSFX", 0) == 1;
+            muteDialogue = PlayerPrefs.GetInt("WW_MuteDialogue", 0) == 1;
+            muteCinematic = PlayerPrefs.GetInt("WW_MuteCinematic", 0) == 1;
+            muteUi = PlayerPrefs.GetInt("WW_MuteUI", 0) == 1;
 
             mouseSensitivity = PlayerPrefs.GetFloat("WW_MouseSens", 1.0f);
             mouseSensitivityY = PlayerPrefs.GetFloat("WW_MouseSensY", mouseSensitivity);
@@ -161,7 +169,7 @@ if (_instance == null)
         }
 
         /// <summary>
-        /// Applies and persists all six audio bus volumes (Master/Music/Ambience/SFX/Dialogue/UI).
+        /// Applies and persists all six core audio bus volumes (Master/Music/Ambience/SFX/Dialogue/UI).
         /// </summary>
         public void SetAudioVolumes(float master, float music, float ambient, float sfx, float dialogue, float ui)
         {
@@ -174,10 +182,19 @@ if (_instance == null)
             SaveSettings();
         }
 
+        public void SetAudioVolumes(float master, float music, float ambient, float sfx, float dialogue, float cinematic, float ui)
+        {
+            cinematicVolume = cinematic;
+            SetAudioVolumes(master, music, ambient, sfx, dialogue, ui);
+        }
+
         public void ToggleMasterMute() { muteMaster = !muteMaster; SaveSettings(); }
         public void ToggleMusicMute() { muteMusic = !muteMusic; SaveSettings(); }
         public void ToggleAmbienceMute() { muteAmbience = !muteAmbience; SaveSettings(); }
         public void ToggleSfxMute() { muteSfx = !muteSfx; SaveSettings(); }
+        public void ToggleDialogueMute() { muteDialogue = !muteDialogue; SaveSettings(); }
+        public void ToggleCinematicMute() { muteCinematic = !muteCinematic; SaveSettings(); }
+        public void ToggleUiMute() { muteUi = !muteUi; SaveSettings(); }
 
         /// <summary>
         /// Applies and persists the accessibility options (subtitles, motion reduction, shake).
@@ -246,12 +263,16 @@ if (_instance == null)
             PlayerPrefs.SetFloat("WW_VolAmbience", ambienceVolume);
             PlayerPrefs.SetFloat("WW_VolSFX", sfxVolume);
             PlayerPrefs.SetFloat("WW_VolDialogue", dialogueVolume);
+            PlayerPrefs.SetFloat("WW_VolCinematic", cinematicVolume);
             PlayerPrefs.SetFloat("WW_VolUI", uiVolume);
 
             PlayerPrefs.SetInt("WW_MuteMaster", muteMaster ? 1 : 0);
             PlayerPrefs.SetInt("WW_MuteMusic", muteMusic ? 1 : 0);
             PlayerPrefs.SetInt("WW_MuteAmbience", muteAmbience ? 1 : 0);
             PlayerPrefs.SetInt("WW_MuteSFX", muteSfx ? 1 : 0);
+            PlayerPrefs.SetInt("WW_MuteDialogue", muteDialogue ? 1 : 0);
+            PlayerPrefs.SetInt("WW_MuteCinematic", muteCinematic ? 1 : 0);
+            PlayerPrefs.SetInt("WW_MuteUI", muteUi ? 1 : 0);
 
             PlayerPrefs.SetFloat("WW_MouseSens", mouseSensitivity);
             PlayerPrefs.SetFloat("WW_MouseSensY", mouseSensitivityY);
@@ -302,15 +323,16 @@ if (_instance == null)
                 }
             }
 
-            // Audio: Push live mixer state to all 6 buses (apply mutes without overwriting stored volume values)
+            // Audio: Push live mixer state to all 7 buses (apply mutes without overwriting stored volume values)
             if (AudioManager.Instance != null)
             {
                 AudioManager.Instance.SetMasterVolume(muteMaster ? 0f : masterVolume);
                 AudioManager.Instance.SetMusicVolume(muteMusic ? 0f : musicVolume);
                 AudioManager.Instance.SetSFXVolume(muteSfx ? 0f : sfxVolume);
                 AudioManager.Instance.SetAmbientVolume(muteAmbience ? 0f : ambienceVolume);
-                AudioManager.Instance.SetVoiceVolume(dialogueVolume);
-                AudioManager.Instance.SetUiVolume(uiVolume);
+                AudioManager.Instance.SetVoiceVolume(muteDialogue ? 0f : dialogueVolume);
+                AudioManager.Instance.SetCinematicVolume(muteCinematic ? 0f : cinematicVolume);
+                AudioManager.Instance.SetUiVolume(muteUi ? 0f : uiVolume);
             }
 
             // Controls: Sync hold/toggle modes to InputBindingManager

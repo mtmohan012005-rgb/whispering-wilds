@@ -177,11 +177,12 @@ namespace WhisperingWilds.UI
                     if (label != null) SetAlpha(label, 0f);
                     var bg = child.GetComponent<Image>();
                     if (bg != null) SetImageAlpha(bg, 0f);
-                    var rect = child.GetComponent<RectTransform>();
-                    if (rect != null)
-                    {
-                        rect.anchoredPosition = new Vector2(0f, buttonSlideAmount);
-                    }
+                }
+                // Ensure VerticalLayoutGroup positions are applied (do not force child anchoredPosition).
+                var containerRect = menuContainer as RectTransform;
+                if (containerRect != null)
+                {
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(containerRect);
                 }
             }
         }
@@ -260,6 +261,8 @@ namespace WhisperingWilds.UI
                             t = SmoothStep(t);
 
                             var child = menuContainer.GetChild(i);
+                            // Fade-in only: do not override anchoredPosition of VerticalLayoutGroup children,
+                            // which breaks the stacked menu layout and can push/overlap buttons off-screen.
                             var label = child.GetComponentInChildren<Text>(true);
                             if (label != null)
                             {
@@ -273,12 +276,6 @@ namespace WhisperingWilds.UI
                                 Color bc = bg.color;
                                 bc.a = t * 0.95f;
                                 bg.color = bc;
-                            }
-
-                            var rect = child.GetComponent<RectTransform>();
-                            if (rect != null)
-                            {
-                                rect.anchoredPosition = new Vector2(0f, buttonSlideAmount * (1f - t));
                             }
                         }
                     }
@@ -379,7 +376,7 @@ namespace WhisperingWilds.UI
                         }
                     }
 
-                    // 4. Fireflies / Golden Motes: Floating and gently pulsing
+                    // 4. Fireflies / Golden Motes: Floating and gently pulsing (reduced to avoid yellow/olive wash)
                     if (_firefliesRect != null)
                     {
                         float fireflyX = Mathf.Sin(elapsed * 0.18f + 2f) * 15f + _currentParallaxOffset.x * 1.2f;
@@ -390,42 +387,64 @@ namespace WhisperingWilds.UI
                         if (imgF != null)
                         {
                             Color c = imgF.color;
-                            c.a = 0.45f + Mathf.Sin(elapsed * 0.6f) * 0.2f;
+                            c.r = 0.98f; c.g = 0.90f; c.b = 0.62f;
+                            c.a = 0.16f + Mathf.Sin(elapsed * 0.6f) * 0.06f;
                             imgF.color = c;
                         }
                     }
 
-                    // 5. Light Rays: Soft golden pulsation
+                    // 5. Light Rays: Soft warm pulsation (subtle, preserves golden hour without harsh sunlight)
                     if (_lightRaysRect != null)
                     {
-                        float rayPulse = 0.25f + Mathf.Sin(elapsed * 0.35f) * 0.12f;
+                        float rayPulse = 0.08f + Mathf.Sin(elapsed * 0.35f) * 0.04f;
                         var imgR = menuLightRays.GetComponent<Image>();
                         if (imgR != null)
                         {
                             Color c = imgR.color;
+                            c.r = 0.98f; c.g = 0.90f; c.b = 0.58f;
                             c.a = rayPulse;
                             imgR.color = c;
                         }
                     }
 
-                    // 6. Vignette: Gentle ambient breathing
+                    // 6. Vignette: Gentle ambient breathing (improves readability, keeps atmosphere)
                     if (menuVignette != null)
                     {
-                        float vigAlpha = 0.5f + Mathf.Sin(elapsed * 0.15f) * 0.05f;
+                        float vigAlpha = 0.50f + Mathf.Sin(elapsed * 0.15f) * 0.03f;
                         Color c = menuVignette.color;
+                        c.r = 0.02f; c.g = 0.03f; c.b = 0.04f;
                         c.a = vigAlpha;
                         menuVignette.color = c;
+                    }
+
+                    // Subtle readability overlay to reduce washed-out highlights behind UI.
+                    if (menuDimOverlay != null)
+                    {
+                        if (!menuDimOverlay.gameObject.activeSelf) menuDimOverlay.gameObject.SetActive(true);
+                        float dimA = 0.22f + Mathf.Sin(elapsed * 0.10f) * 0.02f;
+                        Color c = menuDimOverlay.color;
+                        c.r = 0.02f; c.g = 0.03f; c.b = 0.04f;
+                        c.a = dimA;
+                        menuDimOverlay.color = c;
                     }
                 }
                 else
                 {
-                    // Reduced motion mode: static positioning, minimal subtle alpha pulsation only
+                    // Reduced motion mode: static positioning, stable readability.
                     if (menuVignette != null)
                     {
                         Color c = menuVignette.color;
-                        c.a = 0.5f;
+                        c.r = 0.02f; c.g = 0.03f; c.b = 0.04f; c.a = 0.52f;
                         menuVignette.color = c;
                     }
+                    if (menuDimOverlay != null)
+                    {
+                        if (!menuDimOverlay.gameObject.activeSelf) menuDimOverlay.gameObject.SetActive(true);
+                        Color c = menuDimOverlay.color;
+                        c.r = 0.02f; c.g = 0.03f; c.b = 0.04f; c.a = 0.22f;
+                        menuDimOverlay.color = c;
+                    }
+                    ResetLayerTransforms();
                 }
 
                 yield return null;

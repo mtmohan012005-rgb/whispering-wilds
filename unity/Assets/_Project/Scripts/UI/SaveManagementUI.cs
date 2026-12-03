@@ -95,6 +95,9 @@ namespace WhisperingWilds.UI
         {
             if (!IsVisible()) return;
 
+            // TitleMenuController centrally manages ESC/back for menu modals in boot flow.
+            if (TitleMenuController.Instance != null) return;
+
 #if ENABLE_INPUT_SYSTEM
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
@@ -192,11 +195,12 @@ namespace WhisperingWilds.UI
             string savePath = SaveSystem.SaveFilePath;
             bool exists = File.Exists(savePath);
 
+            LocalizationManager mgr = LocalizationManager.Instance;
             if (!exists)
             {
-                if (activeSaveStatusText != null) activeSaveStatusText.text = "Active Save: <b>None</b> (No campaign started)";
-                if (activeSaveTimestampText != null) activeSaveTimestampText.text = "Last Saved: N/A";
-                if (activeSaveValidityText != null) activeSaveValidityText.text = "Integrity: N/A";
+                if (activeSaveStatusText != null) activeSaveStatusText.text = mgr != null ? mgr.GetForDisplay("backup.active_none") : "Active Save: <b>None</b> (No campaign started)";
+                if (activeSaveTimestampText != null) activeSaveTimestampText.text = mgr != null ? mgr.GetForDisplay("backup.last_saved_na") : "Last Saved: N/A";
+                if (activeSaveValidityText != null) activeSaveValidityText.text = mgr != null ? mgr.GetForDisplay("backup.integrity_na") : "Integrity: N/A";
                 if (exportSaveButton != null) exportSaveButton.interactable = false;
                 if (createBackupButton != null) createBackupButton.interactable = false;
             }

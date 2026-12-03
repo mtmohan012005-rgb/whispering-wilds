@@ -50,6 +50,9 @@ namespace WhisperingWilds.UI
         {
             if (!IsVisible()) return;
 
+            // TitleMenuController centrally manages ESC/back for menu modals in boot flow.
+            if (TitleMenuController.Instance != null) return;
+
 #if ENABLE_INPUT_SYSTEM
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {

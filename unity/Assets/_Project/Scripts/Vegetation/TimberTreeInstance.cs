@@ -181,6 +181,7 @@ namespace WhisperingWilds.Vegetation
                     ? Localized("wood.chop.struck_rain", "Glancing wet strike on {0}: {1}/{2} chops left (Resin [F] helps).", speciesName, remainingChops, def.chopsRequired)
                     : Localized("wood.chop.struck", "Struck {0}: {1}/{2} chops remaining.", speciesName, remainingChops, def.chopsRequired);
 
+                WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_woodcut_chop", transform.position, 0.14f, 0.9f);
                 WorldPersistenceManager.Instance?.MarkDirty();
                 OnAnyTimberTreeChanged?.Invoke(this);
                 return true;
@@ -212,6 +213,7 @@ namespace WhisperingWilds.Vegetation
             felledWorldDay = WorldTimeSystem.Instance != null ? WorldTimeSystem.Instance.Day : 1;
 
             RefreshVisuals();
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_woodcut_fell", transform.position, 0.25f, 0.95f);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnAnyTimberTreeChanged?.Invoke(this);
 

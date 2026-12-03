@@ -189,6 +189,7 @@ namespace WhisperingWilds.Gameplay
                     Mathf.RoundToInt(cleanliness * 100f));
             }
 
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_cooking_simmer", transform.position, 0.16f, 0.8f);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnPrepChanged?.Invoke(this);
             return true;
@@ -220,6 +221,7 @@ namespace WhisperingWilds.Gameplay
                 CookingState.RecordPreparedOrCookedBatch(recipe.resultItem.itemId, prepQuality, added, 1.0f);
 
                 readyBatchCount -= added;
+                WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_cooking_simmer", transform.position, 0.16f, 0.85f);
                 WorldPersistenceManager.Instance?.MarkDirty();
                 OnPrepChanged?.Invoke(this);
 
@@ -263,6 +265,7 @@ namespace WhisperingWilds.Gameplay
 
                 stepProgress = 1;
                 PlayerVitalsManager.Instance?.SpendWorkEnergy(2.5f);
+                WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_cooking_simmer", transform.position, 0.16f, 0.8f);
                 WorldPersistenceManager.Instance?.MarkDirty();
                 OnPrepChanged?.Invoke(this);
                 message = def != null
@@ -276,6 +279,7 @@ namespace WhisperingWilds.Gameplay
             {
                 stepProgress = 2;
                 PlayerVitalsManager.Instance?.SpendWorkEnergy(2.5f);
+                WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_cooking_simmer", transform.position, 0.16f, 0.85f);
                 WorldPersistenceManager.Instance?.MarkDirty();
                 OnPrepChanged?.Invoke(this);
                 message = def != null
@@ -299,6 +303,7 @@ namespace WhisperingWilds.Gameplay
                 int leftover = produceCount - directAdded;
                 if (leftover > 0) readyBatchCount += leftover;
 
+                WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_cooking_simmer", transform.position, 0.16f, 0.9f);
                 WorldPersistenceManager.Instance?.MarkDirty();
                 OnPrepChanged?.Invoke(this);
                 message = CookingState.L("cooking.prep.finished",
@@ -310,6 +315,7 @@ namespace WhisperingWilds.Gameplay
             }
 
             readyBatchCount += produceCount;
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_cooking_simmer", transform.position, 0.16f, 0.85f);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnPrepChanged?.Invoke(this);
             message = CookingState.L("cooking.prep.board_ready",

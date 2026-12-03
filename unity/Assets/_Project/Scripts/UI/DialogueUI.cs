@@ -187,8 +187,23 @@ public void OpenDialogue(NPCCharacter npc, DialogueNode startNode)
             // durable NPC memory are both established from a real conversation.
             RecordConversationIfNeeded();
 
-bool tamil = LocalizationManager.Instance != null
+            bool tamil = LocalizationManager.Instance != null
                          && LocalizationManager.Instance.CurrentLanguage == Language.Tamil;
+
+            if (activeNPC != null)
+            {
+                var barkPlayer = activeNPC.GetComponent<NPCVoiceBarkPlayer>();
+                if (barkPlayer != null)
+                {
+                    barkPlayer.PlayDialogueCue(activeNPC.Occupation, tamil);
+                }
+                else if (WhisperingWilds.Audio.AudioManager.Instance != null)
+                {
+                    var clip = NPCVoiceBarkPlayer.LoadLocalizedCueClip(
+                        activeNPC.Occupation == NPCOccupation.Elder ? "dialogue_elder" : "greet_warm", tamil);
+                    if (clip != null) WhisperingWilds.Audio.AudioManager.Instance.PlayDialogue(clip, 0.8f);
+                }
+            }
 
             // Accessibility: subtitlesEnabled hides the subtitle text, subtitleSize scales it.
             // Both read live from the settings controller so a change applies on the next node.

@@ -276,9 +276,8 @@ namespace WhisperingWilds.UI
         {
             if (accountStatusText == null) return;
 
+            // "Guest (Offline)" indicator removed per production UI requirements.
             LocalizedFontProvider.Apply(accountStatusText);
-            LocalizationManager mgr = LocalizationManager.Instance;
-
             AuthService auth = AuthService.Instance;
             if (auth != null && auth.IsSignedIn && auth.CurrentUser != null)
             {
@@ -286,11 +285,14 @@ namespace WhisperingWilds.UI
                     ? auth.CurrentUser.displayName
                     : (!string.IsNullOrEmpty(auth.CurrentUser.email) ? auth.CurrentUser.email : "Account");
                 accountStatusText.text = $"👤 {name}";
+                accountStatusText.gameObject.SetActive(true);
+                if (accountButton != null) accountButton.gameObject.SetActive(true);
             }
             else
             {
-                string guestLabel = mgr != null ? mgr.GetForDisplay("menu.account_guest") : "Guest (Offline)";
-                accountStatusText.text = $"👤 {guestLabel}";
+                accountStatusText.text = string.Empty;
+                // Hide guest/offline indicator label; keep sign-in access available if account button is a separate control.
+                accountStatusText.gameObject.SetActive(false);
             }
         }
 
@@ -339,6 +341,7 @@ namespace WhisperingWilds.UI
             // Smooth crossfade from intro music to main menu music on the music bus.
             if (AudioManager.Instance != null)
             {
+                AudioManager.Instance.TransitionToSnapshot("MainMenu", 0.75f);
                 if (menuMusicClip == null)
                 {
                     menuMusicClip = Resources.Load<AudioClip>("Audio/Music/bgm_main_menu")
@@ -363,13 +366,13 @@ namespace WhisperingWilds.UI
         {
             if (clickClip == null)
             {
-                clickClip = Resources.Load<AudioClip>("Audio/ui_click") ?? Resources.Load<AudioClip>("ui_click");
+                clickClip = Resources.Load<AudioClip>("Audio/UI/ui_click")
+                    ?? Resources.Load<AudioClip>("Audio/ui_click")
+                    ?? Resources.Load<AudioClip>("ui_click");
             }
-            if (clickClip != null)
+            if (clickClip != null && AudioManager.Instance != null)
             {
-                var audioSrc = GetComponent<AudioSource>();
-                if (audioSrc == null) audioSrc = gameObject.AddComponent<AudioSource>();
-                audioSrc.PlayOneShot(clickClip, 0.7f);
+                AudioManager.Instance.PlayUISound(clickClip, 0.65f);
             }
         }
 

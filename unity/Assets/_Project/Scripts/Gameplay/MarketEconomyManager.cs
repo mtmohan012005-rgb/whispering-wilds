@@ -409,6 +409,7 @@ namespace WhisperingWilds.Gameplay
                 });
             }
 
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_market_coin", transform.position, 0.16f, 0.85f);
             WorldPersistenceManager.Instance?.MarkDirty();
             PublishOnlineStallIfConnected();
             NotifyMarketChanged();
@@ -563,6 +564,7 @@ namespace WhisperingWilds.Gameplay
             pendingRevenueCoins = 0;
             inv.AddCurrency(collectedCoins);
 
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_market_coin", transform.position, 0.14f, 0.92f);
             WorldPersistenceManager.Instance?.MarkDirty();
             NotifyMarketChanged();
 
@@ -682,6 +684,7 @@ namespace WhisperingWilds.Gameplay
                 stallSlots.RemoveAt(chosenIndex);
             }
 
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_market_coin", transform.position, 0.2f, 0.85f);
             WorldPersistenceManager.Instance?.MarkDirty();
             PublishOnlineStallIfConnected();
             NotifyMarketChanged();
@@ -830,6 +833,7 @@ namespace WhisperingWilds.Gameplay
 
             if (totalSoldUnits > 0)
             {
+                WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_market_coin", transform.position, 0.25f, 0.85f);
                 WorldPersistenceManager.Instance?.MarkDirty();
                 PublishOnlineStallIfConnected();
                 NotifyMarketChanged();
@@ -953,6 +957,7 @@ namespace WhisperingWilds.Gameplay
             string title = LocalizationManager.Instance?.CurrentLanguage == Language.Tamil ? order.titleTa : order.titleEn;
             RecordCustomerLog($"Guild [{title}]: +{totalPayout}c (+{order.reputationReward} rep)");
 
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_market_coin", transform.position, 0.14f, 0.92f);
             WorldPersistenceManager.Instance?.MarkDirty();
             NotifyMarketChanged();
 

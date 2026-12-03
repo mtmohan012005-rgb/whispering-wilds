@@ -170,6 +170,10 @@ namespace WhisperingWilds.Localization
             new LocalizationEntry("title.start",          "START",                 "\u0BA4\u0BCA\u0B9F\u0B99\u0BCD\u0B95\u0BC1"),
             new LocalizationEntry("intro.replay",         "Replay Intro",          "\u0B85\u0BB1\u0BBF\u0BAE\u0BC1\u0B95\u0BA4\u0BCD\u0BA4\u0BC8 \u0BAE\u0BC0\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD \u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BC1"),
             new LocalizationEntry("intro.subtitle_tamil",  "காட்டு வழி • தடம்", "\u0B95\u0BBE\u0B9F\u0BCD\u0B9F\u0BC1 \u0BB5\u0BB4\u0BBF \u2022 \u0BA4\u0B9F\u0BAE\u0BCD"),
+            new LocalizationEntry("intro.scene.dawn",      "Dawn Breaks Over Ancient Dravidian Gopurams", "பழம்பெரும் திராவிட கோபுரங்களின் மேல் விடியல் மலர்கிறது"),
+            new LocalizationEntry("intro.scene.delta",     "Across the Cauvery Delta's Emerald Paddy Fields", "காவிரிப் படுகையின் பசுமை நெல்வயல்கள் வழியே"),
+            new LocalizationEntry("intro.scene.coast",     "Along Coastal Harbors, Mangroves & Sacred Shores", "கடற்கரைத் துறைமுகங்கள், சதுப்புநிலங்கள் மற்றும் புனிதக் கரைகளில்"),
+            new LocalizationEntry("intro.scene.villages",  "Where Farmers, Fishermen & Artisans Awaken", "உழவர்கள், மீனவர்கள் மற்றும் கைவினைஞர்கள் விழித்தெழும் இடம்"),
 
             // ---- Settings ----------------------------------------------------
             new LocalizationEntry("settings.language",        "Language",           "\u0BAE\u0BCA\u0BB4\u0BBF"),
@@ -205,7 +209,7 @@ namespace WhisperingWilds.Localization
             new LocalizationEntry("settings.unavailable",      "Not available on this device", "இந்தச் சாதனத்தில் கிடைக்கவில்லை"),
             new LocalizationEntry("settings.disabled",         "Disabled",           "முடக்கப்பட்டது"),
 
-            // ---- Audio Settings (6 Channels) -----------------
+            // ---- Audio Settings (7 Channels) -----------------
             new LocalizationEntry("settings.audio",            "Audio",              "\u0B92\u0BB2\u0BBF"),
             new LocalizationEntry("settings.audio.mute",       "Mute",               "\u0B92\u0BB2\u0BBF\u0BAF\u0B9F\u0B95\u0BCD\u0B95\u0BC1"),
             new LocalizationEntry("settings.audio.unmute",     "Unmute",             "\u0B92\u0BB2\u0BBF\u0BAF\u0BBF\u0BAF\u0B95\u0BCD\u0B95\u0BC1"),
@@ -215,6 +219,7 @@ namespace WhisperingWilds.Localization
             new LocalizationEntry("settings.audio.ambience",   "Ambience",           "சுற்றுப்புற ஒலி"),
             new LocalizationEntry("settings.audio.sfx",        "Sound Effects",      "விளைவு ஒலிகள்"),
             new LocalizationEntry("settings.audio.voice",      "Dialogue",           "உரையாடல் ஒலி"),
+            new LocalizationEntry("settings.audio.cinematic",  "Cinematic & Intro Audio", "அறிமுக ஒலி"),
             new LocalizationEntry("settings.audio.ui",         "UI Sounds",          "இடைமுக ஒலி"),
 
             // ---- Controls & Camera ---------------------------

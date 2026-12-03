@@ -276,6 +276,7 @@ namespace WhisperingWilds.Economy
             wallet.AddCoins(totalCost);
 
             isTrading = true;
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_market_coin", transform.position, 0.14f, 0.9f);
             OnItemBought?.Invoke(itemId, quantity, totalCost);
             resultMessage = GetLocalizedMessage("vendor.purchase_ok");
             Debug.Log($"<color=#00FF99><b>[Vendor]</b></color> Player bought {quantity}x {itemId} for {totalCost} coins");
@@ -364,6 +365,7 @@ namespace WhisperingWilds.Economy
             wallet.AddStockPublic(itemId, quantity, int.MaxValue);
 
             isTrading = true;
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_market_coin", transform.position, 0.14f, 0.9f);
             OnItemSold?.Invoke(itemId, quantity, totalEarned + friendshipBonus);
             string baseOk = GetLocalizedMessage("vendor.sale_ok");
             resultMessage = friendshipBonus > 0
@@ -371,6 +373,92 @@ namespace WhisperingWilds.Economy
                 : baseOk;
             Debug.Log($"<color=#00FF99><b>[Vendor]</b></color> Player sold {quantity}x {itemId} for {totalEarned} coins (+{friendshipBonus}c trust favor)");
             return true;
+        }
+
+        // ------------------------------------------------------------------
+        // Phase 6 NPC-to-Vendor Bounded Market Trade
+        // ------------------------------------------------------------------
+
+        /// <summary>
+        /// Allows a fellow villager's bounded <see cref="NPCWallet"/> to purchase an available item
+        /// from this shopkeeper using supply/demand pricing. Enforces strict coin + stock conservation.
+        /// </summary>
+        public bool TryNpcBuyFromVendor(NPCWallet buyerWallet, string itemId, int quantity, int dynamicUnitPrice, out int coinsMoved)
+        {
+            coinsMoved = 0;
+            if (buyerWallet == null || wallet == null || string.IsNullOrEmpty(itemId) || quantity <= 0 || dynamicUnitPrice <= 0)
+                return false;
+
+            VendorStockItem stockItem = FindStockLine(sellStock, itemId);
+            if (stockItem == null) return false;
+
+            int available = wallet.GetStock(itemId);
+            if (available < quantity) return false;
+
+            int total = dynamicUnitPrice * quantity;
+            if (buyerWallet.CoinBalance < total) return false;
+            if (wallet.CoinBalance + total > wallet.MaxCoins) return false;
+
+            var offer = new TradeOffer(itemId, quantity, dynamicUnitPrice);
+            if (!buyerWallet.CanBuy(offer) || !wallet.CanSell(offer)) return false;
+
+            var sellRes = wallet.Sell(offer);
+            if (!sellRes.success) return false;
+
+            var buyRes = buyerWallet.Buy(offer);
+            if (!buyRes.success)
+            {
+                // Rollback seller deterministically
+                wallet.AddStockPublic(itemId, quantity, stockItem.maxQuantity > 0 ? stockItem.maxQuantity : 99);
+                wallet.RemoveCoins(total);
+                return false;
+            }
+
+            coinsMoved = total;
+            return true;
+        }
+
+        /// <summary>
+        /// Allows an occupational producer NPC to deliver surplus goods to this shopkeeper
+        /// when the merchant can afford them and has stock capacity.
+        /// </summary>
+        public bool TryNpcSellToVendor(NPCWallet sellerWallet, string itemId, int quantity, int dynamicUnitPrice, out int coinsMoved)
+        {
+            coinsMoved = 0;
+            if (sellerWallet == null || wallet == null || string.IsNullOrEmpty(itemId) || quantity <= 0 || dynamicUnitPrice <= 0)
+                return false;
+
+            VendorStockItem buyLine = FindStockLine(buyStock, itemId) ?? FindStockLine(sellStock, itemId);
+            if (buyLine == null) return false;
+
+            int cap = buyLine.maxQuantity > 0 ? buyLine.maxQuantity : 40;
+            if (wallet.GetStock(itemId) + quantity > cap) return false;
+
+            int total = dynamicUnitPrice * quantity;
+            if (wallet.CoinBalance < total) return false;
+            if (sellerWallet.CoinBalance + total > sellerWallet.MaxCoins) return false;
+
+            var offer = new TradeOffer(itemId, quantity, dynamicUnitPrice);
+            if (!sellerWallet.CanSell(offer)) return false;
+
+            var sellRes = sellerWallet.Sell(offer);
+            if (!sellRes.success) return false;
+
+            wallet.RemoveCoins(total);
+            wallet.AddStockPublic(itemId, quantity, cap);
+            coinsMoved = total;
+            return true;
+        }
+
+        private static VendorStockItem FindStockLine(List<VendorStockItem> list, string itemId)
+        {
+            if (list == null || string.IsNullOrEmpty(itemId)) return null;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null && string.Equals(list[i].itemId, itemId, StringComparison.OrdinalIgnoreCase))
+                    return list[i];
+            }
+            return null;
         }
 
         // ------------------------------------------------------------------

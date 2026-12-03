@@ -169,8 +169,10 @@ namespace WhisperingWilds.UI
             }
 
             // Start an async ping to check if the server is actually reachable
-            if (!gameObject.activeInHierarchy)
+            if (!isActiveAndEnabled || !gameObject.activeInHierarchy)
             {
+                // Defer real connectivity check until the UI is shown/active.
+                _networkChecked = false;
                 _isOffline = false;
                 SetSignInStatusOnline();
                 return;
@@ -393,11 +395,26 @@ namespace WhisperingWilds.UI
         {
             if (_transitionCoroutine != null) StopCoroutine(_transitionCoroutine);
             gameObject.SetActive(true);
+            if (!isActiveAndEnabled)
+            {
+                EnsureCanvasGroup();
+                SetVisible(true);
+                onComplete?.Invoke();
+                return;
+            }
             _transitionCoroutine = StartCoroutine(DoTransitionIn(onComplete));
         }
 
         public void TransitionOut(Action onComplete = null)
         {
+            if (!isActiveAndEnabled || !gameObject.activeInHierarchy)
+            {
+                if (_transitionCoroutine != null) StopCoroutine(_transitionCoroutine);
+                _transitionCoroutine = null;
+                gameObject.SetActive(false);
+                onComplete?.Invoke();
+                return;
+            }
             if (_transitionCoroutine != null) StopCoroutine(_transitionCoroutine);
             _transitionCoroutine = StartCoroutine(DoTransitionOut(onComplete));
         }

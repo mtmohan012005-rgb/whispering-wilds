@@ -299,6 +299,7 @@ namespace WhisperingWilds.Gameplay
                 inv.RemoveItem(bundle, 1);
                 fuelLevel = Mathf.Clamp01(fuelLevel + 0.65f);
                 if (stage == CookingHearthStage.Cooking) tendedScore++;
+                WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_cooking_firewood", transform.position, 0.16f, 0.9f);
                 WorldPersistenceManager.Instance?.MarkDirty();
                 OnHearthChanged?.Invoke(this);
                 message = CookingState.L("cooking.hearth.fueled_bundle",
@@ -311,6 +312,7 @@ namespace WhisperingWilds.Gameplay
             {
                 inv.RemoveItem(rawLog, 1);
                 fuelLevel = Mathf.Clamp01(fuelLevel + 0.40f);
+                WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_cooking_firewood", transform.position, 0.16f, 0.85f);
                 WorldPersistenceManager.Instance?.MarkDirty();
                 OnHearthChanged?.Invoke(this);
                 message = CookingState.L("cooking.hearth.fueled_log",
@@ -406,6 +408,7 @@ namespace WhisperingWilds.Gameplay
             tendedScore = qualityScore >= 2 ? 1 : 0;
             pendingQuality = qualityScore >= 2 ? CulinaryQuality.Masterwork : CulinaryQuality.Home;
 
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_cooking_simmer", transform.position, 0.16f, 0.9f);
             PlayerVitalsManager.Instance?.SpendWorkEnergy(3.5f);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnHearthChanged?.Invoke(this);
@@ -434,6 +437,7 @@ namespace WhisperingWilds.Gameplay
                 simmerOvercookHours = 0f;
             }
 
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_cooking_simmer", transform.position, 0.16f, 0.85f);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnHearthChanged?.Invoke(this);
 
@@ -484,6 +488,7 @@ namespace WhisperingWilds.Gameplay
                 tendedScore = 0;
             }
 
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_cooking_simmer", transform.position, 0.16f, 0.92f);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnHearthChanged?.Invoke(this);
 

@@ -247,6 +247,7 @@ namespace WhisperingWilds.Gameplay
 
             // Advance 10 in-game minutes slightly for authentic time-spent fishing.
             WorldTimeSystem.Instance?.AdvanceWorldSimulation(0.15);
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_fishing_cast", transform.position, 0.2f, 0.9f);
             OnAnyFishingSpotChanged?.Invoke(this);
 
             string tideName = FishermanState.LocalizeTide(tide);
@@ -298,6 +299,7 @@ namespace WhisperingWilds.Gameplay
             activeCastBaitId = string.Empty;
             spotStage = remainingStock <= 0 ? FishingSpotStage.Depleted : FishingSpotStage.Idle;
 
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_fishing_reel", transform.position, 0.2f, 0.92f);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnAnyFishingSpotChanged?.Invoke(this);
 

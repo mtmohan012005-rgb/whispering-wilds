@@ -144,6 +144,7 @@ namespace WhisperingWilds.Gameplay
                 return false;
             }
 
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_livestock_care", transform.position, 0.2f, 0.88f);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnChurnUpdated?.Invoke(this);
             LivestockStatusHUD.Instance?.RefreshHUD();

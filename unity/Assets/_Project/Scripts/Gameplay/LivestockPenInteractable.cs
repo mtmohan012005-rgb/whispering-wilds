@@ -195,6 +195,7 @@ namespace WhisperingWilds.Gameplay
 
             readyYieldCount = Mathf.Max(0, readyYieldCount - added);
             cleanliness = Mathf.Clamp01(cleanliness - 0.10f);
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_livestock_care", transform.position, 0.16f, 0.88f);
             WorldTimeSystem.Instance?.AdvanceWorldSimulation(0.20);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnAnyPenChanged?.Invoke(this);
@@ -230,6 +231,7 @@ namespace WhisperingWilds.Gameplay
             inv.RemoveItem(feedItem, 1);
             satiety = Mathf.Clamp01(satiety + 0.55f);
             health = Mathf.Clamp01(health + 0.06f);
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_livestock_care", transform.position, 0.16f, 0.85f);
             WorldTimeSystem.Instance?.AdvanceWorldSimulation(0.10);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnAnyPenChanged?.Invoke(this);
@@ -258,6 +260,7 @@ namespace WhisperingWilds.Gameplay
 
             LivestockState.ConsumeTroughWater(0.15f);
             hydration = Mathf.Clamp01(hydration + 0.55f);
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_livestock_care", transform.position, 0.16f, 0.82f);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnAnyPenChanged?.Invoke(this);
 
@@ -272,6 +275,7 @@ namespace WhisperingWilds.Gameplay
 
             cleanliness = Mathf.Clamp01(cleanliness + 0.35f);
             health = Mathf.Clamp01(health + 0.05f);
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_livestock_care", transform.position, 0.16f, 0.85f);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnAnyPenChanged?.Invoke(this);
 
@@ -308,6 +312,7 @@ namespace WhisperingWilds.Gameplay
                     inv.RemoveItem(tonic, 1);
                     health = 1.0f;
                     cleanliness = Mathf.Clamp01(cleanliness + 0.20f);
+                    WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_livestock_care", transform.position, 0.16f, 0.85f);
                     WorldPersistenceManager.Instance?.MarkDirty();
                     OnAnyPenChanged?.Invoke(this);
                     message = LivestockState.L("livestock.tonic.ok", "Gave Siddha Herbal Tonic to {0}. Health restored!", animalName);

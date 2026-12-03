@@ -53,6 +53,8 @@ namespace WhisperingWilds.Editor
                 var scaler = canvasObj.GetComponent<CanvasScaler>();
                 scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
                 scaler.referenceResolution = new Vector2(1920, 1080);
+                // Balanced scaling improves readability/layout across 1365x767..1920x1080 targets.
+                scaler.matchWidthOrHeight = 0.5f;
 
                 var titleCtrl = canvasObj.AddComponent<TitleMenuController>();
 
@@ -139,7 +141,7 @@ namespace WhisperingWilds.Editor
                 menuMist2Img.raycastTarget = false;
                 menuMist2Obj.SetActive(false);
 
-                // Fireflies / Golden Motes — subtle pulsing ambient motes
+                // Fireflies / Golden Motes — subtle pulsing ambient motes (toned down for readability)
                 var menuFirefliesObj = new GameObject("MenuFireflies", typeof(RectTransform), typeof(Image));
                 menuFirefliesObj.transform.SetParent(canvasObj.transform, false);
                 var menuFirefliesRect = menuFirefliesObj.GetComponent<RectTransform>();
@@ -150,11 +152,11 @@ namespace WhisperingWilds.Editor
                 var menuFirefliesImg = menuFirefliesObj.GetComponent<Image>();
                 var glowSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Resources/UI/GlowMote.png");
                 if (glowSprite != null) menuFirefliesImg.sprite = glowSprite;
-                menuFirefliesImg.color = new Color(1f, 0.88f, 0.45f, 0.35f);
+                menuFirefliesImg.color = new Color(0.98f, 0.90f, 0.62f, 0.18f);
                 menuFirefliesImg.raycastTarget = false;
                 menuFirefliesObj.SetActive(false);
 
-                // Soft animated golden light rays
+                // Soft animated light rays (warm, reduced intensity to avoid yellow/olive wash)
                 var menuLightRaysObj = new GameObject("MenuLightRays", typeof(RectTransform), typeof(Image));
                 menuLightRaysObj.transform.SetParent(canvasObj.transform, false);
                 var menuLightRaysRect = menuLightRaysObj.GetComponent<RectTransform>();
@@ -163,11 +165,11 @@ namespace WhisperingWilds.Editor
                 menuLightRaysRect.offsetMin = Vector2.zero;
                 menuLightRaysRect.offsetMax = Vector2.zero;
                 var menuLightRaysImg = menuLightRaysObj.GetComponent<Image>();
-                menuLightRaysImg.color = new Color(1f, 0.88f, 0.45f, 0.12f);
+                menuLightRaysImg.color = new Color(0.98f, 0.90f, 0.58f, 0.06f);
                 menuLightRaysImg.raycastTarget = false;
                 menuLightRaysObj.SetActive(false);
 
-                // Menu vignette — subtle edge darkening
+                // Menu vignette — neutral edge darkening for readability while preserving atmosphere
                 var menuVignetteObj = new GameObject("MenuVignette", typeof(RectTransform), typeof(Image));
                 menuVignetteObj.transform.SetParent(canvasObj.transform, false);
                 var menuVignetteRect = menuVignetteObj.GetComponent<RectTransform>();
@@ -176,7 +178,7 @@ namespace WhisperingWilds.Editor
                 menuVignetteRect.offsetMin = Vector2.zero;
                 menuVignetteRect.offsetMax = Vector2.zero;
                 var menuVignetteImg = menuVignetteObj.GetComponent<Image>();
-                menuVignetteImg.color = new Color(0f, 0f, 0f, 0.42f);
+                menuVignetteImg.color = new Color(0.02f, 0.03f, 0.04f, 0.48f);
                 menuVignetteImg.raycastTarget = false;
 
                 // Dim overlay for modal panel transitions
@@ -290,26 +292,8 @@ namespace WhisperingWilds.Editor
                 brandHeaderRect.offsetMin = Vector2.zero;
                 brandHeaderRect.offsetMax = Vector2.zero;
 
-                // App Logo - use square emblem/icon in menu (never squeeze horizontal wordmark into square)
+                // In-game menu logo removed per production UI requirements (application icon is separate).
                 float titleXOffset = 0f;
-                var menuIconSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Resources/UI/AppIcon.png")
-                    ?? AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Resources/UI/AppLogo.png");
-                if (menuIconSprite != null)
-                {
-                    var logoObj = new GameObject("AppLogo", typeof(RectTransform), typeof(Image));
-                    logoObj.transform.SetParent(brandHeaderObj.transform, false);
-                    var logoRect = logoObj.GetComponent<RectTransform>();
-                    logoRect.anchorMin = new Vector2(0f, 1f);
-                    logoRect.anchorMax = new Vector2(0f, 1f);
-                    logoRect.pivot = new Vector2(0f, 1f);
-                    logoRect.anchoredPosition = new Vector2(0f, 0f);
-                    logoRect.sizeDelta = new Vector2(72f, 72f);
-                    var logoImg = logoObj.GetComponent<Image>();
-                    logoImg.sprite = menuIconSprite;
-                    logoImg.preserveAspect = true;
-                    logoImg.raycastTarget = false;
-                    titleXOffset = 86f;
-                }
 
                 // English Game Title - antique gold, bold, premium cinematic typography
                 // Keep complete branding inside screen: left-aligned pivot within BrandHeader (anchored ~5-6% from left).
@@ -371,7 +355,7 @@ namespace WhisperingWilds.Editor
                 accountControlRect.anchoredPosition = new Vector2(-32f, -28f);
                 accountControlRect.sizeDelta = new Vector2(260f, 42f);
 
-                var btnAccount = CreateButton("Btn_AccountSignIn", accountControlObj.transform, font, "Guest (Offline)", new Color(0.10f, 0.12f, 0.14f, 1f));
+                var btnAccount = CreateButton("Btn_AccountSignIn", accountControlObj.transform, font, "Account", new Color(0.10f, 0.12f, 0.14f, 1f));
                 var btnAccountRect = btnAccount.GetComponent<RectTransform>();
                 btnAccountRect.anchorMin = Vector2.zero;
                 btnAccountRect.anchorMax = Vector2.one;
@@ -570,9 +554,13 @@ namespace WhisperingWilds.Editor
                 if (birdClip != null && serializedIntro.FindProperty("birdsClip") != null)
                     serializedIntro.FindProperty("birdsClip").objectReferenceValue = birdClip;
 
-                var introClickClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Resources/Audio/ui_click.wav");
+                var introClickClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Resources/Audio/UI/ui_click.wav");
                 if (introClickClip != null && serializedIntro.FindProperty("clickClip") != null)
                     serializedIntro.FindProperty("clickClip").objectReferenceValue = introClickClip;
+
+                var introMusicAsset = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Resources/Audio/Music/bgm_intro_cinematic.wav");
+                if (introMusicAsset != null && serializedIntro.FindProperty("introMusicClip") != null)
+                    serializedIntro.FindProperty("introMusicClip").objectReferenceValue = introMusicAsset;
 
                 serializedIntro.ApplyModifiedProperties();
 
@@ -637,37 +625,20 @@ namespace WhisperingWilds.Editor
                 brandRect.offsetMin = Vector2.zero;
                 brandRect.offsetMax = Vector2.zero;
 
-                // Full horizontal brand artwork in login branding panel (preserve aspect ratio)
-                var loginLogoSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Resources/UI/AppLogo.png");
-                if (loginLogoSprite != null)
-                {
-                    var logoObj = new GameObject("AppLogo", typeof(RectTransform), typeof(Image));
-                    logoObj.transform.SetParent(brandPanel.transform, false);
-                    var logoRect = logoObj.GetComponent<RectTransform>();
-                    logoRect.anchorMin = new Vector2(0.5f, 0.84f);
-                    logoRect.anchorMax = new Vector2(0.5f, 0.84f);
-                    logoRect.pivot = new Vector2(0.5f, 0.5f);
-                    logoRect.anchoredPosition = Vector2.zero;
-                    // 1600x560 native aspect -> fit within panel width while preserving ratio
-                    logoRect.sizeDelta = new Vector2(360f, 126f);
-                    var logoImg = logoObj.GetComponent<Image>();
-                    logoImg.sprite = loginLogoSprite;
-                    logoImg.preserveAspect = true;
-                    logoImg.raycastTarget = false;
-                }
+                // In-game logo artwork removed from login branding panel (application icon is separate).
 
-                // Game Title & Tamil Subtitle
+                // Game Title & Tamil Subtitle (rebalanced after logo removal)
                 CreateText("BrandTitle", brandPanel.transform,
-                    new Vector2(0.5f, 0.64f), new Vector2(0.5f, 0.64f), Vector2.zero, new Vector2(440f, 40f),
+                    new Vector2(0.5f, 0.74f), new Vector2(0.5f, 0.74f), Vector2.zero, new Vector2(440f, 40f),
                     font, 26, TextAnchor.MiddleCenter, new Color(0.92f, 0.78f, 0.38f));
 
                 CreateText("BrandTamilTitle", brandPanel.transform,
-                    new Vector2(0.5f, 0.56f), new Vector2(0.5f, 0.56f), Vector2.zero, new Vector2(440f, 32f),
+                    new Vector2(0.5f, 0.64f), new Vector2(0.5f, 0.64f), Vector2.zero, new Vector2(440f, 32f),
                     font, 20, TextAnchor.MiddleCenter, new Color(0.68f, 0.85f, 0.65f));
 
                 // Tagline
                 CreateText("BrandTagline", brandPanel.transform,
-                    new Vector2(0.5f, 0.46f), new Vector2(0.5f, 0.46f), Vector2.zero, new Vector2(420f, 54f),
+                    new Vector2(0.5f, 0.54f), new Vector2(0.5f, 0.54f), Vector2.zero, new Vector2(420f, 54f),
                     font, 14, TextAnchor.MiddleCenter, new Color(0.82f, 0.85f, 0.9f));
 
                 // Gold divider
@@ -1132,7 +1103,7 @@ namespace WhisperingWilds.Editor
                 {
                     serializedTitle.FindProperty("menuAmbienceClip").objectReferenceValue = ambientClip;
                 }
-                var uiClickClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Resources/Audio/ui_click.wav");
+                var uiClickClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Resources/Audio/UI/ui_click.wav");
                 if (uiClickClip != null && serializedTitle.FindProperty("clickClip") != null)
                 {
                     serializedTitle.FindProperty("clickClip").objectReferenceValue = uiClickClip;
@@ -1434,7 +1405,7 @@ namespace WhisperingWilds.Editor
             var btnTabQuality = CreateButton("Tab_Quality", tabs.transform, font, "Graphics", new Color(0.18f, 0.32f, 0.42f));
             var btnTabAudio = CreateButton("Tab_Audio", tabs.transform, font, "Audio", new Color(0.18f, 0.32f, 0.42f));
             var btnTabControls = CreateButton("Tab_Controls", tabs.transform, font, "Controls", new Color(0.18f, 0.32f, 0.42f));
-            var btnTabAccessibility = CreateButton("Tab_Accessibility", tabs.transform, font, "A11y", new Color(0.18f, 0.32f, 0.42f));
+            var btnTabAccessibility = CreateButton("Tab_Accessibility", tabs.transform, font, "Accessibility", new Color(0.18f, 0.32f, 0.42f));
             foreach (var b in new[] { btnTabLang, btnTabDisplay, btnTabQuality, btnTabAudio, btnTabControls, btnTabAccessibility })
             {
                 var bRect = b.GetComponent<RectTransform>();
@@ -1474,7 +1445,7 @@ namespace WhisperingWilds.Editor
             uiScaleRight = CreateRowButton("Row_UiScale", displayPage.transform, font, 0.66f, ">");
             SetNavigation(uiScaleLeft, uiScaleRight, uiScaleLeft, uiScaleRight);
 
-            fsLabel = CreateRowLabel("Row_Fullscreen", displayPage.transform, font, 0.58f, "Fullscreen");
+            fsLabel = CreateRowLabel("Row_Fullscreen", displayPage.transform, font, 0.58f, "Window Mode");
             fsValue = CreateRowValue("Row_Fullscreen", displayPage.transform, font, 0.58f);
             fsToggle = CreateRowButton("Row_Fullscreen", displayPage.transform, font, 0.58f, "Toggle");
 
@@ -1515,69 +1486,73 @@ unavail = CreateText("UnavailableNote", displayPage.transform,
             var audioPage = CreatePage("Page_Audio", root.transform);
             var aTitle = CreateText("Title", audioPage.transform, new Vector2(0.5f, 0.84f), new Vector2(0.5f, 0.84f), Vector2.zero, new Vector2(640f, 56f), font, 30, TextAnchor.MiddleCenter, new Color(1f, 0.9f, 0.7f));
 
-            Text masterVolValue, musicVolValue, sfxVolValue, ambienceVolValue, dialogueVolValue, uiVolValue;
-            Button masterVolLeft, masterVolRight, musicVolLeft, musicVolRight, sfxVolLeft, sfxVolRight;
-            Button ambienceVolLeft, ambienceVolRight, dialogueVolLeft, dialogueVolRight, uiVolLeft, uiVolRight;
+            // Spec: independent controls for Background Music, Environment and Nature Sounds,
+            // Sound Effects, Character Dialogue and Voice, Cinematic and Introduction Audio, and UI Sounds.
+            Text musicVolValue, ambienceVolValue, sfxVolValue, dialogueVolValue, cinematicVolValue, uiVolValue;
+            Button musicVolLeft, musicVolRight, ambienceVolLeft, ambienceVolRight, sfxVolLeft, sfxVolRight, dialogueVolLeft, dialogueVolRight, cinematicVolLeft, cinematicVolRight, uiVolLeft, uiVolRight;
+            Button musicMuteBtn, ambienceMuteBtn, sfxMuteBtn, dialogueMuteBtn, cinematicMuteBtn, uiMuteBtn;
 
-            Button masterMuteBtn, musicMuteBtn, sfxMuteBtn, ambienceMuteBtn;
-
-            CreateRowLabel("Row_MasterVol", audioPage.transform, font, 0.72f, "Master Volume");
-            masterVolValue = CreateRowValue("Row_MasterVol", audioPage.transform, font, 0.72f);
-            masterVolLeft = CreateRowButton("Row_MasterVol", audioPage.transform, font, 0.72f, "<");
-            masterVolRight = CreateRowButton("Row_MasterVol", audioPage.transform, font, 0.72f, ">");
-            masterMuteBtn = CreateRowButton("Row_MasterVol", audioPage.transform, font, 0.72f, "Mute");
-            SetNavigation(masterVolLeft, masterVolRight, masterVolLeft, masterVolRight);
-
-            CreateRowLabel("Row_MusicVol", audioPage.transform, font, 0.62f, "Music Volume");
-            musicVolValue = CreateRowValue("Row_MusicVol", audioPage.transform, font, 0.62f);
-            musicVolLeft = CreateRowButton("Row_MusicVol", audioPage.transform, font, 0.62f, "<");
-            musicVolRight = CreateRowButton("Row_MusicVol", audioPage.transform, font, 0.62f, ">");
-            musicMuteBtn = CreateRowButton("Row_MusicVol", audioPage.transform, font, 0.62f, "Mute");
+            CreateRowLabel("Row_MusicVol", audioPage.transform, font, 0.72f, "Background Music");
+            musicVolValue = CreateRowValue("Row_MusicVol", audioPage.transform, font, 0.72f);
+            musicVolLeft = CreateRowButton("Row_MusicVol", audioPage.transform, font, 0.72f, "<");
+            musicVolRight = CreateRowButton("Row_MusicVol", audioPage.transform, font, 0.72f, ">");
+            musicMuteBtn = CreateRowButton("Row_MusicVol", audioPage.transform, font, 0.72f, "Mute");
             SetNavigation(musicVolLeft, musicVolRight, musicVolLeft, musicVolRight);
 
-            CreateRowLabel("Row_SfxVol", audioPage.transform, font, 0.52f, "SFX Volume");
+            CreateRowLabel("Row_AmbienceVol", audioPage.transform, font, 0.62f, "Environment & Nature Sounds");
+            ambienceVolValue = CreateRowValue("Row_AmbienceVol", audioPage.transform, font, 0.62f);
+            ambienceVolLeft = CreateRowButton("Row_AmbienceVol", audioPage.transform, font, 0.62f, "<");
+            ambienceVolRight = CreateRowButton("Row_AmbienceVol", audioPage.transform, font, 0.62f, ">");
+            ambienceMuteBtn = CreateRowButton("Row_AmbienceVol", audioPage.transform, font, 0.62f, "Mute");
+            SetNavigation(ambienceVolLeft, ambienceVolRight, ambienceVolLeft, ambienceVolRight);
+
+            CreateRowLabel("Row_SfxVol", audioPage.transform, font, 0.52f, "Sound Effects");
             sfxVolValue = CreateRowValue("Row_SfxVol", audioPage.transform, font, 0.52f);
             sfxVolLeft = CreateRowButton("Row_SfxVol", audioPage.transform, font, 0.52f, "<");
             sfxVolRight = CreateRowButton("Row_SfxVol", audioPage.transform, font, 0.52f, ">");
             sfxMuteBtn = CreateRowButton("Row_SfxVol", audioPage.transform, font, 0.52f, "Mute");
             SetNavigation(sfxVolLeft, sfxVolRight, sfxVolLeft, sfxVolRight);
 
-            CreateRowLabel("Row_AmbienceVol", audioPage.transform, font, 0.42f, "Ambience Volume");
-            ambienceVolValue = CreateRowValue("Row_AmbienceVol", audioPage.transform, font, 0.42f);
-            ambienceVolLeft = CreateRowButton("Row_AmbienceVol", audioPage.transform, font, 0.42f, "<");
-            ambienceVolRight = CreateRowButton("Row_AmbienceVol", audioPage.transform, font, 0.42f, ">");
-            ambienceMuteBtn = CreateRowButton("Row_AmbienceVol", audioPage.transform, font, 0.42f, "Mute");
-            SetNavigation(ambienceVolLeft, ambienceVolRight, ambienceVolLeft, ambienceVolRight);
-
-            CreateRowLabel("Row_DialogueVol", audioPage.transform, font, 0.32f, "Dialogue Volume");
-            dialogueVolValue = CreateRowValue("Row_DialogueVol", audioPage.transform, font, 0.32f);
-            dialogueVolLeft = CreateRowButton("Row_DialogueVol", audioPage.transform, font, 0.32f, "<");
-            dialogueVolRight = CreateRowButton("Row_DialogueVol", audioPage.transform, font, 0.32f, ">");
+            CreateRowLabel("Row_DialogueVol", audioPage.transform, font, 0.42f, "Character Dialogue & Voice");
+            dialogueVolValue = CreateRowValue("Row_DialogueVol", audioPage.transform, font, 0.42f);
+            dialogueVolLeft = CreateRowButton("Row_DialogueVol", audioPage.transform, font, 0.42f, "<");
+            dialogueVolRight = CreateRowButton("Row_DialogueVol", audioPage.transform, font, 0.42f, ">");
+            dialogueMuteBtn = CreateRowButton("Row_DialogueVol", audioPage.transform, font, 0.42f, "Mute");
             SetNavigation(dialogueVolLeft, dialogueVolRight, dialogueVolLeft, dialogueVolRight);
 
-            CreateRowLabel("Row_UiVol", audioPage.transform, font, 0.22f, "UI Volume");
+            CreateRowLabel("Row_CinematicVol", audioPage.transform, font, 0.32f, "Cinematic & Intro Audio");
+            cinematicVolValue = CreateRowValue("Row_CinematicVol", audioPage.transform, font, 0.32f);
+            cinematicVolLeft = CreateRowButton("Row_CinematicVol", audioPage.transform, font, 0.32f, "<");
+            cinematicVolRight = CreateRowButton("Row_CinematicVol", audioPage.transform, font, 0.32f, ">");
+            cinematicMuteBtn = CreateRowButton("Row_CinematicVol", audioPage.transform, font, 0.32f, "Mute");
+            SetNavigation(cinematicVolLeft, cinematicVolRight, cinematicVolLeft, cinematicVolRight);
+
+            CreateRowLabel("Row_UiVol", audioPage.transform, font, 0.22f, "UI Sounds");
             uiVolValue = CreateRowValue("Row_UiVol", audioPage.transform, font, 0.22f);
             uiVolLeft = CreateRowButton("Row_UiVol", audioPage.transform, font, 0.22f, "<");
             uiVolRight = CreateRowButton("Row_UiVol", audioPage.transform, font, 0.22f, ">");
+            uiMuteBtn = CreateRowButton("Row_UiVol", audioPage.transform, font, 0.22f, "Mute");
             SetNavigation(uiVolLeft, uiVolRight, uiVolLeft, uiVolRight);
 
-            // Wire audio buttons to SettingsMenuUI methods
-            masterVolLeft.GetComponent<Button>().onClick.AddListener(() => ui.AdjustMasterVolume(-0.05f));
-            masterVolRight.GetComponent<Button>().onClick.AddListener(() => ui.AdjustMasterVolume(0.05f));
-            masterMuteBtn.GetComponent<Button>().onClick.AddListener(ui.ToggleMasterMute);
+            // Wire audio buttons to SettingsMenuUI methods (independent channels; no master control)
             musicVolLeft.GetComponent<Button>().onClick.AddListener(() => ui.AdjustMusicVolume(-0.05f));
             musicVolRight.GetComponent<Button>().onClick.AddListener(() => ui.AdjustMusicVolume(0.05f));
             musicMuteBtn.GetComponent<Button>().onClick.AddListener(ui.ToggleMusicMute);
-            sfxVolLeft.GetComponent<Button>().onClick.AddListener(() => ui.AdjustSfxVolume(-0.05f));
-            sfxVolRight.GetComponent<Button>().onClick.AddListener(() => ui.AdjustSfxVolume(0.05f));
-            sfxMuteBtn.GetComponent<Button>().onClick.AddListener(ui.ToggleSfxMute);
             ambienceVolLeft.GetComponent<Button>().onClick.AddListener(() => ui.AdjustAmbienceVolume(-0.05f));
             ambienceVolRight.GetComponent<Button>().onClick.AddListener(() => ui.AdjustAmbienceVolume(0.05f));
             ambienceMuteBtn.GetComponent<Button>().onClick.AddListener(ui.ToggleAmbienceMute);
+            sfxVolLeft.GetComponent<Button>().onClick.AddListener(() => ui.AdjustSfxVolume(-0.05f));
+            sfxVolRight.GetComponent<Button>().onClick.AddListener(() => ui.AdjustSfxVolume(0.05f));
+            sfxMuteBtn.GetComponent<Button>().onClick.AddListener(ui.ToggleSfxMute);
             dialogueVolLeft.GetComponent<Button>().onClick.AddListener(() => ui.AdjustDialogueVolume(-0.05f));
             dialogueVolRight.GetComponent<Button>().onClick.AddListener(() => ui.AdjustDialogueVolume(0.05f));
+            dialogueMuteBtn.GetComponent<Button>().onClick.AddListener(ui.ToggleDialogueMute);
+            cinematicVolLeft.GetComponent<Button>().onClick.AddListener(() => ui.AdjustCinematicVolume(-0.05f));
+            cinematicVolRight.GetComponent<Button>().onClick.AddListener(() => ui.AdjustCinematicVolume(0.05f));
+            cinematicMuteBtn.GetComponent<Button>().onClick.AddListener(ui.ToggleCinematicMute);
             uiVolLeft.GetComponent<Button>().onClick.AddListener(() => ui.AdjustUiVolume(-0.05f));
             uiVolRight.GetComponent<Button>().onClick.AddListener(() => ui.AdjustUiVolume(0.05f));
+            uiMuteBtn.GetComponent<Button>().onClick.AddListener(ui.ToggleUiMute);
 
             // Controls page
             var controlsPage = CreatePage("Page_Controls", root.transform);
@@ -1718,16 +1693,21 @@ unavail = CreateText("UnavailableNote", displayPage.transform,
             // Audio page bindings
             so.FindProperty("audioPage").objectReferenceValue = audioPage;
             so.FindProperty("audioTitleText").objectReferenceValue = aTitle.GetComponent<Text>();
-            so.FindProperty("masterVolValueText").objectReferenceValue = masterVolValue;
+            so.FindProperty("masterVolumeSlider").objectReferenceValue = null;
+            so.FindProperty("masterVolValueText").objectReferenceValue = null;
+            so.FindProperty("masterMuteButton").objectReferenceValue = null;
             so.FindProperty("musicVolValueText").objectReferenceValue = musicVolValue;
             so.FindProperty("sfxVolValueText").objectReferenceValue = sfxVolValue;
             so.FindProperty("ambienceVolValueText").objectReferenceValue = ambienceVolValue;
             so.FindProperty("dialogueVolValueText").objectReferenceValue = dialogueVolValue;
+            so.FindProperty("cinematicVolValueText").objectReferenceValue = cinematicVolValue;
             so.FindProperty("uiVolValueText").objectReferenceValue = uiVolValue;
-            so.FindProperty("masterMuteButton").objectReferenceValue = masterMuteBtn.GetComponent<Button>();
             so.FindProperty("musicMuteButton").objectReferenceValue = musicMuteBtn.GetComponent<Button>();
             so.FindProperty("sfxMuteButton").objectReferenceValue = sfxMuteBtn.GetComponent<Button>();
             so.FindProperty("ambienceMuteButton").objectReferenceValue = ambienceMuteBtn.GetComponent<Button>();
+            so.FindProperty("dialogueMuteButton").objectReferenceValue = dialogueMuteBtn.GetComponent<Button>();
+            so.FindProperty("cinematicMuteButton").objectReferenceValue = cinematicMuteBtn.GetComponent<Button>();
+            so.FindProperty("uiMuteButton").objectReferenceValue = uiMuteBtn.GetComponent<Button>();
 
             // Controls page bindings
             so.FindProperty("controlsPage").objectReferenceValue = controlsPage;
@@ -1804,7 +1784,7 @@ unavail = CreateText("UnavailableNote", displayPage.transform,
 
         private static bool IsAudioMuteRow(string rowName)
         {
-            return rowName == "Row_MasterVol" || rowName == "Row_MusicVol" || rowName == "Row_SfxVol" || rowName == "Row_AmbienceVol";
+            return rowName == "Row_MusicVol" || rowName == "Row_AmbienceVol" || rowName == "Row_SfxVol" || rowName == "Row_DialogueVol" || rowName == "Row_UiVol";
         }
 
         private static Text CreateRowValue(string rowName, Transform parent, Font font, float y)
@@ -2035,7 +2015,19 @@ unavail = CreateText("UnavailableNote", displayPage.transform,
             if (managersObj.GetComponent<WeatherSystem>() == null) managersObj.AddComponent<WeatherSystem>();
             if (managersObj.GetComponent<RegionalSceneManager>() == null) managersObj.AddComponent<RegionalSceneManager>();
             if (managersObj.GetComponent<WorldPersistenceManager>() == null) managersObj.AddComponent<WorldPersistenceManager>();
-            if (managersObj.GetComponent<AudioManager>() == null) managersObj.AddComponent<AudioManager>();
+            var audioMgr = managersObj.GetComponent<AudioManager>();
+            if (audioMgr == null) audioMgr = managersObj.AddComponent<AudioManager>();
+            var mixerAsset = AssetDatabase.LoadAssetAtPath<UnityEngine.Audio.AudioMixer>("Assets/_Project/Audio/WW_AudioMixer.mixer");
+            if (mixerAsset != null && audioMgr != null)
+            {
+                var sa = new SerializedObject(audioMgr);
+                var prop = sa.FindProperty("mainMixer");
+                if (prop != null)
+                {
+                    prop.objectReferenceValue = mixerAsset;
+                    sa.ApplyModifiedProperties();
+                }
+            }
             
             if (managersObj.GetComponent<NPCScheduleManager>() == null) managersObj.AddComponent<NPCScheduleManager>();
             if (managersObj.GetComponent<NPCPerformanceTierManager>() == null) managersObj.AddComponent<NPCPerformanceTierManager>();
@@ -2151,8 +2143,25 @@ if (managersObj.GetComponent<SettingsMenuController>() == null) managersObj.AddC
             rect.offsetMin = Vector2.zero;
             rect.offsetMax = Vector2.zero;
 
+            // Distinct, professional dark cinematic credits background (separate feel from menu/settings overlay)
             var bg = root.GetComponent<Image>();
-            bg.color = new Color(0.04f, 0.06f, 0.09f, 0.72f);
+            bg.color = new Color(0.03f, 0.05f, 0.07f, 0.96f);
+            bg.raycastTarget = true;
+
+            // Subtle heritage accent panel
+            var accentPanel = new GameObject("CreditsAccentPanel", typeof(RectTransform), typeof(Image));
+            accentPanel.transform.SetParent(root.transform, false);
+            var accentRect = accentPanel.GetComponent<RectTransform>();
+            accentRect.anchorMin = new Vector2(0.12f, 0.08f);
+            accentRect.anchorMax = new Vector2(0.88f, 0.92f);
+            accentRect.offsetMin = Vector2.zero;
+            accentRect.offsetMax = Vector2.zero;
+            var accentImg = accentPanel.GetComponent<Image>();
+            accentImg.color = new Color(0.08f, 0.10f, 0.09f, 0.92f);
+            accentImg.raycastTarget = false;
+            var accentOutline = accentPanel.AddComponent<Outline>();
+            accentOutline.effectColor = new Color(0.83f, 0.69f, 0.22f, 0.35f);
+            accentOutline.effectDistance = new Vector2(1f, -1f);
 
             var ui = root.AddComponent<CreditsUI>();
 

@@ -197,6 +197,15 @@ namespace WhisperingWilds.Gameplay
                 return false;
             }
 
+            string sfxKey = occupation switch
+            {
+                ArtisanOccupationKind.StoneCarver => "sfx_stone_carve",
+                ArtisanOccupationKind.ChettinadTile => "sfx_tile_craft",
+                ArtisanOccupationKind.MaduraiGarland => "sfx_flower_gather",
+                _ => "sfx_tile_craft"
+            };
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX(sfxKey, transform.position, 0.16f, 0.9f);
+
             ArtisanState.ConsumeToolWear(occupation, 0.08f);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnStationChanged?.Invoke(this);
@@ -235,6 +244,7 @@ namespace WhisperingWilds.Gameplay
                 }
 
                 readyOutputCount -= added;
+                WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_tile_craft", transform.position, 0.16f, 0.85f);
                 WorldPersistenceManager.Instance?.MarkDirty();
                 OnStationChanged?.Invoke(this);
 
@@ -273,6 +283,7 @@ namespace WhisperingWilds.Gameplay
             activeBatchCount = batch;
             curingProgress = 0f;
 
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_tile_craft", transform.position, 0.16f, 0.85f);
             WorldPersistenceManager.Instance?.MarkDirty();
             OnStationChanged?.Invoke(this);
 

@@ -37,6 +37,10 @@ namespace WhisperingWilds.UI
         [SerializeField] private Color pressedBorderColor = new Color(1.0f, 0.90f, 0.55f, 1.0f);
         [SerializeField] private Color normalTextColor = new Color(0.949f, 0.910f, 0.835f, 0.96f);
         [SerializeField] private Color hoverTextColor = new Color(1.0f, 0.97f, 0.90f, 1.0f);
+        [SerializeField] private Color normalBackgroundColor = new Color(0.08f, 0.09f, 0.10f, 0.72f);
+        [SerializeField] private Color hoverBackgroundColor = new Color(0.14f, 0.13f, 0.10f, 0.86f);
+        [SerializeField] private Color pressedBackgroundColor = new Color(0.20f, 0.17f, 0.10f, 0.92f);
+        [SerializeField] private Color selectedBackgroundColor = new Color(0.16f, 0.14f, 0.10f, 0.90f);
 
         [Header("Audio")]
         [SerializeField] private AudioClip hoverClip;
@@ -52,7 +56,6 @@ namespace WhisperingWilds.UI
         private bool _isHovered = false;
         private bool _isPressed = false;
         private bool _isFocused = false;
-        private static AudioSource _sharedAudioSource;
 
         private void Awake()
         {
@@ -64,7 +67,6 @@ namespace WhisperingWilds.UI
             _leftAccent = transform.Find("LeftAccent");
 
             EnsureOutline();
-            EnsureAudioSource();
             LoadAudioClips();
         }
 
@@ -79,37 +81,15 @@ namespace WhisperingWilds.UI
             }
         }
 
-        private void EnsureAudioSource()
-        {
-            if (_sharedAudioSource == null)
-            {
-                var go = GameObject.Find("UIAudioSource");
-                if (go == null)
-                {
-                    go = new GameObject("UIAudioSource");
-                    DontDestroyOnLoad(go);
-                    _sharedAudioSource = go.AddComponent<AudioSource>();
-                    _sharedAudioSource.playOnAwake = false;
-                    _sharedAudioSource.spatialBlend = 0f;
-                }
-                else
-                {
-                    _sharedAudioSource = go.GetComponent<AudioSource>();
-                }
-            }
-        }
-
         private void LoadAudioClips()
         {
-            if (hoverClip == null)
-            {
-                hoverClip = Resources.Load<AudioClip>("Audio/ui_hover") 
-                    ?? Resources.Load<AudioClip>("ui_hover");
-            }
             if (clickClip == null)
             {
-                clickClip = Resources.Load<AudioClip>("Audio/ui_click") 
-                    ?? Resources.Load<AudioClip>("ui_click");
+                clickClip = Resources.Load<AudioClip>("Audio/UI/ui_click")
+                    ?? Resources.Load<AudioClip>("Audio/ui_click")
+                    ?? Resources.Load<AudioClip>("ui_click")
+                    ?? Resources.Load<AudioClip>("Audio/UI/Click")
+                    ?? Resources.Load<AudioClip>("Audio/UI/menu_click");
             }
         }
 
@@ -133,6 +113,21 @@ namespace WhisperingWilds.UI
             {
                 _button.onClick.RemoveListener(OnButtonClicked);
             }
+            if (_clickFeedbackCoroutine != null)
+            {
+                StopCoroutine(_clickFeedbackCoroutine);
+                _clickFeedbackCoroutine = null;
+            }
+            _isHovered = false;
+            _isPressed = false;
+            _isFocused = false;
+            _targetScale = Vector3.one;
+            if (_rect != null) _rect.localScale = Vector3.one;
+            ApplyVisualState();
+        }
+
+        public void ResetVisualStateImmediate()
+        {
             _isHovered = false;
             _isPressed = false;
             _isFocused = false;
@@ -146,7 +141,7 @@ namespace WhisperingWilds.UI
             if (_button != null && !_button.interactable) return;
             _isHovered = true;
             _targetScale = new Vector3(hoverScale, hoverScale, 1f);
-            PlayHoverSound();
+            // Hover audio intentionally disabled (no unnecessary mouse-hover beeps).
             ApplyVisualState();
         }
 
@@ -189,7 +184,6 @@ namespace WhisperingWilds.UI
             if (!_isHovered)
             {
                 _targetScale = new Vector3(hoverScale, hoverScale, 1f);
-                PlayHoverSound();
             }
             ApplyVisualState();
         }
@@ -204,46 +198,105 @@ namespace WhisperingWilds.UI
             ApplyVisualState();
         }
 
+        private Coroutine _clickFeedbackCoroutine;
+
         private void OnButtonClicked()
         {
             PlayClickSound();
             _targetScale = new Vector3(pressScale, pressScale, 1f);
+            if (!isActiveAndEnabled || !gameObject.activeInHierarchy)
+            {
+                ApplyVisualState();
+                return;
+            }
+            if (_clickFeedbackCoroutine != null) StopCoroutine(_clickFeedbackCoroutine);
+            _clickFeedbackCoroutine = StartCoroutine(ClickFeedback());
+        }
+
+        private System.Collections.IEnumerator ClickFeedback()
+        {
+            // Short golden press glow, then return to hover/normal state.
+            float duration = 0.12f;
+            float elapsed = 0f;
+            Color baseOutline = _outline != null ? _outline.effectColor : pressedBorderColor;
+            Color baseImage = _image != null ? _image.color : pressedBackgroundColor;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+                float pulse = 1f - Mathf.Abs(t - 0.5f) * 2f;
+                if (_outline != null)
+                {
+                    _outline.effectColor = Color.Lerp(baseOutline, pressedBorderColor, 0.6f + pulse * 0.4f);
+                }
+                if (_image != null)
+                {
+                    _image.color = Color.Lerp(baseImage, pressedBackgroundColor, 0.4f + pulse * 0.6f);
+                }
+                yield return null;
+            }
+            ApplyVisualState();
+            _clickFeedbackCoroutine = null;
+        }
+
+        private bool IsAudioSettingsControl()
+        {
+            Transform current = transform;
+            while (current != null)
+            {
+                if (string.Equals(current.name, "Page_Audio", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+                current = current.parent;
+            }
+            return false;
         }
 
         private void PlayHoverSound()
         {
-            if (hoverClip != null && _sharedAudioSource != null)
-            {
-                _sharedAudioSource.PlayOneShot(hoverClip, 0.45f);
-            }
+            // Hover sound intentionally suppressed to avoid fatiguing/unwanted UI beeps.
         }
 
         private void PlayClickSound()
         {
-            if (clickClip != null && _sharedAudioSource != null)
+            if (IsAudioSettingsControl()) return;
+            if (clickClip != null && WhisperingWilds.Audio.AudioManager.Instance != null)
             {
-                _sharedAudioSource.PlayOneShot(clickClip, 0.65f);
+                WhisperingWilds.Audio.AudioManager.Instance.PlayUISound(clickClip, 0.55f);
             }
         }
 
         private void ApplyVisualState()
         {
             bool highlighted = _isHovered || _isFocused;
+            bool selected = _isFocused;
 
             if (_outline != null)
             {
                 if (_isPressed)
                 {
                     _outline.effectColor = pressedBorderColor;
+                    _outline.effectDistance = new Vector2(1.5f, -1.5f);
                 }
                 else if (highlighted)
                 {
                     _outline.effectColor = hoverBorderColor;
+                    _outline.effectDistance = new Vector2(1.2f, -1.2f);
                 }
                 else
                 {
                     _outline.effectColor = normalBorderColor;
+                    _outline.effectDistance = new Vector2(1f, -1f);
                 }
+            }
+
+            if (_image != null)
+            {
+                if (_isPressed) _image.color = pressedBackgroundColor;
+                else if (highlighted) _image.color = hoverBackgroundColor;
+                else if (selected) _image.color = selectedBackgroundColor;
+                else _image.color = normalBackgroundColor;
             }
 
             if (_text != null)
@@ -253,7 +306,7 @@ namespace WhisperingWilds.UI
 
             if (_leftAccent != null)
             {
-                _leftAccent.gameObject.SetActive(highlighted);
+                _leftAccent.gameObject.SetActive(highlighted || selected);
             }
         }
 

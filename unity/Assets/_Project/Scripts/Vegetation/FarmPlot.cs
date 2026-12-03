@@ -175,6 +175,7 @@ namespace WhisperingWilds.Vegetation
         public void WaterPlot(float amount = 0.5f)
         {
             soilMoisture = Mathf.Clamp01(soilMoisture + Mathf.Max(0f, amount));
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_farm_tool", transform.position, 0.14f, 0.8f);
             RefreshVisualBed();
             OnAnyPlotChanged?.Invoke(this);
         }
@@ -238,6 +239,7 @@ namespace WhisperingWilds.Vegetation
             // Preparing the seedbed does not irrigate it. Keeping the plot dry until the player
             // waters makes irrigation a real step in the farming loop instead of a no-op.
             soilMoisture = Mathf.Clamp01(Mathf.Max(soilMoisture, 0.18f));
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_farm_tool", transform.position, 0.14f, 0.9f);
             RefreshVisualBed();
             OnAnyPlotChanged?.Invoke(this);
             return true;
@@ -403,6 +405,7 @@ namespace WhisperingWilds.Vegetation
             var def = PlantCatalog.GetDefinition(plantId);
             string cropName = CurrentLanguageIsTamil() ? def.tamilName : def.englishName;
             message = Localized("farm.plot.planted", "Planted {0} on day {1}.", cropName, day);
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_farm_tool", transform.position, 0.14f, 0.85f);
             RefreshVisualBed();
             MarkChanged();
             OnAnyPlotChanged?.Invoke(this);
@@ -424,6 +427,7 @@ namespace WhisperingWilds.Vegetation
             {
                 soilFertility = Mathf.Clamp01(soilFertility + 0.35f);
                 message = Localized("farm.plot.composted", "Compost improved soil fertility.");
+                WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_farm_tool", transform.position, 0.14f, 0.85f);
                 RefreshVisualBed();
                 MarkChanged();
                 OnAnyPlotChanged?.Invoke(this);
@@ -432,6 +436,7 @@ namespace WhisperingWilds.Vegetation
 
             soilFertility = Mathf.Clamp01(soilFertility + 0.03f);
             message = Localized("farm.plot.tended", "You tended the crop; fertility {0}%.", Mathf.RoundToInt(soilFertility * 100f));
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_farm_tool", transform.position, 0.14f, 0.8f);
             RefreshVisualBed();
             MarkChanged();
             OnAnyPlotChanged?.Invoke(this);
@@ -453,6 +458,7 @@ namespace WhisperingWilds.Vegetation
             {
                 weatherProtected = true;
                 message = Localized("farm.plot.protected", "Straw mulch will shield the crop from harsh weather.");
+                WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_farm_tool", transform.position, 0.14f, 0.85f);
                 RefreshVisualBed();
                 MarkChanged();
                 OnAnyPlotChanged?.Invoke(this);
@@ -460,6 +466,7 @@ namespace WhisperingWilds.Vegetation
             }
 
             message = Localized("farm.plot.tended", "You tended the crop; fertility {0}%.", Mathf.RoundToInt(soilFertility * 100f));
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_farm_tool", transform.position, 0.14f, 0.8f);
             RefreshVisualBed();
             MarkChanged();
             OnAnyPlotChanged?.Invoke(this);
@@ -482,6 +489,7 @@ namespace WhisperingWilds.Vegetation
                     weatherProtected = false;
                 }
                 crop.SetVisualVisible(regrowing);
+                WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_crop_harvest", transform.position, 0.14f, 0.92f);
                 RefreshVisualBed();
                 MarkChanged();
                 OnAnyPlotChanged?.Invoke(this);

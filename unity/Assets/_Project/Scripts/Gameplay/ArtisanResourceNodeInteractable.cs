@@ -156,6 +156,15 @@ namespace WhisperingWilds.Gameplay
             remainingStock = Mathf.Max(0, remainingStock - 1);
             ArtisanState.ConsumeToolWear(def.occupation, def.occupation == ArtisanOccupationKind.StoneCarver ? 0.12f : 0.08f);
 
+            string sfxKey = def.occupation switch
+            {
+                ArtisanOccupationKind.StoneCarver => "sfx_stone_carve",
+                ArtisanOccupationKind.ChettinadTile => "sfx_tile_craft",
+                ArtisanOccupationKind.MaduraiGarland => "sfx_flower_gather",
+                _ => "sfx_stone_carve"
+            };
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX(sfxKey, transform.position, 0.16f, 0.9f);
+
             WorldPersistenceManager.Instance?.MarkDirty();
             OnNodeChanged?.Invoke(this);
 
