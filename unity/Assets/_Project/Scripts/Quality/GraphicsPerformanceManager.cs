@@ -482,7 +482,7 @@ namespace WhisperingWilds.Quality
             // 3. Texture Mipmap Streaming
             QualitySettings.streamingMipmapsActive = true;
             QualitySettings.streamingMipmapsMemoryBudget = settings.textureStreamingBudgetMB;
-            QualitySettings.streamingMipmapsRenderersPerFrame = 512;
+            QualitySettings.streamingMipmapsRenderersPerFrame = tier <= QualityTier.Low ? 32 : 512;
             QualitySettings.streamingMipmapsMaxLevelReduction = tier <= QualityTier.Low ? 3 : 2;
             QualitySettings.streamingMipmapsAddAllCameras = true;
             QualitySettings.streamingMipmapsMaxFileIORequests = tier <= QualityTier.Low ? 256 : 1024;
