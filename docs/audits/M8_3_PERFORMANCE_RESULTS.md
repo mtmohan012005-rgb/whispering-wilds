@@ -1,10 +1,10 @@
 # M8.3 Performance Measurement and Bottleneck Investigation
 
-**Status:** technical M8.3 candidate verified; performance acceptance **PENDING**  
-**Date:** 2026-12-04 UTC  
-**Branch:** `feature/m8.3-performance-measurement`  
-**Source commit:** `94061136fab2a87d38e6ed660ed304eff09bd318` (`9406113`)  
-**Candidate:** `Builds/M8.3PerformanceWindows/TheWhisperingWilds.exe`  
+**Status:** technical M8.3 candidate verified; performance acceptance **PENDING**
+**Date:** 2026-12-04 UTC
+**Branch:** `feature/m8.3-performance-measurement`
+**Source commit:** `94061136fab2a87d38e6ed660ed304eff09bd318` (`9406113`)
+**Candidate:** `Builds/M8.3PerformanceWindows/TheWhisperingWilds.exe`
 **Milestone after M8.3:** M9 remains **ON HOLD**. M8 human full-campaign, visual, and audible acceptance remains **PENDING**.
 
 ## 1. Executive conclusion
