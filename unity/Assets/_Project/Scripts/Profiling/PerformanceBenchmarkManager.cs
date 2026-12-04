@@ -3,11 +3,13 @@ using System.Collections;
 using Process = System.Diagnostics.Process;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Profiling;
 using UnityEngine.SceneManagement;
 using WhisperingWilds.Core;
+using WhisperingWilds.Quality;
 
 namespace WhisperingWilds.Profiling
 {
@@ -17,6 +19,8 @@ namespace WhisperingWilds.Profiling
         public string sceneName;
         public string qualityPreset;
         public float durationSeconds;
+        public float requestedDurationSeconds;
+        public float warmupSeconds;
         public float averageFPS;
         public float minFPS;
         public float maxFPS;
@@ -29,13 +33,52 @@ namespace WhisperingWilds.Profiling
         public float averageCPUFrameTimeMS;
         public float averageGPUFrameTimeMS;
         public bool gpuTimingAvailable;
+        public string gpuTimingStatus;
+        public string gpuTimingSource;
+        public bool cpuTimingAvailable;
+        public string cpuTimingSource;
+        public bool cpuRenderThreadTimingAvailable;
         public float averageCPURenderThreadFrameTimeMS;
         public long peakAllocatedMemoryMB;
         public long peakProcessWorkingSetMB;
+        public long peakPrivateMemoryMB;
+        public long peakPagefileMemoryMB;
+        public bool processMemoryAvailable;
+        public int processMemorySamples;
+        public string processMemorySource;
+        public string processMemoryLastError;
+        public long currentWorkingSetMB;
+        public long currentPrivateMemoryMB;
+        public long currentPagedMemoryMB;
+        public int processId;
+        public string processName;
         public long unityTotalReservedMemoryMB;
+        public long peakUnityTotalReservedMemoryMB;
         public float sceneLoadTimeSeconds;
         public int totalFramesSampled;
         public string timestamp;
+        // Actual display / render-target configuration measured in this process.
+        public int screenWidth;
+        public int screenHeight;
+        public int nativeScreenWidth;
+        public int nativeScreenHeight;
+        public int renderedWidth;
+        public int renderedHeight;
+        public float renderScale;
+        public float renderScaleX;
+        public float renderScaleY;
+        public float requestedRenderScale;
+        public int requestedScreenWidth;
+        public int requestedScreenHeight;
+        public bool benchmarkResolutionApplied;
+        public bool controlledBenchmark;
+        public bool dynamicResolutionSuspended;
+        public bool uncappedDiagnostic;
+        public int targetFrameRate;
+        public int vSyncCount;
+        public bool fullScreen;
+        public string fullScreenMode;
+        public string qualityTier;
         // Standalone build metadata (populated when running outside the Editor)
         public string platform;
         public string graphicsDeviceName;
@@ -44,6 +87,12 @@ namespace WhisperingWilds.Profiling
         public int systemMemoryMB;
         public string cpuType;
         public int processorCount;
+        // Unity GPU memory capacity, when measurable; current GPU usage is intentionally not fabricated.
+        public int gpuMemoryTotalMB;
+        public bool gpuMemoryUsageAvailable;
+        public string gpuMemorySource;
+        public bool sceneLoadTimeMeasured;
+        public string sceneLoadTimeSource;
     }
 
     /// <summary>
@@ -79,11 +128,130 @@ namespace WhisperingWilds.Profiling
         private const float HitchFrameTimeThresholdMS = 50f;
         private float lastSceneLoadTimeSeconds;
         private float sceneLoadStartedAtRealtime;
+        private bool sceneLoadTimeMeasured;
+
+        private struct ProcessMemorySnapshot
+        {
+            public bool available;
+            public long workingSetMB;
+            public long peakWorkingSetMB;
+            public long privateMemoryMB;
+            public long pagedMemoryMB;
+            public long peakPagedMemoryMB;
+            public string source;
+            public string error;
+        }
+
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+        [StructLayout(LayoutKind.Sequential, Pack = 8)]
+        private struct NativeProcessMemoryCounters
+        {
+            public uint cb;
+            public uint PageFaultCount;
+            public UIntPtr PeakWorkingSetSize;
+            public UIntPtr WorkingSetSize;
+            public UIntPtr QuotaPeakPagedPoolUsage;
+            public UIntPtr QuotaPagedPoolUsage;
+            public UIntPtr QuotaPeakNonPagedPoolUsage;
+            public UIntPtr QuotaNonPagedPoolUsage;
+            public UIntPtr PagefileUsage;
+            public UIntPtr PeakPagefileUsage;
+            public UIntPtr PrivateUsage;
+        }
+
+        [DllImport("psapi.dll", EntryPoint = "GetProcessMemoryInfo", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetProcessMemoryInfo(IntPtr process, out NativeProcessMemoryCounters counters, uint size);
+#endif
+
+        /// <summary>
+        /// Reads OS process memory for the current process. Prefer PSAPI because Unity
+        /// Mono does not consistently populate System.Diagnostics.Process memory fields.
+        /// Peak working set/pagefile values are Windows-reported; peak private bytes are
+        /// additionally tracked as the maximum of our samples by the caller.
+        /// </summary>
+        private static bool TryReadWindowsProcessMemory(out ProcessMemorySnapshot snapshot)
+        {
+            snapshot = new ProcessMemorySnapshot { source = "unsupported", error = string.Empty };
+
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+            try
+            {
+                NativeProcessMemoryCounters counters = new NativeProcessMemoryCounters();
+                uint size = (uint)Marshal.SizeOf(typeof(NativeProcessMemoryCounters));
+                counters.cb = size;
+                // GetCurrentProcess returns the pseudo-handle (HANDLE)-1 for the calling process.
+                if (GetProcessMemoryInfo(new IntPtr(-1), out counters, size))
+                {
+                    snapshot.workingSetMB = ToMB(counters.WorkingSetSize);
+                    snapshot.peakWorkingSetMB = ToMB(counters.PeakWorkingSetSize);
+                    snapshot.privateMemoryMB = ToMB(counters.PrivateUsage);
+                    snapshot.pagedMemoryMB = ToMB(counters.PagefileUsage);
+                    snapshot.peakPagedMemoryMB = ToMB(counters.PeakPagefileUsage);
+                    snapshot.available = snapshot.workingSetMB > 0 || snapshot.peakWorkingSetMB > 0 || snapshot.privateMemoryMB > 0;
+                    if (snapshot.available)
+                    {
+                        snapshot.source = "Windows PSAPI GetProcessMemoryInfo; PROCESS_MEMORY_COUNTERS_EX";
+                        return true;
+                    }
+                    snapshot.error = "PSAPI succeeded but returned no nonzero memory counters.";
+                }
+                else
+                {
+                    snapshot.error = "PSAPI GetProcessMemoryInfo failed with Win32 error " + Marshal.GetLastWin32Error() + ".";
+                }
+            }
+            catch (Exception ex)
+            {
+                snapshot.error = "PSAPI exception " + ex.GetType().Name + ": " + ex.Message;
+            }
+
+            // Cross-runtime fallback for Windows Mono versions with partial PSAPI support.
+            try
+            {
+                Process currentProcess = Process.GetCurrentProcess();
+                currentProcess.Refresh();
+                snapshot.workingSetMB = ToMB(currentProcess.WorkingSet64);
+                snapshot.peakWorkingSetMB = ToMB(currentProcess.PeakWorkingSet64);
+                snapshot.privateMemoryMB = ToMB(currentProcess.PrivateMemorySize64);
+                snapshot.pagedMemoryMB = ToMB(currentProcess.PagedMemorySize64);
+                snapshot.peakPagedMemoryMB = ToMB(currentProcess.PeakPagedMemorySize64);
+                snapshot.available = snapshot.workingSetMB > 0 || snapshot.peakWorkingSetMB > 0 || snapshot.privateMemoryMB > 0;
+                if (snapshot.available)
+                {
+                    snapshot.source = "System.Diagnostics.Process.Refresh fallback; Windows OS counters";
+                    snapshot.error = string.Empty;
+                    return true;
+                }
+                if (string.IsNullOrEmpty(snapshot.error)) snapshot.error = "No nonzero OS process-memory counters returned.";
+            }
+            catch (Exception ex)
+            {
+                snapshot.error += " Process fallback exception " + ex.GetType().Name + ": " + ex.Message;
+            }
+
+            snapshot.available = false;
+            snapshot.source = "unsupported";
+            return false;
+#else
+            snapshot.error = "Windows process-memory sampling is only available on Windows standalone/editor.";
+            return false;
+#endif
+        }
+
+        private static long ToMB(long bytes) => bytes > 0 ? bytes / (1024L * 1024L) : 0L;
+        private static long ToMB(ulong bytes) => (long)(bytes / (1024UL * 1024UL));
+        private static long ToMB(UIntPtr bytes) => ToMB(bytes.ToUInt64());
 
         // Standalone build command-line state
         private static string s_requestedSceneFilter;
         private static string s_customReportPath;
         private static bool s_standaloneAutoStart;
+        private static QualityTier s_benchmarkQualityTier = QualityTier.Low;
+        private static int s_benchmarkScreenWidth = 1280;
+        private static int s_benchmarkScreenHeight = 720;
+        private static bool s_benchmarkFullscreen;
+        private static bool s_benchmarkUncapped;
 
         // Auto-quit state (triggered by -quitAfterBenchmark flag)
         private bool quitAfterBenchmark;
@@ -118,6 +286,10 @@ namespace WhisperingWilds.Profiling
             //   --benchmark-duration N    : override benchmark duration in seconds (min 5)
             //   --benchmark-quality N     : override quality tier (0=VeryLow, 1=Low, 2=Medium, 3=High, 4=Ultra)
             //   --benchmark-out [path]    : custom output path for PERFORMANCE_TELEMETRY.json
+            //   --benchmark-screen-width N  : controlled benchmark width (default 1280)
+            //   --benchmark-screen-height N : controlled benchmark height (default 720)
+            //   --benchmark-fullscreen      : use fullscreen instead of windowed benchmark mode
+            //   --benchmark-uncapped        : diagnostic only; disable VSync and frame cap
             ParseCommandLineArgs();
 
             // Read the optional -quitAfterBenchmark flag separately.
@@ -153,7 +325,9 @@ namespace WhisperingWilds.Profiling
                 {
                     if (int.TryParse(args[i + 1], out int quality))
                     {
-                        PlayerPrefs.SetInt("WW_QualityTier", Mathf.Clamp(quality, 0, 5));
+                        quality = Mathf.Clamp(quality, 0, 5);
+                        s_benchmarkQualityTier = (QualityTier)quality;
+                        PlayerPrefs.SetInt("WW_QualityTier", quality);
                         PlayerPrefs.Save();
                         Debug.Log($"[PerformanceBenchmarkManager] CLI: quality tier set to {quality}");
                     }
@@ -163,6 +337,29 @@ namespace WhisperingWilds.Profiling
                     s_customReportPath = args[i + 1];
                     Debug.Log($"[PerformanceBenchmarkManager] CLI: custom report path set to '{s_customReportPath}'");
                 }
+                else if (arg == "--benchmark-screen-width")
+                {
+                    if (int.TryParse(args[i + 1], out int width) && width > 0) s_benchmarkScreenWidth = width;
+                }
+                else if (arg == "--benchmark-screen-height")
+                {
+                    if (int.TryParse(args[i + 1], out int height) && height > 0) s_benchmarkScreenHeight = height;
+                }
+                else if (arg == "--benchmark-fullscreen")
+                {
+                    s_benchmarkFullscreen = true;
+                }
+                else if (arg == "--benchmark-uncapped")
+                {
+                    s_benchmarkUncapped = true;
+                }
+            }
+
+            // `--benchmark-fullscreen` is a flag, not a value-bearing option; check it separately.
+            foreach (string arg in args)
+            {
+                if (arg.Equals("--benchmark-fullscreen", StringComparison.OrdinalIgnoreCase)) s_benchmarkFullscreen = true;
+                if (arg.Equals("--benchmark-uncapped", StringComparison.OrdinalIgnoreCase)) s_benchmarkUncapped = true;
             }
         }
 
@@ -195,6 +392,7 @@ namespace WhisperingWilds.Profiling
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             lastSceneLoadTimeSeconds = Time.realtimeSinceStartup - sceneLoadStartedAtRealtime;
+            sceneLoadTimeMeasured = true;
 
             // Safety guard: if a non-benchmark scene loads while we're benchmarking, abort immediately.
             bool isBenchmarkScene = scene.name.StartsWith("WW_Benchmark_");
@@ -243,9 +441,37 @@ namespace WhisperingWilds.Profiling
             StartCoroutine(RunBenchmarkRoutine());
         }
 
+        private void ApplyControlledBenchmarkSettings()
+        {
+            // Apply after all scene Start methods have run so display preferences cannot override the controlled test.
+            PlayerPrefs.SetInt("WW_QualityTier", (int)s_benchmarkQualityTier);
+            PlayerPrefs.Save();
+            if (GraphicsPerformanceManager.Instance != null)
+            {
+                GraphicsPerformanceManager.Instance.ApplyProfile(s_benchmarkQualityTier);
+                GraphicsPerformanceManager.Instance.SetUserRenderScale(QualityPresetManager.GetPreset(s_benchmarkQualityTier).renderScale);
+            }
+
+            Screen.SetResolution(s_benchmarkScreenWidth, s_benchmarkScreenHeight,
+                s_benchmarkFullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed, 0);
+
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = s_benchmarkUncapped
+                ? -1
+                : QualityPresetManager.GetPreset(s_benchmarkQualityTier).targetFrameRate;
+        }
+
         private IEnumerator RunBenchmarkRoutine()
         {
             IsBenchmarking = true;
+            bool controlledBenchmark = s_standaloneAutoStart;
+            if (controlledBenchmark)
+            {
+                ApplyControlledBenchmarkSettings();
+                // Resolution and HDRP setup are applied at the next frame; warmup follows before sampling.
+                yield return null;
+                ApplyControlledBenchmarkSettings();
+            }
             frameTimes.Clear();
             cpuFrameTimes.Clear();
             gpuFrameTimes.Clear();
@@ -257,7 +483,17 @@ namespace WhisperingWilds.Profiling
             float elapsed = 0f;
             long peakMemory = 0;
             long peakProcessWorkingSetMB = 0;
+            long peakPrivateMemoryMB = 0;
+            long peakPagefileMemoryMB = 0;
+            long peakUnityTotalReservedMemoryMB = 0;
             int hitchCount = 0;
+            int processMemorySamples = 0;
+            bool processMemoryAvailable = false;
+            long currentWorkingSetMB = 0;
+            long currentPrivateMemoryMB = 0;
+            long currentPagedMemoryMB = 0;
+            string processMemorySource = "unsupported";
+            string processMemoryLastError = string.Empty;
 
             while (elapsed < benchmarkDurationSeconds)
             {
@@ -278,15 +514,51 @@ namespace WhisperingWilds.Profiling
 
                 long currentMem = Profiler.GetTotalAllocatedMemoryLong() / (1024 * 1024);
                 if (currentMem > peakMemory) peakMemory = currentMem;
+                long currentReservedMB = Profiler.GetTotalReservedMemoryLong() / (1024 * 1024);
+                if (currentReservedMB > peakUnityTotalReservedMemoryMB) peakUnityTotalReservedMemoryMB = currentReservedMB;
 
-                Process currentProcess = Process.GetCurrentProcess();
-                long currentWorkingSetMB = currentProcess.WorkingSet64 / (1024 * 1024);
-                if (currentWorkingSetMB > peakProcessWorkingSetMB) peakProcessWorkingSetMB = currentWorkingSetMB;
+                if (TryReadWindowsProcessMemory(out ProcessMemorySnapshot processMemory))
+                {
+                    processMemoryAvailable = true;
+                    processMemorySamples++;
+                    processMemorySource = processMemory.source;
+                    processMemoryLastError = string.Empty;
+                    peakProcessWorkingSetMB = Math.Max(peakProcessWorkingSetMB, Math.Max(processMemory.workingSetMB, processMemory.peakWorkingSetMB));
+                    peakPrivateMemoryMB = Math.Max(peakPrivateMemoryMB, processMemory.privateMemoryMB);
+                    peakPagefileMemoryMB = Math.Max(peakPagefileMemoryMB, processMemory.peakPagedMemoryMB);
+                    currentWorkingSetMB = processMemory.workingSetMB;
+                    currentPrivateMemoryMB = processMemory.privateMemoryMB;
+                    currentPagedMemoryMB = processMemory.pagedMemoryMB;
+                }
+                else
+                {
+                    processMemoryLastError = processMemory.error;
+                }
 
                 yield return null;
             }
 
             IsBenchmarking = false;
+
+            long reservedAtEndMB = Profiler.GetTotalReservedMemoryLong() / (1024 * 1024);
+            peakUnityTotalReservedMemoryMB = Math.Max(peakUnityTotalReservedMemoryMB, reservedAtEndMB);
+            if (TryReadWindowsProcessMemory(out ProcessMemorySnapshot finalProcessMemory))
+            {
+                processMemoryAvailable = true;
+                processMemorySamples++;
+                processMemorySource = finalProcessMemory.source;
+                processMemoryLastError = string.Empty;
+                peakProcessWorkingSetMB = Math.Max(peakProcessWorkingSetMB, Math.Max(finalProcessMemory.workingSetMB, finalProcessMemory.peakWorkingSetMB));
+                peakPrivateMemoryMB = Math.Max(peakPrivateMemoryMB, finalProcessMemory.privateMemoryMB);
+                peakPagefileMemoryMB = Math.Max(peakPagefileMemoryMB, finalProcessMemory.peakPagedMemoryMB);
+                currentWorkingSetMB = finalProcessMemory.workingSetMB;
+                currentPrivateMemoryMB = finalProcessMemory.privateMemoryMB;
+                currentPagedMemoryMB = finalProcessMemory.pagedMemoryMB;
+            }
+            else
+            {
+                processMemoryLastError = finalProcessMemory.error;
+            }
 
             // Calculate metrics
             float sumDt = 0f;
@@ -325,12 +597,34 @@ namespace WhisperingWilds.Profiling
             float averageGPUFrameTimeMS = gpuFrameTimes.Count > 0 ? (float)gpuFrameTimes.Average() : 0f;
             float averageCPURenderThreadFrameTimeMS = cpuRenderThreadFrameTimes.Count > 0 ? (float)cpuRenderThreadFrameTimes.Average() : 0f;
             bool gpuTimingAvailable = gpuFrameTimes.Count > 0 && gpuFrameTimes.Max() > 0f;
+            bool cpuTimingAvailable = cpuFrameTimes.Count > 0;
+            bool cpuRenderThreadTimingAvailable = cpuRenderThreadFrameTimes.Count > 0;
+            string gpuTimingStatus = gpuTimingAvailable ? "available" : "unsupported";
+            string cpuTimingSource = cpuTimingAvailable ? "Unity.FrameTimingManager.cpuFrameTime" : "wall-frame-time fallback; CPU time unsupported";
+
+            Camera benchmarkCamera = Camera.main;
+            int renderedWidth = benchmarkCamera != null ? benchmarkCamera.scaledPixelWidth : Screen.width;
+            int renderedHeight = benchmarkCamera != null ? benchmarkCamera.scaledPixelHeight : Screen.height;
+            int fullWidth = benchmarkCamera != null ? benchmarkCamera.pixelWidth : Screen.width;
+            int fullHeight = benchmarkCamera != null ? benchmarkCamera.pixelHeight : Screen.height;
+            float renderScaleX = fullWidth > 0 ? renderedWidth / (float)fullWidth : 1f;
+            float renderScaleY = fullHeight > 0 ? renderedHeight / (float)fullHeight : 1f;
+            float requestedRenderScale = GraphicsPerformanceManager.Instance != null
+                ? GraphicsPerformanceManager.Instance.CurrentRenderScale
+                : 1f;
+            bool benchmarkResolutionApplied = !controlledBenchmark
+                || (Screen.width == s_benchmarkScreenWidth && Screen.height == s_benchmarkScreenHeight);
+
+            Process currentProcess = Process.GetCurrentProcess();
+            currentProcess.Refresh();
 
             BenchmarkResult result = new BenchmarkResult
             {
                 sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
                 qualityPreset = QualitySettings.names[QualitySettings.GetQualityLevel()],
-                durationSeconds = benchmarkDurationSeconds,
+                durationSeconds = elapsed,
+                requestedDurationSeconds = benchmarkDurationSeconds,
+                warmupSeconds = 1.0f,
                 averageFPS = avgFps,
                 minFPS = minFps,
                 maxFPS = maxFps,
@@ -343,13 +637,54 @@ namespace WhisperingWilds.Profiling
                 averageCPUFrameTimeMS = averageCPUFrameTimeMS,
                 averageGPUFrameTimeMS = averageGPUFrameTimeMS,
                 gpuTimingAvailable = gpuTimingAvailable,
+                gpuTimingStatus = gpuTimingStatus,
+                gpuTimingSource = gpuTimingAvailable ? "Unity.FrameTimingManager.gpuFrameTime" : "unsupported",
+                cpuTimingAvailable = cpuTimingAvailable,
+                cpuTimingSource = cpuTimingSource,
+                cpuRenderThreadTimingAvailable = cpuRenderThreadTimingAvailable,
                 averageCPURenderThreadFrameTimeMS = averageCPURenderThreadFrameTimeMS,
                 peakAllocatedMemoryMB = peakMemory,
                 peakProcessWorkingSetMB = peakProcessWorkingSetMB,
-                unityTotalReservedMemoryMB = Profiler.GetTotalReservedMemoryLong() / (1024 * 1024),
+                peakPrivateMemoryMB = peakPrivateMemoryMB,
+                peakPagefileMemoryMB = peakPagefileMemoryMB,
+                processMemoryAvailable = processMemoryAvailable,
+                processMemorySamples = processMemorySamples,
+                processMemorySource = processMemoryAvailable ? processMemorySource : "unsupported",
+                processMemoryLastError = processMemoryLastError,
+                currentWorkingSetMB = currentWorkingSetMB,
+                currentPrivateMemoryMB = currentPrivateMemoryMB,
+                currentPagedMemoryMB = currentPagedMemoryMB,
+                processId = currentProcess.Id,
+                processName = currentProcess.ProcessName,
+                unityTotalReservedMemoryMB = reservedAtEndMB,
+                peakUnityTotalReservedMemoryMB = peakUnityTotalReservedMemoryMB,
                 sceneLoadTimeSeconds = lastSceneLoadTimeSeconds,
+                sceneLoadTimeMeasured = sceneLoadTimeMeasured,
+                sceneLoadTimeSource = sceneLoadTimeMeasured ? "UnityEngine.SceneManagement.SceneManager.sceneLoaded minus sceneLoadStartedAtRealtime" : "unsupported",
                 totalFramesSampled = frameTimes.Count,
                 timestamp = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss UTC"),
+                // Actual display / render-target configuration measured in this process.
+                screenWidth = Screen.width,
+                screenHeight = Screen.height,
+                nativeScreenWidth = Screen.currentResolution.width,
+                nativeScreenHeight = Screen.currentResolution.height,
+                renderedWidth = renderedWidth,
+                renderedHeight = renderedHeight,
+                renderScale = renderScaleX,
+                renderScaleX = renderScaleX,
+                renderScaleY = renderScaleY,
+                requestedRenderScale = requestedRenderScale,
+                requestedScreenWidth = controlledBenchmark ? s_benchmarkScreenWidth : Screen.width,
+                requestedScreenHeight = controlledBenchmark ? s_benchmarkScreenHeight : Screen.height,
+                benchmarkResolutionApplied = benchmarkResolutionApplied,
+                controlledBenchmark = controlledBenchmark,
+                dynamicResolutionSuspended = GraphicsPerformanceManager.Instance != null && GraphicsPerformanceManager.Instance.UserRenderScaleOverride.HasValue,
+                uncappedDiagnostic = s_benchmarkUncapped,
+                targetFrameRate = Application.targetFrameRate,
+                vSyncCount = QualitySettings.vSyncCount,
+                fullScreen = Screen.fullScreen,
+                fullScreenMode = Screen.fullScreenMode.ToString(),
+                qualityTier = GraphicsPerformanceManager.Instance != null ? GraphicsPerformanceManager.Instance.CurrentTier.ToString() : QualitySettings.names[QualitySettings.GetQualityLevel()],
                 // Hardware metadata for standalone builds
                 platform = Application.platform.ToString(),
                 graphicsDeviceName = SystemInfo.graphicsDeviceName,
@@ -357,7 +692,11 @@ namespace WhisperingWilds.Profiling
                 graphicsMemoryMB = SystemInfo.graphicsMemorySize,
                 systemMemoryMB = SystemInfo.systemMemorySize,
                 cpuType = SystemInfo.processorType,
-                processorCount = SystemInfo.processorCount
+                processorCount = SystemInfo.processorCount,
+                // Unity GPU memory capacity, when measurable; current GPU usage is intentionally not fabricated.
+                gpuMemoryTotalMB = SystemInfo.graphicsMemorySize,
+                gpuMemoryUsageAvailable = false,
+                gpuMemorySource = "Unity SystemInfo.graphicsMemorySize capacity only; GPU usage unsupported"
             };
 
             LastResult = result;
