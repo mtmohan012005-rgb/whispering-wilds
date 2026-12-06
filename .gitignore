@@ -14,6 +14,7 @@ Desktop.ini
 # Local-only auth database: never publish. The tracked copy is removed from the
 # current GitHub tree only through a reviewed cleanup PR; the local file is kept.
 /server/data/auth_database.json
+/server/data/auth_database.json.tmp.*
 
 # Test files — never commit to repo
 tests/
