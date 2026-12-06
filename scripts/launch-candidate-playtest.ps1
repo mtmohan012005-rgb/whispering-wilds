@@ -486,7 +486,36 @@ if ($needExtract) {
     Write-Host "Extracting verified archive to: $destCanonical ..." -ForegroundColor Cyan
 
     try {
-        Expand-Archive -LiteralPath $ZipPath -DestinationPath $destCanonical -Force
+        # Expand-Archive delegates to a ZipFile.ExtractToDirectory overload that is
+        # unavailable on the Windows PowerShell 5.1 / .NET Framework runtime used by
+        # CI ("Cannot find an overload ... argument count: 3"), so extract entries
+        # manually with ZipFileExtensions.ExtractToFile, which exists on both
+        # .NET Framework and modern .NET. Entry safety was already validated above
+        # (traversal/duplicate checks); re-check each target path stays inside the
+        # destination before writing.
+        $destFullPath = [System.IO.Path]::GetFullPath($destCanonical)
+        $zipToExtract = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path $ZipPath).Path)
+        try {
+            foreach ($entry in $zipToExtract.Entries) {
+                $entryRelativePath = $entry.FullName.Replace('/', '\')
+                if ([string]::IsNullOrWhiteSpace($entryRelativePath)) { continue }
+                $targetPath = [System.IO.Path]::GetFullPath((Join-Path $destFullPath $entryRelativePath))
+                if (-not $targetPath.StartsWith($destFullPath + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) {
+                    throw "Security check failed: ZIP entry escapes destination: '$($entry.FullName)'."
+                }
+                if ($entry.FullName.EndsWith('/') -or $entry.FullName.EndsWith('\')) {
+                    New-Item -ItemType Directory -Path $targetPath -Force | Out-Null
+                    continue
+                }
+                $targetDir = [System.IO.Path]::GetDirectoryName($targetPath)
+                if (-not [System.IO.Directory]::Exists($targetDir)) {
+                    New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
+                }
+                [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $targetPath, $true)
+            }
+        } finally {
+            $zipToExtract.Dispose()
+        }
     } catch {
         if (Test-Path $markerPath) {
             Remove-Item -LiteralPath $markerPath -Force -ErrorAction SilentlyContinue

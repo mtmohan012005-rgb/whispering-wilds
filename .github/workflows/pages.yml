@@ -47,9 +47,15 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           rm -rf pages-worktree
-          git clone --depth 1 --branch gh-pages \
-            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            pages-worktree
+          REMOTE_URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "${REMOTE_URL}" gh-pages >/dev/null 2>&1; then
+            git clone --depth 1 --branch gh-pages "${REMOTE_URL}" pages-worktree
+          else
+            # gh-pages branch does not exist yet (e.g. it was deleted): start it as an orphan branch.
+            mkdir pages-worktree
+            git -C pages-worktree init -b gh-pages
+            git -C pages-worktree remote add origin "${REMOTE_URL}"
+          fi
 
           cp -R docs/landing/. pages-worktree/
           touch pages-worktree/.nojekyll
