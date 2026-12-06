@@ -13,6 +13,10 @@ GameObject:
   - component: {fileID: 1000004}
   - component: {fileID: 1000005}
   - component: {fileID: 1000006}
+  - component: {fileID: 7065680915618671048}
+  - component: {fileID: 2038772868426427570}
+  - component: {fileID: 5078664229144001125}
+  - component: {fileID: 598584529924214199}
   m_Layer: 0
   m_Name: Wildlife_Elephant
   m_TagString: Untagged
@@ -67,9 +71,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000001}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0bb5d8431bf3fa439ebaaee43ba0986, type: 3}
+  m_Script: {fileID: 11500000, guid: 6242545cfc5a6f84f9d4be00f5a506f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.Wildlife.WildlifeEntity
+  species: 0
+  assignedHabitat: {fileID: 0}
+  assignedGroup: {fileID: 0}
+  currentState: 0
+  currentTier: 0
+  stateTimer: 3
+  currentDestination: {x: 0, y: 0, z: 0}
 --- !u!114 &1000005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79,9 +90,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000001}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0bb5d8431bf3fa439ebaaee43ba0987, type: 3}
+  m_Script: {fileID: 11500000, guid: 7a8b9c0d1e2f3a4b5c6d7e8f90a1b2c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.Wildlife.AnimalAIController
+  speciesId: nilgiri_tahr
+  currentState: 1
+  alertDistance: 12
+  fleeDistance: 6
+  walkSpeed: 2
+  runSpeed: 5.5
+  herdCentroid: {x: 0, y: 0, z: 0}
+  cohesionWeight: 0.35
+  ecologySystem: {fileID: 0}
+  targetThreat: {fileID: 0}
 --- !u!95 &1000006
 Animator:
   serializedVersion: 7
@@ -104,3 +125,164 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7065680915618671048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f524a5424a69fd44a5e48a012d9bab9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.Wildlife.WildlifeNavigationController
+  navMode: 0
+  walkSpeed: 1.6
+  runSpeed: 4.5
+  flySpeed: 7.5
+  minFlightAltitude: 3
+  maxFlightAltitude: 12
+  flightTurnRate: 3.5
+  climbDescentRate: 2.5
+  stuckCheckInterval: 2.5
+  minimumMovementThreshold: 0.15
+--- !u!143 &2038772868426427570
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000001}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!82 &5078664229144001125
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000001}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &598584529924214199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2590e59ce4da0c044bcdcdb639b8196e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.Audio.WildlifeAudioObserver
+  alertClip: {fileID: 8300000, guid: 6a32417fce44bf048b33f1feadaef3e9, type: 3}
+  ambientCallClip: {fileID: 8300000, guid: 6a32417fce44bf048b33f1feadaef3e9, type: 3}
+  volume: 0.85
+  minDistance: 3
+  maxDistance: 35

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using WhisperingWilds.Loops;
+using WhisperingWilds.World;
 
 namespace WhisperingWilds.Atmosphere
 {
@@ -42,6 +43,7 @@ namespace WhisperingWilds.Atmosphere
         public AgricultureSystem agricultureSystem;
 
         private int lastRecordedHour = -1;
+        private WorldTimeSystem authoritativeTime;
 
         public event Action<int> OnHourPassed;
         public event Action<WeatherState> OnWeatherChanged;
@@ -54,14 +56,43 @@ namespace WhisperingWilds.Atmosphere
                 return;
             }
             Instance = this;
+
+            // Legacy adapter: when the authoritative world clock is present this manager only
+            // mirrors it for sun/moisture consumers. It no longer owns a second simulation clock.
+            authoritativeTime = WorldTimeSystem.Instance;
+            if (authoritativeTime != null)
+            {
+                timeOfDay = authoritativeTime.HourOfDay;
+                lastRecordedHour = authoritativeTime.WholeHour;
+            }
         }
 
         private void Update()
         {
-            if (isTimeAdvancing)
+            if (authoritativeTime != null)
             {
+                timeOfDay = authoritativeTime.HourOfDay;
+
+                int authoritativeHour = authoritativeTime.WholeHour;
+                if (authoritativeHour != lastRecordedHour)
+                {
+                    lastRecordedHour = authoritativeHour;
+                    OnHourPassed?.Invoke(authoritativeHour);
+                }
+
+                var authoritativeWeather = WeatherSystem.Instance;
+                if (authoritativeWeather != null)
+                {
+                    currentWeather = ToLegacyWeather(authoritativeWeather.CurrentWeather);
+                }
+            }
+            else if (isTimeAdvancing)
+            {
+                // Standalone legacy/test scenes keep the original behaviour when no authoritative
+                // WorldTimeSystem exists. This path is never used in the campaign.
                 AdvanceTime(Time.deltaTime);
             }
+
             UpdateSunTransform();
             UpdateAgriculturalMoisture(Time.deltaTime);
         }
@@ -133,9 +164,48 @@ namespace WhisperingWilds.Atmosphere
         /// </summary>
         public void SetWeather(WeatherState newWeather)
         {
-            if (currentWeather == newWeather) return;
+            // The legacy field is still updated immediately so standalone consumers and tests keep
+            // their original behaviour. In a live campaign the authoritative weather state machine
+            // is updated too and overwrites this mirror on the next frame.
+            bool changed = currentWeather != newWeather;
             currentWeather = newWeather;
-            OnWeatherChanged?.Invoke(newWeather);
+            if (changed) OnWeatherChanged?.Invoke(newWeather);
+
+            if (WeatherSystem.Instance != null)
+            {
+                WeatherSystem.Instance.ChangeWeather(ToAuthoritativeWeather(newWeather));
+            }
+        }
+
+        private static WeatherState ToLegacyWeather(WeatherType weather)
+        {
+            switch (weather)
+            {
+                case WeatherType.Mist:
+                case WeatherType.Fog:
+                    return WeatherState.MistyFog;
+                case WeatherType.LightRain:
+                case WeatherType.HeavyRain:
+                case WeatherType.Thunderstorm:
+                    return WeatherState.MonsoonRain;
+                case WeatherType.PartlyCloudy:
+                case WeatherType.Cloudy:
+                case WeatherType.Windy:
+                    return WeatherState.Overcast;
+                default:
+                    return WeatherState.Clear;
+            }
+        }
+
+        private static WeatherType ToAuthoritativeWeather(WeatherState weather)
+        {
+            switch (weather)
+            {
+                case WeatherState.Overcast: return WeatherType.Cloudy;
+                case WeatherState.MonsoonRain: return WeatherType.HeavyRain;
+                case WeatherState.MistyFog: return WeatherType.Mist;
+                default: return WeatherType.Clear;
+            }
         }
     }
 }

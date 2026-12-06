@@ -62,6 +62,20 @@ namespace WhisperingWilds.Core
         {
             if (save == null) return;
 
+            if (WhisperingWilds.Inventory.InventoryManager.Instance != null)
+            {
+                var inv = WhisperingWilds.Inventory.InventoryManager.Instance;
+                inv.RestoreFromSave(save.inventoryItems, save.currency);
+            }
+
+            // The compact world-state file is the authority for full calendar, season, weather,
+            // crops, trees, vendor ledgers, and wildlife. Older main saves still restore their
+            // hour when no world state exists, so backward compatibility is preserved.
+            if (WhisperingWilds.Persistence.WorldPersistenceManager.Instance != null)
+            {
+                WhisperingWilds.Persistence.WorldPersistenceManager.Instance.LoadAndApplyWorldState();
+            }
+
             // Zero-g props are restored after the player transform and before anything
             // else reads physics state, so no frame runs with stale prop positions.
             int restoredBodies = AntigravityPhysicsPersistence.Restore(save);
@@ -87,12 +101,6 @@ namespace WhisperingWilds.Core
                     playerMgr.SetRemainingPermanentChanges(save.remainingPermanentAppearanceChanges);
                     playerMgr.EquipRegionalOutfit(save.equippedOutfit);
                 }
-            }
-
-            if (WhisperingWilds.Inventory.InventoryManager.Instance != null)
-            {
-                var inv = WhisperingWilds.Inventory.InventoryManager.Instance;
-                inv.RestoreFromSave(save.inventoryItems, save.currency);
             }
 
             if (WhisperingWilds.Quests.QuestManager.Instance != null)
@@ -153,7 +161,9 @@ namespace WhisperingWilds.Core
                 WhisperingWilds.Localization.LocalizationManager.Instance.SetLanguage(lang);
             }
 
-            if (WhisperingWilds.World.WorldTimeSystem.Instance != null)
+            bool hasAuthoritativeWorldState = WhisperingWilds.Persistence.WorldPersistenceManager.Instance != null &&
+                                              WhisperingWilds.Persistence.WorldPersistenceManager.Instance.HasLoadedWorldState;
+            if (!hasAuthoritativeWorldState && WhisperingWilds.World.WorldTimeSystem.Instance != null)
             {
                 WhisperingWilds.World.WorldTimeSystem.Instance.SetTime(save.timeOfDayHours);
             }

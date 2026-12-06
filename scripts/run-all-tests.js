@@ -262,6 +262,38 @@ async function main() {
     results.push(roomLifecycleResult);
     if (roomLifecycleResult.code !== 0) hasFailure = true;
 
+    // Multiplayer P2P player trading & co-op Santhai stalls
+    const playerTradeResult = await runTestSuite(
+      'Multiplayer P2P Trading & Stall Sync Tests',
+      'scripts/test-player-trade.js'
+    );
+    results.push(playerTradeResult);
+    if (playerTradeResult.code !== 0) hasFailure = true;
+
+    // Phase 5 co-op living-world sync: authoritative clock, weather, snapshots
+    const worldSyncResult = await runTestSuite(
+      'Phase 5 Co-op World Sync Tests',
+      'scripts/test-world-sync.js'
+    );
+    results.push(worldSyncResult);
+    if (worldSyncResult.code !== 0) hasFailure = true;
+
+    // Phase 5 nearby spatial chat, friends & expedition groups
+    const socialMultiResult = await runTestSuite(
+      'Phase 5 Nearby Chat, Friends & Groups Tests',
+      'scripts/test-phase5-social-multiplayer.js'
+    );
+    results.push(socialMultiResult);
+    if (socialMultiResult.code !== 0) hasFailure = true;
+
+    // Phase 6 living NPC society economy, duplicate tx guards & schedule sync
+    const npcSocietyResult = await runTestSuite(
+      'Phase 6 Living NPC Society Multiplayer Tests',
+      'scripts/test-phase6-npc-society.js'
+    );
+    results.push(npcSocietyResult);
+    if (npcSocietyResult.code !== 0) hasFailure = true;
+
     // Server cleanup regression
     const cleanupResult = await runTestSuite(
       'Server Cleanup Regression',

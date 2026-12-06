@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using WhisperingWilds.Audio;
 using WhisperingWilds.Core;
 using WhisperingWilds.Persistence;
 using WhisperingWilds.Quality;
@@ -25,6 +26,19 @@ namespace WhisperingWilds.World
 
         public string ActiveRegionId => activeRegionId;
         public bool IsLoadingRegion => isLoadingRegion;
+        public bool IsAwaitingArrivalStateRestore { get; private set; }
+
+        /// <summary>
+        /// Restores the persisted region id without triggering a scene load or travel events.
+        /// Used only by world-state load during boot/in-game continue.
+        /// </summary>
+        public void RestoreActiveRegionId(string regionId)
+        {
+            if (TamilNaduGeography.TryGetRegion(regionId, out _))
+            {
+                activeRegionId = regionId;
+            }
+        }
 
         public event Action<string> OnRegionLoadStarted;
         public event Action<string> OnRegionLoadCompleted;
@@ -41,6 +55,11 @@ namespace WhisperingWilds.World
             }
             Instance = this;
             DontDestroyOnLoad(gameObject);
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         /// <summary>
@@ -202,6 +221,13 @@ namespace WhisperingWilds.World
 
             activeRegionId = targetGeo.regionId;
             isLoadingRegion = false;
+
+            // Transition regional soundscape to match the new region
+            if (RegionalSoundscapeManager.Instance != null)
+            {
+                RegionalSoundscapeManager.Instance.TransitionToRegion(targetGeo.regionId);
+            }
+
             OnRegionLoadCompleted?.Invoke(targetGeo.regionId);
         }
 
@@ -234,6 +260,7 @@ namespace WhisperingWilds.World
             // 3. Preload target region scene additively
             string targetSceneName = targetGeo.sceneName;
             string currentSceneName = SceneManager.GetActiveScene().name;
+            IsAwaitingArrivalStateRestore = true;
 
             AsyncOperation preloadOp = null;
             try
@@ -244,6 +271,7 @@ namespace WhisperingWilds.World
             {
                 string err = $"Failed to load scene '{targetSceneName}': {ex.Message}";
                 Debug.LogError($"[RegionalSceneManager] {err}. Keeping active region {previousRegionId}.");
+                IsAwaitingArrivalStateRestore = false;
                 isLoadingRegion = false;
                 OnRegionLoadFailed?.Invoke(targetGeo.regionId, err);
                 yield break;
@@ -253,6 +281,7 @@ namespace WhisperingWilds.World
             {
                 string err = $"Could not initiate asynchronous load for scene '{targetSceneName}'.";
                 Debug.LogError($"[RegionalSceneManager] {err}. Keeping active region {previousRegionId}.");
+                IsAwaitingArrivalStateRestore = false;
                 isLoadingRegion = false;
                 OnRegionLoadFailed?.Invoke(targetGeo.regionId, err);
                 yield break;
@@ -332,10 +361,25 @@ namespace WhisperingWilds.World
             }
 
             activeRegionId = targetGeo.regionId;
+            IsAwaitingArrivalStateRestore = false;
             isLoadingRegion = false;
+
+            // Transition regional soundscape to match the new region
+            if (RegionalSoundscapeManager.Instance != null)
+            {
+                RegionalSoundscapeManager.Instance.TransitionToRegion(targetGeo.regionId);
+            }
 
             Debug.Log($"<color=#00FF99><b>[RegionalSceneManager]</b></color> Safe transition completed: Arrived at {targetGeo.englishName}");
             OnRegionLoadCompleted?.Invoke(targetGeo.regionId);
+
+            // Final checkpoint after the target scene is active. This records the destination
+            // region and player spawn in the main save, and merges target-scene crops/trees into
+            // the compact world state without dropping entries cached from the outgoing region.
+            if (SaveManager.Instance != null)
+            {
+                SaveManager.Instance.SaveGame(0);
+            }
         }
 
         /// <summary>

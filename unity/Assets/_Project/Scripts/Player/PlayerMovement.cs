@@ -185,6 +185,26 @@ namespace WhisperingWilds.Player
             {
                 gameObject.AddComponent<Characters.CharacterRagdollController>();
             }
+
+            if (!TryGetComponent<PlayerEmoteController>(out _))
+            {
+                gameObject.AddComponent<PlayerEmoteController>();
+            }
+
+            if (!TryGetComponent<Characters.CharacterProceduralEmoteAnimator>(out _))
+            {
+                gameObject.AddComponent<Characters.CharacterProceduralEmoteAnimator>();
+            }
+
+            if (!TryGetComponent<Characters.CharacterIdleVariationController>(out _))
+            {
+                gameObject.AddComponent<Characters.CharacterIdleVariationController>();
+            }
+
+            if (!TryGetComponent<Characters.CharacterLookAtController>(out _))
+            {
+                gameObject.AddComponent<Characters.CharacterLookAtController>();
+            }
         }
 
         private static LayerMask DefaultWalkableMask()
@@ -360,23 +380,40 @@ namespace WhisperingWilds.Player
 
             // Determine target speed based on input state
             float targetSpeed = runSpeed;
+            var emote = GetComponent<PlayerEmoteController>();
+            bool isEmoting = emote != null && emote.IsEmoting;
+            bool emoteLocksMovement = isEmoting && emote.CurrentEmote != PlayerEmoteController.EmoteType.Sit;
 
-            if (input != null && input.IsCrouching)
+            if (emoteLocksMovement)
+            {
+                targetSpeed = 0.0f;
+            }
+            else if (input != null && input.IsCrouching)
             {
                 targetSpeed = crouchSpeed;
             }
             else if (input != null && input.IsSprinting)
             {
-                targetSpeed = sprintSpeed;
+                var vitals = WhisperingWilds.Gameplay.PlayerVitalsManager.Instance;
+                targetSpeed = (vitals != null && !vitals.CanSprint) ? runSpeed : sprintSpeed;
             }
             else if (input != null && input.MoveInput.magnitude < 0.6f && input.MoveInput != Vector2.zero)
             {
                 targetSpeed = walkSpeed;
             }
 
-            if (input == null || input.MoveInput == Vector2.zero)
+            if (input == null || input.MoveInput == Vector2.zero || emoteLocksMovement)
             {
                 targetSpeed = 0.0f;
+            }
+
+            var vitalsMgr = WhisperingWilds.Gameplay.PlayerVitalsManager.Instance;
+            if (vitalsMgr != null)
+            {
+                bool activelySprinting = input != null && input.IsSprinting && !input.IsCrouching &&
+                                         input.MoveInput != Vector2.zero && !emoteLocksMovement && vitalsMgr.CanSprint;
+                vitalsMgr.SpendSprintStamina(dt, activelySprinting);
+                targetSpeed *= vitalsMgr.MovementSprintMultiplier;
             }
 
             // Apply landing impact recovery speed penalty (knees flexing to absorb momentum)

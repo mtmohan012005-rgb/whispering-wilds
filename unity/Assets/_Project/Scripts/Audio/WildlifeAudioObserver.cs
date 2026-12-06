@@ -38,34 +38,60 @@ namespace WhisperingWilds.Audio
             _audioSource.rolloffMode = AudioRolloffMode.Logarithmic;
             _audioSource.minDistance = minDistance;
             _audioSource.maxDistance = maxDistance;
+
+            if (AudioManager.Instance != null)
+            {
+                var sfxGroup = AudioManager.Instance.GetMixerGroup("SFX");
+                if (sfxGroup != null)
+                {
+                    _audioSource.outputAudioMixerGroup = sfxGroup;
+                }
+            }
+
+            if (ambientCallClip == null)
+            {
+                ambientCallClip = Resources.Load<AudioClip>("Audio/Wildlife/call_peafowl")
+                    ?? Resources.Load<AudioClip>("Audio/Wildlife/call_peacock")
+                    ?? Resources.Load<AudioClip>("Audio/Ambience/birds");
+            }
+            if (alertClip == null)
+            {
+                alertClip = Resources.Load<AudioClip>("Audio/Wildlife/call_macaque")
+                    ?? Resources.Load<AudioClip>("Audio/Wildlife/call_elephant");
+            }
         }
 
         public void PlayAlertCall()
         {
-            if (alertClip == null) return;
             InitializeAudioSource();
+            if (alertClip == null) return;
 
-            float busVol = volume;
-            if (AudioManager.Instance != null)
-            {
-                busVol *= AudioManager.Instance.sfxVolume * AudioManager.Instance.masterVolume;
-            }
-
-            _audioSource.PlayOneShot(alertClip, busVol);
+            _audioSource.PlayOneShot(alertClip, ResolveVolumeScale());
         }
 
         public void PlayAmbientCall()
         {
-            if (ambientCallClip == null) return;
             InitializeAudioSource();
+            if (ambientCallClip == null) return;
 
+            _audioSource.PlayOneShot(ambientCallClip, ResolveVolumeScale());
+        }
+
+        private float ResolveVolumeScale()
+        {
             float busVol = volume;
             if (AudioManager.Instance != null)
             {
+                bool routed = _audioSource != null && _audioSource.outputAudioMixerGroup != null && AudioManager.Instance.MainMixer != null;
+                if (routed)
+                {
+                    return (AudioManager.Instance.sfxVolume <= 0.0001f || AudioManager.Instance.masterVolume <= 0.0001f)
+                        ? 0f
+                        : busVol;
+                }
                 busVol *= AudioManager.Instance.sfxVolume * AudioManager.Instance.masterVolume;
             }
-
-            _audioSource.PlayOneShot(ambientCallClip, busVol);
+            return Mathf.Clamp01(busVol);
         }
     }
 }

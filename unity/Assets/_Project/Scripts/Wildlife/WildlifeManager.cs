@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using WhisperingWilds.Persistence;
 using WhisperingWilds.Quality;
 using WhisperingWilds.World;
 
@@ -112,6 +113,8 @@ namespace WhisperingWilds.Wildlife
             {
                 QualityPresetManager.Instance.OnQualityPresetChanged -= HandleQualityPresetApplied;
             }
+
+            if (Instance == this) Instance = null;
         }
 
         private void CreatePoolContainer()
@@ -275,6 +278,50 @@ namespace WhisperingWilds.Wildlife
             logicalPopulations.Add(new LogicalCellPopulation { cellId = "delta_pasture_02", regionId = "delta", species = WildlifeSpecies.Goat, count = 45 });
             logicalPopulations.Add(new LogicalCellPopulation { cellId = "chettinad_scrub_01", regionId = "chettinad", species = WildlifeSpecies.Peafowl, count = 22 });
             logicalPopulations.Add(new LogicalCellPopulation { cellId = "mamallapuram_coast_01", regionId = "mamallapuram", species = WildlifeSpecies.BonnetMacaque, count = 35 });
+        }
+
+        /// <summary>
+        /// Captures logical populations for the compact world-state snapshot.
+        /// </summary>
+        public List<SavedWildlifePopulationState> CaptureLogicalPopulationState()
+        {
+            var snapshot = new List<SavedWildlifePopulationState>(logicalPopulations.Count);
+            for (int i = 0; i < logicalPopulations.Count; i++)
+            {
+                var pop = logicalPopulations[i];
+                if (pop == null) continue;
+                snapshot.Add(new SavedWildlifePopulationState
+                {
+                    cellId = pop.cellId,
+                    regionId = pop.regionId,
+                    species = (int)pop.species,
+                    count = pop.count
+                });
+            }
+            return snapshot;
+        }
+
+        /// <summary>
+        /// Restores logical populations from a prior world-state snapshot.
+        /// </summary>
+        public void RestoreLogicalPopulationState(List<SavedWildlifePopulationState> savedPopulations)
+        {
+            if (savedPopulations == null || savedPopulations.Count == 0) return;
+
+            logicalPopulations.Clear();
+            for (int i = 0; i < savedPopulations.Count; i++)
+            {
+                var saved = savedPopulations[i];
+                if (saved == null || string.IsNullOrEmpty(saved.cellId) || !Enum.IsDefined(typeof(WildlifeSpecies), saved.species)) continue;
+
+                logicalPopulations.Add(new LogicalCellPopulation
+                {
+                    cellId = saved.cellId,
+                    regionId = saved.regionId,
+                    species = (WildlifeSpecies)saved.species,
+                    count = Mathf.Max(0, saved.count)
+                });
+            }
         }
 
         public void ApplyDensityFactor(float factor)

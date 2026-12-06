@@ -189,10 +189,17 @@ namespace WhisperingWilds.Editor
 
             var sellContainer = CreateUIElement("SellItemsContainer", panelRoot.transform);
             var scRect = sellContainer.GetComponent<RectTransform>();
-            scRect.anchorMin = new Vector2(0.05f, 0.1f);
+            scRect.anchorMin = new Vector2(0.05f, 0.12f);
             scRect.anchorMax = new Vector2(0.48f, 0.72f);
             scRect.sizeDelta = Vector2.zero;
             sellContainer.AddComponent<Image>().color = new Color(0.05f, 0.05f, 0.05f, 0.5f);
+            var sellLayout = sellContainer.AddComponent<VerticalLayoutGroup>();
+            sellLayout.padding = new RectOffset(10, 10, 10, 10);
+            sellLayout.spacing = 8f;
+            sellLayout.childForceExpandWidth = true;
+            sellLayout.childForceExpandHeight = false;
+            sellLayout.childControlWidth = true;
+            sellLayout.childControlHeight = true;
 
             // Buy Section (Vendor Buys)
             var buyTitle = CreateTextElement("BuySectionTitle", panelRoot.transform, "Barter Offers (கொள்முதல்)", 22, TextAnchor.MiddleLeft);
@@ -203,18 +210,56 @@ namespace WhisperingWilds.Editor
 
             var buyContainer = CreateUIElement("BuyItemsContainer", panelRoot.transform);
             var bcRect = buyContainer.GetComponent<RectTransform>();
-            bcRect.anchorMin = new Vector2(0.52f, 0.1f);
+            bcRect.anchorMin = new Vector2(0.52f, 0.12f);
             bcRect.anchorMax = new Vector2(0.95f, 0.72f);
             bcRect.sizeDelta = Vector2.zero;
             buyContainer.AddComponent<Image>().color = new Color(0.05f, 0.05f, 0.05f, 0.5f);
+            var buyLayout = buyContainer.AddComponent<VerticalLayoutGroup>();
+            buyLayout.padding = new RectOffset(10, 10, 10, 10);
+            buyLayout.spacing = 8f;
+            buyLayout.childForceExpandWidth = true;
+            buyLayout.childForceExpandHeight = false;
+            buyLayout.childControlWidth = true;
+            buyLayout.childControlHeight = true;
 
-            // Item Slot Prefab prototype
+            // Feedback Text
+            var feedbackObj = CreateTextElement("FeedbackText", panelRoot.transform, "", 18, TextAnchor.MiddleLeft);
+            var fbRect = feedbackObj.GetComponent<RectTransform>();
+            fbRect.anchorMin = new Vector2(0.05f, 0.03f);
+            fbRect.anchorMax = new Vector2(0.75f, 0.10f);
+            fbRect.sizeDelta = Vector2.zero;
+            feedbackObj.GetComponent<Text>().color = new Color(0.95f, 0.88f, 0.45f);
+            feedbackObj.SetActive(false);
+
+            // Close Button
+            var closeObj = CreateUIElement("CloseButton", panelRoot.transform);
+            var closeRect = closeObj.GetComponent<RectTransform>();
+            closeRect.anchorMin = new Vector2(0.78f, 0.03f);
+            closeRect.anchorMax = new Vector2(0.95f, 0.10f);
+            closeRect.sizeDelta = Vector2.zero;
+            closeObj.AddComponent<Image>().color = new Color(0.45f, 0.18f, 0.14f, 0.95f);
+            var closeBtn = closeObj.AddComponent<Button>();
+            var closeTxt = CreateTextElement("CloseText", closeObj.transform, "Close [Esc]", 18, TextAnchor.MiddleCenter);
+            var closeTxtRect = closeTxt.GetComponent<RectTransform>();
+            closeTxtRect.anchorMin = Vector2.zero;
+            closeTxtRect.anchorMax = Vector2.one;
+            closeTxtRect.sizeDelta = Vector2.zero;
+
+            // Item Slot Prefab prototype (must carry child Text so VendorUI.CreateItemEntry populates it)
             var slotProto = CreateUIElement("TradeItemSlotProto", panelRoot.transform);
             slotProto.SetActive(false);
             var protoRect = slotProto.GetComponent<RectTransform>();
-            protoRect.sizeDelta = new Vector2(300, 60);
-            slotProto.AddComponent<Image>().color = new Color(0.2f, 0.18f, 0.15f, 0.8f);
+            protoRect.sizeDelta = new Vector2(300, 52);
+            var protoLayout = slotProto.AddComponent<LayoutElement>();
+            protoLayout.preferredHeight = 52f;
+            protoLayout.minHeight = 46f;
+            slotProto.AddComponent<Image>().color = new Color(0.22f, 0.18f, 0.14f, 0.92f);
             slotProto.AddComponent<Button>();
+            var slotLabel = CreateTextElement("ItemLabel", slotProto.transform, "Item - 10 coins (x1)", 17, TextAnchor.MiddleLeft);
+            var slRect = slotLabel.GetComponent<RectTransform>();
+            slRect.anchorMin = new Vector2(0.04f, 0f);
+            slRect.anchorMax = new Vector2(0.96f, 1f);
+            slRect.sizeDelta = Vector2.zero;
 
             // Wire Serialized Properties
             var so = new SerializedObject(vendorUI);
@@ -228,6 +273,8 @@ namespace WhisperingWilds.Editor
             so.FindProperty("buySectionTitle").objectReferenceValue = buyTitle.GetComponent<Text>();
             so.FindProperty("buyItemsContainer").objectReferenceValue = buyContainer.transform;
             so.FindProperty("buyItemPrefab").objectReferenceValue = slotProto;
+            so.FindProperty("closeButton").objectReferenceValue = closeBtn;
+            so.FindProperty("feedbackText").objectReferenceValue = feedbackObj.GetComponent<Text>();
             so.ApplyModifiedProperties();
 
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
@@ -341,42 +388,43 @@ namespace WhisperingWilds.Editor
 
             var moistureHUD = root.GetComponent<AgricultureMoistureHUD>();
 
-            // HUD Root (Top-Right HUD widget)
+            // HUD Root (Top-Right HUD widget, sized to fit routine + plot telemetry without overlap)
             var hudRoot = CreateUIElement("HudRoot", root.transform);
             var hudRect = hudRoot.GetComponent<RectTransform>();
-            hudRect.anchorMin = new Vector2(0.78f, 0.8f);
+            hudRect.anchorMin = new Vector2(0.67f, 0.70f);
             hudRect.anchorMax = new Vector2(0.98f, 0.97f);
             hudRect.sizeDelta = Vector2.zero;
             var hudBg = hudRoot.AddComponent<Image>();
-            hudBg.color = new Color(0.04f, 0.1f, 0.06f, 0.88f); // Agricultural Delta Emerald
+            hudBg.color = new Color(0.04f, 0.1f, 0.06f, 0.90f); // Agricultural Delta Emerald
 
-            // Crop Name & Climate
-            var cropName = CreateTextElement("CropNameText", hudRoot.transform, "Cauvery IR20 Paddy", 20, TextAnchor.MiddleLeft);
+            // Crop Name / Plot Title
+            var cropName = CreateTextElement("CropNameText", hudRoot.transform, "Samba Rice Paddy (Sprout)", 20, TextAnchor.MiddleLeft);
             var cnRect = cropName.GetComponent<RectTransform>();
-            cnRect.anchorMin = new Vector2(0.06f, 0.72f);
-            cnRect.anchorMax = new Vector2(0.94f, 0.95f);
+            cnRect.anchorMin = new Vector2(0.05f, 0.78f);
+            cnRect.anchorMax = new Vector2(0.70f, 0.96f);
             cnRect.sizeDelta = Vector2.zero;
 
-            var climate = CreateTextElement("ClimateText", hudRoot.transform, "Cauvery Delta", 16, TextAnchor.MiddleLeft);
-            var clRect = climate.GetComponent<RectTransform>();
-            clRect.anchorMin = new Vector2(0.06f, 0.52f);
-            clRect.anchorMax = new Vector2(0.6f, 0.7f);
-            clRect.sizeDelta = Vector2.zero;
-
-            // Moisture Value Text
-            var moistureVal = CreateTextElement("MoistureValueText", hudRoot.transform, "65%", 18, TextAnchor.MiddleRight);
+            // Moisture Value Text (top-right inside card)
+            var moistureVal = CreateTextElement("MoistureValueText", hudRoot.transform, "Moisture 65%", 17, TextAnchor.MiddleRight);
             var mvRect = moistureVal.GetComponent<RectTransform>();
-            mvRect.anchorMin = new Vector2(0.65f, 0.52f);
-            mvRect.anchorMax = new Vector2(0.94f, 0.7f);
+            mvRect.anchorMin = new Vector2(0.70f, 0.78f);
+            mvRect.anchorMax = new Vector2(0.95f, 0.96f);
             mvRect.sizeDelta = Vector2.zero;
+
+            // Climate / Routine / Hints Multi-line Telemetry
+            var climate = CreateTextElement("ClimateText", hudRoot.transform, "Morning: Inspect & Water Fields\nNE Monsoon | Clear | Fertility 65% | Exposed\n[Q] Seed | [F] Compost/Mulch", 14, TextAnchor.UpperLeft);
+            var clRect = climate.GetComponent<RectTransform>();
+            clRect.anchorMin = new Vector2(0.05f, 0.42f);
+            clRect.anchorMax = new Vector2(0.95f, 0.77f);
+            clRect.sizeDelta = Vector2.zero;
 
             // Moisture Fill Bar Background
             var barBg = CreateUIElement("MoistureBarBg", hudRoot.transform);
             var bbRect = barBg.GetComponent<RectTransform>();
-            bbRect.anchorMin = new Vector2(0.06f, 0.3f);
-            bbRect.anchorMax = new Vector2(0.94f, 0.45f);
+            bbRect.anchorMin = new Vector2(0.05f, 0.28f);
+            bbRect.anchorMax = new Vector2(0.95f, 0.38f);
             bbRect.sizeDelta = Vector2.zero;
-            barBg.AddComponent<Image>().color = new Color(0.1f, 0.15f, 0.12f, 0.8f);
+            barBg.AddComponent<Image>().color = new Color(0.1f, 0.15f, 0.12f, 0.85f);
 
             // Moisture Fill Bar
             var barFill = CreateUIElement("MoistureFillBar", barBg.transform);
@@ -393,10 +441,10 @@ namespace WhisperingWilds.Editor
             // Growth Progress Bar Background
             var growthBg = CreateUIElement("GrowthBarBg", hudRoot.transform);
             var gbRect = growthBg.GetComponent<RectTransform>();
-            gbRect.anchorMin = new Vector2(0.06f, 0.12f);
-            gbRect.anchorMax = new Vector2(0.94f, 0.22f);
+            gbRect.anchorMin = new Vector2(0.05f, 0.16f);
+            gbRect.anchorMax = new Vector2(0.95f, 0.24f);
             gbRect.sizeDelta = Vector2.zero;
-            growthBg.AddComponent<Image>().color = new Color(0.1f, 0.15f, 0.12f, 0.8f);
+            growthBg.AddComponent<Image>().color = new Color(0.1f, 0.15f, 0.12f, 0.85f);
 
             // Growth Progress Bar Fill
             var growthFill = CreateUIElement("GrowthProgressBar", growthBg.transform);
@@ -410,14 +458,14 @@ namespace WhisperingWilds.Editor
             growthImg.fillAmount = 0.35f;
             growthImg.color = new Color(0.2f, 0.85f, 0.3f); // Fresh Sprout Green
 
-            // Drought Warning Indicator
-            var droughtWarning = CreateTextElement("DroughtWarningIndicator", hudRoot.transform, "⚠ DROUGHT ALERT (<30%)", 18, TextAnchor.MiddleCenter);
+            // Drought / Weather Warning Strip (non-overlapping bottom footer)
+            var droughtWarning = CreateTextElement("DroughtWarningIndicator", hudRoot.transform, "Dry Soil (<30%) - Water Needed!", 15, TextAnchor.MiddleCenter);
             var dwRect = droughtWarning.GetComponent<RectTransform>();
-            dwRect.anchorMin = new Vector2(0.05f, 0.05f);
-            dwRect.anchorMax = new Vector2(0.95f, 0.95f);
+            dwRect.anchorMin = new Vector2(0.05f, 0.02f);
+            dwRect.anchorMax = new Vector2(0.95f, 0.14f);
             dwRect.sizeDelta = Vector2.zero;
             var dwText = droughtWarning.GetComponent<Text>();
-            dwText.color = Color.red;
+            dwText.color = new Color(1.0f, 0.35f, 0.30f);
             droughtWarning.SetActive(false);
 
             // Wire Serialized Properties

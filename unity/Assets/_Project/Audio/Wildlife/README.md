@@ -21,5 +21,5 @@
 - **Component:** `WhisperingWilds.Audio.WildlifeAudioObserver`
 - **Spatial Blend:** `1.0` (Fully 3D spatialized with logarithmic distance roll-off)
 - **Attenuation Distances:** $3\text{m}$ (minimum) to $35\text{m}$ (maximum)
-- **Bus Routing:** `AudioManager.Instance.sfxVolume * AudioManager.Instance.masterVolume`
-- **Behavior Trigger:** Automatically wired to `AnimalAIController` alert and ambient wander states.
+- **Bus Routing:** `AudioManager.Instance.sfxVolume * AudioManager.Instance.masterVolume` (SFX mixer group; routed via `AudioManager`)
+- **Behavior Trigger:** The `WildlifeAudioObserver` component is attached to wildlife prefabs (`Wildlife_Elephant`, `Wildlife_NilgiriTahr`; `call_peafowl` ships in Resources for peafowl) and clips are assigned, **but** `PlayAlertCall()` / `PlayAmbientCall()` are public APIs that are **not yet called** by `AnimalAIController` or any UnityEvent in the current Phase 7 implementation. Calls must be triggered explicitly; no automatic wiring to alert/ambient wander states exists yet.

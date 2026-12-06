@@ -1,6 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 using WhisperingWilds.Localization;
 
 namespace WhisperingWilds.UI
@@ -42,6 +45,24 @@ namespace WhisperingWilds.UI
         private void Update()
         {
             if (!gameObject.activeInHierarchy) return;
+
+            // TitleMenuController centrally manages ESC/back for menu modals in boot flow.
+            if (TitleMenuController.Instance == null)
+            {
+#if ENABLE_INPUT_SYSTEM
+                if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                {
+                    SetVisible(false);
+                    return;
+                }
+#else
+                if (Input.GetKeyDown(KeyCode.Escape))
+                {
+                    SetVisible(false);
+                    return;
+                }
+#endif
+            }
 
             // Subtle golden shimmer animation for developer name & title
             shimmerTime += Time.unscaledDeltaTime * 1.5f;
@@ -85,13 +106,13 @@ namespace WhisperingWilds.UI
             if (titleText != null)
             {
                 LocalizedFontProvider.Apply(titleText);
-                titleText.text = isTamil ? "காட்டு வழி • தடம்" : "THE WHISPERING WILDS";
+                titleText.text = isTamil ? "தி விஸ்பரிங் வைல்ட்ஸ்" : "THE WHISPERING WILDS";
             }
 
             if (roleText != null)
             {
                 LocalizedFontProvider.Apply(roleText);
-                roleText.text = isTamil ? "தனிநபர் உருவாக்குநர்" : "SOLO DEVELOPER";
+                roleText.text = isTamil ? "உருவாக்கியவர் & மேம்படுத்தியவர்" : "Created & Developed By";
             }
 
             if (devNameText != null)

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -58,6 +58,7 @@ namespace WhisperingWilds.UI
         [SerializeField] private GameObject introTreeline;
         [SerializeField] private GameObject introTempleLayer;
         [SerializeField] private GameObject introMist;
+        [SerializeField] private Text introScenicCaptionText;
 
         [Header("Timing")]
         // Historical default totalDuration = 7f; tuned to 9.5f for smooth cinematic pacing
@@ -69,9 +70,13 @@ namespace WhisperingWilds.UI
         [SerializeField] private float titleFadeInEnd = 3f;
         [Tooltip("Time when start button appears")]
         [SerializeField] private float startButtonRevealTime = 7.8f;
-        [Tooltip("Time when intro fades to main menu if automatic")]
+        // Legacy serialized values retained for scene compatibility.
+        // No automatic main-menu transition uses these fields.
+        // Title screen starts at startButtonRevealTime; totalDuration sets TitleScreenReady.
+        // The title-to-menu transition runs only from OnStartButtonClicked -> TransitionTitleToMenu (0.45s).
+        [Tooltip("Unused legacy value retained for serialized scene compatibility. No automatic menu fade uses this.")]
         [SerializeField] private float menuFadeStart = 7.8f;
-        [Tooltip("Time when intro completes and menu appears")]
+        [Tooltip("Unused legacy value retained for serialized scene compatibility. No automatic menu fade uses this.")]
         [SerializeField] private float menuFadeEnd = 9.5f;
 
         [Header("Camera Movement")]
@@ -118,6 +123,8 @@ namespace WhisperingWilds.UI
         private bool _bellPlayed = false;
         private Coroutine _introCoroutine;
         private Coroutine _titleTransitionCoroutine;
+        private Coroutine _introSafetyCoroutine;
+        private int _ignoreSkipUntilFrame = -1;
         private Vector3 _originalCameraPos;
         private Quaternion _originalCameraRot;
         private Vector2 _initialTitleCardPos = Vector2.zero;
@@ -160,17 +167,17 @@ namespace WhisperingWilds.UI
             EnsureAudioClips();
             SetupIntroVisuals();
 
-            // Wire Start Button listener
+            // Wire Start Button listener without stripping MenuButtonAnimator or scene-authored listeners.
             if (startButton != null)
             {
-                startButton.onClick.RemoveAllListeners();
+                startButton.onClick.RemoveListener(OnStartButtonClicked);
                 startButton.onClick.AddListener(OnStartButtonClicked);
             }
 
-            // Wire Skip Button listener
+            // Wire Skip Button listener without stripping button animation/audio listeners.
             if (introSkipButton != null)
             {
-                introSkipButton.onClick.RemoveAllListeners();
+                introSkipButton.onClick.RemoveListener(SkipIntro);
                 introSkipButton.onClick.AddListener(SkipIntro);
             }
 
@@ -203,7 +210,8 @@ namespace WhisperingWilds.UI
             }
 
             // Safety timeout to prevent any soft-lock
-            StartCoroutine(IntroSafetyTimeout());
+            if (_introSafetyCoroutine != null) StopCoroutine(_introSafetyCoroutine);
+            _introSafetyCoroutine = StartCoroutine(IntroSafetyTimeout());
         }
 
         private void EnsureAudioClips()
@@ -220,26 +228,38 @@ namespace WhisperingWilds.UI
             {
                 introAudioSource.playOnAwake = false;
                 introAudioSource.spatialBlend = 0f;
+                if (AudioManager.Instance != null)
+                {
+                    var cinematicGroup = AudioManager.Instance.GetMixerGroup("Cinematic");
+                    if (cinematicGroup != null)
+                    {
+                        introAudioSource.outputAudioMixerGroup = cinematicGroup;
+                    }
+                }
             }
 
             if (templeBellClip == null)
             {
-                templeBellClip = Resources.Load<AudioClip>("Audio/temple_bell")
+                templeBellClip = Resources.Load<AudioClip>("Audio/Ambience/temple_bell")
+                    ?? Resources.Load<AudioClip>("Audio/temple_bell")
                     ?? Resources.Load<AudioClip>("temple_bell");
             }
             if (templeAmbienceClip == null)
             {
-                templeAmbienceClip = Resources.Load<AudioClip>("Audio/temple_ambience")
+                templeAmbienceClip = Resources.Load<AudioClip>("Audio/Ambience/temple_ambience")
+                    ?? Resources.Load<AudioClip>("Audio/temple_ambience")
                     ?? Resources.Load<AudioClip>("temple_ambience");
             }
             if (birdsClip == null)
             {
-                birdsClip = Resources.Load<AudioClip>("Audio/birds")
+                birdsClip = Resources.Load<AudioClip>("Audio/Ambience/birds")
+                    ?? Resources.Load<AudioClip>("Audio/birds")
                     ?? Resources.Load<AudioClip>("birds");
             }
             if (clickClip == null)
             {
-                clickClip = Resources.Load<AudioClip>("Audio/ui_click")
+                clickClip = Resources.Load<AudioClip>("Audio/UI/ui_click")
+                    ?? Resources.Load<AudioClip>("Audio/ui_click")
                     ?? Resources.Load<AudioClip>("ui_click");
             }
             if (introMusicClip == null)
@@ -259,6 +279,7 @@ namespace WhisperingWilds.UI
                 timeout -= Time.unscaledDeltaTime;
             }
 
+            _introSafetyCoroutine = null;
             if (_isPlaying && _currentPhase == IntroPhase.PlayingIntro)
             {
                 Debug.LogWarning("<color=#FF6666><b>[CinematicIntro]</b></color> Intro safety timeout reached — showing title screen");
@@ -269,7 +290,8 @@ namespace WhisperingWilds.UI
         private void Update()
         {
             // During intro: allow skipping to title screen
-            if (_isPlaying && _currentPhase == IntroPhase.PlayingIntro && !_skipped && IsAnyKeyOrButtonPressed())
+            if (_isPlaying && _currentPhase == IntroPhase.PlayingIntro && !_skipped &&
+                Time.frameCount > _ignoreSkipUntilFrame && IsAnyKeyOrButtonPressed())
             {
                 SkipIntro();
                 return;
@@ -317,6 +339,15 @@ namespace WhisperingWilds.UI
 
         private void SetupIntroVisuals()
         {
+            // Cinematic artwork must sit behind the separate title canvas. The original
+            // full-screen layers otherwise render above START/SKIP on sibling ordering.
+            transform.SetAsFirstSibling();
+            if (introTitleGroup != null && introTitleGroup.transform.parent != null)
+            {
+                Canvas titleCanvas = introTitleGroup.transform.parent.GetComponent<Canvas>();
+                if (titleCanvas != null) titleCanvas.sortingOrder = 1;
+            }
+
             if (introBackground != null)
             {
                 var bgImage = introBackground.GetComponent<Image>();
@@ -324,7 +355,11 @@ namespace WhisperingWilds.UI
                 {
                     // Start fully black for a clean fade-in from black.
                     bgImage.color = new Color(0f, 0f, 0f, 1f);
+                    bgImage.raycastTarget = false;
+                    bgImage.preserveAspect = false;
+                    bgImage.type = Image.Type.Simple;
                 }
+                introBackground.transform.SetAsFirstSibling();
             }
 
             if (introTempleLayer != null)
@@ -332,12 +367,25 @@ namespace WhisperingWilds.UI
                 var templeImg = introTempleLayer.GetComponent<Image>();
                 if (templeImg != null)
                 {
+                    // Preserve the original dawn artwork instead of stretching it. The
+                    // full-screen sky/background behind it fills any aspect-ratio slack.
+                    if (templeImg.sprite == null) templeImg.sprite = Resources.Load<Sprite>("UI/Intro_Temple_Dawn");
+                    templeImg.type = Image.Type.Simple;
+                    templeImg.preserveAspect = true;
+                    templeImg.raycastTarget = false;
                     templeImg.color = new Color(1f, 1f, 1f, 0f);
                 }
                 var templeRect = introTempleLayer.GetComponent<RectTransform>();
                 if (templeRect != null)
                 {
+                    templeRect.anchorMin = Vector2.zero;
+                    templeRect.anchorMax = Vector2.one;
+                    templeRect.offsetMin = Vector2.zero;
+                    templeRect.offsetMax = Vector2.zero;
+                    templeRect.pivot = new Vector2(0.5f, 0.5f);
+                    templeRect.anchoredPosition = Vector2.zero;
                     templeRect.localScale = Vector3.one;
+                    introTempleLayer.transform.SetSiblingIndex(2);
                 }
             }
 
@@ -347,15 +395,21 @@ namespace WhisperingWilds.UI
                 if (skyImg != null)
                 {
                     skyImg.color = new Color(0.05f, 0.08f, 0.12f, 0.5f);
+                    skyImg.raycastTarget = false;
+                    skyImg.preserveAspect = false;
                 }
+                // Sky belongs behind the temple, never as a full-screen wash above it.
+                introSkyGradient.transform.SetSiblingIndex(1);
             }
             if (introTreeline != null)
             {
                 var treeImg = introTreeline.GetComponent<Image>();
                 if (treeImg != null)
                 {
-                    treeImg.color = new Color(0.02f, 0.03f, 0.04f, 0.85f);
+                    treeImg.color = new Color(0.02f, 0.03f, 0.04f, 0.35f);
+                    treeImg.raycastTarget = false;
                 }
+                introTreeline.transform.SetSiblingIndex(3);
             }
 
             if (introVignette != null)
@@ -363,8 +417,14 @@ namespace WhisperingWilds.UI
                 var vigImage = introVignette.GetComponent<Image>();
                 if (vigImage != null)
                 {
-                    vigImage.color = new Color(0f, 0f, 0f, 0.6f);
+                    // Radial vignette only at the edges; do not darken the whole scene.
+                    if (vigImage.sprite == null) vigImage.sprite = CreateVignetteSprite();
+                    vigImage.type = Image.Type.Simple;
+                    vigImage.preserveAspect = false;
+                    vigImage.raycastTarget = false;
+                    vigImage.color = new Color(0f, 0f, 0f, 0.32f);
                 }
+                introVignette.transform.SetAsLastSibling();
             }
 
             // Title card composition
@@ -382,6 +442,15 @@ namespace WhisperingWilds.UI
                 titleCardCanvasGroup.alpha = 1f;
                 titleCardCanvasGroup.interactable = true;
                 titleCardCanvasGroup.blocksRaycasts = true;
+
+                // Subtle readability scrim for gold/celadon type over sunrise art.
+                Image readabilityScrim = introTitleGroup.GetComponent<Image>();
+                if (readabilityScrim == null) readabilityScrim = introTitleGroup.AddComponent<Image>();
+                readabilityScrim.color = new Color(0.01f, 0.015f, 0.01f, 0.34f);
+                readabilityScrim.raycastTarget = false;
+                readabilityScrim.type = Image.Type.Simple;
+                readabilityScrim.transform.SetSiblingIndex(0);
+                introTitleGroup.transform.SetAsLastSibling();
             }
 
             if (titleCardContainer != null)
@@ -393,17 +462,44 @@ namespace WhisperingWilds.UI
                 }
             }
 
+            // Ensure scenic caption overlay exists beneath title card / above skip hint.
+            if (introScenicCaptionText == null && introTitleGroup != null)
+            {
+                var captionObj = new GameObject("Intro_ScenicCaption", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+                captionObj.transform.SetParent(introTitleGroup.transform, false);
+                var capRect = captionObj.GetComponent<RectTransform>();
+                capRect.anchorMin = new Vector2(0.5f, 0.22f);
+                capRect.anchorMax = new Vector2(0.5f, 0.22f);
+                capRect.pivot = new Vector2(0.5f, 0.5f);
+                capRect.anchoredPosition = Vector2.zero;
+                capRect.sizeDelta = new Vector2(960f, 44f);
+                introScenicCaptionText = captionObj.GetComponent<Text>();
+                introScenicCaptionText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                introScenicCaptionText.fontSize = 22;
+                introScenicCaptionText.alignment = TextAnchor.MiddleCenter;
+                introScenicCaptionText.fontStyle = FontStyle.Italic;
+                introScenicCaptionText.raycastTarget = false;
+                if (introTitleText != null && introTitleText.font != null)
+                {
+                    introScenicCaptionText.font = introTitleText.font;
+                }
+            }
+
+            ApplyLocalizedLabels();
+
+            if (introScenicCaptionText != null)
+            {
+                introScenicCaptionText.color = new Color(0.95f, 0.90f, 0.78f, 0f);
+                introScenicCaptionText.gameObject.SetActive(true);
+            }
+
             if (introTitleText != null)
             {
-                LocalizedFontProvider.Apply(introTitleText);
-                introTitleText.text = "THE WHISPERING WILDS";
                 introTitleText.color = new Color(0.96f, 0.83f, 0.40f, 0f); // Antique Gold (starts transparent)
             }
 
             if (introSubtitleText != null)
             {
-                LocalizedFontProvider.Apply(introSubtitleText);
-                introSubtitleText.text = "காட்டு வழி • தடம்";
                 introSubtitleText.color = new Color(0.65f, 0.89f, 0.79f, 0f); // Soft Celadon (starts transparent)
             }
 
@@ -427,13 +523,11 @@ namespace WhisperingWilds.UI
                 var cg = introSkipButton.GetComponent<CanvasGroup>();
                 if (cg == null) cg = introSkipButton.gameObject.AddComponent<CanvasGroup>();
                 cg.alpha = 0f;
+                introSkipButton.transform.SetAsLastSibling();
             }
 
             if (introSkipText != null)
             {
-                LocalizedFontProvider.Apply(introSkipText);
-                LocalizationManager mgr = LocalizationManager.Instance;
-                introSkipText.text = mgr != null ? mgr.GetForDisplay("intro.skip") : "Skip Intro";
                 introSkipText.color = new Color(0.85f, 0.90f, 0.95f, 0f);
             }
 
@@ -472,29 +566,44 @@ namespace WhisperingWilds.UI
             if (introVignette != null) introVignette.SetActive(true);
             if (introTitleGroup != null) introTitleGroup.SetActive(true);
 
-            // Ambient soundscape (separate from music bus)
+            // Route intro audio through Cinematic mixer bus & switch snapshot.
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.TransitionToSnapshot("Introduction", 0.35f);
+                if (introAudioSource != null)
+                {
+                    var cinematicGroup = AudioManager.Instance.GetMixerGroup("Cinematic");
+                    if (cinematicGroup != null)
+                    {
+                        introAudioSource.outputAudioMixerGroup = cinematicGroup;
+                    }
+                }
+            }
+
+            // Ambient soundscape on Cinematic bus
             if (introAudioSource != null)
             {
+                bool hasCinematicGroup = AudioManager.Instance != null && AudioManager.Instance.GetMixerGroup("Cinematic") != null;
                 if (templeAmbienceClip != null)
                 {
                     introAudioSource.clip = templeAmbienceClip;
                     introAudioSource.loop = true;
-                    introAudioSource.volume = 0.35f;
+                    introAudioSource.volume = hasCinematicGroup ? 0.55f : 0.35f;
                     introAudioSource.Play();
                 }
                 if (birdsClip != null)
                 {
-                    introAudioSource.PlayOneShot(birdsClip, 0.40f);
+                    introAudioSource.PlayOneShot(birdsClip, 0.45f);
                 }
             }
 
-            // Cinematic intro music on the music bus (independent from ambience/master/music settings)
+            // Traditional instrumental cinematic music on Music bus (crossfades smoothly into menu theme)
             if (AudioManager.Instance != null)
             {
                 if (introMusicClip == null) EnsureAudioClips();
                 if (introMusicClip != null)
                 {
-                    AudioManager.Instance.PlayMusic(introMusicClip, 2.0f);
+                    AudioManager.Instance.PlayMusic(introMusicClip, 1.5f);
                 }
             }
 
@@ -506,9 +615,15 @@ namespace WhisperingWilds.UI
         {
             float elapsed = 0f;
 
-            Color bgDeepNight = new Color(0.01f, 0.02f, 0.03f);
-            Color bgDawnMist = new Color(0.08f, 0.12f, 0.15f);
-            Color bgSunrise = new Color(0.15f, 0.18f, 0.22f);
+            // Warm Tamil Nadu sunrise progression (deep indigo pre-dawn -> crimson/saffron horizon -> golden morning)
+            Color bgDeepNight = new Color(0.01f, 0.02f, 0.04f);
+            Color bgDawnMist = new Color(0.08f, 0.07f, 0.13f);
+            Color bgSunriseHorizon = new Color(0.24f, 0.13f, 0.10f);
+            Color bgGoldenMorning = new Color(0.16f, 0.15f, 0.14f);
+
+            Color skyNight = new Color(0.04f, 0.07f, 0.14f, 0.35f);
+            Color skyCrimson = new Color(0.55f, 0.24f, 0.14f, 0.42f);
+            Color skySaffronGold = new Color(0.88f, 0.58f, 0.24f, 0.38f);
 
             float fogStartDensity = 0.05f;
             float fogEndDensity = 0.015f;
@@ -531,6 +646,11 @@ namespace WhisperingWilds.UI
                             bgImage.color = new Color(bg.r, bg.g, bg.b, t);
                         }
                     }
+                    if (introSkyGradient != null)
+                    {
+                        var skyImg = introSkyGradient.GetComponent<Image>();
+                        if (skyImg != null) skyImg.color = Color.Lerp(skyNight, skyCrimson, t * 0.5f);
+                    }
                     if (introCamera != null)
                     {
                         RenderSettings.fogDensity = Mathf.Lerp(fogStartDensity, fogEndDensity, t);
@@ -549,7 +669,7 @@ namespace WhisperingWilds.UI
                     SetSkipAlpha(t * 0.85f);
                 }
 
-                // Phase 3: Ancient Dravidian Temple Reveal & Resonant Bell Chime (1.5s - 7.5s)
+                // Phase 3: Ancient Dravidian Temple Reveal & Resonant Temple Bell Chime (1.5s - 7.5s)
                 if (elapsed >= 1.5f)
                 {
                     if (!_bellPlayed && elapsed >= 1.6f)
@@ -557,7 +677,7 @@ namespace WhisperingWilds.UI
                         _bellPlayed = true;
                         if (introAudioSource != null && templeBellClip != null)
                         {
-                            introAudioSource.PlayOneShot(templeBellClip, 0.80f);
+                            introAudioSource.PlayOneShot(templeBellClip, 0.85f);
                         }
                     }
 
@@ -578,26 +698,44 @@ namespace WhisperingWilds.UI
                     }
                 }
 
-                // Phase 4: Camera Movement & Sunrise Horizon (1.0s - 6.5s)
-                if (elapsed >= 1f && elapsed < 6.5f && introCamera != null)
+                // Phase 4: Camera Movement & Tamil Nadu Sunrise Horizon (1.0s - 6.5s)
+                if (elapsed >= 1f && elapsed < 6.5f)
                 {
                     float t = SmoothStep((elapsed - 1f) / 5.5f);
-                    Vector3 pos = Vector3.Lerp(cameraStartOffset, cameraEndOffset, t);
-                    Vector3 rot = Vector3.Lerp(cameraStartRotation, cameraEndRotation, t);
-
-                    introCamera.transform.position = _originalCameraPos + pos;
-                    introCamera.transform.rotation = Quaternion.Euler(rot);
+                    if (introCamera != null)
+                    {
+                        Vector3 pos = Vector3.Lerp(cameraStartOffset, cameraEndOffset, t);
+                        Vector3 rot = Vector3.Lerp(cameraStartRotation, cameraEndRotation, t);
+                        introCamera.transform.position = _originalCameraPos + pos;
+                        introCamera.transform.rotation = Quaternion.Euler(rot);
+                    }
 
                     if (introBackground != null)
                     {
                         var bgImage = introBackground.GetComponent<Image>();
                         if (bgImage != null)
                         {
-                            Color bg = Color.Lerp(bgDawnMist, bgSunrise, t);
+                            Color bg = t < 0.55f
+                                ? Color.Lerp(bgDawnMist, bgSunriseHorizon, t / 0.55f)
+                                : Color.Lerp(bgSunriseHorizon, bgGoldenMorning, (t - 0.55f) / 0.45f);
                             bgImage.color = new Color(bg.r, bg.g, bg.b, 1f);
                         }
                     }
+
+                    if (introSkyGradient != null)
+                    {
+                        var skyImg = introSkyGradient.GetComponent<Image>();
+                        if (skyImg != null)
+                        {
+                            skyImg.color = t < 0.5f
+                                ? Color.Lerp(skyCrimson, skySaffronGold, t * 2f)
+                                : skySaffronGold;
+                        }
+                    }
                 }
+
+                // Update scenic Tamil Nadu vignette captions (landscapes, delta, coast, villagers & artisans)
+                UpdateScenicCaption(elapsed);
 
                 // Phase 5: Centered Title Card & Tamil Subtitle Reveal (starts at titleFadeInStart)
                 if (elapsed >= titleFadeInStart)
@@ -605,17 +743,15 @@ namespace WhisperingWilds.UI
                     float titleT = SmoothStep(Mathf.Clamp01((elapsed - titleFadeInStart) / Mathf.Max(0.01f, titleFadeInEnd - titleFadeInStart)));
                     if (introTitleText != null)
                     {
-                        // Subtle golden reveal shimmer.
                         float shimmer = 1f + Mathf.Sin(elapsed * 2.2f) * 0.015f * titleT;
                         introTitleText.color = new Color(0.96f * shimmer, 0.83f * shimmer, 0.40f, titleT);
                     }
                     if (titleBackGlow != null)
                     {
-                        float glowPulse = 0.16f + Mathf.Sin(elapsed * 1.4f) * 0.03f;
+                        float glowPulse = 0.18f + Mathf.Sin(elapsed * 1.4f) * 0.03f;
                         titleBackGlow.color = new Color(0.96f, 0.82f, 0.38f, Mathf.Clamp01(titleT) * glowPulse);
                     }
 
-                    // Staggered Tamil Subtitle (~0.5s after title starts), smooth fade.
                     float subStart = titleFadeInStart + 0.5f;
                     if (elapsed >= subStart)
                     {
@@ -653,7 +789,6 @@ namespace WhisperingWilds.UI
 
                     if (elapsed >= totalDuration)
                     {
-                        // Settle on interactive title screen
                         _currentPhase = IntroPhase.TitleScreenReady;
                         EnableStartButtonInteractive();
                         yield break;
@@ -668,6 +803,61 @@ namespace WhisperingWilds.UI
                 _currentPhase = IntroPhase.TitleScreenReady;
                 EnableStartButtonInteractive();
             }
+        }
+
+        private void UpdateScenicCaption(float elapsed)
+        {
+            if (introScenicCaptionText == null) return;
+
+            string key;
+            string fallback;
+            float alpha;
+
+            if (elapsed < 0.6f || elapsed >= 7.8f)
+            {
+                introScenicCaptionText.color = new Color(0.95f, 0.90f, 0.78f, 0f);
+                return;
+            }
+            else if (elapsed < 2.4f)
+            {
+                key = "intro.scene.dawn";
+                fallback = "Dawn Breaks Over Ancient Dravidian Gopurams";
+                alpha = ComputeWindowAlpha(elapsed, 0.6f, 2.4f);
+            }
+            else if (elapsed < 4.2f)
+            {
+                key = "intro.scene.delta";
+                fallback = "Across the Cauvery Delta's Emerald Paddy Fields";
+                alpha = ComputeWindowAlpha(elapsed, 2.4f, 4.2f);
+            }
+            else if (elapsed < 6.0f)
+            {
+                key = "intro.scene.coast";
+                fallback = "Along Coastal Harbors, Mangroves & Sacred Shores";
+                alpha = ComputeWindowAlpha(elapsed, 4.2f, 6.0f);
+            }
+            else
+            {
+                key = "intro.scene.villages";
+                fallback = "Where Farmers, Fishermen & Artisans Awaken";
+                alpha = ComputeWindowAlpha(elapsed, 6.0f, 7.8f);
+            }
+
+            var mgr = LocalizationManager.Instance;
+            LocalizedFontProvider.Apply(introScenicCaptionText);
+            string resolved = mgr != null ? mgr.GetForDisplay(key) : fallback;
+            if (string.IsNullOrWhiteSpace(resolved) || resolved.StartsWith("[", StringComparison.Ordinal))
+                resolved = fallback;
+            introScenicCaptionText.text = resolved;
+            introScenicCaptionText.color = new Color(0.95f, 0.90f, 0.78f, alpha * 0.92f);
+        }
+
+        private static float ComputeWindowAlpha(float elapsed, float start, float end)
+        {
+            float fade = 0.35f;
+            float inA = Mathf.Clamp01((elapsed - start) / fade);
+            float outA = Mathf.Clamp01((end - elapsed) / fade);
+            return SmoothStep(Mathf.Min(inA, outA));
         }
 
         private void SetSkipAlpha(float alpha)
@@ -736,7 +926,7 @@ namespace WhisperingWilds.UI
             {
                 introTempleLayer.SetActive(true);
                 var templeImg = introTempleLayer.GetComponent<Image>();
-                if (templeImg != null) templeImg.color = new Color(1f, 1f, 1f, 0.95f);
+                if (templeImg != null) templeImg.color = new Color(1f, 1f, 1f, 0.92f);
                 var templeRect = introTempleLayer.GetComponent<RectTransform>();
                 if (templeRect != null) templeRect.localScale = Vector3.one;
             }
@@ -745,7 +935,7 @@ namespace WhisperingWilds.UI
             {
                 introBackground.SetActive(true);
                 var bgImage = introBackground.GetComponent<Image>();
-                if (bgImage != null) bgImage.color = new Color(0.15f, 0.18f, 0.22f, 1f);
+                if (bgImage != null) bgImage.color = new Color(0.10f, 0.13f, 0.15f, 1f);
             }
 
             if (introSkyGradient != null) introSkyGradient.SetActive(true);
@@ -765,6 +955,13 @@ namespace WhisperingWilds.UI
                 titleCardCanvasGroup.alpha = 1f;
                 titleCardCanvasGroup.interactable = true;
                 titleCardCanvasGroup.blocksRaycasts = true;
+            }
+
+            ApplyLocalizedLabels();
+
+            if (introScenicCaptionText != null)
+            {
+                introScenicCaptionText.color = new Color(0.95f, 0.90f, 0.78f, 0f);
             }
 
             if (introTitleText != null)
@@ -806,10 +1003,17 @@ namespace WhisperingWilds.UI
                 }
             }
 
-            // Play quiet UI click audio
-            if (clickClip != null && introAudioSource != null)
+            // Play quiet UI click audio via UI mixer bus
+            if (clickClip != null)
             {
-                introAudioSource.PlayOneShot(clickClip, 0.75f);
+                if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlayUISound(clickClip, 0.65f);
+                }
+                else if (introAudioSource != null)
+                {
+                    introAudioSource.PlayOneShot(clickClip, 0.65f);
+                }
             }
 
             if (_titleTransitionCoroutine != null) StopCoroutine(_titleTransitionCoroutine);
@@ -877,10 +1081,26 @@ namespace WhisperingWilds.UI
             _isPlaying = false;
             _currentPhase = IntroPhase.Completed;
 
+            if (_introCoroutine != null)
+            {
+                StopCoroutine(_introCoroutine);
+                _introCoroutine = null;
+            }
+            if (_introSafetyCoroutine != null)
+            {
+                StopCoroutine(_introSafetyCoroutine);
+                _introSafetyCoroutine = null;
+            }
+
             // Stop ambient intro loop (ambience source only; music bus hands off via AudioManager crossfade)
             if (introAudioSource != null && introAudioSource.isPlaying)
             {
                 introAudioSource.Stop();
+            }
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.TransitionToSnapshot("MainMenu", 0.75f);
             }
 
             // Hide intro-specific visual elements
@@ -891,6 +1111,7 @@ namespace WhisperingWilds.UI
             if (introMist != null) introMist.SetActive(false);
             if (introVignette != null) introVignette.SetActive(false);
             if (introTitleGroup != null) introTitleGroup.SetActive(false);
+            if (introScenicCaptionText != null) introScenicCaptionText.gameObject.SetActive(false);
             if (introSkipButton != null) introSkipButton.gameObject.SetActive(false);
             if (introSkipText != null) introSkipText.gameObject.SetActive(false);
 
@@ -926,6 +1147,32 @@ namespace WhisperingWilds.UI
             Debug.Log("<color=#FFD700><b>[CinematicIntro]</b></color> Intro completed, showing complete main menu.");
         }
 
+        private static Sprite CreateVignetteSprite()
+        {
+            const int size = 64;
+            Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear,
+                hideFlags = HideFlags.HideAndDontSave
+            };
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = ((x + 0.5f) / size) * 2f - 1f;
+                    float dy = ((y + 0.5f) / size) * 2f - 1f;
+                    float distance = Mathf.Sqrt(dx * dx + dy * dy);
+                    float alpha = Mathf.SmoothStep(0.45f, 1f, Mathf.Clamp01(distance));
+                    texture.SetPixel(x, y, new Color(0f, 0f, 0f, alpha));
+                }
+            }
+            texture.Apply(false, false);
+            Sprite sprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f));
+            sprite.hideFlags = HideFlags.HideAndDontSave;
+            return sprite;
+        }
+
         private static float SmoothStep(float t)
         {
             return t * t * (3f - 2f * t);
@@ -933,27 +1180,11 @@ namespace WhisperingWilds.UI
 
         public void ReplayIntro()
         {
-            if (_isPlaying) return;
+            if (_currentPhase == IntroPhase.PlayingIntro || _currentPhase == IntroPhase.TransitioningToMenu) return;
 
-            PlayerPrefs.SetInt("WW_PlayIntroOnStartup", 1);
-            PlayerPrefs.Save();
+            // Replay once must not alter the saved startup preference.
+            // WW_PlayIntroOnStartup is read only by Start()/ReplayIntro restart persistence.
 
-            _skipped = false;
-            _elapsedTime = 0f;
-            _bellPlayed = false;
-            _currentPhase = IntroPhase.PlayingIntro;
-
-            if (menuRoot != null)
-            {
-                menuRoot.SetActive(false);
-            }
-
-            SetupIntroVisuals();
-            StartIntro();
-        }
-
-        private void OnDisable()
-        {
             if (_introCoroutine != null)
             {
                 StopCoroutine(_introCoroutine);
@@ -963,6 +1194,131 @@ namespace WhisperingWilds.UI
             {
                 StopCoroutine(_titleTransitionCoroutine);
                 _titleTransitionCoroutine = null;
+            }
+            if (_introSafetyCoroutine != null)
+            {
+                StopCoroutine(_introSafetyCoroutine);
+                _introSafetyCoroutine = null;
+            }
+
+            _isPlaying = false;
+            _skipped = false;
+            _elapsedTime = 0f;
+            _bellPlayed = false;
+            _currentPhase = IntroPhase.PlayingIntro;
+            _ignoreSkipUntilFrame = Time.frameCount;
+
+            if (menuRoot != null)
+            {
+                menuRoot.SetActive(false);
+            }
+
+            titleMenuController?.ResetForReplay();
+
+            // Restore original authored layout before measuring title card position again.
+            if (titleCardContainer != null)
+            {
+                var titleRect = titleCardContainer.GetComponent<RectTransform>();
+                if (titleRect != null) titleRect.anchoredPosition = _initialTitleCardPos;
+            }
+            if (titleCardCanvasGroup != null)
+            {
+                titleCardCanvasGroup.alpha = 1f;
+                titleCardCanvasGroup.interactable = true;
+                titleCardCanvasGroup.blocksRaycasts = true;
+            }
+
+            SetupIntroVisuals();
+            StartIntro();
+
+            if (_introSafetyCoroutine != null) StopCoroutine(_introSafetyCoroutine);
+            _introSafetyCoroutine = StartCoroutine(IntroSafetyTimeout());
+        }
+
+        private void OnEnable()
+        {
+            if (LocalizationManager.Instance != null)
+            {
+                LocalizationManager.Instance.OnLanguageChanged += OnLanguageChanged;
+            }
+        }
+
+        private void OnLanguageChanged(Language language)
+        {
+            ApplyLocalizedLabels();
+        }
+
+        private void ApplyLocalizedLabels()
+        {
+            var mgr = LocalizationManager.Instance;
+
+            if (introTitleText != null)
+            {
+                LocalizedFontProvider.Apply(introTitleText);
+                string title = mgr != null ? mgr.GetForDisplay("menu.title") : "THE WHISPERING WILDS";
+                introTitleText.text = string.IsNullOrWhiteSpace(title) ? "THE WHISPERING WILDS" : title;
+            }
+
+            if (introSubtitleText != null)
+            {
+                LocalizedFontProvider.Apply(introSubtitleText);
+                // Preserve branded Tamil subtitle identity; allow localization override if provided.
+                string subtitle = mgr != null ? mgr.GetForDisplay("intro.subtitle_tamil") : "காட்டு வழி • தடம்";
+                if (string.IsNullOrWhiteSpace(subtitle) || subtitle.StartsWith("missing.", StringComparison.Ordinal))
+                {
+                    subtitle = "காட்டு வழி • தடம்";
+                }
+                introSubtitleText.text = subtitle;
+            }
+
+            if (introSkipText != null)
+            {
+                LocalizedFontProvider.Apply(introSkipText);
+                string skip = mgr != null ? mgr.GetForDisplay("intro.skip_btn") : "SKIP INTRO";
+                if (string.IsNullOrWhiteSpace(skip) || skip.StartsWith("missing.", StringComparison.Ordinal))
+                {
+                    skip = mgr != null ? mgr.GetForDisplay("intro.skip") : "Skip Intro";
+                }
+                introSkipText.text = skip;
+            }
+
+            if (startButton != null)
+            {
+                var startLabel = startButton.GetComponentInChildren<Text>(true);
+                if (startLabel != null)
+                {
+                    LocalizedFontProvider.Apply(startLabel);
+                    string startText = mgr != null ? mgr.GetForDisplay("title.start") : "START";
+                    if (string.IsNullOrWhiteSpace(startText) || startText.StartsWith("missing.", StringComparison.Ordinal))
+                    {
+                        startText = "START";
+                    }
+                    startLabel.text = startText;
+                }
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (LocalizationManager.Instance != null)
+            {
+                LocalizationManager.Instance.OnLanguageChanged -= OnLanguageChanged;
+            }
+
+            if (_introCoroutine != null)
+            {
+                StopCoroutine(_introCoroutine);
+                _introCoroutine = null;
+            }
+            if (_titleTransitionCoroutine != null)
+            {
+                StopCoroutine(_titleTransitionCoroutine);
+                _titleTransitionCoroutine = null;
+            }
+            if (_introSafetyCoroutine != null)
+            {
+                StopCoroutine(_introSafetyCoroutine);
+                _introSafetyCoroutine = null;
             }
             _isPlaying = false;
             RenderSettings.fog = false;

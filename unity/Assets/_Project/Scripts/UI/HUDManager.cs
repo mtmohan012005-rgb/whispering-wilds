@@ -74,6 +74,8 @@ namespace WhisperingWilds.UI
                 LocalizationManager.Instance.OnLanguageChanged += OnLanguageChanged;
             }
 
+            SubscribeClockEvents();
+
             // Paired unsubscribe in OnDisable. An event left dangling here would
             // re-fire forever and re-render the panel after every language switch.
             AntigravityZoneManager.PlayerFieldStateChanged += HandlePlayerFieldStateChanged;
@@ -89,8 +91,55 @@ namespace WhisperingWilds.UI
                 LocalizationManager.Instance.OnLanguageChanged -= OnLanguageChanged;
             }
 
+            UnsubscribeClockEvents();
+
             AntigravityZoneManager.PlayerFieldStateChanged -= HandlePlayerFieldStateChanged;
         }
+
+        private void SubscribeClockEvents()
+        {
+            if (WorldTimeSystem.Instance != null)
+            {
+                WorldTimeSystem.Instance.OnHourChanged -= HandleWorldHourChanged;
+                WorldTimeSystem.Instance.OnHourChanged += HandleWorldHourChanged;
+                WorldTimeSystem.Instance.OnDayPhaseChanged -= HandleDayPhaseChanged;
+                WorldTimeSystem.Instance.OnDayPhaseChanged += HandleDayPhaseChanged;
+                WorldTimeSystem.Instance.OnDayChanged -= HandleDayChanged;
+                WorldTimeSystem.Instance.OnDayChanged += HandleDayChanged;
+                WorldTimeSystem.Instance.OnSeasonChanged -= HandleSeasonChanged;
+                WorldTimeSystem.Instance.OnSeasonChanged += HandleSeasonChanged;
+                WorldTimeSystem.Instance.OnWorldTimeAdvanced -= HandleWorldTimeAdvanced;
+                WorldTimeSystem.Instance.OnWorldTimeAdvanced += HandleWorldTimeAdvanced;
+            }
+            if (WeatherSystem.Instance != null)
+            {
+                WeatherSystem.Instance.OnWeatherChanged -= HandleWeatherChanged;
+                WeatherSystem.Instance.OnWeatherChanged += HandleWeatherChanged;
+            }
+        }
+
+        private void UnsubscribeClockEvents()
+        {
+            if (WorldTimeSystem.Instance != null)
+            {
+                WorldTimeSystem.Instance.OnHourChanged -= HandleWorldHourChanged;
+                WorldTimeSystem.Instance.OnDayPhaseChanged -= HandleDayPhaseChanged;
+                WorldTimeSystem.Instance.OnDayChanged -= HandleDayChanged;
+                WorldTimeSystem.Instance.OnSeasonChanged -= HandleSeasonChanged;
+                WorldTimeSystem.Instance.OnWorldTimeAdvanced -= HandleWorldTimeAdvanced;
+            }
+            if (WeatherSystem.Instance != null)
+            {
+                WeatherSystem.Instance.OnWeatherChanged -= HandleWeatherChanged;
+            }
+        }
+
+        private void HandleWorldHourChanged(int _) => UpdateClockDisplay();
+        private void HandleDayPhaseChanged(DayPhase _) => UpdateClockDisplay();
+        private void HandleDayChanged(int _d, int _m, int _y) => UpdateClockDisplay();
+        private void HandleSeasonChanged(TamilNaduSeason _) => UpdateClockDisplay();
+        private void HandleWorldTimeAdvanced(double _) => UpdateClockDisplay();
+        private void HandleWeatherChanged(WeatherType _) => UpdateClockDisplay();
 
         private void HandlePlayerFieldStateChanged(bool inField)
         {
@@ -171,6 +220,8 @@ namespace WhisperingWilds.UI
         private void OnLanguageChanged(Language language)
         {
             ApplyFonts();
+            lastClockText = null;
+            UpdateClockDisplay();
             RefreshRegionDisplay();
             RefreshCurrencyDisplay();
             RefreshAppearanceDisplay();
@@ -223,15 +274,32 @@ ApplyFonts();
             // Always render the localized counters, even when no player appearance/inventory
             // manager triggered an update; this replaces the hard-coded baked label with the
             // active-language text and the correct remaining count.
-            RefreshCurrencyDisplay();
-            RefreshAppearanceDisplay();
-
-            if (InventoryManager.Instance != null)
+            if (LocalizationManager.Instance != null)
             {
-                InventoryManager.Instance.OnCurrencyChanged += UpdateCurrencyDisplay;
+                LocalizationManager.Instance.OnLanguageChanged -= OnLanguageChanged;
+                LocalizationManager.Instance.OnLanguageChanged += OnLanguageChanged;
             }
 
-            // Pick up a region name set before this HUD finished starting.
+            var inv = InventoryManager.Instance != null ? InventoryManager.Instance : FindAnyObjectByType<InventoryManager>();
+            if (inv != null)
+            {
+                lastCurrency = inv.Currency;
+                inv.OnCurrencyChanged -= UpdateCurrencyDisplay;
+                inv.OnCurrencyChanged += UpdateCurrencyDisplay;
+            }
+
+            SubscribeClockEvents();
+            RefreshCurrencyDisplay();
+            RefreshAppearanceDisplay();
+            UpdateClockDisplay();
+
+            // Pick up a region name set before this HUD finished starting, or resolve from RegionalSceneManager.
+            if (lastRegionEn == null && RegionalSceneManager.Instance != null &&
+                TamilNaduGeography.TryGetRegion(RegionalSceneManager.Instance.ActiveRegionId, out var geo))
+            {
+                lastRegionEn = geo.englishName;
+                lastRegionTa = geo.tamilName;
+            }
             if (lastRegionEn != null) RefreshRegionDisplay();
         }
 
@@ -298,6 +366,8 @@ ApplyFonts();
             }
         }
 
+        private string lastClockText;
+
         private void UpdateClockDisplay()
         {
             if (clockText == null || TimeOfDayManager.Instance == null) return;
@@ -308,8 +378,39 @@ ApplyFonts();
             int displayHour = hour % 12;
             if (displayHour == 0) displayHour = 12;
 
-            clockText.text = $"{displayHour:00}:{minute:00} {period}";
+            string timePart = $"{displayHour:00}:{minute:00} {period}";
+            var wt = WorldTimeSystem.Instance;
+            if (wt != null)
+            {
+                string seasonLabel = LocalizedWeatherAndSeason.SeasonName(wt.CurrentSeason);
+                string weatherLabel = WeatherSystem.Instance != null
+                    ? LocalizedWeatherAndSeason.WeatherName(WeatherSystem.Instance.CurrentWeather)
+                    : string.Empty;
+                string dayWord = LocalizationManager.Instance != null && LocalizationManager.Instance.CurrentLanguage == Language.Tamil
+                    ? "நாள்"
+                    : "Day";
+
+                string combined = string.IsNullOrEmpty(weatherLabel)
+                    ? $"{timePart} • {dayWord} {wt.Day} ({seasonLabel})"
+                    : $"{timePart} • {dayWord} {wt.Day} | {seasonLabel} | {weatherLabel}";
+
+                if (!string.Equals(lastClockText, combined, StringComparison.Ordinal))
+                {
+                    lastClockText = combined;
+                    clockText.text = combined;
+                    LocalizedFontProvider.Apply(clockText);
+                }
+                return;
+            }
+
+            if (!string.Equals(lastClockText, timePart, StringComparison.Ordinal))
+            {
+                lastClockText = timePart;
+                clockText.text = timePart;
+            }
         }
+
+        public bool HasRegionName => !string.IsNullOrEmpty(lastRegionEn);
 
         public void SetRegionName(string regionEn, string regionTa)
         {

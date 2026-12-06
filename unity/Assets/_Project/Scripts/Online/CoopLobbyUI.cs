@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using WhisperingWilds.Localization;
+using WhisperingWilds.World;
 
 namespace WhisperingWilds.Online
 {
@@ -112,6 +113,7 @@ namespace WhisperingWilds.Online
                 manager.OnLeftRoom += HandleLeftRoom;
                 manager.OnRosterChanged += HandleRosterChanged;
                 manager.OnNetworkRoleChanged += HandleRoleChanged;
+                manager.OnWorldStateUpdated += HandleWorldStateUpdated;
             }
 
             if (LocalizationManager.Instance != null)
@@ -132,6 +134,7 @@ namespace WhisperingWilds.Online
                 manager.OnLeftRoom -= HandleLeftRoom;
                 manager.OnRosterChanged -= HandleRosterChanged;
                 manager.OnNetworkRoleChanged -= HandleRoleChanged;
+                manager.OnWorldStateUpdated -= HandleWorldStateUpdated;
             }
 
             if (LocalizationManager.Instance != null)
@@ -215,6 +218,11 @@ namespace WhisperingWilds.Online
         private void HandleRoleChanged(NetworkRole role)
         {
             if (role == NetworkRole.OfflineSinglePlayer && visible) Refresh();
+        }
+
+        private void HandleWorldStateUpdated(RoomWorldStateSnapshot snapshot)
+        {
+            if (visible) Refresh();
         }
 
         private void HandleLanguageChanged(Language language)
@@ -330,7 +338,7 @@ namespace WhisperingWilds.Online
                         ? Localize("coop.host_hint", "Share this code with your party.")
                         : Localize("coop.joined_hint", "You joined the expedition.");
                 }
-                statusLabel.text = statusOverride;
+                statusLabel.text = statusOverride + "\n" + DescribeSharedWorld(manager.CurrentWorldState);
             }
             else
             {
@@ -365,6 +373,27 @@ namespace WhisperingWilds.Online
             if (manager == null) return fallback;
             string value = manager.GetForDisplay(key, fallback);
             return string.IsNullOrEmpty(value) ? fallback : value;
+        }
+
+        private static string DescribeSharedWorld(RoomWorldStateSnapshot snapshot)
+        {
+            if (snapshot == null)
+            {
+                return Localize("coop.synced_world_pending", "Shared world synchronizing...");
+            }
+
+            int totalMinutes = Mathf.RoundToInt(snapshot.HourOfDay * 60f) % 1440;
+            if (totalMinutes < 0) totalMinutes += 1440;
+            string clock = $"{totalMinutes / 60:00}:{totalMinutes % 60:00}";
+
+            string weather = snapshot.TryGetWeather(out WeatherType weatherType)
+                ? LocalizedWeatherAndSeason.WeatherName(weatherType)
+                : snapshot.Weather;
+
+            return string.Format(
+                Localize("coop.synced_world", "Shared world {0} · {1}"),
+                clock,
+                weather);
         }
 
         private void BuildUI()
@@ -462,7 +491,25 @@ namespace WhisperingWilds.Online
             Place(playersLabel.rectTransform, 20f, 284f, 400f, 24f);
 
             rosterLabel = NewText("Roster", roomGroup.GetComponent<RectTransform>(), "Explorer", 15, FontStyle.Normal, Muted, TextAnchor.UpperLeft);
-            Place(rosterLabel.rectTransform, 20f, 312f, 400f, 170f);
+            Place(rosterLabel.rectTransform, 20f, 312f, 400f, 160f);
+
+            var chatShortcut = NewButton("ChatShortcutButton", roomGroup.GetComponent<RectTransform>(), new Color(0.18f, 0.42f, 0.48f), out var chatBtnLabel);
+            Place(chatShortcut.GetComponent<RectTransform>(), 20f, 496f, 190f, 38f);
+            chatBtnLabel.fontSize = 14;
+            chatBtnLabel.text = "Chat [T]";
+            chatShortcut.onClick.AddListener(() =>
+            {
+                WhisperingWilds.UI.MultiplayerChatHUD.EnsureAttachedToHUDCanvas()?.Open();
+            });
+
+            var socialShortcut = NewButton("SocialShortcutButton", roomGroup.GetComponent<RectTransform>(), new Color(0.24f, 0.44f, 0.32f), out var socialBtnLabel);
+            Place(socialShortcut.GetComponent<RectTransform>(), 230f, 496f, 190f, 38f);
+            socialBtnLabel.fontSize = 14;
+            socialBtnLabel.text = "Friends & Group [G]";
+            socialShortcut.onClick.AddListener(() =>
+            {
+                WhisperingWilds.UI.MultiplayerSocialUI.EnsureInstance().Open();
+            });
 
             ApplyStaticLabels();
             panel.SetActive(false);
@@ -471,7 +518,11 @@ namespace WhisperingWilds.Online
         private static void EnsureEventSystem()
         {
             if (EventSystem.current != null) return;
+#if ENABLE_INPUT_SYSTEM
+            var eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule));
+#else
             var eventSystem = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+#endif
             DontDestroyOnLoad(eventSystem);
         }
 

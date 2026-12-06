@@ -27,6 +27,23 @@ namespace WhisperingWilds.NPC
 
         [SerializeField] private List<NPCCharacter> registeredNPCs = new List<NPCCharacter>();
 
+        public IReadOnlyList<NPCCharacter> RegisteredNPCs => registeredNPCs;
+
+        public static NPCScheduleManager EnsureInstance()
+        {
+            if (Instance != null) return Instance;
+            var existing = FindAnyObjectByType<NPCScheduleManager>();
+            if (existing != null)
+            {
+                Instance = existing;
+                return existing;
+            }
+            var go = new GameObject("NPCScheduleManager");
+            DontDestroyOnLoad(go);
+            Instance = go.AddComponent<NPCScheduleManager>();
+            return Instance;
+        }
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -46,6 +63,10 @@ namespace WhisperingWilds.NPC
             {
                 WorldTimeSystem.Instance.OnHourChanged += BroadcastHourToNPCs;
             }
+            if (WeatherSystem.Instance != null)
+            {
+                WeatherSystem.Instance.OnWeatherChanged += HandleWeatherChanged;
+            }
         }
 
         private void OnDestroy()
@@ -54,6 +75,16 @@ namespace WhisperingWilds.NPC
             {
                 WorldTimeSystem.Instance.OnHourChanged -= BroadcastHourToNPCs;
             }
+            if (WeatherSystem.Instance != null)
+            {
+                WeatherSystem.Instance.OnWeatherChanged -= HandleWeatherChanged;
+            }
+            if (Instance == this) Instance = null;
+        }
+
+        private void HandleWeatherChanged(WeatherType newWeather)
+        {
+            ForceEvaluateAllSchedules();
         }
 
         public void RegisterNPC(NPCCharacter npc)

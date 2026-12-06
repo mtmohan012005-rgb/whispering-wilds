@@ -1,0 +1,36 @@
+﻿%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2fe24454c0093d4d98536b18bef2c8f, type: 3}
+  m_Name: RegionCell_ancient_temple
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.Geography.RegionCell
+  regionId: ancient_temple
+  displayNameEnglish: Ancient Temple Ruins
+  displayNameTamil: "\u0baa\u0ba3\u0bcd\u0b9f\u0bc8\u0baf \u0b95\u0bcb\u0baf\u0bbf\u0bb2\u0bcd \u0b9a\u0bbf\u0ba4\u0bbf\u0bb2\u0b99\u0bcd\u0b95\u0bb3\u0bcd"
+  localizationKey: region.ancient_temple
+  latitude: 10.785
+  longitude: 79.135
+  boundsKilometres: {x: 16, y: 16}
+  biome: 5
+  terrainType: 2
+  allowedWildlife:
+  - peacocks
+  - temple monkeys
+  majorRoads:
+  - NH83
+  - SH99
+  pointsOfInterest:
+  - Dravidian Temple Ruins
+  - Musical Pillar Mandapa
+  - Kaveri Tributary Ghats
+  playableSceneName: 08_Ancient_Temple_Ruins
+  streamingRadiusKm: 26
+  implemented: 1

@@ -53,6 +53,75 @@ namespace WhisperingWilds.Economy
 
         private void Awake()
         {
+            ReinitializeWallet();
+        }
+
+        /// <summary>
+        /// Applies a complete stock configuration at runtime and rebuilds the vendor wallet from it.
+        /// Used by the Thanjavur farmer bootstrap so the existing vendor economy can be wired into an
+        /// already-authored NPC without editing a serialized prefab.
+        /// </summary>
+        public void ApplyConfiguration(int coins, int coinCapacity,
+            IReadOnlyList<VendorStockItem> itemsToSell, IReadOnlyList<VendorStockItem> itemsToBuy)
+        {
+            startingCoins = Mathf.Max(0, coins);
+            maxCoins = Mathf.Max(startingCoins, coinCapacity);
+            sellStock = itemsToSell == null
+                ? new List<VendorStockItem>()
+                : new List<VendorStockItem>(itemsToSell);
+            buyStock = itemsToBuy == null
+                ? new List<VendorStockItem>()
+                : new List<VendorStockItem>(itemsToBuy);
+            ReinitializeWallet();
+        }
+
+        /// <summary>
+        /// Appends additional sell/buy stock lines onto an already-configured vendor without
+        /// overwriting existing occupation inventories or resetting coins.
+        /// </summary>
+        public void AppendStockIfMissing(IReadOnlyList<VendorStockItem> extraSell, IReadOnlyList<VendorStockItem> extraBuy)
+        {
+            if (wallet == null) ReinitializeWallet();
+
+            if (extraSell != null)
+            {
+                for (int i = 0; i < extraSell.Count; i++)
+                {
+                    var item = extraSell[i];
+                    if (item == null || string.IsNullOrEmpty(item.itemId)) continue;
+                    if (HasStockEntry(sellStock, item.itemId)) continue;
+                    sellStock.Add(item);
+                    wallet?.AddStockPublic(item.itemId, item.quantity, item.maxQuantity);
+                }
+            }
+
+            if (extraBuy != null)
+            {
+                for (int i = 0; i < extraBuy.Count; i++)
+                {
+                    var item = extraBuy[i];
+                    if (item == null || string.IsNullOrEmpty(item.itemId)) continue;
+                    if (HasStockEntry(buyStock, item.itemId)) continue;
+                    buyStock.Add(item);
+                    wallet?.AddStockPublic(item.itemId, item.quantity, item.maxQuantity);
+                }
+            }
+        }
+
+        private static bool HasStockEntry(List<VendorStockItem> list, string itemId)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null && string.Equals(list[i].itemId, itemId, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private void ReinitializeWallet()
+        {
             npcCharacter = GetComponent<NPCCharacter>();
             vendorSystem = GetComponent<VendorSystem>();
             wallet = new NPCWallet(npcCharacter?.NpcId ?? "vendor", startingCoins, maxCoins);
@@ -100,6 +169,17 @@ namespace WhisperingWilds.Economy
                 return vendorSystem.CalculateBarterPayout(stockItem.unitPrice);
             }
             return stockItem.unitPrice;
+        }
+
+        /// <summary>
+        /// Phase 4 community perk: friendly merchants award +3% to +15% neighbor loyalty bonus on sales.
+        /// Preserves base VendorSystem pricing formulas for low-trust strangers and unit tests.
+        /// </summary>
+        public int GetFriendBarterBonusPercent()
+        {
+            if (NPCSocialManager.Instance == null || npcCharacter == null || string.IsNullOrEmpty(npcCharacter.NpcId))
+                return 0;
+            return NPCSocialManager.Instance.GetNpcBarterBonusPercent(npcCharacter.NpcId);
         }
 
         // Buy from vendor (player pays coins, receives items)
@@ -196,8 +276,9 @@ namespace WhisperingWilds.Economy
             wallet.AddCoins(totalCost);
 
             isTrading = true;
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_market_coin", transform.position, 0.14f, 0.9f);
             OnItemBought?.Invoke(itemId, quantity, totalCost);
-            resultMessage = GetLocalizedMessage("vendor.purchase_success");
+            resultMessage = GetLocalizedMessage("vendor.purchase_ok");
             Debug.Log($"<color=#00FF99><b>[Vendor]</b></color> Player bought {quantity}x {itemId} for {totalCost} coins");
             return true;
         }
@@ -275,17 +356,109 @@ namespace WhisperingWilds.Economy
             // 2. Remove coins from vendor wallet
             wallet.RemoveCoins(totalEarned);
 
-            // 3. Add coins to player
-            inv.AddCurrency(totalEarned);
+            // 3. Add coins to player (+ friendly neighbor favor bonus if trust >= Acquaintance)
+            int bonusPct = GetFriendBarterBonusPercent();
+            int friendshipBonus = bonusPct > 0 ? Mathf.FloorToInt(totalEarned * bonusPct / 100f) : 0;
+            inv.AddCurrency(totalEarned + friendshipBonus);
 
             // 4. Add to vendor stock
             wallet.AddStockPublic(itemId, quantity, int.MaxValue);
 
             isTrading = true;
-            OnItemSold?.Invoke(itemId, quantity, totalEarned);
-            resultMessage = GetLocalizedMessage("vendor.sale_success");
-            Debug.Log($"<color=#00FF99><b>[Vendor]</b></color> Player sold {quantity}x {itemId} for {totalEarned} coins");
+            WhisperingWilds.Audio.AudioManager.Instance?.PlayOccupationSFX("sfx_market_coin", transform.position, 0.14f, 0.9f);
+            OnItemSold?.Invoke(itemId, quantity, totalEarned + friendshipBonus);
+            string baseOk = GetLocalizedMessage("vendor.sale_ok");
+            resultMessage = friendshipBonus > 0
+                ? $"{baseOk} (+{friendshipBonus}c Neighbor Favor)"
+                : baseOk;
+            Debug.Log($"<color=#00FF99><b>[Vendor]</b></color> Player sold {quantity}x {itemId} for {totalEarned} coins (+{friendshipBonus}c trust favor)");
             return true;
+        }
+
+        // ------------------------------------------------------------------
+        // Phase 6 NPC-to-Vendor Bounded Market Trade
+        // ------------------------------------------------------------------
+
+        /// <summary>
+        /// Allows a fellow villager's bounded <see cref="NPCWallet"/> to purchase an available item
+        /// from this shopkeeper using supply/demand pricing. Enforces strict coin + stock conservation.
+        /// </summary>
+        public bool TryNpcBuyFromVendor(NPCWallet buyerWallet, string itemId, int quantity, int dynamicUnitPrice, out int coinsMoved)
+        {
+            coinsMoved = 0;
+            if (buyerWallet == null || wallet == null || string.IsNullOrEmpty(itemId) || quantity <= 0 || dynamicUnitPrice <= 0)
+                return false;
+
+            VendorStockItem stockItem = FindStockLine(sellStock, itemId);
+            if (stockItem == null) return false;
+
+            int available = wallet.GetStock(itemId);
+            if (available < quantity) return false;
+
+            int total = dynamicUnitPrice * quantity;
+            if (buyerWallet.CoinBalance < total) return false;
+            if (wallet.CoinBalance + total > wallet.MaxCoins) return false;
+
+            var offer = new TradeOffer(itemId, quantity, dynamicUnitPrice);
+            if (!buyerWallet.CanBuy(offer) || !wallet.CanSell(offer)) return false;
+
+            var sellRes = wallet.Sell(offer);
+            if (!sellRes.success) return false;
+
+            var buyRes = buyerWallet.Buy(offer);
+            if (!buyRes.success)
+            {
+                // Rollback seller deterministically
+                wallet.AddStockPublic(itemId, quantity, stockItem.maxQuantity > 0 ? stockItem.maxQuantity : 99);
+                wallet.RemoveCoins(total);
+                return false;
+            }
+
+            coinsMoved = total;
+            return true;
+        }
+
+        /// <summary>
+        /// Allows an occupational producer NPC to deliver surplus goods to this shopkeeper
+        /// when the merchant can afford them and has stock capacity.
+        /// </summary>
+        public bool TryNpcSellToVendor(NPCWallet sellerWallet, string itemId, int quantity, int dynamicUnitPrice, out int coinsMoved)
+        {
+            coinsMoved = 0;
+            if (sellerWallet == null || wallet == null || string.IsNullOrEmpty(itemId) || quantity <= 0 || dynamicUnitPrice <= 0)
+                return false;
+
+            VendorStockItem buyLine = FindStockLine(buyStock, itemId) ?? FindStockLine(sellStock, itemId);
+            if (buyLine == null) return false;
+
+            int cap = buyLine.maxQuantity > 0 ? buyLine.maxQuantity : 40;
+            if (wallet.GetStock(itemId) + quantity > cap) return false;
+
+            int total = dynamicUnitPrice * quantity;
+            if (wallet.CoinBalance < total) return false;
+            if (sellerWallet.CoinBalance + total > sellerWallet.MaxCoins) return false;
+
+            var offer = new TradeOffer(itemId, quantity, dynamicUnitPrice);
+            if (!sellerWallet.CanSell(offer)) return false;
+
+            var sellRes = sellerWallet.Sell(offer);
+            if (!sellRes.success) return false;
+
+            wallet.RemoveCoins(total);
+            wallet.AddStockPublic(itemId, quantity, cap);
+            coinsMoved = total;
+            return true;
+        }
+
+        private static VendorStockItem FindStockLine(List<VendorStockItem> list, string itemId)
+        {
+            if (list == null || string.IsNullOrEmpty(itemId)) return null;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] != null && string.Equals(list[i].itemId, itemId, StringComparison.OrdinalIgnoreCase))
+                    return list[i];
+            }
+            return null;
         }
 
         // ------------------------------------------------------------------
@@ -295,7 +468,7 @@ namespace WhisperingWilds.Economy
         private string GetLocalizedMessage(string key)
         {
             var lm = LocalizationManager.Instance;
-            if (lm != null)
+            if (lm != null && lm.HasKey(key))
             {
                 string result = lm.Get(key);
                 if (!string.IsNullOrEmpty(result)) return result;
@@ -310,11 +483,11 @@ namespace WhisperingWilds.Economy
                 case "vendor.insufficient_funds": return "Not enough coins.";
                 case "vendor.inventory_unavailable": return "Inventory unavailable.";
                 case "vendor.inventory_full": return "Inventory is full.";
-                case "vendor.purchase_success": return "Purchase successful.";
+                case "vendor.purchase_ok": return "Purchase successful.";
                 case "vendor.wont_buy_item": return "Vendor won't buy this item.";
                 case "vendor.insufficient_items": return "You don't have enough items.";
                 case "vendor.insufficient_vendor_funds": return "Vendor doesn't have enough coins.";
-                case "vendor.sale_success": return "Sale successful.";
+                case "vendor.sale_ok": return "Sale successful.";
                 default: return key;
             }
         }

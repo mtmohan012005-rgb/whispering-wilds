@@ -90,6 +90,19 @@ namespace WhisperingWilds.Player
 
         private void HandleInteractionInput()
         {
+            if (input.CommunityTriggered)
+            {
+                WhisperingWilds.UI.NPCSocialUI.EnsureInstance().Toggle();
+                input.ConsumeCommunity();
+            }
+
+            if (input.ConsumeFoodTriggered)
+            {
+                WhisperingWilds.Gameplay.PlayerVitalsManager.EnsureInstance().TryConsumeBestAvailableFood(out string eatMsg);
+                ShowFarmToast(eatMsg);
+                input.ConsumeConsumeFood();
+            }
+
             if (input.InteractTriggered && currentTarget != null)
             {
                 if (currentTarget.CanInteract(this))
@@ -99,6 +112,259 @@ namespace WhisperingWilds.Player
                     input.ConsumeInteract();
                 }
             }
+
+            if (currentTarget != null)
+            {
+                var plot = ResolveFocusedPlot(currentTarget);
+                if (plot != null)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        plot.CycleSelectedSeed(out string msg, requireOwnedSeed: false);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        plot.TryQuickCare(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Vegetation.TimberTreeInstance tree)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        WhisperingWilds.Gameplay.WoodcutterState.CycleEquippedTool(out string msg, requireOwnedTool: false);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        tree.TryQuickCare(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.WoodcutterStationInteractable station)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        station.CycleRecipe(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        WhisperingWilds.Gameplay.WoodcutterState.TryQuickCare(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.FishingSpotInteractable fishingSpot)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        WhisperingWilds.Gameplay.FishermanState.CycleEquippedGear(out string msg, requireOwnedGear: false);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        fishingSpot.TryQuickCare(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.CrabTrapInteractable)
+                {
+                    if (input.QuickItemTriggered)
+                    {
+                        WhisperingWilds.Gameplay.FishermanState.TryQuickCareOrBait(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.FishermanDryingRackInteractable dryingRack)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        dryingRack.CycleRecipe(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        WhisperingWilds.Gameplay.FishermanState.TryQuickCareOrBait(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.LivestockPenInteractable pen)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        pen.ToggleShelter(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        pen.TryQuickCare(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.DairyChurnInteractable churn)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        churn.CycleRecipe(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.ArtisanResourceNodeInteractable artisanNode)
+                {
+                    if (input.QuickItemTriggered)
+                    {
+                        artisanNode.TryQuickCare(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.ArtisanStationInteractable artisanStation)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        artisanStation.CycleRecipe(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        WhisperingWilds.Gameplay.ArtisanState.TryMaintainTool(artisanStation.Occupation, out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.CookingPrepStationInteractable cookPrep)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        cookPrep.CyclePrepRecipe(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        cookPrep.RinseStation(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.CookingHearthInteractable cookHearth)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        cookHearth.CycleRecipe(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        cookHearth.TryAddFirewoodFuel(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.CookingStorageInteractable cookStorage)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        cookStorage.TryWithdrawNext(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        cookStorage.TryCompostSpoiled(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.PlayerShopStallInteractable marketStall)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        marketStall.TryCycleFirstSlotPricing(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        marketStall.TryQuickStockOrCollect(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.Gameplay.WholesaleOrderBoardInteractable orderBoard)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        orderBoard.CycleOrder(out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        orderBoard.OpenLedgerUI();
+                        input.ConsumeQuickItem();
+                    }
+                }
+                else if (currentTarget is WhisperingWilds.NPC.NPCCharacter npc)
+                {
+                    if (input.SwapToolTriggered)
+                    {
+                        WhisperingWilds.NPC.NPCSocialManager.EnsureInstance().TryGreetNpc(npc, out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeSwapTool();
+                    }
+
+                    if (input.QuickItemTriggered)
+                    {
+                        WhisperingWilds.NPC.NPCSocialManager.EnsureInstance().TryGiveBestGiftToNpc(npc, out string msg);
+                        ShowFarmToast(msg);
+                        input.ConsumeQuickItem();
+                    }
+                }
+            }
+        }
+
+        private static WhisperingWilds.Vegetation.FarmPlot ResolveFocusedPlot(IInteractable target)
+        {
+            if (target is WhisperingWilds.Vegetation.FarmPlot plot) return plot;
+            if (target is WhisperingWilds.Vegetation.CropInstance crop) return crop.Plot;
+            return null;
+        }
+
+        private static void ShowFarmToast(string message)
+        {
+            if (string.IsNullOrEmpty(message)) return;
+            var hud = WhisperingWilds.UI.HUDManager.Instance;
+            if (hud != null) hud.ShowNotification(message);
         }
 
         private void OnDrawGizmosSelected()

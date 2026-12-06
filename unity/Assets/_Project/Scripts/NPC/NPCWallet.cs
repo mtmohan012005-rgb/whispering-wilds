@@ -274,5 +274,31 @@ namespace WhisperingWilds.NPC
                 snapshot.Add(stock[i]);
             return snapshot;
         }
+
+        /// <summary>Replaces wallet balance and stock atomically from persisted or server snapshot.</summary>
+        public void RestoreSnapshot(int savedCoins, IReadOnlyList<StockLine> savedStock, int savedMaxCoins = -1)
+        {
+            if (savedMaxCoins > 0)
+            {
+                maxCoins = savedMaxCoins;
+            }
+            coins = Mathf.Clamp(savedCoins, 0, maxCoins);
+            stock.Clear();
+            if (savedStock != null)
+            {
+                for (int i = 0; i < savedStock.Count; i++)
+                {
+                    var line = savedStock[i];
+                    if (string.IsNullOrEmpty(line.itemId) || line.count <= 0) continue;
+                    int cap = line.maxCount > 0 ? line.maxCount : Mathf.Max(20, line.count);
+                    stock.Add(new StockLine
+                    {
+                        itemId = line.itemId,
+                        count = Mathf.Clamp(line.count, 0, cap),
+                        maxCount = cap
+                    });
+                }
+            }
+        }
     }
 }

@@ -39,6 +39,7 @@ namespace WhisperingWilds.Vegetation
 
         public string PlantId => plantId;
         public FruitTreeCycleStage CycleStage => cycleStage;
+        public float StageProgress => stageProgress;
         public bool IsRipe => cycleStage == FruitTreeCycleStage.RipeFruit;
 
         public event Action<FruitTreeCycleStage> OnCycleChanged;
@@ -48,6 +49,18 @@ namespace WhisperingWilds.Vegetation
         private void Awake()
         {
             definition = PlantCatalog.GetDefinition(plantId);
+            UpdateFruitVisuals();
+        }
+
+        /// <summary>
+        /// Restores a persisted fruiting cycle without replaying growth time.
+        /// </summary>
+        public void RestoreState(string id, FruitTreeCycleStage stage, float progress)
+        {
+            plantId = string.IsNullOrEmpty(id) ? plantId : id;
+            definition = PlantCatalog.GetDefinition(plantId);
+            cycleStage = stage;
+            stageProgress = Mathf.Clamp01(progress);
             UpdateFruitVisuals();
         }
 

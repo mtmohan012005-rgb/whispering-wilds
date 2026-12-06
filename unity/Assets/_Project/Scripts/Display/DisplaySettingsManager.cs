@@ -22,6 +22,13 @@ namespace WhisperingWilds.Display
         public override string ToString() => refreshRate > 0 ? $"{width}x{height} @{refreshRate}Hz" : $"{width}x{height}";
     }
 
+    public enum WindowMode
+    {
+        FullscreenExclusive = 0,
+        BorderlessFullscreen = 1,
+        Windowed = 2
+    }
+
     /// <summary>
     /// Owns everything the player can change about how the game is presented: resolution,
     /// window/fullscreen mode, VSync, frame cap, and UI scale.
@@ -39,6 +46,7 @@ namespace WhisperingWilds.Display
     {
         public const string PlayerPrefsKeyResolution = "WW_Resolution";
         public const string PlayerPrefsKeyFullscreen = "WW_Fullscreen";
+        public const string PlayerPrefsKeyWindowMode = "WW_WindowMode";
         public const string PlayerPrefsKeyVSync = "WW_VSync";
         public const string PlayerPrefsKeyFrameLimit = "WW_FrameLimit";
         public const string PlayerPrefsKeyUiScale = "WW_UiScale";
@@ -56,6 +64,7 @@ namespace WhisperingWilds.Display
         private readonly List<DisplayMode> _modes = new List<DisplayMode>();
 
         private bool _isFullscreen = true;
+        private WindowMode _windowMode = WindowMode.BorderlessFullscreen;
         private bool _vsync = true;
         private int _frameLimit = 60;
         private UiScaleLevel _uiScale = UiScaleLevel.Medium;
@@ -73,6 +82,7 @@ namespace WhisperingWilds.Display
         public IReadOnlyList<DisplayMode> AvailableModes => _modes;
         public DisplayMode CurrentMode => _current;
         public bool IsFullscreen => _isFullscreen;
+        public WindowMode CurrentWindowMode => _windowMode;
         public bool VSyncEnabled => _vsync;
         public int FrameLimit => _frameLimit;
         public UiScaleLevel UiScale => _uiScale;
@@ -165,23 +175,9 @@ namespace WhisperingWilds.Display
             }
 
             _current = mode;
-            _isFullscreen = true;
-
-            try
-            {
-                Screen.SetResolution(mode.width, mode.height, FullScreenMode.FullScreenWindow, mode.refreshRate);
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning($"<color=#FFCC00><b>[DisplaySettingsManager]</b></color> SetResolution failed: {e.Message}");
-                return;
-            }
-
-            PlayerPrefs.SetInt(PlayerPrefsKeyResolution, mode.width);
-            PlayerPrefs.SetInt(PlayerPrefsKeyResolution + "_h", mode.height);
-            PlayerPrefs.SetInt(PlayerPrefsKeyFullscreen, 1);
-            PlayerPrefs.Save();
-            NotifyChanged();
+            if (_windowMode == WindowMode.Windowed) _windowMode = WindowMode.BorderlessFullscreen;
+            _isFullscreen = _windowMode != WindowMode.Windowed;
+            ApplyCurrentResolution(persist: true);
         }
 
         public void ApplyWindowed(int width, int height)
@@ -189,11 +185,36 @@ namespace WhisperingWilds.Display
             if (width <= 0 || height <= 0) return;
 
             _current = new DisplayMode { width = width, height = height, refreshRate = 0 };
+            _windowMode = WindowMode.Windowed;
             _isFullscreen = false;
+            ApplyCurrentResolution(persist: true);
+        }
 
+        public void SetWindowMode(WindowMode mode)
+        {
+            _windowMode = mode;
+            _isFullscreen = mode != WindowMode.Windowed;
+            ApplyCurrentResolution(persist: true);
+        }
+
+        private FullScreenMode GetUnityFullScreenMode()
+        {
+            return _windowMode switch
+            {
+                WindowMode.FullscreenExclusive => FullScreenMode.ExclusiveFullScreen,
+                WindowMode.BorderlessFullscreen => FullScreenMode.FullScreenWindow,
+                _ => FullScreenMode.Windowed
+            };
+        }
+
+        private void ApplyCurrentResolution(bool persist)
+        {
+            int w = _current.width > 0 ? _current.width : DefaultMode.width;
+            int h = _current.height > 0 ? _current.height : DefaultMode.height;
+            int hz = _current.refreshRate > 0 ? _current.refreshRate : 0;
             try
             {
-                Screen.SetResolution(width, height, FullScreenMode.Windowed);
+                Screen.SetResolution(w, h, GetUnityFullScreenMode(), hz);
             }
             catch (Exception e)
             {
@@ -201,54 +222,35 @@ namespace WhisperingWilds.Display
                 return;
             }
 
-            PlayerPrefs.SetInt(PlayerPrefsKeyResolution, width);
-            PlayerPrefs.SetInt(PlayerPrefsKeyResolution + "_h", height);
-            PlayerPrefs.SetInt(PlayerPrefsKeyFullscreen, 0);
-            PlayerPrefs.Save();
+            if (persist)
+            {
+                PlayerPrefs.SetInt(PlayerPrefsKeyResolution, w);
+                PlayerPrefs.SetInt(PlayerPrefsKeyResolution + "_h", h);
+                PlayerPrefs.SetInt(PlayerPrefsKeyFullscreen, _isFullscreen ? 1 : 0);
+                PlayerPrefs.SetInt(PlayerPrefsKeyWindowMode, (int)_windowMode);
+                PlayerPrefs.Save();
+            }
             NotifyChanged();
         }
 
         /// <summary>Switching modes alone is insufficient on some drivers; this also re-applies the current mode.</summary>
         public void SetFullscreen(bool fullscreen)
         {
-            if (fullscreen && _modes.Count > 0)
+            if (fullscreen)
             {
-                if (IsSupported(_current))
+                if (_modes.Count > 0 && !IsSupported(_current))
                 {
-                    _isFullscreen = true;
-                    try
-                    {
-                        Screen.SetResolution(_current.width, _current.height, FullScreenMode.FullScreenWindow, _current.refreshRate);
-                    }
-                    catch (Exception e)
-                    {
-                        Debug.LogWarning($"<color=#FFCC00><b>[DisplaySettingsManager]</b></color> SetResolution failed: {e.Message}");
-                    }
+                    _current = _modes[0];
                 }
-                else
-                {
-                    ApplyMode(_modes[0]);
-                    return;
-                }
+                if (_windowMode == WindowMode.Windowed) _windowMode = WindowMode.BorderlessFullscreen;
+                _isFullscreen = true;
             }
             else
             {
-                int w = _current.width > 0 ? _current.width : DefaultMode.width;
-                int h = _current.height > 0 ? _current.height : DefaultMode.height;
+                _windowMode = WindowMode.Windowed;
                 _isFullscreen = false;
-                try
-                {
-                    Screen.SetResolution(w, h, FullScreenMode.Windowed);
-                }
-                catch (Exception e)
-                {
-                    Debug.LogWarning($"<color=#FFCC00><b>[DisplaySettingsManager]</b></color> SetResolution failed: {e.Message}");
-                }
             }
-
-            PlayerPrefs.SetInt(PlayerPrefsKeyFullscreen, _isFullscreen ? 1 : 0);
-            PlayerPrefs.Save();
-            NotifyChanged();
+            ApplyCurrentResolution(persist: true);
         }
 
         public void SetVSync(bool enabled)
@@ -361,6 +363,9 @@ namespace WhisperingWilds.Display
             int w = PlayerPrefs.GetInt(PlayerPrefsKeyResolution, DefaultMode.width);
             int h = PlayerPrefs.GetInt(PlayerPrefsKeyResolution + "_h", DefaultMode.height);
             _isFullscreen = PlayerPrefs.GetInt(PlayerPrefsKeyFullscreen, 1) == 1;
+            int wm = PlayerPrefs.GetInt(PlayerPrefsKeyWindowMode, _isFullscreen ? (int)WindowMode.BorderlessFullscreen : (int)WindowMode.Windowed);
+            _windowMode = Enum.IsDefined(typeof(WindowMode), wm) ? (WindowMode)wm : (_isFullscreen ? WindowMode.BorderlessFullscreen : WindowMode.Windowed);
+            _isFullscreen = _windowMode != WindowMode.Windowed;
             _vsync = PlayerPrefs.GetInt(PlayerPrefsKeyVSync, 1) == 1;
             _frameLimit = PlayerPrefs.GetInt(PlayerPrefsKeyFrameLimit, 60);
             _uiScale = (UiScaleLevel)PlayerPrefs.GetInt(PlayerPrefsKeyUiScale, (int)UiScaleLevel.Medium);
@@ -371,30 +376,15 @@ namespace WhisperingWilds.Display
             }
 
             _current = new DisplayMode { width = w, height = h, refreshRate = DefaultMode.refreshRate };
+            if (_modes.Count > 0 && !IsSupported(_current)) _current = _modes[0];
 
-            try
-            {
-                if (_isFullscreen)
-                {
-                    Screen.SetResolution(w, h, FullScreenMode.FullScreenWindow, _current.refreshRate);
-                    // A persisted mode can outlive the monitor it was saved on.
-                    if (_modes.Count > 0 && !IsSupported(_current)) _current = _modes[0];
-                }
-                else
-                {
-                    Screen.SetResolution(w, h, FullScreenMode.Windowed);
-                }
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning($"<color=#FFCC00><b>[DisplaySettingsManager]</b></color> Could not apply persisted display mode: {e.Message}");
-            }
+            ApplyCurrentResolution(persist: false);
 
             Application.targetFrameRate = _frameLimit;
             QualitySettings.vSyncCount = _vsync ? 1 : 0;
             ApplyUiScale();
 
-            Debug.Log($"<color=#00D2FF><b>[DisplaySettingsManager]</b></color> {_current}, fullscreen={_isFullscreen}, vSync={_vsync}, cap={_frameLimit}, uiScale={_uiScale} ({_modes.Count} modes)");
+            Debug.Log($"<color=#00D2FF><b>[DisplaySettingsManager]</b></color> {_current}, mode={_windowMode}, vSync={_vsync}, cap={_frameLimit}, uiScale={_uiScale} ({_modes.Count} modes)");
         }
 
         private void NotifyChanged() => OnDisplaySettingsChanged?.Invoke();

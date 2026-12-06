@@ -92,7 +92,7 @@ namespace WhisperingWilds.Quality
         private static readonly QualityPresetSettings LowPreset = new QualityPresetSettings
         {
             name = "Low",
-            renderScale = 0.80f,
+            renderScale = 1.0f,
             shadowDistance = 40f,
             shadowCascades = 2,
             vegetationDensity = 0.50f,
@@ -221,7 +221,7 @@ namespace WhisperingWilds.Quality
                 // Texture Streaming
                 QualitySettings.streamingMipmapsActive = true;
                 QualitySettings.streamingMipmapsMemoryBudget = settings.textureStreamingBudgetMB;
-                QualitySettings.streamingMipmapsRenderersPerFrame = 512;
+                QualitySettings.streamingMipmapsRenderersPerFrame = tier <= QualityTier.Low ? 32 : 512;
                 QualitySettings.streamingMipmapsMaxLevelReduction = tier <= QualityTier.Low ? 3 : 2;
                 QualitySettings.streamingMipmapsAddAllCameras = true;
                 QualitySettings.streamingMipmapsMaxFileIORequests = tier <= QualityTier.Low ? 256 : 1024;

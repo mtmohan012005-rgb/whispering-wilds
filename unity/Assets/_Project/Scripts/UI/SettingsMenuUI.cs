@@ -36,6 +36,12 @@ namespace WhisperingWilds.UI
         [SerializeField] private Text tamilOptionText;
         [SerializeField] private Image englishOptionBackground;
         [SerializeField] private Image tamilOptionBackground;
+        [SerializeField] private Button englishOptionButton;
+        [SerializeField] private Button tamilOptionButton;
+
+        [Header("Cinematic Intro")]
+        [Tooltip("Replays CinematicIntroController.ReplayIntro after closing Settings. Preserves WW_PlayIntroOnStartup.")]
+        [SerializeField] private Button replayIntroButton;
 
         [Header("Display Page")]
         [SerializeField] private GameObject displayPage;
@@ -71,16 +77,27 @@ namespace WhisperingWilds.UI
         [Header("Audio Page")]
         [SerializeField] private GameObject audioPage;
         [SerializeField] private Text audioTitleText;
+        [SerializeField] private Slider masterVolumeSlider;
+        [SerializeField] private Slider musicVolumeSlider;
+        [SerializeField] private Slider sfxVolumeSlider;
+        [SerializeField] private Slider ambienceVolumeSlider;
+        [SerializeField] private Slider dialogueVolumeSlider;
+        [SerializeField] private Slider cinematicVolumeSlider;
+        [SerializeField] private Slider uiVolumeSlider;
         [SerializeField] private Text masterVolValueText;
         [SerializeField] private Text musicVolValueText;
         [SerializeField] private Text sfxVolValueText;
         [SerializeField] private Text ambienceVolValueText;
         [SerializeField] private Text dialogueVolValueText;
+        [SerializeField] private Text cinematicVolValueText;
         [SerializeField] private Text uiVolValueText;
         [SerializeField] private Button masterMuteButton;
         [SerializeField] private Button musicMuteButton;
         [SerializeField] private Button sfxMuteButton;
         [SerializeField] private Button ambienceMuteButton;
+        [SerializeField] private Button dialogueMuteButton;
+        [SerializeField] private Button cinematicMuteButton;
+        [SerializeField] private Button uiMuteButton;
 
         [Header("Controls Page")]
         [SerializeField] private GameObject controlsPage;
@@ -132,7 +149,6 @@ namespace WhisperingWilds.UI
             {
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
-                RefreshAll();
                 ShowPage(_page);
                 FocusFirstControl();
             }
@@ -168,6 +184,19 @@ namespace WhisperingWilds.UI
         private UnityEngine.Events.UnityAction _onMusicMute;
         private UnityEngine.Events.UnityAction _onSfxMute;
         private UnityEngine.Events.UnityAction _onAmbienceMute;
+        private UnityEngine.Events.UnityAction _onDialogueMute;
+        private UnityEngine.Events.UnityAction _onCinematicMute;
+        private UnityEngine.Events.UnityAction _onUiMute;
+        private UnityEngine.Events.UnityAction<float> _onMasterSlider;
+        private UnityEngine.Events.UnityAction<float> _onMusicSlider;
+        private UnityEngine.Events.UnityAction<float> _onSfxSlider;
+        private UnityEngine.Events.UnityAction<float> _onAmbienceSlider;
+        private UnityEngine.Events.UnityAction<float> _onDialogueSlider;
+        private UnityEngine.Events.UnityAction<float> _onCinematicSlider;
+        private UnityEngine.Events.UnityAction<float> _onUiSlider;
+        private UnityEngine.Events.UnityAction _onSelectEnglish;
+        private UnityEngine.Events.UnityAction _onSelectTamil;
+        private UnityEngine.Events.UnityAction _onReplayIntro;
 
         private bool _buttonsHooked;
 
@@ -182,6 +211,7 @@ namespace WhisperingWilds.UI
                 DisplaySettingsManager.Instance.OnDisplaySettingsChanged += RefreshAll;
             }
 
+            EnsureReplayIntroButton();
             if (!_buttonsHooked)
             {
                 HookButtons();
@@ -238,6 +268,19 @@ namespace WhisperingWilds.UI
             _onMusicMute = ToggleMusicMute;
             _onSfxMute = ToggleSfxMute;
             _onAmbienceMute = ToggleAmbienceMute;
+            _onDialogueMute = ToggleDialogueMute;
+            _onCinematicMute = ToggleCinematicMute;
+            _onUiMute = ToggleUiMute;
+            _onMasterSlider = SetMasterVolumeFromSlider;
+            _onMusicSlider = SetMusicVolumeFromSlider;
+            _onSfxSlider = SetSfxVolumeFromSlider;
+            _onAmbienceSlider = SetAmbienceVolumeFromSlider;
+            _onDialogueSlider = SetDialogueVolumeFromSlider;
+            _onCinematicSlider = SetCinematicVolumeFromSlider;
+            _onUiSlider = SetUiVolumeFromSlider;
+            _onSelectEnglish = SelectEnglish;
+            _onSelectTamil = SelectTamil;
+            _onReplayIntro = OnReplayIntroClicked;
 
             if (languageTabButton != null) languageTabButton.onClick.AddListener(_onLanguageTab);
             if (displayTabButton != null) displayTabButton.onClick.AddListener(_onDisplayTab);
@@ -262,35 +305,179 @@ namespace WhisperingWilds.UI
             if (musicMuteButton != null) musicMuteButton.onClick.AddListener(_onMusicMute);
             if (sfxMuteButton != null) sfxMuteButton.onClick.AddListener(_onSfxMute);
             if (ambienceMuteButton != null) ambienceMuteButton.onClick.AddListener(_onAmbienceMute);
+            if (dialogueMuteButton != null) dialogueMuteButton.onClick.AddListener(_onDialogueMute);
+            if (cinematicMuteButton != null) cinematicMuteButton.onClick.AddListener(_onCinematicMute);
+            if (uiMuteButton != null) uiMuteButton.onClick.AddListener(_onUiMute);
+
+            HookSlider(masterVolumeSlider, _onMasterSlider);
+            HookSlider(musicVolumeSlider, _onMusicSlider);
+            HookSlider(sfxVolumeSlider, _onSfxSlider);
+            HookSlider(ambienceVolumeSlider, _onAmbienceSlider);
+            HookSlider(dialogueVolumeSlider, _onDialogueSlider);
+            HookSlider(cinematicVolumeSlider, _onCinematicSlider);
+            HookSlider(uiVolumeSlider, _onUiSlider);
+
+            // Language options may be plain Images/Texts in scene; wire Buttons if present, else try to add/find.
+            WireLanguageOptionButton(ref englishOptionButton, englishOptionBackground, englishOptionText, _onSelectEnglish);
+            WireLanguageOptionButton(ref tamilOptionButton, tamilOptionBackground, tamilOptionText, _onSelectTamil);
+            if (englishOptionButton != null)
+            {
+                englishOptionButton.onClick.RemoveListener(_onSelectEnglish);
+                englishOptionButton.onClick.AddListener(_onSelectEnglish);
+            }
+            if (tamilOptionButton != null)
+            {
+                tamilOptionButton.onClick.RemoveListener(_onSelectTamil);
+                tamilOptionButton.onClick.AddListener(_onSelectTamil);
+            }
+
+            EnsureReplayIntroButton();
+            if (replayIntroButton != null)
+            {
+                replayIntroButton.onClick.RemoveListener(_onReplayIntro);
+                replayIntroButton.onClick.AddListener(_onReplayIntro);
+            }
         }
 
         private void UnhookButtons()
         {
-            if (languageTabButton != null) languageTabButton.onClick.RemoveListener(_onLanguageTab);
-            if (displayTabButton != null) displayTabButton.onClick.RemoveListener(_onDisplayTab);
-            if (qualityTabButton != null) qualityTabButton.onClick.RemoveListener(_onQualityTab);
-            if (audioTabButton != null) audioTabButton.onClick.RemoveListener(_onAudioTab);
-            if (controlsTabButton != null) controlsTabButton.onClick.RemoveListener(_onControlsTab);
-            if (accessibilityTabButton != null) accessibilityTabButton.onClick.RemoveListener(_onAccessibilityTab);
-            if (closeButton != null) closeButton.onClick.RemoveListener(_onClose);
+            if (!_buttonsHooked) return;
 
-            if (uiScaleLeftButton != null) uiScaleLeftButton.onClick.RemoveListener(_onUiScaleLeft);
-            if (uiScaleRightButton != null) uiScaleRightButton.onClick.RemoveListener(_onUiScaleRight);
-            if (fullscreenToggleButton != null) fullscreenToggleButton.onClick.RemoveListener(_onFullscreenToggle);
-            if (resolutionLeftButton != null) resolutionLeftButton.onClick.RemoveListener(_onResolutionLeft);
-            if (resolutionRightButton != null) resolutionRightButton.onClick.RemoveListener(_onResolutionRight);
-            if (vsyncToggleButton != null) vsyncToggleButton.onClick.RemoveListener(_onVSyncToggle);
-            if (frameLimitLeftButton != null) frameLimitLeftButton.onClick.RemoveListener(_onFrameLimitLeft);
-            if (frameLimitRightButton != null) frameLimitRightButton.onClick.RemoveListener(_onFrameLimitRight);
-            if (qualityLeftButton != null) qualityLeftButton.onClick.RemoveListener(_onQualityLeft);
-            if (qualityRightButton != null) qualityRightButton.onClick.RemoveListener(_onQualityRight);
+            if (languageTabButton != null && _onLanguageTab != null) languageTabButton.onClick.RemoveListener(_onLanguageTab);
+            if (displayTabButton != null && _onDisplayTab != null) displayTabButton.onClick.RemoveListener(_onDisplayTab);
+            if (qualityTabButton != null && _onQualityTab != null) qualityTabButton.onClick.RemoveListener(_onQualityTab);
+            if (audioTabButton != null && _onAudioTab != null) audioTabButton.onClick.RemoveListener(_onAudioTab);
+            if (controlsTabButton != null && _onControlsTab != null) controlsTabButton.onClick.RemoveListener(_onControlsTab);
+            if (accessibilityTabButton != null && _onAccessibilityTab != null) accessibilityTabButton.onClick.RemoveListener(_onAccessibilityTab);
+            if (closeButton != null && _onClose != null) closeButton.onClick.RemoveListener(_onClose);
 
-            if (masterMuteButton != null) masterMuteButton.onClick.RemoveListener(_onMasterMute);
-            if (musicMuteButton != null) musicMuteButton.onClick.RemoveListener(_onMusicMute);
-            if (sfxMuteButton != null) sfxMuteButton.onClick.RemoveListener(_onSfxMute);
-            if (ambienceMuteButton != null) ambienceMuteButton.onClick.RemoveListener(_onAmbienceMute);
+            if (uiScaleLeftButton != null && _onUiScaleLeft != null) uiScaleLeftButton.onClick.RemoveListener(_onUiScaleLeft);
+            if (uiScaleRightButton != null && _onUiScaleRight != null) uiScaleRightButton.onClick.RemoveListener(_onUiScaleRight);
+            if (fullscreenToggleButton != null && _onFullscreenToggle != null) fullscreenToggleButton.onClick.RemoveListener(_onFullscreenToggle);
+            if (resolutionLeftButton != null && _onResolutionLeft != null) resolutionLeftButton.onClick.RemoveListener(_onResolutionLeft);
+            if (resolutionRightButton != null && _onResolutionRight != null) resolutionRightButton.onClick.RemoveListener(_onResolutionRight);
+            if (vsyncToggleButton != null && _onVSyncToggle != null) vsyncToggleButton.onClick.RemoveListener(_onVSyncToggle);
+            if (frameLimitLeftButton != null && _onFrameLimitLeft != null) frameLimitLeftButton.onClick.RemoveListener(_onFrameLimitLeft);
+            if (frameLimitRightButton != null && _onFrameLimitRight != null) frameLimitRightButton.onClick.RemoveListener(_onFrameLimitRight);
+            if (qualityLeftButton != null && _onQualityLeft != null) qualityLeftButton.onClick.RemoveListener(_onQualityLeft);
+            if (qualityRightButton != null && _onQualityRight != null) qualityRightButton.onClick.RemoveListener(_onQualityRight);
+
+            if (masterMuteButton != null && _onMasterMute != null) masterMuteButton.onClick.RemoveListener(_onMasterMute);
+            if (musicMuteButton != null && _onMusicMute != null) musicMuteButton.onClick.RemoveListener(_onMusicMute);
+            if (sfxMuteButton != null && _onSfxMute != null) sfxMuteButton.onClick.RemoveListener(_onSfxMute);
+            if (ambienceMuteButton != null && _onAmbienceMute != null) ambienceMuteButton.onClick.RemoveListener(_onAmbienceMute);
+            if (dialogueMuteButton != null && _onDialogueMute != null) dialogueMuteButton.onClick.RemoveListener(_onDialogueMute);
+            if (cinematicMuteButton != null && _onCinematicMute != null) cinematicMuteButton.onClick.RemoveListener(_onCinematicMute);
+            if (uiMuteButton != null && _onUiMute != null) uiMuteButton.onClick.RemoveListener(_onUiMute);
+
+            UnhookSlider(masterVolumeSlider, _onMasterSlider);
+            UnhookSlider(musicVolumeSlider, _onMusicSlider);
+            UnhookSlider(sfxVolumeSlider, _onSfxSlider);
+            UnhookSlider(ambienceVolumeSlider, _onAmbienceSlider);
+            UnhookSlider(dialogueVolumeSlider, _onDialogueSlider);
+            UnhookSlider(cinematicVolumeSlider, _onCinematicSlider);
+            UnhookSlider(uiVolumeSlider, _onUiSlider);
+
+            if (englishOptionButton != null && _onSelectEnglish != null) englishOptionButton.onClick.RemoveListener(_onSelectEnglish);
+            if (tamilOptionButton != null && _onSelectTamil != null) tamilOptionButton.onClick.RemoveListener(_onSelectTamil);
+            if (replayIntroButton != null && _onReplayIntro != null) replayIntroButton.onClick.RemoveListener(_onReplayIntro);
 
             _buttonsHooked = false;
+        }
+
+        private void EnsureReplayIntroButton()
+        {
+            Button existing = null;
+            foreach (Button button in GetComponentsInChildren<Button>(true))
+            {
+                if (button != null && button.name == "Btn_ReplayIntro")
+                {
+                    existing = button;
+                    break;
+                }
+            }
+
+            if (existing != null)
+            {
+                replayIntroButton = existing;
+            }
+            else if (replayIntroButton == null)
+            {
+                Transform parent = languagePage != null
+                    ? languagePage.transform
+                    : (panelRoot != null ? panelRoot.transform : transform);
+
+                var go = new GameObject("Btn_ReplayIntro", typeof(RectTransform), typeof(Image), typeof(Button));
+                go.transform.SetParent(parent, false);
+                go.transform.SetAsLastSibling();
+
+                var rect = go.GetComponent<RectTransform>();
+                rect.sizeDelta = new Vector2(220f, 36f);
+
+                var image = go.GetComponent<Image>();
+                image.color = new Color(0.08f, 0.09f, 0.10f, 0.72f);
+
+                var button = go.GetComponent<Button>();
+                button.targetGraphic = image;
+                button.transition = Selectable.Transition.ColorTint;
+                replayIntroButton = button;
+
+                var layout = go.AddComponent<LayoutElement>();
+                layout.minHeight = 32f;
+                layout.preferredHeight = 36f;
+
+                var textGo = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+                textGo.transform.SetParent(go.transform, false);
+                var textRect = textGo.GetComponent<RectTransform>();
+                textRect.anchorMin = Vector2.zero;
+                textRect.anchorMax = Vector2.one;
+                textRect.offsetMin = Vector2.zero;
+                textRect.offsetMax = Vector2.zero;
+
+                var text = textGo.GetComponent<Text>();
+                text.alignment = TextAnchor.MiddleCenter;
+                text.color = new Color(0.949f, 0.910f, 0.835f, 0.96f);
+                text.fontSize = 18;
+                text.font = languageTitleText != null && languageTitleText.font != null
+                    ? languageTitleText.font
+                    : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                text.raycastTarget = false;
+            }
+
+            replayIntroButton.interactable = true;
+            Navigation nav = replayIntroButton.navigation;
+            nav.mode = Navigation.Mode.Automatic;
+            replayIntroButton.navigation = nav;
+            replayIntroButton.gameObject.SetActive(true);
+        }
+
+        public void OnReplayIntroClicked()
+        {
+            var intro = FindAnyObjectByType<CinematicIntroController>();
+            if (intro == null) return;
+
+            // Close settings and every other modal first; ReplayIntro then hides menuRoot for the intro.
+            SetVisible(false);
+            intro.ReplayIntro();
+        }
+
+        private static void WireLanguageOptionButton(ref Button buttonRef, Image background, Text label, UnityEngine.Events.UnityAction fallbackAction)
+        {
+            if (buttonRef != null) return;
+            if (background != null)
+            {
+                buttonRef = background.GetComponent<Button>();
+                if (buttonRef == null) buttonRef = background.gameObject.AddComponent<Button>();
+                buttonRef.targetGraphic = background;
+                return;
+            }
+            if (label != null)
+            {
+                buttonRef = label.GetComponent<Button>();
+                if (buttonRef == null) buttonRef = label.gameObject.AddComponent<Button>();
+                var graphic = label.GetComponent<Graphic>();
+                if (graphic != null) buttonRef.targetGraphic = graphic;
+            }
         }
 
         public void ShowPage(Page page)
@@ -302,7 +489,17 @@ namespace WhisperingWilds.UI
             if (audioPage != null) audioPage.SetActive(page == Page.Audio);
             if (controlsPage != null) controlsPage.SetActive(page == Page.Controls);
             if (accessibilityPage != null) accessibilityPage.SetActive(page == Page.Accessibility);
+            ApplyAudioUiPolicy();
             RefreshAll();
+        }
+
+        private void ApplyAudioUiPolicy()
+        {
+            // Production UI policy: remove Master Volume control from settings (independent channel controls remain).
+            if (masterVolumeSlider != null) masterVolumeSlider.gameObject.SetActive(false);
+            if (masterMuteButton != null) masterMuteButton.gameObject.SetActive(false);
+            // Keep master value text hidden if it is part of a dedicated master row; safe no-op otherwise.
+            if (masterVolValueText != null) masterVolValueText.gameObject.SetActive(false);
         }
 
         private void FocusFirstControl()
@@ -351,7 +548,13 @@ namespace WhisperingWilds.UI
         {
             DisplaySettingsManager mgr = DisplaySettingsManager.Instance;
             if (mgr == null) return;
-            mgr.SetFullscreen(!mgr.IsFullscreen);
+            WindowMode next = mgr.CurrentWindowMode switch
+            {
+                WindowMode.Windowed => WindowMode.BorderlessFullscreen,
+                WindowMode.BorderlessFullscreen => WindowMode.FullscreenExclusive,
+                _ => WindowMode.Windowed
+            };
+            mgr.SetWindowMode(next);
             RefreshAll();
         }
 
@@ -457,6 +660,15 @@ namespace WhisperingWilds.UI
             RefreshAll();
         }
 
+        public void AdjustCinematicVolume(float delta)
+        {
+            var s = SettingsMenuController.Instance;
+            if (s == null) return;
+            s.cinematicVolume = Mathf.Clamp01(s.cinematicVolume + delta);
+            s.SaveSettings();
+            RefreshAll();
+        }
+
         public void AdjustUiVolume(float delta)
         {
             var s = SettingsMenuController.Instance;
@@ -495,6 +707,108 @@ namespace WhisperingWilds.UI
             var s = SettingsMenuController.Instance;
             if (s == null) return;
             s.ToggleSfxMute();
+            RefreshAll();
+        }
+
+        public void ToggleDialogueMute()
+        {
+            var s = SettingsMenuController.Instance;
+            if (s == null) return;
+            s.ToggleDialogueMute();
+            RefreshAll();
+        }
+
+        public void ToggleCinematicMute()
+        {
+            var s = SettingsMenuController.Instance;
+            if (s == null) return;
+            s.ToggleCinematicMute();
+            RefreshAll();
+        }
+
+        public void ToggleUiMute()
+        {
+            var s = SettingsMenuController.Instance;
+            if (s == null) return;
+            s.ToggleUiMute();
+            RefreshAll();
+        }
+
+        private static void HookSlider(Slider slider, UnityEngine.Events.UnityAction<float> handler)
+        {
+            if (slider == null || handler == null) return;
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.wholeNumbers = false;
+            slider.onValueChanged.AddListener(handler);
+        }
+
+        private static void UnhookSlider(Slider slider, UnityEngine.Events.UnityAction<float> handler)
+        {
+            if (slider == null || handler == null) return;
+            slider.onValueChanged.RemoveListener(handler);
+        }
+
+        private void SetMasterVolumeFromSlider(float v)
+        {
+            var s = SettingsMenuController.Instance;
+            if (s == null) return;
+            s.masterVolume = Mathf.Clamp01(v);
+            s.SaveSettings();
+            RefreshAll();
+        }
+
+        private void SetMusicVolumeFromSlider(float v)
+        {
+            var s = SettingsMenuController.Instance;
+            if (s == null) return;
+            s.musicVolume = Mathf.Clamp01(v);
+            s.SaveSettings();
+            RefreshAll();
+        }
+
+        private void SetSfxVolumeFromSlider(float v)
+        {
+            var s = SettingsMenuController.Instance;
+            if (s == null) return;
+            s.sfxVolume = Mathf.Clamp01(v);
+            s.SaveSettings();
+            RefreshAll();
+        }
+
+        private void SetAmbienceVolumeFromSlider(float v)
+        {
+            var s = SettingsMenuController.Instance;
+            if (s == null) return;
+            s.ambienceVolume = Mathf.Clamp01(v);
+            s.SaveSettings();
+            RefreshAll();
+        }
+
+        private void SetDialogueVolumeFromSlider(float v)
+        {
+            var s = SettingsMenuController.Instance;
+            if (s == null) return;
+            s.dialogueVolume = Mathf.Clamp01(v);
+            s.SaveSettings();
+            RefreshAll();
+        }
+
+        private void SetCinematicVolumeFromSlider(float v)
+        {
+            var s = SettingsMenuController.Instance;
+            if (s == null) return;
+            s.cinematicVolume = Mathf.Clamp01(v);
+            s.SaveSettings();
+            RefreshAll();
+        }
+
+        private void SetUiVolumeFromSlider(float v)
+        {
+            var s = SettingsMenuController.Instance;
+            if (s == null) return;
+            s.uiVolume = Mathf.Clamp01(v);
+            s.SaveSettings();
             RefreshAll();
         }
 
@@ -634,6 +948,7 @@ namespace WhisperingWilds.UI
             SetText(languageTitleText, "settings.language");
             SetText(englishOptionText, "settings.language.english");
             SetText(tamilOptionText, "settings.language.tamil");
+            SetText(replayIntroButton != null ? replayIntroButton.GetComponentInChildren<Text>(true) : null, "intro.replay");
             SetText(displayTitleText, "settings.display");
             SetText(uiScaleLabelText, "settings.ui_scale");
             SetText(fullscreenLabelText, "settings.fullscreen");
@@ -673,10 +988,27 @@ namespace WhisperingWilds.UI
             if (mgr == null) return;
 
             SetText(uiScaleValueText, UiScaleKey(mgr.UiScale));
-            SetText(fullscreenValueText, mgr.IsFullscreen ? "settings.on" : "settings.off");
+            if (fullscreenValueText != null)
+            {
+                var loc = LocalizationManager.Instance;
+                string Get(string key, string fallback) => loc != null ? loc.GetForDisplay(key) : fallback;
+                fullscreenValueText.text = mgr.CurrentWindowMode switch
+                {
+                    WindowMode.Windowed => Get("settings.windowed", "Windowed"),
+                    WindowMode.BorderlessFullscreen => Get("settings.borderless", "Borderless"),
+                    WindowMode.FullscreenExclusive => Get("settings.fullscreen_exclusive", "Fullscreen"),
+                    _ => mgr.IsFullscreen ? Get("settings.on", "On") : Get("settings.off", "Off")
+                };
+            }
             SetText(vsyncValueText, mgr.VSyncEnabled ? "settings.on" : "settings.off");
             // Dynamic numeric values are displayed directly, not looked up as localization keys
-            if (frameLimitValueText != null) frameLimitValueText.text = mgr.FrameLimit < 0 ? "Unlimited" : mgr.FrameLimit.ToString();
+            if (frameLimitValueText != null)
+            {
+                var loc = LocalizationManager.Instance;
+                frameLimitValueText.text = mgr.FrameLimit < 0
+                    ? (loc != null ? loc.GetForDisplay("settings.unlimited") : "Unlimited")
+                    : mgr.FrameLimit.ToString();
+            }
             if (resolutionValueText != null) resolutionValueText.text = $"{mgr.CurrentMode.width} x {mgr.CurrentMode.height}";
 
             bool modesAvailable = mgr.SupportedModes.Count > 0;
@@ -700,27 +1032,55 @@ namespace WhisperingWilds.UI
             SetAudioValueText(musicVolValueText, s.musicVolume, s.muteMusic);
             SetAudioValueText(sfxVolValueText, s.sfxVolume, s.muteSfx);
             SetAudioValueText(ambienceVolValueText, s.ambienceVolume, s.muteAmbience);
-            if (dialogueVolValueText != null) dialogueVolValueText.text = $"{Mathf.RoundToInt(s.dialogueVolume * 100)}%";
-            if (uiVolValueText != null) uiVolValueText.text = $"{Mathf.RoundToInt(s.uiVolume * 100)}%";
+            SetAudioValueText(dialogueVolValueText, s.dialogueVolume, s.muteDialogue);
+            SetAudioValueText(cinematicVolValueText, s.cinematicVolume, s.muteCinematic);
+            SetAudioValueText(uiVolValueText, s.uiVolume, s.muteUi);
+
+            SyncSlider(masterVolumeSlider, s.masterVolume);
+            SyncSlider(musicVolumeSlider, s.musicVolume);
+            SyncSlider(sfxVolumeSlider, s.sfxVolume);
+            SyncSlider(ambienceVolumeSlider, s.ambienceVolume);
+            SyncSlider(dialogueVolumeSlider, s.dialogueVolume);
+            SyncSlider(cinematicVolumeSlider, s.cinematicVolume);
+            SyncSlider(uiVolumeSlider, s.uiVolume);
 
             UpdateMuteButtonLabel(masterMuteButton, s.muteMaster);
             UpdateMuteButtonLabel(musicMuteButton, s.muteMusic);
             UpdateMuteButtonLabel(sfxMuteButton, s.muteSfx);
             UpdateMuteButtonLabel(ambienceMuteButton, s.muteAmbience);
+            UpdateMuteButtonLabel(dialogueMuteButton, s.muteDialogue);
+            UpdateMuteButtonLabel(cinematicMuteButton, s.muteCinematic);
+            UpdateMuteButtonLabel(uiMuteButton, s.muteUi);
+        }
+
+        private static void SyncSlider(Slider slider, float value)
+        {
+            if (slider == null) return;
+            float clamped = Mathf.Clamp01(value);
+            if (!Mathf.Approximately(slider.value, clamped))
+            {
+                slider.SetValueWithoutNotify(clamped);
+            }
         }
 
         private static void SetAudioValueText(Text label, float value, bool muted)
         {
             if (label == null) return;
             int pct = Mathf.RoundToInt(Mathf.Clamp01(value) * 100f);
-            label.text = muted ? $"Muted ({pct}%)" : $"{pct}%";
+            var mgr = LocalizationManager.Instance;
+            string mutedText = mgr != null ? mgr.GetForDisplay("settings.audio.muted") : "Muted";
+            label.text = muted ? $"{mutedText} ({pct}%)" : $"{pct}%";
         }
 
         private static void UpdateMuteButtonLabel(Button button, bool muted)
         {
             if (button == null) return;
             var txt = button.GetComponentInChildren<Text>(true);
-            if (txt != null) txt.text = muted ? "Unmute" : "Mute";
+            if (txt == null) return;
+            var mgr = LocalizationManager.Instance;
+            txt.text = muted
+                ? (mgr != null ? mgr.GetForDisplay("settings.audio.unmute") : "Unmute")
+                : (mgr != null ? mgr.GetForDisplay("settings.audio.mute") : "Mute");
         }
 
         private void RefreshControlsValues()

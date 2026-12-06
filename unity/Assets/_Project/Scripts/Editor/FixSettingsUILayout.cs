@@ -1,4 +1,6 @@
-﻿using UnityEditor;
+using System.Collections.Generic;
+using System.Text;
+using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -6,64 +8,118 @@ using UnityEngine.UI;
 
 namespace WhisperingWilds.Editor
 {
+    /// <summary>
+    /// Editor utility to normalize Settings UI row layout in 00_Boot.
+    /// Safe and repeatable: locates the actual SettingsMenuUI/SettingsPanel (including inactive objects),
+    /// applies layout fixes only to rows that exist, and reports diagnostics instead of failing silently.
+    /// </summary>
     public static class FixSettingsUILayout
     {
-        [MenuItem("WhisperingWilds/Fix Settings UI Layout")]
+        private const string BootScenePath = "Assets/_Project/Scenes/00_Boot.unity";
+        private const string MenuPath = "WhisperingWilds/Fix Settings UI Layout";
+
+        [MenuItem(MenuPath)]
         public static void FixBootSettingsLayout()
         {
-            string scenePath = "Assets/_Project/Scenes/00_Boot.unity";
-            var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+            bool sceneWasLoaded = IsSceneLoaded(BootScenePath);
+            Scene scene = default;
+            bool openedByUtility = false;
 
-            GameObject panel = null;
-            var ui = Object.FindFirstObjectByType<WhisperingWilds.UI.SettingsMenuUI>(FindObjectsInactive.Include);
-            if (ui != null) panel = ui.gameObject;
-            if (panel == null) panel = GameObject.Find("SettingsPanel");
-            if (panel == null)
+            try
             {
-                Debug.LogError("[FixSettingsUILayout] SettingsPanel not found.");
-                return;
+                scene = GetLoadedScene(BootScenePath);
+                if (!scene.IsValid() || !scene.isLoaded)
+                {
+                    if (!System.IO.File.Exists(BootScenePath))
+                    {
+                        Debug.LogError($"[FixSettingsUILayout] Boot scene not found at '{BootScenePath}'. Open the correct boot scene or regenerate it via Tools/Whispering Wilds/Build Boot Scene.");
+                        return;
+                    }
+
+                    scene = EditorSceneManager.OpenScene(BootScenePath, OpenSceneMode.Single);
+                    openedByUtility = !sceneWasLoaded;
+                }
+
+                if (!scene.IsValid() || !scene.isLoaded)
+                {
+                    Debug.LogError($"[FixSettingsUILayout] Failed to open/load boot scene '{BootScenePath}'.");
+                    return;
+                }
+
+                GameObject panel = FindSettingsPanel(scene, out string findDiagnostics);
+                if (panel == null)
+                {
+                    Debug.LogError(
+                        "[FixSettingsUILayout] Settings panel not found. " +
+                        "Expected a GameObject with WhisperingWilds.UI.SettingsMenuUI (preferred) or named 'SettingsPanel' in the boot scene hierarchy. " +
+                        "This can happen if 00_Boot has not been generated yet, is out of sync, or uses a different hierarchy. " +
+                        "Open/regenerate 00_Boot with Tools/Whispering Wilds/Build Boot Scene and re-run. " +
+                        findDiagnostics);
+                    return;
+                }
+
+                Debug.Log($"[FixSettingsUILayout] Found settings panel '{GetHierarchyPath(panel.transform)}' (activeSelf={panel.activeSelf}, activeInHierarchy={panel.activeInHierarchy}) in scene '{scene.path}'. Applying layout fixes to existing rows only.");
+
+                int fixedRows = 0;
+                int missingRows = 0;
+
+                // Display page rows
+                fixedRows += FixStepperRow(panel.transform, "Page_Display/Row_UiScale", "UI Scale") ? 1 : 0;
+                missingRows += RowExists(panel.transform, "Page_Display/Row_UiScale") ? 0 : 1;
+                fixedRows += FixToggleRow(panel.transform, "Page_Display/Row_Fullscreen", "Window Mode") ? 1 : 0;
+                fixedRows += FixStepperRow(panel.transform, "Page_Display/Row_Resolution", "Resolution") ? 1 : 0;
+                fixedRows += FixToggleRow(panel.transform, "Page_Display/Row_VSync", "VSync") ? 1 : 0;
+                fixedRows += FixStepperRow(panel.transform, "Page_Display/Row_FrameLimit", "Frame Rate Limit") ? 1 : 0;
+
+                // Audio (Row_MasterVol may be absent by design in newer layouts; handled as optional/missing-safe)
+                fixedRows += FixStepperRow(panel.transform, "Page_Audio/Row_MasterVol", "Master Volume") ? 1 : 0;
+                fixedRows += FixStepperRow(panel.transform, "Page_Audio/Row_MusicVol", "Background Music") ? 1 : 0;
+                fixedRows += FixStepperRow(panel.transform, "Page_Audio/Row_AmbienceVol", "Environment & Nature Sounds") ? 1 : 0;
+                fixedRows += FixStepperRow(panel.transform, "Page_Audio/Row_SfxVol", "Sound Effects") ? 1 : 0;
+                fixedRows += FixStepperRow(panel.transform, "Page_Audio/Row_DialogueVol", "Character Dialogue & Voice") ? 1 : 0;
+                fixedRows += FixStepperRow(panel.transform, "Page_Audio/Row_CinematicVol", "Cinematic & Intro Audio") ? 1 : 0;
+                fixedRows += FixStepperRow(panel.transform, "Page_Audio/Row_UiVol", "UI Sounds") ? 1 : 0;
+
+                // Controls
+                fixedRows += FixStepperRow(panel.transform, "Page_Controls/Row_MouseSens", "Mouse Sensitivity") ? 1 : 0;
+                fixedRows += FixToggleRow(panel.transform, "Page_Controls/Row_InvertY", "Invert Y") ? 1 : 0;
+                fixedRows += FixToggleRow(panel.transform, "Page_Controls/Row_InvertX", "Invert X") ? 1 : 0;
+                fixedRows += FixValueOnlyRow(panel.transform, "Page_Controls/Row_CameraSmooth", "Camera Smoothing") ? 1 : 0;
+                fixedRows += FixToggleRow(panel.transform, "Page_Controls/Row_SprintMode", "Sprint Mode") ? 1 : 0;
+                fixedRows += FixToggleRow(panel.transform, "Page_Controls/Row_CrouchMode", "Crouch Mode") ? 1 : 0;
+
+                // Accessibility
+                fixedRows += FixToggleRow(panel.transform, "Page_Accessibility/Row_Subtitles", "Subtitles") ? 1 : 0;
+                fixedRows += FixToggleRow(panel.transform, "Page_Accessibility/Row_SubtitleBg", "Subtitle Background") ? 1 : 0;
+                fixedRows += FixToggleRow(panel.transform, "Page_Accessibility/Row_SubtitleSize", "Subtitle Size", "Cycle") ? 1 : 0;
+                fixedRows += FixToggleRow(panel.transform, "Page_Accessibility/Row_ScreenShake", "Screen Shake") ? 1 : 0;
+                fixedRows += FixToggleRow(panel.transform, "Page_Accessibility/Row_MotionBlur", "Motion Blur") ? 1 : 0;
+                fixedRows += FixToggleRow(panel.transform, "Page_Accessibility/Row_Colorblind", "Colorblind Mode", "Cycle") ? 1 : 0;
+
+                // Ensure pages/titles are reasonably placed
+                NudgeTitle(panel.transform, "Page_Display/Title", 0.84f);
+                NudgeTitle(panel.transform, "Page_Audio/Title", 0.84f);
+                NudgeTitle(panel.transform, "Page_Controls/Title", 0.84f);
+                NudgeTitle(panel.transform, "Page_Accessibility/Title", 0.84f);
+                NudgeTitle(panel.transform, "Page_Language/Title", 0.84f);
+                NudgeTitle(panel.transform, "Page_Quality/Title", 0.84f);
+
+                if (scene.isLoaded)
+                {
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    bool saved = EditorSceneManager.SaveScene(scene);
+                    if (!saved)
+                    {
+                        Debug.LogWarning($"[FixSettingsUILayout] Layout fixes applied but scene save returned false for '{scene.path}'.");
+                    }
+                }
+
+                Debug.Log($"[FixSettingsUILayout] Completed. Panel='{panel.name}', fixedRows={fixedRows}, scene='{scene.path}'. Missing/optional rows are skipped with warnings only.");
             }
-
-            // Display page rows
-            FixStepperRow(panel.transform, "Page_Display/Row_UiScale", "UI Scale");
-            FixToggleRow(panel.transform, "Page_Display/Row_Fullscreen", "Fullscreen");
-            FixStepperRow(panel.transform, "Page_Display/Row_Resolution", "Resolution");
-            FixToggleRow(panel.transform, "Page_Display/Row_VSync", "VSync");
-            FixStepperRow(panel.transform, "Page_Display/Row_FrameLimit", "Frame Rate Limit");
-
-            // Audio
-            FixStepperRow(panel.transform, "Page_Audio/Row_MasterVol", "Master Volume");
-            FixStepperRow(panel.transform, "Page_Audio/Row_MusicVol", "Music Volume");
-            FixStepperRow(panel.transform, "Page_Audio/Row_SfxVol", "SFX Volume");
-            FixStepperRow(panel.transform, "Page_Audio/Row_AmbienceVol", "Ambience Volume");
-            FixStepperRow(panel.transform, "Page_Audio/Row_DialogueVol", "Dialogue Volume");
-            FixStepperRow(panel.transform, "Page_Audio/Row_UiVol", "UI Volume");
-
-            // Controls
-            FixStepperRow(panel.transform, "Page_Controls/Row_MouseSens", "Mouse Sensitivity");
-            FixToggleRow(panel.transform, "Page_Controls/Row_InvertY", "Invert Y");
-            FixToggleRow(panel.transform, "Page_Controls/Row_InvertX", "Invert X");
-            FixValueOnlyRow(panel.transform, "Page_Controls/Row_CameraSmooth", "Camera Smoothing");
-            FixToggleRow(panel.transform, "Page_Controls/Row_SprintMode", "Sprint Mode");
-            FixToggleRow(panel.transform, "Page_Controls/Row_CrouchMode", "Crouch Mode");
-
-            // Accessibility
-            FixToggleRow(panel.transform, "Page_Accessibility/Row_Subtitles", "Subtitles");
-            FixToggleRow(panel.transform, "Page_Accessibility/Row_SubtitleBg", "Subtitle Background");
-            FixToggleRow(panel.transform, "Page_Accessibility/Row_SubtitleSize", "Subtitle Size", "Cycle");
-            FixToggleRow(panel.transform, "Page_Accessibility/Row_ScreenShake", "Screen Shake");
-            FixToggleRow(panel.transform, "Page_Accessibility/Row_MotionBlur", "Motion Blur");
-            FixToggleRow(panel.transform, "Page_Accessibility/Row_Colorblind", "Colorblind Mode", "Cycle");
-
-            // Ensure pages/titles are reasonably placed
-            NudgeTitle(panel.transform, "Page_Display/Title", 0.84f);
-            NudgeTitle(panel.transform, "Page_Audio/Title", 0.84f);
-            NudgeTitle(panel.transform, "Page_Controls/Title", 0.84f);
-            NudgeTitle(panel.transform, "Page_Accessibility/Title", 0.84f);
-
-            EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
-            Debug.Log("[FixSettingsUILayout] Settings UI layout updated in 00_Boot.");
+            catch (System.Exception ex)
+            {
+                Debug.LogError($"[FixSettingsUILayout] Failed safely: {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
+            }
         }
 
         private static void NudgeTitle(Transform root, string path, float y)
@@ -86,11 +142,12 @@ namespace WhisperingWilds.Editor
                 case "Page_Display/Row_VSync": return 0.42f;
                 case "Page_Display/Row_FrameLimit": return 0.34f;
                 // Audio
-                case "Page_Audio/Row_MasterVol": return 0.72f;
-                case "Page_Audio/Row_MusicVol": return 0.62f;
+                case "Page_Audio/Row_MasterVol": return 0.76f;
+                case "Page_Audio/Row_MusicVol": return 0.72f;
+                case "Page_Audio/Row_AmbienceVol": return 0.62f;
                 case "Page_Audio/Row_SfxVol": return 0.52f;
-                case "Page_Audio/Row_AmbienceVol": return 0.42f;
-                case "Page_Audio/Row_DialogueVol": return 0.32f;
+                case "Page_Audio/Row_DialogueVol": return 0.42f;
+                case "Page_Audio/Row_CinematicVol": return 0.32f;
                 case "Page_Audio/Row_UiVol": return 0.22f;
                 // Controls
                 case "Page_Controls/Row_MouseSens": return 0.72f;
@@ -224,10 +281,10 @@ namespace WhisperingWilds.Editor
             return t;
         }
 
-        private static void FixStepperRow(Transform panel, string path, string labelText)
+        private static bool FixStepperRow(Transform panel, string path, string labelText)
         {
             var row = FindRow(panel, path);
-            if (row == null) return;
+            if (row == null) return false;
             ConfigureRow(row, path);
             EnsureLabel(row, labelText);
 
@@ -249,7 +306,7 @@ namespace WhisperingWilds.Editor
             // Fallback: if not identified (e.g. duplicate names "Toggle"), assign by order
             if (left == null || right == null)
             {
-                var buttons = new System.Collections.Generic.List<RectTransform>();
+                var buttons = new List<RectTransform>();
                 foreach (Transform child in row)
                 {
                     if (child.GetComponent<Button>() != null) buttons.Add(child as RectTransform);
@@ -262,12 +319,13 @@ namespace WhisperingWilds.Editor
             }
             if (left != null) { left.name = "Btn_Left"; LayoutButton(left, true, false); }
             if (right != null) { right.name = "Btn_Right"; LayoutButton(right, false, false); }
+            return true;
         }
 
-        private static void FixToggleRow(Transform panel, string path, string labelText, string actionLabel = null)
+        private static bool FixToggleRow(Transform panel, string path, string labelText, string actionLabel = null)
         {
             var row = FindRow(panel, path);
-            if (row == null) return;
+            if (row == null) return false;
             ConfigureRow(row, path);
             EnsureLabel(row, labelText);
 
@@ -286,16 +344,171 @@ namespace WhisperingWilds.Editor
                     if (txt != null) txt.text = actionLabel;
                 }
             }
+            return true;
         }
 
-        private static void FixValueOnlyRow(Transform panel, string path, string labelText)
+        private static bool FixValueOnlyRow(Transform panel, string path, string labelText)
         {
             var row = FindRow(panel, path);
-            if (row == null) return;
+            if (row == null) return false;
             ConfigureRow(row, path);
             EnsureLabel(row, labelText);
             var value = row.Find("Value") as RectTransform;
             LayoutValue(value);
+            return true;
+        }
+
+        private static bool RowExists(Transform panel, string path)
+        {
+            return panel != null && panel.Find(path) != null;
+        }
+
+        private static bool IsSceneLoaded(string scenePath)
+        {
+            var s = GetLoadedScene(scenePath);
+            return s.IsValid() && s.isLoaded;
+        }
+
+        private static Scene GetLoadedScene(string scenePath)
+        {
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                var s = SceneManager.GetSceneAt(i);
+                if (string.Equals(s.path, scenePath, System.StringComparison.OrdinalIgnoreCase))
+                    return s;
+            }
+            return default;
+        }
+
+        private static GameObject FindSettingsPanel(Scene scene, out string diagnostics)
+        {
+            var sb = new StringBuilder();
+            sb.Append("Diagnostics: ");
+
+            // 1) Prefer SettingsMenuUI component in the target scene (including inactive)
+            var ui = FindComponentInScene<WhisperingWilds.UI.SettingsMenuUI>(scene);
+            if (ui != null)
+            {
+                diagnostics = sb.ToString() + $"found SettingsMenuUI component on '{GetHierarchyPath(ui.transform)}'.";
+                return ui.gameObject;
+            }
+
+            // 2) Search by common names in target scene hierarchy (including inactive)
+            GameObject byName = FindGameObjectInSceneByName(scene, "SettingsPanel");
+            if (byName == null) byName = FindGameObjectInSceneByName(scene, "Settings Panel");
+            if (byName != null)
+            {
+                diagnostics = sb.ToString() + $"found GameObject by name '{byName.name}' at '{GetHierarchyPath(byName.transform)}' (no SettingsMenuUI component lookup required).";
+                return byName;
+            }
+
+            // 3) Fallback: any SettingsMenuUI anywhere in loaded objects (in case scene reference mismatch)
+            var anyUi = Object.FindAnyObjectByType<WhisperingWilds.UI.SettingsMenuUI>(FindObjectsInactive.Include);
+            if (anyUi != null)
+            {
+                diagnostics = sb.ToString() + $"found SettingsMenuUI outside target-scene lookup at '{GetHierarchyPath(anyUi.transform)}' (scene='{anyUi.gameObject.scene.path}').";
+                return anyUi.gameObject;
+            }
+
+            // 4) Fallback: search all loaded scenes for named panel
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                var s = SceneManager.GetSceneAt(i);
+                if (!s.isLoaded) continue;
+                byName = FindGameObjectInSceneByName(s, "SettingsPanel");
+                if (byName == null) byName = FindGameObjectInSceneByName(s, "Settings Panel");
+                if (byName != null)
+                {
+                    diagnostics = sb.ToString() + $"found named panel in loaded scene '{s.path}' at '{GetHierarchyPath(byName.transform)}'.";
+                    return byName;
+                }
+            }
+
+            sb.Append($"searched scene='{scene.path}', loadedScenes={SceneManager.sceneCount}, ");
+            var candidates = new List<string>();
+            CollectNamedCandidates(scene, candidates, "Settings");
+            if (candidates.Count == 0) sb.Append("no '*Settings*' candidates found.");
+            else
+            {
+                sb.Append("candidates=");
+                sb.Append(string.Join("; ", candidates.ToArray(), 0, Mathf.Min(candidates.Count, 10)));
+                if (candidates.Count > 10) sb.Append($" (+{candidates.Count - 10} more)");
+            }
+
+            diagnostics = sb.ToString();
+            return null;
+        }
+
+        private static T FindComponentInScene<T>(Scene scene) where T : Component
+        {
+            if (!scene.IsValid() || !scene.isLoaded) return null;
+            var roots = scene.GetRootGameObjects();
+            for (int i = 0; i < roots.Length; i++)
+            {
+                var found = roots[i].GetComponentInChildren<T>(true);
+                if (found != null) return found;
+            }
+            return null;
+        }
+
+        private static GameObject FindGameObjectInSceneByName(Scene scene, string name)
+        {
+            if (!scene.IsValid() || !scene.isLoaded) return null;
+            var roots = scene.GetRootGameObjects();
+            for (int i = 0; i < roots.Length; i++)
+            {
+                var found = FindInChildrenByName(roots[i].transform, name);
+                if (found != null) return found.gameObject;
+            }
+            return null;
+        }
+
+        private static Transform FindInChildrenByName(Transform root, string name)
+        {
+            if (root == null) return null;
+            if (string.Equals(root.name, name, System.StringComparison.OrdinalIgnoreCase))
+                return root;
+            for (int i = 0; i < root.childCount; i++)
+            {
+                var found = FindInChildrenByName(root.GetChild(i), name);
+                if (found != null) return found;
+            }
+            return null;
+        }
+
+        private static void CollectNamedCandidates(Scene scene, List<string> results, string contains)
+        {
+            if (!scene.IsValid() || !scene.isLoaded || results == null) return;
+            var roots = scene.GetRootGameObjects();
+            for (int i = 0; i < roots.Length; i++)
+            {
+                CollectNamedCandidatesRecursive(roots[i].transform, results, contains);
+            }
+        }
+
+        private static void CollectNamedCandidatesRecursive(Transform t, List<string> results, string contains)
+        {
+            if (t == null || results == null) return;
+            if (!string.IsNullOrEmpty(t.name) && t.name.IndexOf(contains, System.StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                results.Add(GetHierarchyPath(t));
+            }
+            for (int i = 0; i < t.childCount; i++)
+            {
+                CollectNamedCandidatesRecursive(t.GetChild(i), results, contains);
+            }
+        }
+
+        private static string GetHierarchyPath(Transform t)
+        {
+            if (t == null) return "<null>";
+            string path = t.name;
+            while (t.parent != null)
+            {
+                t = t.parent;
+                path = t.name + "/" + path;
+            }
+            return path;
         }
     }
 }

@@ -29,6 +29,10 @@ namespace WhisperingWilds.World
         public const string ChettinadRegionId = "chettinad";
         public const string MamallapuramRegionId = "mamallapuram";
         public const string NilgirisRegionId = "nilgiris";
+        public const string AncientTempleRegionId = "ancient_temple";
+        public const string MaduraiRegionId = "madurai";
+        public const string KanyakumariRegionId = "kanyakumari";
+        public const string AgasthyamalaiRegionId = "agasthyamalai";
 
         /// <summary>
         /// Later regions. Deliberately absent from <see cref="ProgressionOrder"/> so they can never
@@ -85,12 +89,19 @@ namespace WhisperingWilds.World
         /// held back for its Thanjavur clue. Making the starting set explicit, rather than seeding
         /// everything and removing the gate, means a future gated destination is added here once
         /// instead of needing an add-then-remove that silently disagrees with <see cref="ProgressionOrder"/>.
+        ///
+        /// All built, real campaign regions with authored scenes are included so the full Tamil Nadu
+        /// campaign map is explorable as a complete world.
         /// </summary>
         public static readonly string[] StartingDestinationIds =
         {
             ChennaiRegionId,
             PichavaramRegionId,
-            ThanjavurRegionId
+            ThanjavurRegionId,
+            AncientTempleRegionId,
+            MaduraiRegionId,
+            KanyakumariRegionId,
+            AgasthyamalaiRegionId
         };
 
         /// <summary>

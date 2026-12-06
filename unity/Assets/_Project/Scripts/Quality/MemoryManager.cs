@@ -147,7 +147,7 @@ namespace WhisperingWilds.Quality
         {
             QualitySettings.streamingMipmapsActive = true;
             QualitySettings.streamingMipmapsMemoryBudget = activeBudget.textures;
-            QualitySettings.streamingMipmapsRenderersPerFrame = 512;
+            QualitySettings.streamingMipmapsRenderersPerFrame = activeBudget.totalBudget <= 1536 ? 32 : 512;
             QualitySettings.streamingMipmapsMaxLevelReduction = 3;
             QualitySettings.streamingMipmapsAddAllCameras = true;
         }

@@ -1,0 +1,36 @@
+﻿%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2fe24454c0093d4d98536b18bef2c8f, type: 3}
+  m_Name: RegionCell_kanyakumari
+  m_EditorClassIdentifier: WhisperingWilds::WhisperingWilds.Geography.RegionCell
+  regionId: kanyakumari
+  displayNameEnglish: Kanyakumari
+  displayNameTamil: "\u0b95\u0ba9\u0bcd\u0ba9\u0bbf\u0baf\u0bbe\u0b95\u0bc1\u0bae\u0bb0\u0bbf"
+  localizationKey: region.kanyakumari
+  latitude: 8.0883
+  longitude: 77.5385
+  boundsKilometres: {x: 18, y: 18}
+  biome: 8
+  terrainType: 5
+  allowedWildlife:
+  - seabirds
+  - coastal fish
+  majorRoads:
+  - NH66
+  - NH44
+  pointsOfInterest:
+  - Vivekananda Rock Memorial
+  - Thiruvalluvar Statue
+  - Triveni Sangam Cape
+  playableSceneName: 10_Kanyakumari_Cape
+  streamingRadiusKm: 28.8
+  implemented: 1

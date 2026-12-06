@@ -12,6 +12,8 @@ const config = require('./config');
 const Logger = require('./logger');
 const RoomManager = require('./room-manager');
 const PlayerManager = require('./player-manager');
+const TradeManager = require('./trade-manager');
+const SocialManager = require('./social-manager');
 const { registerSocketHandlers } = require('./connection-handler');
 const authRoutes = require('./auth/auth-routes');
 const profileRoutes = require('./profile/profile-routes');
@@ -180,13 +182,46 @@ const io = new Server(server, {
 
 const roomManager = new RoomManager();
 const playerManager = new PlayerManager();
+const tradeManager = new TradeManager();
+const socialManager = new SocialManager();
+
+// The room world clock advances on the server. Clients render the resulting
+// authority locally between broadcasts, so a 2 s cadence is enough to keep
+// co-op time and weather aligned without flooding sockets with per-frame data.
+const WORLD_SYNC_INTERVAL_MS = Math.max(
+    500,
+    parseInt(process.env.WORLD_SYNC_INTERVAL_MS, 10) || 2000
+);
+let worldSyncTimer = null;
+
+function startWorldSync() {
+    if (worldSyncTimer) return;
+    worldSyncTimer = setInterval(() => {
+        const now = Date.now();
+        for (const room of roomManager.rooms.values()) {
+            room.worldState.tick(now);
+            io.to(room.code).emit('worldStateUpdated', {
+                roomCode: room.code,
+                worldState: room.worldState.getSnapshot(),
+                serverTime: now
+            });
+        }
+    }, WORLD_SYNC_INTERVAL_MS);
+    if (typeof worldSyncTimer.unref === 'function') worldSyncTimer.unref();
+}
+
+function stopWorldSync() {
+    if (!worldSyncTimer) return;
+    clearInterval(worldSyncTimer);
+    worldSyncTimer = null;
+}
 
 io.use(socketAuthMiddleware);
 
 io.on('connection', (socket) => {
     const authDesc = socket.user ? `[Authenticated: ${socket.user.email} (${socket.accountId})]` : '[Guest]';
     Logger.info(`[Socket] Connected: ${socket.id} ${authDesc}`);
-    registerSocketHandlers(io, socket, roomManager, playerManager);
+    registerSocketHandlers(io, socket, roomManager, playerManager, tradeManager, socialManager);
 });
 
 function start(port = config.PORT) {
@@ -197,6 +232,7 @@ function start(port = config.PORT) {
             Logger.info(`📡 Server running on port ${port}`);
             Logger.info(`👥 Room Capacity: ${config.DEFAULT_ROOM_CAP}-${config.MAX_PLAYERS_PER_ROOM} Players`);
             Logger.info(`=======================================================`);
+            startWorldSync();
             resolve(server);
         });
     });
@@ -205,6 +241,7 @@ function start(port = config.PORT) {
 // Graceful shutdown
 function shutdown() {
     Logger.info('Initiating graceful shutdown...');
+    stopWorldSync();
     io.close(() => {
         Logger.info('Socket.io server closed.');
         server.close(() => {
@@ -231,6 +268,8 @@ module.exports = {
     io,
     roomManager,
     playerManager,
+    tradeManager,
+    socialManager,
     start,
     shutdown
 };

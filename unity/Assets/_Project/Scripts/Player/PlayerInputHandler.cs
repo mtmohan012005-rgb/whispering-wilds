@@ -77,11 +77,24 @@ namespace WhisperingWilds.Player
         public bool ReloadTriggered => reloadBufferTimer > 0f || simReload;
         public bool SwapToolTriggered => swapToolBufferTimer > 0f || simSwapTool;
         public bool QuickItemTriggered => quickItemBufferTimer > 0f || simQuickItem;
+        public bool ConsumeFoodTriggered => consumeFoodBufferTimer > 0f || simConsumeFood;
+        public bool BazaarTriggered => bazaarBufferTimer > 0f || simBazaar;
+        public bool CommunityTriggered => communityBufferTimer > 0f || simCommunity;
+        public bool ChatTriggered => chatBufferTimer > 0f || simChat;
+        public bool PartyHubTriggered => partyHubBufferTimer > 0f || simPartyHub;
         public bool InventoryTriggered => inventoryBufferTimer > 0f || simInventory;
         public bool MapTriggered => mapBufferTimer > 0f || simMap;
 
         public bool IsPrimaryActionPressed => isPrimaryActionPressed || simPrimaryAction;
         public bool IsSecondaryActionPressed => isSecondaryActionPressed || simSecondaryAction;
+
+        // Emote actions (human-like gestures)
+        public bool EmoteWaveTriggered => emoteWaveBufferTimer > 0f || simEmoteWave;
+        public bool EmoteGreetTriggered => emoteGreetBufferTimer > 0f || simEmoteGreet;
+        public bool EmoteNodTriggered => emoteNodBufferTimer > 0f || simEmoteNod;
+        public bool EmotePointTriggered => emotePointBufferTimer > 0f || simEmotePoint;
+        public bool EmoteSitTriggered => emoteSitBufferTimer > 0f || simEmoteSit;
+        public bool EmoteCelebrateTriggered => emoteCelebrateBufferTimer > 0f || simEmoteCelebrate;
 
         private float jumpBufferTimer = 0f;
         private float interactBufferTimer = 0f;
@@ -96,8 +109,20 @@ namespace WhisperingWilds.Player
         private float reloadBufferTimer = 0f;
         private float swapToolBufferTimer = 0f;
         private float quickItemBufferTimer = 0f;
+        private float consumeFoodBufferTimer = 0f;
+        private float bazaarBufferTimer = 0f;
+        private float communityBufferTimer = 0f;
+        private float chatBufferTimer = 0f;
+        private float partyHubBufferTimer = 0f;
         private float inventoryBufferTimer = 0f;
         private float mapBufferTimer = 0f;
+
+        private float emoteWaveBufferTimer = 0f;
+        private float emoteGreetBufferTimer = 0f;
+        private float emoteNodBufferTimer = 0f;
+        private float emotePointBufferTimer = 0f;
+        private float emoteSitBufferTimer = 0f;
+        private float emoteCelebrateBufferTimer = 0f;
 
         private bool isPrimaryActionPressed = false;
         private bool isSecondaryActionPressed = false;
@@ -122,8 +147,20 @@ namespace WhisperingWilds.Player
         private bool simReload;
         private bool simSwapTool;
         private bool simQuickItem;
+        private bool simConsumeFood;
+        private bool simBazaar;
+        private bool simCommunity;
+        private bool simChat;
+        private bool simPartyHub;
         private bool simInventory;
         private bool simMap;
+
+        private bool simEmoteWave;
+        private bool simEmoteGreet;
+        private bool simEmoteNod;
+        private bool simEmotePoint;
+        private bool simEmoteSit;
+        private bool simEmoteCelebrate;
 
         public void SetSimulatedMovement(Vector2 move, bool sprint = false, bool crouch = false)
         {
@@ -151,8 +188,20 @@ namespace WhisperingWilds.Player
         public void TriggerSimulatedReload() => simReload = true;
         public void TriggerSimulatedSwapTool() => simSwapTool = true;
         public void TriggerSimulatedQuickItem() => simQuickItem = true;
+        public void TriggerSimulatedConsumeFood() => simConsumeFood = true;
+        public void TriggerSimulatedBazaar() => simBazaar = true;
+        public void TriggerSimulatedCommunity() => simCommunity = true;
+        public void TriggerSimulatedChat() => simChat = true;
+        public void TriggerSimulatedPartyHub() => simPartyHub = true;
         public void TriggerSimulatedInventory() => simInventory = true;
         public void TriggerSimulatedMap() => simMap = true;
+
+        public void TriggerSimulatedEmoteWave() => simEmoteWave = true;
+        public void TriggerSimulatedEmoteGreet() => simEmoteGreet = true;
+        public void TriggerSimulatedEmoteNod() => simEmoteNod = true;
+        public void TriggerSimulatedEmotePoint() => simEmotePoint = true;
+        public void TriggerSimulatedEmoteSit() => simEmoteSit = true;
+        public void TriggerSimulatedEmoteCelebrate() => simEmoteCelebrate = true;
 
         public void ClearSimulation()
         {
@@ -173,8 +222,20 @@ namespace WhisperingWilds.Player
             simReload = false;
             simSwapTool = false;
             simQuickItem = false;
+            simConsumeFood = false;
+            simBazaar = false;
+            simCommunity = false;
+            simChat = false;
+            simPartyHub = false;
             simInventory = false;
             simMap = false;
+
+            simEmoteWave = false;
+            simEmoteGreet = false;
+            simEmoteNod = false;
+            simEmotePoint = false;
+            simEmoteSit = false;
+            simEmoteCelebrate = false;
 
             MoveInput = Vector2.zero;
             IsSprinting = false;
@@ -197,8 +258,20 @@ namespace WhisperingWilds.Player
             if (reloadBufferTimer > 0f) reloadBufferTimer -= Time.deltaTime;
             if (swapToolBufferTimer > 0f) swapToolBufferTimer -= Time.deltaTime;
             if (quickItemBufferTimer > 0f) quickItemBufferTimer -= Time.deltaTime;
+            if (consumeFoodBufferTimer > 0f) consumeFoodBufferTimer -= Time.deltaTime;
+            if (bazaarBufferTimer > 0f) bazaarBufferTimer -= Time.deltaTime;
+            if (communityBufferTimer > 0f) communityBufferTimer -= Time.deltaTime;
+            if (chatBufferTimer > 0f) chatBufferTimer -= Time.deltaTime;
+            if (partyHubBufferTimer > 0f) partyHubBufferTimer -= Time.deltaTime;
             if (inventoryBufferTimer > 0f) inventoryBufferTimer -= Time.deltaTime;
             if (mapBufferTimer > 0f) mapBufferTimer -= Time.deltaTime;
+
+            if (emoteWaveBufferTimer > 0f) emoteWaveBufferTimer -= Time.deltaTime;
+            if (emoteGreetBufferTimer > 0f) emoteGreetBufferTimer -= Time.deltaTime;
+            if (emoteNodBufferTimer > 0f) emoteNodBufferTimer -= Time.deltaTime;
+            if (emotePointBufferTimer > 0f) emotePointBufferTimer -= Time.deltaTime;
+            if (emoteSitBufferTimer > 0f) emoteSitBufferTimer -= Time.deltaTime;
+            if (emoteCelebrateBufferTimer > 0f) emoteCelebrateBufferTimer -= Time.deltaTime;
 
             if (isSimulated)
             {
@@ -290,13 +363,26 @@ namespace WhisperingWilds.Player
                 if (keyboard.fKey.wasPressedThisFrame) quickItemBufferTimer = 0.15f;
             }
 
-            // Keyboard direct shortcuts for photo mode, crafting, quick save/load
+            // Keyboard direct shortcuts for photo mode, crafting, quick eat, market bazaar, quick save/load, and emotes
             if (keyboard != null)
             {
                 if (keyboard.pKey.wasPressedThisFrame) photoBufferTimer = 0.15f;
                 if (keyboard.kKey.wasPressedThisFrame) craftingBufferTimer = 0.15f;
+                if (keyboard.hKey.wasPressedThisFrame) consumeFoodBufferTimer = 0.15f;
+                if (keyboard.bKey.wasPressedThisFrame) bazaarBufferTimer = 0.15f;
+                if (keyboard.nKey.wasPressedThisFrame) communityBufferTimer = 0.15f;
+                if (keyboard.tKey.wasPressedThisFrame) chatBufferTimer = 0.15f;
+                if (keyboard.gKey.wasPressedThisFrame) partyHubBufferTimer = 0.15f;
                 if (keyboard.f5Key.wasPressedThisFrame) quickSaveBufferTimer = 0.15f;
                 if (keyboard.f9Key.wasPressedThisFrame) quickLoadBufferTimer = 0.15f;
+
+                // Human-like emote gestures (1: wave, 2: greet, 3: nod, 4: point, 5: sit, 6: celebrate)
+                if (keyboard.digit1Key.wasPressedThisFrame) emoteWaveBufferTimer = 0.2f;
+                if (keyboard.digit2Key.wasPressedThisFrame) emoteGreetBufferTimer = 0.2f;
+                if (keyboard.digit3Key.wasPressedThisFrame) emoteNodBufferTimer = 0.2f;
+                if (keyboard.digit4Key.wasPressedThisFrame) emotePointBufferTimer = 0.2f;
+                if (keyboard.digit5Key.wasPressedThisFrame) emoteSitBufferTimer = 0.2f;
+                if (keyboard.digit6Key.wasPressedThisFrame) emoteCelebrateBufferTimer = 0.2f;
             }
 
             // Gamepad input polling with radial deadzone remapping
@@ -368,6 +454,12 @@ namespace WhisperingWilds.Player
             if (Input.GetKeyDown(KeyCode.Space)) jumpBufferTimer = 0.15f;
             if (Input.GetKeyDown(KeyCode.E)) interactBufferTimer = 0.15f;
             if (Input.GetKeyDown(KeyCode.J)) journalBufferTimer = 0.15f;
+            if (Input.GetKeyDown(KeyCode.H)) consumeFoodBufferTimer = 0.15f;
+            if (Input.GetKeyDown(KeyCode.B)) bazaarBufferTimer = 0.15f;
+            if (Input.GetKeyDown(KeyCode.N)) communityBufferTimer = 0.15f;
+            if (Input.GetKeyDown(KeyCode.T)) chatBufferTimer = 0.15f;
+            if (Input.GetKeyDown(KeyCode.G)) partyHubBufferTimer = 0.15f;
+            if (Input.GetKeyDown(KeyCode.I)) inventoryBufferTimer = 0.15f;
             if (Input.GetKeyDown(KeyCode.Escape)) cancelBufferTimer = 0.15f;
             if (Input.GetMouseButtonDown(0)) primaryActionBufferTimer = 0.15f;
             if (Input.GetMouseButtonDown(1)) secondaryActionBufferTimer = 0.15f;
@@ -401,8 +493,20 @@ namespace WhisperingWilds.Player
         public void ConsumeReload() { reloadBufferTimer = 0f; simReload = false; }
         public void ConsumeSwapTool() { swapToolBufferTimer = 0f; simSwapTool = false; }
         public void ConsumeQuickItem() { quickItemBufferTimer = 0f; simQuickItem = false; }
+        public void ConsumeConsumeFood() { consumeFoodBufferTimer = 0f; simConsumeFood = false; }
+        public void ConsumeBazaar() { bazaarBufferTimer = 0f; simBazaar = false; }
+        public void ConsumeCommunity() { communityBufferTimer = 0f; simCommunity = false; }
+        public void ConsumeChat() { chatBufferTimer = 0f; simChat = false; }
+        public void ConsumePartyHub() { partyHubBufferTimer = 0f; simPartyHub = false; }
         public void ConsumeInventory() { inventoryBufferTimer = 0f; simInventory = false; }
         public void ConsumeMap() { mapBufferTimer = 0f; simMap = false; }
+
+        public void ConsumeEmoteWave() { emoteWaveBufferTimer = 0f; simEmoteWave = false; }
+        public void ConsumeEmoteGreet() { emoteGreetBufferTimer = 0f; simEmoteGreet = false; }
+        public void ConsumeEmoteNod() { emoteNodBufferTimer = 0f; simEmoteNod = false; }
+        public void ConsumeEmotePoint() { emotePointBufferTimer = 0f; simEmotePoint = false; }
+        public void ConsumeEmoteSit() { emoteSitBufferTimer = 0f; simEmoteSit = false; }
+        public void ConsumeEmoteCelebrate() { emoteCelebrateBufferTimer = 0f; simEmoteCelebrate = false; }
 
         private void OnApplicationFocus(bool hasFocus)
         {

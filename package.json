@@ -19,6 +19,7 @@
     "test:data": "node scripts/validate-data.js",
     "test:backend": "node scripts/test-backend-security.js",
     "test:cloudsave": "node scripts/test-cloud-save-regression.js",
+    "test:monitoring": "node scripts/verify-monitoring.js",
     "assets:validate": "node scripts/validate-assets.js",
     "assets:report": "node tools/asset-audit/generate-asset-report.js",
     "animations:validate": "node tools/animation-validation/validate-animations.js",
