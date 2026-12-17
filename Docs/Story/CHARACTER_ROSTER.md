@@ -21,8 +21,7 @@ was read back from the Unreal project, not copied from design intent.
 | 6 | Forest Guide | வன வழிகாட்டி | Forest ranger | Nilgiris | frame 113 (4.71 s) | `CHAR_ForestGuide` | 680, 300 |
 | 7 | Kannan | கண்ணன் | Tea worker | Nilgiris estate | frame 134 (5.58 s) | `CHAR_Kannan` | 0, 470 |
 
-All seven stand at z = 96 on the raised stage of `L_WhisperingWilds` and are bound by name into
-`LS_SixCharacterReveal` with a visibility track each.
+All seven stand upright at `z = 184` (`Mesh.relative_location = (0, 0, −88)`, matching `CapsuleHalfHeight = 88`) flush on `ENV_Stage` (`z = 96` top surface) facing `-Y` toward cameras in `L_WhisperingWilds`, and are bound by name into `LS_SixCharacterReveal` with visibility tracks and per-character `CAM_Shot_*` portrait cameras.
 
 ---
 
@@ -142,7 +141,7 @@ Two more discrepancies with the shipped README are recorded in `GAME_STORY_BIBLE
 | Character blueprints | 7 × `BP_Character_*` present, compiled, mesh component named `Mesh` |
 | Skeletal mesh | **All seven use the engine mannequin `TutorialTPP`** (placeholder) |
 | Skeleton | `TutorialTPP_Skeleton` — identical for all seven, so assets are swappable one by one |
-| Animation | **`Tutorial_Idle` only**, assigned via `ANIMATION_SINGLE_NODE` on each mesh |
+| Animation | **`Tutorial_Idle`** (Arun, Murugan, Velu, Selvam, Meenakshi, Kannan) and **`Tutorial_Walk_Fwd`** (`CHAR_ForestGuide`), assigned via `ANIMATION_SINGLE_NODE` on `TutorialTPP_Skeleton` |
 | Per-character animations (`Emote_Wave`, `Talk`, `Fish`, `Farm`, `Walk`) | **Do not exist in the project** |
 | MetaHuman / Control Rig / facial | **None** |
 | Audio | **None**; every cue above is a specification, not a file |
@@ -159,5 +158,4 @@ safe.
 - English name and Tamil name are both canon and always appear together in UI.
 - The Forest Guide's English display name is two words ("FOREST GUIDE"); the caption asset stores it
   that way. Tamil display name: வன வழிகாட்டி.
-- Tamil is rendered with `/Game/TheWhisperingWilds/UI/F_Tamil` (a `UFontFace` imported from the
-  system Nirmala face). It is not a fallback — every Tamil run in the UI explicitly assigns it.
+- Tamil is rendered with `/Game/TheWhisperingWilds/UI/Font_Tamil` (a runtime `UFont` composite wrapping `F_Tamil`, a `UFontFace` imported from the system Nirmala face). Every Tamil run in the UI explicitly assigns `Font_Tamil` so Slate never falls back to `LastResort`.

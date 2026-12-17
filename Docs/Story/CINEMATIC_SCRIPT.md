@@ -64,14 +64,12 @@ starting on BeginPlay, which raised the main menu over the middle of the reveal.
 
 | Property | Value |
 | --- | --- |
-| Camera | `CAM_Reveal` (cine camera, FOV 45) |
-| Camera actor transform | (0, −1500, 300), looking at (0, 120, 150) |
-| Move | (0, −1620, 300) at frame 0 → (0, −1180, 285) at frame 200 |
+| Camera | `CAM_Reveal` (frames 0–8 & 165–200) + `CAM_Shot_Arun` .. `CAM_Shot_Kannan` (frames 8–165) |
+| Camera transforms | `CAM_Reveal` drifts `(0, −1620, 300) → (0, −1180, 285)` with explicit rotation aiming at stage; each `CAM_Shot_*` frames torso-to-head at `(cx+60, cy−430, 215)` aiming at `(cx+60, cy, 205)`, focal length `32 mm` |
 | Fade | fade-in over 18 frames (0.75 s) |
-| Set | Line of characters on the raised stage, gopuram behind, rim lights left and right |
+| Set | Line of characters grounded upright (`z = 184`, `Mesh.relative_location.z = −88`, `yaw` facing `−Y` cameras) on `ENV_Stage` (`z = 96` top), gopuram behind, rim lights left and right |
 
-**Action:** the cast becomes visible one at a time, left to right, while the camera drifts in. Each
-reveal is a visibility key on the character's binding in the sequence — no spawning, so the cast is
+**Action:** cuts from `CAM_Reveal` into individual portrait cameras left-to-right as each character becomes visible (`bVisible = true`), holding each reveal frame while `CHAR_ForestGuide` loops `Tutorial_Walk_Fwd` and the other six stand in `Tutorial_Idle`, then cuts back to `CAM_Reveal` (`165–200`). Each reveal uses an in-place visibility key on the character's binding — no spawning, so the cast stays
 stable for future animation tracks.
 
 | Frame | Time (local) | Character | Caption panel |
@@ -90,9 +88,7 @@ is a dark translucent border holding four lines: English name, Tamil name, Engli
 This is a deliberate deviation from "one name at a time": the cast reads as a growing list, and the
 seventh name lands last.
 
-**Known limitation:** the captions are *name and role* cards. The spoken dialogue written in
-`DIALOGUE/INTRO_DIALOGUE.md` is **not** displayed as subtitles and is **not** voiced — the project
-has no audio assets. The caption text is the only dialogue-like text on screen.
+**Bilingual dialogue subtitles:** `BP_OpeningCinematic` spawns `WBP_DialogueSubtitle` during `LS_OpeningCinematic` and calls `SetLine(Speaker, LineEN, LineTA)` for the opening narration line and each character's reveal line from `DIALOGUE/INTRO_DIALOGUE.md`. Voice audio tracks are still **not** present (`bAudioPending = true`). `PlayEndTitle` removes `SubtitleWidget` and all seven `CaptionWidgets`, and `ShowMainMenu` removes `TitleWidget`.
 
 ### Shot 3 — `LS_EndTitle` (frames 0–140, 5.83 s)
 
@@ -111,10 +107,10 @@ has no audio assets. The caption text is the only dialogue-like text on screen.
 `WBP_TitleScreen` is added at Z 10 and holds for 5.0 s:
 
 - `TXT_Title` — "THE WHISPERING WILDS" (Roboto, 58)
-- `TXT_TitleTA` — "காட்டு வழி" (F_Tamil, 42)
+- `TXT_TitleTA` — "காட்டு வழி" (`Font_Tamil` `UFont` wrapping `F_Tamil`, 42)
 - `TXT_Subtitle` — "A Tamil Nadu Story" (Roboto, 22)
 - `TXT_Hint` — "THE JOURNEY BEGINS" (Roboto, 20)
-- `TXT_HintTA` — "பயணம் தொடங்குகிறது" (F_Tamil, 18)
+- `TXT_HintTA` — "பயணம் தொடங்குகிறது" (`Font_Tamil` `UFont` wrapping `F_Tamil`, 18)
 
 The hint previously read "PRESS ENTER TO BEGIN". That was false — nothing listened for Enter — so
 it was changed to a statement.
@@ -122,7 +118,8 @@ it was changed to a statement.
 ### Shot 5 — main menu
 
 `WBP_MainMenu` at Z 20, mouse cursor on, UI-only input. Header "THE WHISPERING WILDS" / "காட்டு
-வழி", five buttons (Continue, New Journey, Characters, Settings, Quit), footer
+வழி", five bound buttons (`Continue` & `New Journey` -> `OpenLevel("L_TN_TestRegion_Nilgiris")`,
+`Characters` -> `WBP_CharacterGallery` with `BTN_Back` (`BACK` / `திரும்பு`), `Settings` -> toggles `bEnglishOnly` visibility on all six Tamil menu labels, `Quit` -> `QuitGame`), footer
 "Permanent appearance changes remaining: 5 / 5" and version "Unreal Engine 5.8 · v0.1".
 
 ---
@@ -132,12 +129,12 @@ it was changed to a statement.
 | Asset | Role |
 | --- | --- |
 | `LS_OpeningCinematic` | Shot 1, camera cut bound to `CAM_Opening` |
-| `LS_SixCharacterReveal` | Shot 2, camera cut bound to `CAM_Reveal`, 7 visibility tracks |
+| `LS_SixCharacterReveal` | Shot 2, 9 camera cuts (`CAM_Reveal` + `CAM_Shot_Arun`..`CAM_Shot_Kannan`), 7 character visibility tracks |
 | `LS_EndTitle` | Shot 3, camera cut bound to `CAM_EndTitle` |
-| `BP_OpeningCinematic` | Runtime driver (sequence players created by asset path) |
+| `BP_OpeningCinematic` | Runtime driver (sequence players, `WBP_DialogueSubtitle`, caption/title cleanup) |
 | `BP_CharacterRevealManager` | Cast data: `CastIds`, `CastFrames`, `CastTamilNames`, `CastRoles` |
 | `BP_TitleSequence` | Optional title → menu driver (`ShowTitle`, `ShowMainMenu`) |
-| `WBP_TitleScreen`, `WBP_MainMenu`, `WBP_CharacterGallery` | UI |
+| `WBP_TitleScreen`, `WBP_MainMenu`, `WBP_CharacterGallery`, `WBP_DialogueSubtitle` | Bilingual UI (`Font_Tamil` `UFont` + Roboto) |
 | `WBP_Caption_*` × 7 | Per-character bilingual name cards |
 
 Sequences are played with `Sequencer|Player|CreateLevelSequencePlayer` using the asset path, so
@@ -149,12 +146,12 @@ tracks still bind to the camera actors by binding GUID; all three were verified 
 
 - **No audio.** No Sound Cue, MetaSound, ambient bed or voice track exists in the project.
   `bAudioPending = true` on all seven character data assets.
-- **No character animation beyond idle.** All seven actors use the engine mannequin
-  `TutorialTPP` with `Tutorial_Idle`; the registry's per-character animation baselines
-  (`Emote_Wave`, `Talk`, `Fish`, `Farm`, `Walk`) are documented but not authored.
-- **No facial performance, no Control Rig, no MetaHuman.** No MetaHuman assets exist.
-- **No dialogue subtitles.** See §2, Shot 2.
-- **No interactive skip.** The flow always runs to the end.
+- **No character art or authored animations beyond engine placeholders.** All seven actors use the
+  engine mannequin `TutorialTPP` (`TutorialTPP_Skeleton`): `CHAR_ForestGuide` plays
+  `Tutorial_Walk_Fwd` and the other six play `Tutorial_Idle`. The registry's per-character
+  animations (`Emote_Wave`, `Talk`, `Fish`, `Farm`, `Walk`) remain to be authored for MetaHumans.
+- **No facial performance, no Control Rig, no MetaHuman.** No MetaHuman assets exist in `Content/`.
+- **No interactive skip.** The flow always runs to the end title card and main menu.
 
 ## 5. Editing the cinematic
 

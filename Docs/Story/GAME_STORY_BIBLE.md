@@ -124,17 +124,17 @@ The menu surfaces this as `Permanent appearance changes remaining: 5 / 5`.
 | Layer | State |
 | --- | --- |
 | Story documents | This set — complete. |
-| Level | `L_WhisperingWilds` — built stage: ground, backdrop, gopuram tiers, pillars, 5 lights, 4 cine cameras, title/end-title text, 7 character actors, 3 director actors. |
-| Sequences | `LS_OpeningCinematic` (0–120), `LS_SixCharacterReveal` (0–200), `LS_EndTitle` (0–140), all 24 fps, camera-cut bound and verified. |
-| UI | `WBP_TitleScreen`, `WBP_MainMenu`, `WBP_CharacterGallery`, 7 × `WBP_Caption_*`, all compiled. |
-| Blueprints | `BP_OpeningCinematic`, `BP_CharacterRevealManager`, `BP_TitleSequence`, all compiled (`BS_UP_TO_DATE`). |
-| Character art | **Placeholder**: all seven use the engine mannequin `TutorialTPP` and `Tutorial_Idle`. No MetaHuman assets exist. |
-| Audio | **Not implemented**: no Sound Cues, MetaSounds or audio assets exist in the project yet. |
-| Tamil text | Rendered through `F_Tamil` (imported from the system Nirmala face). |
-| Runtime flow | Verified in PIE: opening → six-character reveal with captions → end title → title card → main menu. See §13. |
-| Menu navigation | `CHARACTERS` is bound to open `WBP_CharacterGallery`; `Quit` has an event stub with no body; `Continue`, `New Journey`, `Settings` are inert. There is no gameplay to start. |
-| Dialogue | Written in `DIALOGUE/INTRO_DIALOGUE.md`; **not implemented** as voice or subtitles. On screen, characters get name/role captions only. |
-| Automated tests | No project-specific tests exist. The only automation tests discoverable in the editor are the MCP plugin's own unit tests (49 of them), which do not exercise this project. |
+| Level | `L_WhisperingWilds` — built stage: ground, `ENV_Stage` pedestal (`z = 96` top), backdrop, gopuram tiers, pillars, lights, 3 master cine cameras + 7 `CAM_Shot_*` portrait cameras, 3 title/end-title text actors, 7 grounded upright `CHAR_*` actors (`z = 184`), 3 director actors. |
+| Sequences | `LS_OpeningCinematic` (0–120), `LS_SixCharacterReveal` (0–200, 9 camera cuts), `LS_EndTitle` (0–140), all 24 fps, explicit rotation keys and verified `bVisible` tracks. |
+| UI | `WBP_TitleScreen`, `WBP_MainMenu`, `WBP_CharacterGallery`, `WBP_DialogueSubtitle`, 7 × `WBP_Caption_*` — 11 UI widgets, all compiled and using `Font_Tamil` (`UFont`). |
+| Blueprints | All 27 project Blueprints and WidgetBlueprints (`BP_OpeningCinematic`, `BP_CharacterRevealManager`, `BP_TitleSequence`, 7 `BP_Character_*`, 11 UI widgets, directors/data) compiled cleanly (`0` compile failures). |
+| Character art | **Placeholder**: all seven use engine mannequin `TutorialTPP` on `TutorialTPP_Skeleton` (`Tutorial_Walk_Fwd` on `CHAR_ForestGuide`, `Tutorial_Idle` on the other six). No MetaHuman assets exist. |
+| Audio | **Not implemented**: no Sound Cues, MetaSounds or audio assets exist in the project yet (`bAudioPending = true`). |
+| Tamil text | Rendered crisply through `/Game/TheWhisperingWilds/UI/Font_Tamil` (`UFont` wrapping `F_Tamil`), visually verified in PIE across subtitles, captions, title screen, gallery, and main menu. |
+| Runtime flow | Verified in PIE: opening (`WBP_DialogueSubtitle`) → seven-character reveal with portrait cuts, bilingual captions & subtitles → end title → title card → main menu (cleaning up subtitles/captions/title widgets on transition). See §13. |
+| Menu navigation | `CHARACTERS` opens `WBP_CharacterGallery` (`BTN_Back` returns to menu); `SETTINGS` toggles `bEnglishOnly` collapsing/restoring all six Tamil menu labels; `CONTINUE` and `NEW JOURNEY` are bound to `OpenLevel("L_TN_TestRegion_Nilgiris")`; `QUIT` is bound to `QuitGame`. |
+| Dialogue | Bilingual lines in `DIALOGUE/INTRO_DIALOGUE.md` are **implemented on screen** via `WBP_DialogueSubtitle`; voice recording remains **not implemented**. |
+| Automated tests | `Project.Maps.PIE` discovered and executed via `AutomationTestToolset` in UE 5.8.4: `1/1` passed (`Success`, `0` errors). Project has no C++ `Source/` modules (`"Modules": []`); host lacks MSVC/Windows SDK so C++ compilation is not available/not verified. |
 
 ## 12. Document map
 
@@ -157,32 +157,23 @@ so every asset named in this document was saved to disk and re-read afterwards.
 | Claim | How it was verified | Result |
 | --- | --- | --- |
 | Map is the startup map | `Config/DefaultEngine.ini` sets `GameDefaultMap` / `EditorStartupMap` to `/Game/TheWhisperingWilds/Maps/L_WhisperingWilds` | Pass |
-| Stage exists | Level loaded, 33 actors returned: stage geometry, sun/skylight/sky atmosphere/volumetric fog/2 rim spots, 4 cine cameras, 3 title text actors, 7 `CHAR_*`, 3 `DIR_*`, 1 player start | Pass |
-| Sequences exist and run at 24 fps | Each sequence loaded; display rate 24/1; playback ranges 120 / 200 / 140 frames | Pass |
-| Camera cuts point at the right cameras | `camera_binding_id.guid` compared to each camera's binding id by export text, per sequence | Pass (3/3 match) |
-| Characters have a compatible mesh and an animation | Each `CHAR_*` skeletal mesh component read back: `TutorialTPP` on `TutorialTPP_Skeleton` with `Tutorial_Idle` | Pass (placeholder art) |
-| Captions appear per character | Slate text present for ARUN, MURUGAN, VELU, SELVAM, MEENAKSHI, FOREST GUIDE, KANNAN and for all seven Tamil names | Pass (7/7, both languages) |
-| Flow order is opening → reveal → end title → title card → menu | PIE with timestamped polling: captions present first (≈9.7 s), title card at ≈21.8 s, main menu at ≈27.7 s; menu absent during the reveal. PIE startup and polling resolution add ~2–3 s to the designed times (19.6 s / 24.6 s) | Pass |
-| No duplicate driver runs the flow | `BP_TitleSequence` was placed in the map *and* implemented BeginPlay, which raised the main menu over the reveal. Its BeginPlay nodes were deleted; graph re-read confirms only `ShowTitle`, `ShowMainMenu`, and engine stubs remain | Fixed and re-verified |
-| Blueprints compile without errors | `BlueprintEditorLibrary.compile_blueprint` on all six blueprints, then `LogBlueprint` filtered for `rror` | Pass (no errors) |
-| Blueprint references resolve | Every widget path used by `BP_OpeningCinematic` and `WBP_MainMenu` resolves; a widget whose asset name changed (`FORESTGUIDE` → `FOREST GUIDE`) was corrected and re-saved | Pass |
-| Tamil font is wired | Every Tamil text block carries `fontObject = /Game/TheWhisperingWilds/UI/F_Tamil`; log filtered for `missing glyph` | No warnings (visual glyph shape **not** confirmed — see limits) |
-| Menu button opens the gallery | Read graph: `OnClicked(BTN_CharacterGallery)` creates and adds `WBP_CharacterGallery` at Z 30, compiles clean | Bound (click not simulated — see limits) |
-| Assets are on disk | `Content/TheWhisperingWilds/**` listed after saves; `.uasset` sizes and timestamps match the rebuilt assets | Pass |
+| Stage, actors & cameras grounded/oriented | Level inspected via Python RPC after fixes: `ENV_Stage` top at `z = 96`, 7 `CHAR_*` at `z = 184` (`Mesh.relative_location.z = −88`, `yaw` facing `−Y`), 7 portrait `CAM_Shot_*` framing upper body | Pass |
+| Sequences exist, rotate cameras & control visibility | Loaded `LS_OpeningCinematic` (`11` bindings, `1` cut `[0..120]`), `LS_SixCharacterReveal` (`18` bindings, `9` cuts `[0..200]`), `LS_EndTitle` (`11` bindings, `1` cut `[0..140]`); verified camera-cut tracks & `bVisible` keys | Pass |
+| Characters have compatible mesh, skeleton & animation | All 7 `CHAR_*` skeletal mesh components read back: `TutorialTPP` (`TutorialTPP_Skeleton`) paired with `Tutorial_Walk_Fwd` (`CHAR_ForestGuide`) or `Tutorial_Idle` (6 standing); `anim_skeleton_match = True` (7/7) | Pass (placeholder art) |
+| Tamil glyphs, captions, subtitles, title & menu render cleanly | Visual PrintWindow captures in live PIE (`pw_01_opening` .. `pw_06_mainmenu`, `pw_nav_01` .. `pw_nav_04`) confirm legible Tamil script (`Font_Tamil` `UFont`), portrait framing, subtitle display, title card, and menu spacing | Pass (visual inspection) |
+| Flow order is opening → reveal → end title → title card → menu | Live PIE run checked runtime state (`bCinematicComplete = True`, `bShowMouseCursor = True`, `captions_len = 0` cleaned up on transition) plus sequential PIE screenshots | Pass |
+| Gallery & Settings interactive navigation | Live mouse clicks simulated on running PIE window: `CHARACTERS` opened `WBP_CharacterGallery`, `BACK` (`திரும்பு`) returned to `WBP_MainMenu`, `SETTINGS` toggled `bEnglishOnly` and collapsed all 6 Tamil labels | Pass (`Continue`/`New Journey`/`Quit` structurally compiled, not clicked to preserve PIE session) |
+| Blueprints compile without errors | `BlueprintEditorLibrary.compile_blueprint` across all 27 project Blueprints & WidgetBlueprints under `/Game/TheWhisperingWilds`; `0` failures, `dirty_content_after = 0` | Pass (27/27) |
+| PIE runtime log clean | Audited last 1,200 lines of `Saved/Logs/TheWhisperingWilds.log` covering live PIE sessions: `0` `Accessed None`, `Blueprint Runtime Error`, `LastResort`, or `missing glyph` entries | Pass |
+| Unreal Automation Test | Ran `Project.Maps.PIE` via `AutomationTestToolset`: `1/1` passed (`Success`, `0` errors, `13.97 s`) | Pass (1/1; 31 other discovered plugin/engine tests not project-specific) |
+| C++ module compilation | Inspected `.uproject` (`"Modules": []`) and checked host build tools (`Saved/Logs/AutoSDKInfo.txt` shows `Win64 INVALID 10.0.22621.0`, no MSVC/Windows SDK) | **Not possible / Not verified** (Blueprint-only project; no compiler toolchain on host) |
 
-### Limits of this verification
+### Remaining gaps & limits
 
-1. **No visual inspection.** The agent could not view captured screenshots in this session, so
-   composition, framing, text overlap and actual Tamil glyph shapes are unconfirmed. Screenshots
-   exist in `C:\Users\mohan\AppData\Local\Temp\opencode\ww_*.png` for a human to check.
-2. **A UMG click could not be simulated.** Game-viewport widgets are not exposed in the editor's
-   Slate accessibility tree, so the `CHARACTERS` button is verified structurally (binding present,
-   compiles, target widget complete) but not by clicking.
-3. **No project-specific automated tests exist.** The editor's automation framework only lists the
-   MCP plugin's unit tests, so there was nothing meaningful to run against this content.
-4. **No audio to verify.** Nothing in the flow produces sound.
-5. **Timing figures are wall-clock from PIE**, not frame-accurate capture; they are good to a few
-   seconds and confirm order, not frame precision.
+1. **No C++ toolchain on host:** `.uproject` currently declares `"Modules": []` (Blueprint-only) and no MSVC / Windows SDK is installed (`AutoSDKInfo.txt`), so C++ compilation could not be performed.
+2. **Placeholder art & animations:** No MetaHumans, custom Control Rigs, or custom `Emote_Wave`/`Talk`/`Fish`/`Farm`/`Walk` animations exist (`TutorialTPP` placeholder only).
+3. **No audio assets:** Voice lines and `sfx_*` specifications exist in docs/`DA_*` only (`bAudioPending = true`).
+4. **Menu `Continue` / `New Journey` / `Quit` level transition:** Event graphs are compiled and wired (`OpenLevel("L_TN_TestRegion_Nilgiris")`, `QuitGame`), verified structurally/on compile rather than triggered via mouse click so the PIE validation loop remained in `L_WhisperingWilds`.
 
 ### Reproducing the check
 

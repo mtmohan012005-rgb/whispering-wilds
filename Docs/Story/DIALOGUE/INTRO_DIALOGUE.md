@@ -9,7 +9,7 @@ the English is more formal on purpose.
 | Layer | State |
 | --- | --- |
 | Caption text (name + role, English + Tamil) | **Implemented** — `WBP_Caption_Arun` … `WBP_Caption_Kannan` |
-| The dialogue lines below | **Written, not implemented** — no voice assets and no subtitle track exist |
+| On-screen dialogue subtitles (EN + TA) | **Implemented** — `WBP_DialogueSubtitle` (`SetLine(Speaker, LineEN, LineTA)`) driven by `BP_OpeningCinematic` |
 | Title / end title text | **Implemented** — 3D text actors `TXT_TitleMain`, `TXT_TitleSub`, `TXT_EndTitle`, plus `WBP_TitleScreen` |
 | Audio recording | **None** — `bAudioPending = true` on all seven `DA_*` assets |
 
@@ -120,7 +120,7 @@ chore.
 
 Both are implemented as on-screen text: the English line as the 3D text actor `TXT_EndTitle` in
 `LS_EndTitle` and as `WBP_TitleScreen.TXT_Hint`; the Tamil line as `WBP_TitleScreen.TXT_HintTA`.
-The Tamil line is rendered with `/Game/TheWhisperingWilds/UI/F_Tamil`.
+The Tamil line is rendered with `/Game/TheWhisperingWilds/UI/Font_Tamil` (a `UFont` runtime composite wrapping `F_Tamil`).
 
 ---
 
@@ -141,8 +141,8 @@ These are the strings that are on screen today, read back from the widget assets
 ## 6. Localisation rules for this sequence
 
 1. English line first, Tamil line directly beneath, both centred, same panel.
-2. Tamil never rendered in Roboto or any fallback; `F_Tamil` is assigned explicitly on every Tamil
-   text block.
+2. Tamil never rendered in Roboto or fallback glyphs; `/Game/TheWhisperingWilds/UI/Font_Tamil`
+   (`UFont` wrapping `F_Tamil`) is assigned on every Tamil text block across all 11 UI widgets.
 3. No line is machine-translated at runtime.
 4. Proper nouns keep their English orthography in English lines and their Tamil script in Tamil
    lines; they are never mixed inside one line.
