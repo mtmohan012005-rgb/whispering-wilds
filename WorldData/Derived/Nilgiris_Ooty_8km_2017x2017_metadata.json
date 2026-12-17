@@ -1,0 +1,73 @@
+{
+  "region_id": "TN_NILGIRIS_OOTY_TEST",
+  "display_name": "Nilgiris - Ooty / Doddabetta test region",
+  "classification": "real place (test region); game content built on it is fictional",
+  "source": {
+    "path": "D:\\TheWhisperingWilds\\WorldData\\DEM\\Copernicus_DSM_COG_10_N11_00_E076_00_DEM.tif",
+    "crs": "EPSG:4326",
+    "bounds_4326": [
+      75.99986111111112,
+      11.00013888888889,
+      76.99986111111112,
+      12.00013888888889
+    ],
+    "resolution_deg": [
+      0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "size": [
+      3600,
+      3600
+    ],
+    "dtype": "float32",
+    "product": "Copernicus DEM GLO-30 Public (COP-DEM_GLO-30-DGED), Copernicus DEM 2021 release, as distributed on AWS Open Data",
+    "licence": "Copernicus DEM: free, worldwide, royalty-free use with attribution to ESA/European Commission (Copernicus DEM product licence).",
+    "attribution": "(c) DLR e.V. 2010-2014 and (c) Airbus DS Geo GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.",
+    "download_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E076_00_DEM/Copernicus_DSM_COG_10_N11_00_E076_00_DEM.tif",
+    "tile": "N11_00_E076_00",
+    "vertical_datum": "EGM2008 (Copernicus DEM geoid heights)",
+    "surface": "DSM (surface model, includes buildings, infrastructure and vegetation); treated as a terrain surrogate - documented limitation",
+    "resolution_native_m": 30.0
+  },
+  "window": {
+    "center_lat": 11.405,
+    "center_lon": 76.72,
+    "bounds_4326": [
+      76.68305048542877,
+      11.36853573172717,
+      76.75694951457123,
+      11.44146426827283
+    ],
+    "window_bounds_4326": [
+      76.68305048542877,
+      11.368535731727171,
+      76.75694951457123,
+      11.44146426827283
+    ],
+    "size_m": 8064.0,
+    "side_m": 8064.0
+  },
+  "processing": {
+    "tool": "rasterio 1.4.4 / numpy 2.4.6",
+    "resampling": "cubic",
+    "target_resolution_px": 2017,
+    "ground_sample_m": 4.0,
+    "orientation_in_file": "north-up (row 0 = north)"
+  },
+  "elevation": {
+    "min_m": 1896.83,
+    "max_m": 2633.08,
+    "range_m": 736.25,
+    "mean_m": 2244.17
+  },
+  "unreal": {
+    "landscape_vertices": 2017,
+    "landscape_quads": 2016,
+    "quad_size_m": 4.0,
+    "actor_scale_xy": 400.0,
+    "extent_m": 8064.0,
+    "actor_scale_z": 143.7988,
+    "actor_location_z_m": 2264.952,
+    "note": "Actor scale X/Y = quad size in metres (template default 100 => 1 m). scale Z chosen so RT 0..1 maps to the real relief exactly."
+  }
+}
