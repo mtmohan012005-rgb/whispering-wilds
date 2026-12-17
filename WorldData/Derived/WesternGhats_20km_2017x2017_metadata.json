@@ -1,0 +1,103 @@
+{
+  "region_id": "TN_WESTERN_GHATS",
+  "display_name": "Western Ghats - Nilgiris / Ooty / Coonoor / Avalanche",
+  "classification": "REAL terrain (Copernicus GLO-30); settlements, trails & POIs are FICTIONAL",
+  "source": {
+    "path": "D:\\TheWhisperingWilds\\WorldData\\DEM\\Copernicus_DSM_COG_10_N11_00_E076_00_DEM.tif",
+    "crs": "EPSG:4326",
+    "bounds_4326": [
+      75.99986111111112,
+      11.00013888888889,
+      76.99986111111112,
+      12.00013888888889
+    ],
+    "resolution_deg": [
+      0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "size": [
+      3600,
+      3600
+    ],
+    "dtype": "float32",
+    "sha256": "717EDB70DCD7F132EBF44466189A9F461D8137B3C36713EE407B8456F1F14884",
+    "file_size_bytes": 44177013,
+    "product": "Copernicus DEM GLO-30 Public (COP-DEM_GLO-30-DGED)",
+    "licence": "Copernicus DEM: free, worldwide, royalty-free use with attribution to ESA / European Commission.",
+    "attribution": "(c) DLR e.V. 2010-2014 and (c) Airbus DS Geo GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.",
+    "download_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E076_00_DEM/Copernicus_DSM_COG_10_N11_00_E076_00_DEM.tif",
+    "tile": "N11_00_E076_00",
+    "vertical_datum": "EGM2008",
+    "surface": "DSM (surface model; treated as terrain surrogate - documented limitation)",
+    "resolution_native_m": 30.0
+  },
+  "window": {
+    "center_lat": 11.365,
+    "center_lon": 76.735,
+    "bounds_4326": [
+      76.64263919836824,
+      11.273839329317923,
+      76.82736080163176,
+      11.456160670682078
+    ],
+    "window_bounds_4326": [
+      76.64263919836824,
+      11.273839329317923,
+      76.82736080163177,
+      11.456160670682078
+    ],
+    "side_m": 20160.0
+  },
+  "processing": {
+    "tool": "rasterio 1.4.4 / numpy 2.4.6",
+    "resampling": "cubic",
+    "target_resolution_px": 2017,
+    "ground_sample_m": 10.0,
+    "orientation_in_file": "north-up (row 0 = north)"
+  },
+  "elevation": {
+    "min_m": 391.81,
+    "max_m": 2633.01,
+    "range_m": 2241.2,
+    "mean_m": 1929.92,
+    "max_slope_deg": 79.34,
+    "p95_slope_deg": 35.12,
+    "quadrants": {
+      "NW": {
+        "min_m": 1840.94,
+        "max_m": 2598.1,
+        "mean_m": 2201.49
+      },
+      "NE": {
+        "min_m": 1714.89,
+        "max_m": 2633.01,
+        "mean_m": 2044.66
+      },
+      "SW": {
+        "min_m": 1338.93,
+        "max_m": 2374.57,
+        "mean_m": 1905.82
+      },
+      "SE": {
+        "min_m": 391.81,
+        "max_m": 2119.39,
+        "mean_m": 1568.33
+      }
+    }
+  },
+  "unreal": {
+    "landscape_vertices": 2017,
+    "landscape_quads": 2016,
+    "quad_size_m": 10.0,
+    "actor_scale_xy": 1000.0,
+    "extent_m": 20160.0,
+    "actor_scale_z": 437.7353,
+    "actor_location_z_m": 1512.407,
+    "vertical_precision_m": 0.0342
+  },
+  "outputs": {
+    "height16_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\WesternGhats_20km_2017x2017_height16.png",
+    "packed_rgba_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\WesternGhats_20km_2017x2017_packed_rgba.png",
+    "hillshade_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\WesternGhats_20km_2017x2017_hillshade.png"
+  }
+}

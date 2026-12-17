@@ -1,0 +1,103 @@
+{
+  "region_id": "TN_KOLLI_HILLS",
+  "display_name": "Kolli Hills & Eastern Ghats Escarpment",
+  "classification": "REAL terrain (Copernicus GLO-30); gameplay placements FICTIONAL",
+  "source": {
+    "path": "D:\\TheWhisperingWilds\\WorldData\\DEM\\Copernicus_DSM_COG_10_N11_00_E078_00_DEM.tif",
+    "crs": "EPSG:4326",
+    "bounds_4326": [
+      77.99986111111112,
+      11.00013888888889,
+      78.99986111111112,
+      12.00013888888889
+    ],
+    "resolution_deg": [
+      0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "size": [
+      3600,
+      3600
+    ],
+    "dtype": "float32",
+    "sha256": "DCC1E8C6820F73FE81BC9121F8C308CA6BDC289A338AD9BB9A6A69A540D7692A",
+    "file_size_bytes": 44046827,
+    "product": "Copernicus DEM GLO-30 Public (COP-DEM_GLO-30-DGED)",
+    "licence": "Copernicus DEM: free, worldwide, royalty-free use with attribution to ESA / European Commission.",
+    "attribution": "(c) DLR e.V. 2010-2014 and (c) Airbus DS Geo GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.",
+    "download_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E078_00_DEM/Copernicus_DSM_COG_10_N11_00_E078_00_DEM.tif",
+    "tile": "N11_00_E078_00",
+    "vertical_datum": "EGM2008",
+    "surface": "DSM (surface model; treated as terrain surrogate - documented limitation)",
+    "resolution_native_m": 30.0
+  },
+  "window": {
+    "center_lat": 11.2485,
+    "center_lon": 78.3387,
+    "bounds_4326": [
+      78.30177069580155,
+      11.21203573172717,
+      78.37562930419845,
+      11.28496426827283
+    ],
+    "window_bounds_4326": [
+      78.30177069580155,
+      11.21203573172717,
+      78.37562930419845,
+      11.28496426827283
+    ],
+    "side_m": 8064.0
+  },
+  "processing": {
+    "tool": "rasterio 1.4.4 / numpy 2.4.6",
+    "resampling": "cubic",
+    "target_resolution_px": 2017,
+    "ground_sample_m": 4.0,
+    "orientation_in_file": "north-up (row 0 = north)"
+  },
+  "elevation": {
+    "min_m": 506.84,
+    "max_m": 1338.27,
+    "range_m": 831.43,
+    "mean_m": 1121.71,
+    "max_slope_deg": 71.45,
+    "p95_slope_deg": 33.04,
+    "quadrants": {
+      "NW": {
+        "min_m": 506.84,
+        "max_m": 1268.0,
+        "mean_m": 1087.36
+      },
+      "NE": {
+        "min_m": 959.59,
+        "max_m": 1331.63,
+        "mean_m": 1110.27
+      },
+      "SW": {
+        "min_m": 642.88,
+        "max_m": 1338.27,
+        "mean_m": 1134.87
+      },
+      "SE": {
+        "min_m": 989.62,
+        "max_m": 1333.38,
+        "mean_m": 1154.26
+      }
+    }
+  },
+  "unreal": {
+    "landscape_vertices": 2017,
+    "landscape_quads": 2016,
+    "quad_size_m": 4.0,
+    "actor_scale_xy": 400.0,
+    "extent_m": 8064.0,
+    "actor_scale_z": 162.3892,
+    "actor_location_z_m": 922.554,
+    "vertical_precision_m": 0.01269
+  },
+  "outputs": {
+    "height16_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\KolliHills_EasternGhats_8km_2017x2017_height16.png",
+    "packed_rgba_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\KolliHills_EasternGhats_8km_2017x2017_packed_rgba.png",
+    "hillshade_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\KolliHills_EasternGhats_8km_2017x2017_hillshade.png"
+  }
+}

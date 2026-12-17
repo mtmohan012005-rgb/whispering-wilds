@@ -1,0 +1,103 @@
+{
+  "region_id": "TN_ANAMALAI",
+  "display_name": "Anamalai & Valparai Grass Hills",
+  "classification": "REAL terrain (Copernicus GLO-30); gameplay placements FICTIONAL",
+  "source": {
+    "path": "D:\\TheWhisperingWilds\\WorldData\\DEM\\Copernicus_DSM_COG_10_N10_00_E076_00_DEM.tif",
+    "crs": "EPSG:4326",
+    "bounds_4326": [
+      75.99986111111112,
+      10.00013888888889,
+      76.99986111111112,
+      11.00013888888889
+    ],
+    "resolution_deg": [
+      0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "size": [
+      3600,
+      3600
+    ],
+    "dtype": "float32",
+    "sha256": "CE4FD32BBC9A7E6BE9048FFE45AAB042DE9A857D4C15FBB2BD2FE3741FC7D683",
+    "file_size_bytes": 45925574,
+    "product": "Copernicus DEM GLO-30 Public (COP-DEM_GLO-30-DGED)",
+    "licence": "Copernicus DEM: free, worldwide, royalty-free use with attribution to ESA / European Commission.",
+    "attribution": "(c) DLR e.V. 2010-2014 and (c) Airbus DS Geo GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.",
+    "download_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N10_00_E076_00_DEM/Copernicus_DSM_COG_10_N10_00_E076_00_DEM.tif",
+    "tile": "N10_00_E076_00",
+    "vertical_datum": "EGM2008",
+    "surface": "DSM (surface model; treated as terrain surrogate - documented limitation)",
+    "resolution_native_m": 30.0
+  },
+  "window": {
+    "center_lat": 10.33,
+    "center_lon": 76.955,
+    "bounds_4326": [
+      76.91818334262375,
+      10.29353573172717,
+      76.99181665737625,
+      10.36646426827283
+    ],
+    "window_bounds_4326": [
+      76.91818334262375,
+      10.29353573172717,
+      76.99181665737625,
+      10.36646426827283
+    ],
+    "side_m": 8064.0
+  },
+  "processing": {
+    "tool": "rasterio 1.4.4 / numpy 2.4.6",
+    "resampling": "cubic",
+    "target_resolution_px": 2017,
+    "ground_sample_m": 4.0,
+    "orientation_in_file": "north-up (row 0 = north)"
+  },
+  "elevation": {
+    "min_m": 733.33,
+    "max_m": 1650.32,
+    "range_m": 916.99,
+    "mean_m": 1121.04,
+    "max_slope_deg": 59.52,
+    "p95_slope_deg": 30.06,
+    "quadrants": {
+      "NW": {
+        "min_m": 733.33,
+        "max_m": 1240.59,
+        "mean_m": 1055.53
+      },
+      "NE": {
+        "min_m": 1007.68,
+        "max_m": 1377.57,
+        "mean_m": 1170.69
+      },
+      "SW": {
+        "min_m": 994.26,
+        "max_m": 1229.15,
+        "mean_m": 1066.81
+      },
+      "SE": {
+        "min_m": 1050.1,
+        "max_m": 1650.32,
+        "mean_m": 1190.98
+      }
+    }
+  },
+  "unreal": {
+    "landscape_vertices": 2017,
+    "landscape_quads": 2016,
+    "quad_size_m": 4.0,
+    "actor_scale_xy": 400.0,
+    "extent_m": 8064.0,
+    "actor_scale_z": 179.1002,
+    "actor_location_z_m": 1191.825,
+    "vertical_precision_m": 0.01399
+  },
+  "outputs": {
+    "height16_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Anamalai_Valparai_8km_2017x2017_height16.png",
+    "packed_rgba_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Anamalai_Valparai_8km_2017x2017_packed_rgba.png",
+    "hillshade_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Anamalai_Valparai_8km_2017x2017_hillshade.png"
+  }
+}
