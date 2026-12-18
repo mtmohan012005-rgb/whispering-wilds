@@ -1,0 +1,58 @@
+{
+  "stage": "Stage 5B",
+  "region": "TN_ANAMALAI",
+  "map": "/Game/TheWhisperingWilds/Maps/L_TN_Anamalai",
+  "engine": "Unreal Engine 5.8.4 (D3D11 SM5, Nanite=False, r.DynamicGlobalIlluminationMethod=0)",
+  "hardware": {
+    "manufacturer": "Acer",
+    "model": "Acer One Z14-55N",
+    "cpu": "Intel(R) Core(TM) i3-N305 (8 cores / 8 logical processors)",
+    "gpu": "Intel(R) UHD Graphics (Driver 32.0.101.7088)",
+    "ram_gib": 7.75,
+    "viewport_resolution": "1280x720",
+    "console_cvars": "Slate.bAllowThrottling 0, t.MaxFPS 0, r.ScreenPercentage 100"
+  },
+  "stage5a_reference_L_TN_WesternGhats": {
+    "source_doc": "Docs/World/Stage5/STAGE5A_VERIFICATION.md",
+    "zones": [
+      { "zone": "OotyHub", "cam_cm": [-56500.0, -41500.0, 207400.0], "avg_ms": 23.62, "min_ms": 16.67, "max_ms": 85.93, "fps": 42.3, "mem_mb": 1342.8, "actors": 110, "proxies": 16, "pcg_inst": 20958 },
+      { "zone": "PykaraMudumalai", "cam_cm": [-908000.0, -812000.0, 216800.0], "avg_ms": 26.12, "min_ms": 16.67, "max_ms": 107.19, "fps": 38.3, "mem_mb": 1404.5, "actors": 70, "proxies": 2, "pcg_inst": 0 },
+      { "zone": "AvalancheHamlet", "cam_cm": [-287000.0, 577000.0, 182400.0], "avg_ms": 33.02, "min_ms": 21.36, "max_ms": 102.07, "fps": 30.3, "mem_mb": 1458.6, "actors": 111, "proxies": 6, "pcg_inst": 21515 },
+      { "zone": "CoonoorTea", "cam_cm": [485000.0, 452000.0, 176500.0], "avg_ms": 25.95, "min_ms": 16.67, "max_ms": 68.26, "fps": 38.5, "mem_mb": 1866.0, "actors": 111, "proxies": 9, "pcg_inst": 46311 },
+      { "zone": "CoonoorFalls", "cam_cm": [662000.0, 882000.0, 96000.0], "avg_ms": 37.73, "min_ms": 16.67, "max_ms": 125.68, "fps": 26.5, "mem_mb": 1425.0, "actors": 88, "proxies": 1, "pcg_inst": 11688 }
+    ],
+    "summary": {
+      "mean_avg_ms": 29.29,
+      "mean_fps": 35.18,
+      "mean_mem_mb": 1499.38,
+      "peak_mem_mb": 1866.0,
+      "max_hitch_ms": 125.68
+    }
+  },
+  "stage5b_measured_L_TN_Anamalai": {
+    "source_run": "verify_stage5b_pie_suite.ps1 (post-polish live PIE run)",
+    "zones": [
+      { "zone": "ValparaiHub", "cam_cm": [29800.0, 4200.0, 113100.0], "avg_ms": 27.32, "min_ms": 19.02, "max_ms": 115.58, "fps": 36.6, "mem_mb": 752.0, "actors": 452, "proxies": 6, "pcg_inst": 25203 },
+      { "zone": "SholayarWaterfall", "cam_cm": [-361500.0, -378000.0, 79500.0], "avg_ms": 35.46, "min_ms": 17.22, "max_ms": 75.67, "fps": 28.2, "mem_mb": 744.8, "actors": 87, "proxies": 2, "pcg_inst": 15580 },
+      { "zone": "TopslipDeciduous", "cam_cm": [202500.0, -187000.0, 115200.0], "avg_ms": 27.53, "min_ms": 16.67, "max_ms": 72.85, "fps": 36.3, "mem_mb": 834.7, "actors": 247, "proxies": 4, "pcg_inst": 18462 },
+      { "zone": "GrassHillsPeak", "cam_cm": [374500.0, 276200.0, 155900.0], "avg_ms": 27.96, "min_ms": 20.79, "max_ms": 107.05, "fps": 35.8, "mem_mb": 853.7, "actors": 155, "proxies": 4, "pcg_inst": 11422 },
+      { "zone": "ValleyEstate", "cam_cm": [-228500.0, 212000.0, 108800.0], "avg_ms": 25.32, "min_ms": 16.67, "max_ms": 80.31, "fps": 39.5, "mem_mb": 1160.5, "actors": 173, "proxies": 6, "pcg_inst": 16342 }
+    ],
+    "summary": {
+      "mean_avg_ms": 28.72,
+      "mean_fps": 35.28,
+      "mean_mem_mb": 869.14,
+      "peak_mem_mb": 1160.5,
+      "max_hitch_ms": 115.58
+    }
+  },
+  "comparison_notes": {
+    "peak_ram_delta_mb": -705.5,
+    "peak_ram_pct": -37.81,
+    "mean_ram_delta_mb": -630.24,
+    "mean_ram_pct": -42.03,
+    "waterfall_fps_comparison": "SholayarWaterfall 28.2 FPS (35.46 ms, max 75.67 ms, 15580 PCG) vs CoonoorFalls 26.5 FPS (37.73 ms, max 125.68 ms, 11688 PCG)",
+    "hub_forest_fps_comparison": "ValparaiHub 36.6 FPS (27.32 ms, 452 actors, 25203 PCG) vs AvalancheHamlet 30.3 FPS (33.02 ms, 111 actors, 21515 PCG)",
+    "hardware_caveat": "All metrics are tied to the tested integrated-GPU Windows baseline laptop (Acer One Z14-55N, i3-N305, Intel UHD Graphics, 7.75 GiB RAM) at 1280x720 and do not represent universal FPS across unrelated GPUs."
+  }
+}
