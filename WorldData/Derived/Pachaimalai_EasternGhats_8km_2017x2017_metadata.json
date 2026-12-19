@@ -1,0 +1,103 @@
+{
+  "region_id": "TN_PACHAIMALAI",
+  "display_name": "Pachaimalai Hills & Eastern Ghats",
+  "classification": "REAL terrain (Copernicus GLO-30); gameplay placements FICTIONAL",
+  "source": {
+    "path": "D:\\TheWhisperingWilds\\WorldData\\DEM\\Copernicus_DSM_COG_10_N11_00_E078_00_DEM.tif",
+    "crs": "EPSG:4326",
+    "bounds_4326": [
+      77.99986111111112,
+      11.00013888888889,
+      78.99986111111112,
+      12.00013888888889
+    ],
+    "resolution_deg": [
+      0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "size": [
+      3600,
+      3600
+    ],
+    "dtype": "float32",
+    "sha256": "DCC1E8C6820F73FE81BC9121F8C308CA6BDC289A338AD9BB9A6A69A540D7692A",
+    "file_size_bytes": 44046827,
+    "product": "Copernicus DEM GLO-30 Public (COP-DEM_GLO-30-DGED)",
+    "licence": "Copernicus DEM: free, worldwide, royalty-free use with attribution to ESA / European Commission.",
+    "attribution": "(c) DLR e.V. 2010-2014 and (c) Airbus DS Geo GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.",
+    "download_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E078_00_DEM/Copernicus_DSM_COG_10_N11_00_E078_00_DEM.tif",
+    "tile": "N11_00_E078_00",
+    "vertical_datum": "EGM2008",
+    "surface": "DSM (surface model; treated as terrain surrogate - documented limitation)",
+    "resolution_native_m": 30.0
+  },
+  "window": {
+    "center_lat": 11.32,
+    "center_lon": 78.6,
+    "bounds_4326": [
+      78.56306149924414,
+      11.28353573172717,
+      78.63693850075585,
+      11.35646426827283
+    ],
+    "window_bounds_4326": [
+      78.56306149924416,
+      11.28353573172717,
+      78.63693850075586,
+      11.35646426827283
+    ],
+    "side_m": 8064.0
+  },
+  "processing": {
+    "tool": "rasterio 1.4.4 / numpy 2.4.6",
+    "resampling": "cubic",
+    "target_resolution_px": 2017,
+    "ground_sample_m": 4.0,
+    "orientation_in_file": "north-up (row 0 = north)"
+  },
+  "elevation": {
+    "min_m": 225.23,
+    "max_m": 1066.91,
+    "range_m": 841.68,
+    "mean_m": 710.55,
+    "max_slope_deg": 64.23,
+    "p95_slope_deg": 36.07,
+    "quadrants": {
+      "NW": {
+        "min_m": 656.57,
+        "max_m": 1066.91,
+        "mean_m": 783.36
+      },
+      "NE": {
+        "min_m": 225.23,
+        "max_m": 823.26,
+        "mean_m": 565.76
+      },
+      "SW": {
+        "min_m": 287.42,
+        "max_m": 980.49,
+        "mean_m": 739.96
+      },
+      "SE": {
+        "min_m": 348.77,
+        "max_m": 980.3,
+        "mean_m": 753.13
+      }
+    }
+  },
+  "unreal": {
+    "landscape_vertices": 2017,
+    "landscape_quads": 2016,
+    "quad_size_m": 4.0,
+    "actor_scale_xy": 400.0,
+    "extent_m": 8064.0,
+    "actor_scale_z": 164.3908,
+    "actor_location_z_m": 646.073,
+    "vertical_precision_m": 0.01284
+  },
+  "outputs": {
+    "height16_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Pachaimalai_EasternGhats_8km_2017x2017_height16.png",
+    "packed_rgba_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Pachaimalai_EasternGhats_8km_2017x2017_packed_rgba.png",
+    "hillshade_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Pachaimalai_EasternGhats_8km_2017x2017_hillshade.png"
+  }
+}

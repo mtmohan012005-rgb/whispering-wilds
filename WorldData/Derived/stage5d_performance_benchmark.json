@@ -1,0 +1,121 @@
+{
+  "stage": "Stage 5D",
+  "region": "TN_PACHAIMALAI",
+  "map": "/Game/TheWhisperingWilds/Maps/L_TN_Pachaimalai",
+  "engine": "Unreal Engine 5.8.4 (D3D11 SM5, Nanite=False, r.DynamicGlobalIlluminationMethod=0)",
+  "hardware": {
+    "manufacturer": "Acer",
+    "model": "Acer One Z14-55N",
+    "cpu": "Intel(R) Core(TM) i3-N305 (8 cores / 8 logical processors)",
+    "gpu": "Intel(R) UHD Graphics (Driver 32.0.101.7088)",
+    "ram_gib": 7.75,
+    "viewport_resolution": "1280x720",
+    "console_cvars": "Slate.bAllowThrottling 0, t.MaxFPS 0, r.ScreenPercentage 100"
+  },
+  "stage5c_reference_L_TN_KolliHills": {
+    "source_doc": "Docs/World/Stage5C/STAGE5C_VERIFICATION.md",
+    "pre_polish_summary": {
+      "mean_avg_ms": 29.75,
+      "mean_fps": 37.8,
+      "mean_mem_mb": 1356.28,
+      "peak_mem_mb": 1401.0,
+      "max_hitch_ms": 257.91
+    },
+    "post_polish_summary": {
+      "mean_avg_ms": 31.94,
+      "mean_fps": 31.68,
+      "mean_mem_mb": 953.94,
+      "peak_mem_mb": 1054.2,
+      "max_hitch_ms": 400.0
+    }
+  },
+  "stage5d_initial_unthrottled_summary_L_TN_Pachaimalai": {
+    "source_run": "verify_stage5d_pie_suite.ps1 (initial build run task-5031, 999 WP descriptors, 108045 PCG instances)",
+    "summary": {
+      "mean_avg_ms": 25.95,
+      "mean_fps": 38.84,
+      "peak_mem_mb": 1090.7,
+      "max_hitch_ms": 71.82
+    }
+  },
+  "stage5d_final_verified_post_polish_L_TN_Pachaimalai": {
+    "source_run": "verify_stage5d_pie_suite.ps1 (final fresh-launch PIE run task-5262, 1449 WP descriptors, 607 SplineMeshActor roads + 178 trails, 108222 persisted PCG instances)",
+    "zones": [
+      {
+        "zone": "PachaiyoorVillage",
+        "cam_cm": [-111600.0, 79800.0, 76400.0],
+        "avg_ms": 38.6,
+        "min_ms": 24.94,
+        "max_ms": 131.6,
+        "fps": 25.9,
+        "mem_mb": 1314.1,
+        "actors": 318,
+        "proxies": 4,
+        "pcg_inst": 22743
+      },
+      {
+        "zone": "KoraiyarFalls",
+        "cam_cm": [242000.0, -198000.0, 36500.0],
+        "avg_ms": 35.71,
+        "min_ms": 25.07,
+        "max_ms": 100.03,
+        "fps": 28.0,
+        "mem_mb": 1340.0,
+        "actors": 140,
+        "proxies": 6,
+        "pcg_inst": 25513
+      },
+      {
+        "zone": "TuraiyurGhat",
+        "cam_cm": [-295000.0, 228000.0, 62000.0],
+        "avg_ms": 38.65,
+        "min_ms": 21.78,
+        "max_ms": 120.11,
+        "fps": 25.9,
+        "mem_mb": 1324.9,
+        "actors": 401,
+        "proxies": 6,
+        "pcg_inst": 12613
+      },
+      {
+        "zone": "KombaiyoorTapioca",
+        "cam_cm": [-79000.0, 240500.0, 88400.0],
+        "avg_ms": 36.12,
+        "min_ms": 22.06,
+        "max_ms": 122.52,
+        "fps": 27.7,
+        "mem_mb": 1335.4,
+        "actors": 188,
+        "proxies": 6,
+        "pcg_inst": 31781
+      },
+      {
+        "zone": "VeeraRamarDam",
+        "cam_cm": [301500.0, -145000.0, 29800.0],
+        "avg_ms": 40.68,
+        "min_ms": 23.95,
+        "max_ms": 112.66,
+        "fps": 24.6,
+        "mem_mb": 1342.3,
+        "actors": 124,
+        "proxies": 6,
+        "pcg_inst": 25513
+      }
+    ],
+    "summary": {
+      "mean_avg_ms": 37.95,
+      "mean_min_ms": 23.56,
+      "mean_fps": 26.42,
+      "mean_mem_mb": 1331.34,
+      "peak_mem_mb": 1342.3,
+      "max_hitch_ms": 131.6
+    }
+  },
+  "comparison_notes": {
+    "fps_delta_final_vs_5c_post_polish": -5.26,
+    "peak_ram_delta_mb_final_vs_5c_post_polish": 288.1,
+    "max_hitch_delta_ms_final_vs_5c_post_polish": -268.4,
+    "bottleneck_analysis": "On the shared-memory Intel i3-N305 (7.75 GiB RAM, Intel UHD Graphics), minimum steady-state frame times across the final smoothed SplineMeshActor build consistently hit 21.78-25.07 ms (40-46 FPS), while isolated 100.03-131.60 ms paging/tick spikes inside the 30-frame capture window lowered the final mean to 26.42 FPS (vs 38.84 FPS on initial build prior to expanding lower-elevation greenery, Chaikin SplineMeshActor corridors, and sustained thermal load). Worst-case hitch (131.6 ms) improved by 67.1% over Stage 5C post-polish (400.0 ms).",
+    "hardware_caveat": "All benchmark results apply strictly to the tested Acer One Z14-55N (Intel Core i3-N305, Intel UHD Graphics, 7.75 GiB RAM) at 1280x720 D3D11 SM5 and do not claim universal FPS on other hardware."
+  }
+}
