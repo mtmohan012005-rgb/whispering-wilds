@@ -1,0 +1,103 @@
+{
+  "region_id": "TN_KALRAYAN",
+  "display_name": "Kalrayan Hills (Periya & Chinna Kalrayan / Gomukhi Watershed)",
+  "classification": "REAL terrain (Copernicus GLO-30); gameplay settlements & paths FICTIONAL",
+  "source": {
+    "path": "D:\\TheWhisperingWilds\\WorldData\\DEM\\Copernicus_DSM_COG_10_N11_00_E078_00_DEM.tif",
+    "crs": "EPSG:4326",
+    "bounds_4326": [
+      77.99986111111112,
+      11.00013888888889,
+      78.99986111111112,
+      12.00013888888889
+    ],
+    "resolution_deg": [
+      0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "size": [
+      3600,
+      3600
+    ],
+    "dtype": "float32",
+    "sha256": "DCC1E8C6820F73FE81BC9121F8C308CA6BDC289A338AD9BB9A6A69A540D7692A",
+    "file_size_bytes": 44046827,
+    "product": "Copernicus DEM GLO-30 Public (COP-DEM_GLO-30-DGED)",
+    "licence": "Copernicus DEM: free, worldwide, royalty-free use with attribution to ESA / European Commission.",
+    "attribution": "(c) DLR e.V. 2010-2014 and (c) Airbus DS Geo GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.",
+    "download_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E078_00_DEM/Copernicus_DSM_COG_10_N11_00_E078_00_DEM.tif",
+    "tile": "N11_00_E078_00",
+    "vertical_datum": "EGM2008",
+    "surface": "DSM (surface model; treated as terrain surrogate - documented limitation)",
+    "resolution_native_m": 30.0
+  },
+  "window": {
+    "center_lat": 11.825,
+    "center_lon": 78.715,
+    "bounds_4326": [
+      78.5854816983096,
+      11.697375061045092,
+      78.84451830169041,
+      11.952624938954907
+    ],
+    "window_bounds_4326": [
+      78.5854816983096,
+      11.697375061045092,
+      78.84451830169043,
+      11.952624938954907
+    ],
+    "side_m": 28224.0
+  },
+  "processing": {
+    "tool": "rasterio 1.4.4 / numpy 2.4.6",
+    "resampling": "cubic",
+    "target_resolution_px": 2017,
+    "ground_sample_m": 14.0,
+    "orientation_in_file": "north-up (row 0 = north)"
+  },
+  "elevation": {
+    "min_m": 161.39,
+    "max_m": 1260.31,
+    "range_m": 1098.93,
+    "mean_m": 613.62,
+    "max_slope_deg": 65.1,
+    "p95_slope_deg": 32.14,
+    "quadrants": {
+      "NW": {
+        "min_m": 351.39,
+        "max_m": 1112.21,
+        "mean_m": 631.22
+      },
+      "NE": {
+        "min_m": 176.41,
+        "max_m": 1001.46,
+        "mean_m": 525.84
+      },
+      "SW": {
+        "min_m": 462.56,
+        "max_m": 1260.31,
+        "mean_m": 831.5
+      },
+      "SE": {
+        "min_m": 161.39,
+        "max_m": 1030.11,
+        "mean_m": 466.08
+      }
+    }
+  },
+  "unreal": {
+    "landscape_vertices": 2017,
+    "landscape_quads": 2016,
+    "quad_size_m": 14.0,
+    "actor_scale_xy": 1400.0,
+    "extent_m": 28224.0,
+    "actor_scale_z": 214.6338,
+    "actor_location_z_m": 710.851,
+    "vertical_precision_m": 0.01677
+  },
+  "outputs": {
+    "height16_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Kalrayan_EasternGhats_28km_2017x2017_height16.png",
+    "packed_rgba_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Kalrayan_EasternGhats_28km_2017x2017_packed_rgba.png",
+    "hillshade_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Kalrayan_EasternGhats_28km_2017x2017_hillshade.png"
+  }
+}

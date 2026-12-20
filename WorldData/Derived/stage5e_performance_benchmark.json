@@ -1,0 +1,191 @@
+{
+  "stage": "Stage 5E",
+  "region": "TN_KALRAYAN",
+  "map": "/Game/TheWhisperingWilds/Maps/L_TN_KalrayanHills",
+  "engine": "Unreal Engine 5.8.4 (D3D11 SM5, Nanite=False, r.DynamicGlobalIlluminationMethod=0)",
+  "hardware": {
+    "manufacturer": "Acer",
+    "model": "Acer One Z14-55N",
+    "cpu": "Intel(R) Core(TM) i3-N305 (8 cores / 8 logical processors)",
+    "gpu": "Intel(R) UHD Graphics",
+    "ram_gib": 7.75,
+    "viewport_resolution": "1280x720",
+    "console_cvars": "Slate.bAllowThrottling 0, t.MaxFPS 0, r.ScreenPercentage 100"
+  },
+  "stage5c_reference_L_TN_KolliHills": {
+    "source_doc": "Docs/World/Stage5C/STAGE5C_VERIFICATION.md",
+    "post_polish_summary": {
+      "mean_avg_ms": 31.94,
+      "mean_fps": 31.68,
+      "mean_mem_mb": 953.94,
+      "peak_mem_mb": 1054.2,
+      "max_hitch_ms": 400.0
+    }
+  },
+  "stage5d_reference_L_TN_Pachaimalai": {
+    "source_doc": "WorldData/Derived/stage5d_performance_benchmark.json",
+    "final_post_polish_summary": {
+      "mean_avg_ms": 37.95,
+      "mean_min_ms": 23.56,
+      "mean_fps": 26.42,
+      "mean_mem_mb": 1331.34,
+      "peak_mem_mb": 1342.3,
+      "max_hitch_ms": 131.6
+    }
+  },
+  "stage5e_initial_wide_pcg_baseline_L_TN_KalrayanHills": {
+    "source_run": "verify_stage5e_pie_suite.ps1 (task-5734, 4448 WP descriptors, 163728 persisted PCG instances across 4.4-5.4 km volumes)",
+    "zones": [
+      {
+        "zone": "VellimalaiVillage",
+        "cam_cm": [-45400.0, 270400.0, 68750.0],
+        "avg_ms": 24.23,
+        "min_ms": 16.67,
+        "max_ms": 98.76,
+        "fps": 41.3,
+        "mem_mb": 1356.8,
+        "actors": 281,
+        "proxies": 2,
+        "pcg_inst": 21711
+      },
+      {
+        "zone": "GomukhiDam",
+        "cam_cm": [1212000.0, 478000.0, 22600.0],
+        "avg_ms": 21.5,
+        "min_ms": 16.67,
+        "max_ms": 98.23,
+        "fps": 46.5,
+        "mem_mb": 1363.5,
+        "actors": 139,
+        "proxies": 1,
+        "pcg_inst": 22779
+      },
+      {
+        "zone": "PeriyarFalls",
+        "cam_cm": [846000.0, 72000.0, 32800.0],
+        "avg_ms": 25.04,
+        "min_ms": 16.67,
+        "max_ms": 86.2,
+        "fps": 39.9,
+        "mem_mb": 1375.5,
+        "actors": 135,
+        "proxies": 2,
+        "pcg_inst": 32154
+      },
+      {
+        "zone": "KarumanduraiOrchards",
+        "cam_cm": [-967600.0, -52400.0, 79850.0],
+        "avg_ms": 23.59,
+        "min_ms": 16.67,
+        "max_ms": 83.18,
+        "fps": 42.4,
+        "mem_mb": 1290.5,
+        "actors": 132,
+        "proxies": 2,
+        "pcg_inst": 12758
+      },
+      {
+        "zone": "ChinnaHamlet",
+        "cam_cm": [-490400.0, -559200.0, 81400.0],
+        "avg_ms": 22.35,
+        "min_ms": 16.67,
+        "max_ms": 98.24,
+        "fps": 44.7,
+        "mem_mb": 1238.4,
+        "actors": 139,
+        "proxies": 1,
+        "pcg_inst": 18389
+      }
+    ],
+    "summary": {
+      "mean_avg_ms": 23.34,
+      "mean_min_ms": 16.67,
+      "mean_fps": 42.96,
+      "mean_mem_mb": 1324.94,
+      "peak_mem_mb": 1375.5,
+      "max_hitch_ms": 98.76
+    }
+  },
+  "stage5e_final_verified_focused_pcg_L_TN_KalrayanHills": {
+    "source_run": "verify_stage5e_pie_suite.ps1 (task-5818 + final_audit_stage5e.ps1 task-5834, fresh-launch reloaded 4448 WP descriptors, 2157 road + 603 trail SplineMeshActors, 205745 persisted PCG instances across 16 focused 1.75-2.10 km volumes)",
+    "zones": [
+      {
+        "zone": "VellimalaiVillage",
+        "cam_cm": [-45400.0, 270400.0, 68750.0],
+        "avg_ms": 28.0,
+        "min_ms": 17.23,
+        "max_ms": 86.21,
+        "fps": 35.7,
+        "mem_mb": 1239.5,
+        "actors": 280,
+        "proxies": 2,
+        "pcg_inst": 15925
+      },
+      {
+        "zone": "GomukhiDam",
+        "cam_cm": [1196000.0, 462000.0, 22400.0],
+        "avg_ms": 26.01,
+        "min_ms": 17.94,
+        "max_ms": 83.05,
+        "fps": 38.4,
+        "mem_mb": 1175.4,
+        "actors": 174,
+        "proxies": 1,
+        "pcg_inst": 25399
+      },
+      {
+        "zone": "PeriyarFalls",
+        "cam_cm": [846000.0, 72000.0, 32800.0],
+        "avg_ms": 30.03,
+        "min_ms": 21.83,
+        "max_ms": 85.57,
+        "fps": 33.3,
+        "mem_mb": 1197.7,
+        "actors": 133,
+        "proxies": 2,
+        "pcg_inst": 15579
+      },
+      {
+        "zone": "KarumanduraiOrchards",
+        "cam_cm": [-967600.0, -52400.0, 79850.0],
+        "avg_ms": 27.15,
+        "min_ms": 16.67,
+        "max_ms": 91.0,
+        "fps": 36.8,
+        "mem_mb": 1207.8,
+        "actors": 132,
+        "proxies": 2,
+        "pcg_inst": 14637
+      },
+      {
+        "zone": "ChinnaHamlet",
+        "cam_cm": [-490400.0, -559200.0, 81400.0],
+        "avg_ms": 25.18,
+        "min_ms": 19.04,
+        "max_ms": 78.83,
+        "fps": 39.7,
+        "mem_mb": 995.6,
+        "actors": 138,
+        "proxies": 1,
+        "pcg_inst": 13865
+      }
+    ],
+    "summary": {
+      "mean_avg_ms": 27.27,
+      "mean_min_ms": 18.54,
+      "mean_fps": 36.78,
+      "mean_mem_mb": 1163.2,
+      "peak_mem_mb": 1239.5,
+      "max_hitch_ms": 91.0,
+      "heaviest_zone": "PeriyarFalls (30.03 ms avg / 33.3 FPS due to waterfall cascades, gorge cliffs, mist emitters, and overlapping Periyar valley + rocky ridge biomes)"
+    }
+  },
+  "comparison_notes": {
+    "fps_delta_final_vs_stage5d": 10.36,
+    "fps_delta_final_vs_stage5c_post_polish": 5.1,
+    "peak_ram_delta_mb_final_vs_stage5d": -102.8,
+    "max_hitch_delta_ms_final_vs_stage5d": -40.6,
+    "optimization_summary": "Retaining 64-proxy World Partition spatial cells (14.0 m/quad across 28.224 km), focused 1.75-2.10 km ecosystem PCG volumes with 8x-10x higher local point density, distance-culled non-shadowed understorey/rocks, and Chaikin-smoothed SplineMeshActor corridors kept streamed actor counts at 132-280 (1-2 landscape proxies per view), yielding 36.78 FPS mean, 1239.5 MB peak RAM, and 91.0 ms max hitch on Acer One Z14-55N.",
+    "hardware_caveat": "All benchmark results apply strictly to the tested Acer One Z14-55N (Intel Core i3-N305, Intel UHD Graphics, 7.75 GiB RAM) at 1280x720 D3D11 SM5 and do not claim universal FPS on other hardware."
+  }
+}

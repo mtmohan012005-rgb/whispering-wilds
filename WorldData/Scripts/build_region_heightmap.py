@@ -222,7 +222,7 @@ def build_heightmap(
         },
     }
 
-    with open(meta_path, "w", encoding="utf-8") as fh:
+    with open(meta_path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(meta, fh, indent=2)
 
     print(
@@ -298,6 +298,19 @@ PRESETS = [
         "side_m": 8064.0,
         "res": 2017,
         "out_prefix": "Pachaimalai_EasternGhats_8km_2017x2017",
+    },
+    {
+        "region_id": "TN_KALRAYAN",
+        "display_name": "Kalrayan Hills (Periya & Chinna Kalrayan / Gomukhi Watershed)",
+        "classification": "REAL terrain (Copernicus GLO-30); gameplay settlements & paths FICTIONAL",
+        "tile_name": "N11_00_E078_00",
+        "dem_path": os.path.join(DEFAULT_DEM_DIR, "Copernicus_DSM_COG_10_N11_00_E078_00_DEM.tif"),
+        "download_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E078_00_DEM/Copernicus_DSM_COG_10_N11_00_E078_00_DEM.tif",
+        "center_lat": 11.8250,
+        "center_lon": 78.7150,
+        "side_m": 28224.0,
+        "res": 2017,
+        "out_prefix": "Kalrayan_EasternGhats_28km_2017x2017",
     },
 ]
 
