@@ -1,0 +1,103 @@
+{
+  "region_id": "TN_JAVADI",
+  "display_name": "Javadi Hills (Jawadhu Hills / Jamunamarathur / Kavalur)",
+  "classification": "REAL terrain (Copernicus GLO-30); gameplay hubs, trails & gates FICTIONAL",
+  "source": {
+    "path": "D:\\TheWhisperingWilds\\WorldData\\DEM\\Copernicus_DSM_COG_10_N12_00_E078_00_DEM.tif",
+    "crs": "EPSG:4326",
+    "bounds_4326": [
+      77.99986111111112,
+      12.00013888888889,
+      78.99986111111112,
+      13.00013888888889
+    ],
+    "resolution_deg": [
+      0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "size": [
+      3600,
+      3600
+    ],
+    "dtype": "float32",
+    "sha256": "11A678A641238CC970C93C6A0264F3C627C697123F904DC622004F5F672E5E8F",
+    "file_size_bytes": 42883371,
+    "product": "Copernicus DEM GLO-30 Public (COP-DEM_GLO-30-DGED)",
+    "licence": "Copernicus DEM: free, worldwide, royalty-free use with attribution to ESA / European Commission.",
+    "attribution": "(c) DLR e.V. 2010-2014 and (c) Airbus DS Geo GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.",
+    "download_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N12_00_E078_00_DEM/Copernicus_DSM_COG_10_N12_00_E078_00_DEM.tif",
+    "tile": "N12_00_E078_00",
+    "vertical_datum": "EGM2008",
+    "surface": "DSM (surface model; treated as terrain surrogate - documented limitation)",
+    "resolution_native_m": 30.0
+  },
+  "window": {
+    "center_lat": 12.55,
+    "center_lon": 78.86,
+    "bounds_4326": [
+      78.73012724560188,
+      12.422375061045093,
+      78.98987275439812,
+      12.677624938954908
+    ],
+    "window_bounds_4326": [
+      78.73012724560188,
+      12.422375061045093,
+      78.98987275439814,
+      12.67762493895491
+    ],
+    "side_m": 28224.0
+  },
+  "processing": {
+    "tool": "rasterio 1.4.4 / numpy 2.4.6",
+    "resampling": "cubic",
+    "target_resolution_px": 2017,
+    "ground_sample_m": 14.0,
+    "orientation_in_file": "north-up (row 0 = north)"
+  },
+  "elevation": {
+    "min_m": 208.23,
+    "max_m": 1164.11,
+    "range_m": 955.89,
+    "mean_m": 629.53,
+    "max_slope_deg": 69.39,
+    "p95_slope_deg": 30.28,
+    "quadrants": {
+      "NW": {
+        "min_m": 397.18,
+        "max_m": 965.68,
+        "mean_m": 577.97
+      },
+      "NE": {
+        "min_m": 389.55,
+        "max_m": 984.08,
+        "mean_m": 699.29
+      },
+      "SW": {
+        "min_m": 341.85,
+        "max_m": 1164.11,
+        "mean_m": 708.72
+      },
+      "SE": {
+        "min_m": 208.23,
+        "max_m": 1124.32,
+        "mean_m": 532.19
+      }
+    }
+  },
+  "unreal": {
+    "landscape_vertices": 2017,
+    "landscape_quads": 2016,
+    "quad_size_m": 14.0,
+    "actor_scale_xy": 1400.0,
+    "extent_m": 28224.0,
+    "actor_scale_z": 186.6966,
+    "actor_location_z_m": 686.17,
+    "vertical_precision_m": 0.01459
+  },
+  "outputs": {
+    "height16_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Javadi_EasternGhats_28km_2017x2017_height16.png",
+    "packed_rgba_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Javadi_EasternGhats_28km_2017x2017_packed_rgba.png",
+    "hillshade_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Javadi_EasternGhats_28km_2017x2017_hillshade.png"
+  }
+}

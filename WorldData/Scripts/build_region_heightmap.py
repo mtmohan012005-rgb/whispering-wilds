@@ -312,6 +312,19 @@ PRESETS = [
         "res": 2017,
         "out_prefix": "Kalrayan_EasternGhats_28km_2017x2017",
     },
+    {
+        "region_id": "TN_JAVADI",
+        "display_name": "Javadi Hills (Jawadhu Hills / Jamunamarathur / Kavalur)",
+        "classification": "REAL terrain (Copernicus GLO-30); gameplay hubs, trails & gates FICTIONAL",
+        "tile_name": "N12_00_E078_00",
+        "dem_path": os.path.join(DEFAULT_DEM_DIR, "Copernicus_DSM_COG_10_N12_00_E078_00_DEM.tif"),
+        "download_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N12_00_E078_00_DEM/Copernicus_DSM_COG_10_N12_00_E078_00_DEM.tif",
+        "center_lat": 12.5500,
+        "center_lon": 78.8600,
+        "side_m": 28224.0,
+        "res": 2017,
+        "out_prefix": "Javadi_EasternGhats_28km_2017x2017",
+    },
 ]
 
 
