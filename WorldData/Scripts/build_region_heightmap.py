@@ -325,6 +325,19 @@ PRESETS = [
         "res": 2017,
         "out_prefix": "Javadi_EasternGhats_28km_2017x2017",
     },
+    {
+        "region_id": "TN_SHEVAROY",
+        "display_name": "Shevaroy Hills - Servarayan / Yercaud / Killiyur / Karadiyur",
+        "classification": "REAL terrain (Copernicus GLO-30); gameplay settlements, trails & POIs FICTIONAL",
+        "tile_name": "N11_00_E078_00",
+        "dem_path": os.path.join(DEFAULT_DEM_DIR, "Copernicus_DSM_COG_10_N11_00_E078_00_DEM.tif"),
+        "download_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E078_00_DEM/Copernicus_DSM_COG_10_N11_00_E078_00_DEM.tif",
+        "center_lat": 11.7950,
+        "center_lon": 78.2200,
+        "side_m": 20160.0,
+        "res": 2017,
+        "out_prefix": "Shevaroy_EasternGhats_20km_2017x2017",
+    },
 ]
 
 

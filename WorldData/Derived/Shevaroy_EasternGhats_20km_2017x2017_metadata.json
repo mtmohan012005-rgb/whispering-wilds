@@ -1,0 +1,103 @@
+{
+  "region_id": "TN_SHEVAROY",
+  "display_name": "Shevaroy Hills - Servarayan / Yercaud / Killiyur / Karadiyur",
+  "classification": "REAL terrain (Copernicus GLO-30); gameplay settlements, trails & POIs FICTIONAL",
+  "source": {
+    "path": "D:\\TheWhisperingWilds\\WorldData\\DEM\\Copernicus_DSM_COG_10_N11_00_E078_00_DEM.tif",
+    "crs": "EPSG:4326",
+    "bounds_4326": [
+      77.99986111111112,
+      11.00013888888889,
+      78.99986111111112,
+      12.00013888888889
+    ],
+    "resolution_deg": [
+      0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "size": [
+      3600,
+      3600
+    ],
+    "dtype": "float32",
+    "sha256": "DCC1E8C6820F73FE81BC9121F8C308CA6BDC289A338AD9BB9A6A69A540D7692A",
+    "file_size_bytes": 44046827,
+    "product": "Copernicus DEM GLO-30 Public (COP-DEM_GLO-30-DGED)",
+    "licence": "Copernicus DEM: free, worldwide, royalty-free use with attribution to ESA / European Commission.",
+    "attribution": "(c) DLR e.V. 2010-2014 and (c) Airbus DS Geo GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.",
+    "download_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E078_00_DEM/Copernicus_DSM_COG_10_N11_00_E078_00_DEM.tif",
+    "tile": "N11_00_E078_00",
+    "vertical_datum": "EGM2008",
+    "surface": "DSM (surface model; treated as terrain surrogate - documented limitation)",
+    "resolution_native_m": 30.0
+  },
+  "window": {
+    "center_lat": 11.795,
+    "center_lon": 78.22,
+    "bounds_4326": [
+      78.1274970552206,
+      11.703839329317923,
+      78.3125029447794,
+      11.886160670682077
+    ],
+    "window_bounds_4326": [
+      78.12749705522062,
+      11.703839329317924,
+      78.3125029447794,
+      11.886160670682077
+    ],
+    "side_m": 20160.0
+  },
+  "processing": {
+    "tool": "rasterio 1.4.4 / numpy 2.4.6",
+    "resampling": "cubic",
+    "target_resolution_px": 2017,
+    "ground_sample_m": 10.0,
+    "orientation_in_file": "north-up (row 0 = north)"
+  },
+  "elevation": {
+    "min_m": 305.09,
+    "max_m": 1641.9,
+    "range_m": 1336.81,
+    "mean_m": 784.01,
+    "max_slope_deg": 66.43,
+    "p95_slope_deg": 33.98,
+    "quadrants": {
+      "NW": {
+        "min_m": 326.59,
+        "max_m": 1627.81,
+        "mean_m": 801.1
+      },
+      "NE": {
+        "min_m": 484.21,
+        "max_m": 1641.9,
+        "mean_m": 1115.93
+      },
+      "SW": {
+        "min_m": 305.09,
+        "max_m": 1469.52,
+        "mean_m": 559.76
+      },
+      "SE": {
+        "min_m": 309.86,
+        "max_m": 1477.26,
+        "mean_m": 659.38
+      }
+    }
+  },
+  "unreal": {
+    "landscape_vertices": 2017,
+    "landscape_quads": 2016,
+    "quad_size_m": 10.0,
+    "actor_scale_xy": 1000.0,
+    "extent_m": 20160.0,
+    "actor_scale_z": 261.096,
+    "actor_location_z_m": 973.491,
+    "vertical_precision_m": 0.0204
+  },
+  "outputs": {
+    "height16_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Shevaroy_EasternGhats_20km_2017x2017_height16.png",
+    "packed_rgba_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Shevaroy_EasternGhats_20km_2017x2017_packed_rgba.png",
+    "hillshade_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Shevaroy_EasternGhats_20km_2017x2017_hillshade.png"
+  }
+}
