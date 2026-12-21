@@ -1,0 +1,375 @@
+{
+    "timestamp":  "2026-12-21T14:06:35.6511138+05:30",
+    "map":  "L_TN_JavadiHills",
+    "core":  {
+                 "directors":  {
+                                   "day_night":  1,
+                                   "weather":  1,
+                                   "weather_fx":  1,
+                                   "world_map_ctrl":  1
+                               },
+                 "cloud_preserved":  {
+                                         "mat":  "MI_TN_CloudRuntime",
+                                         "bottom_km":  3.2,
+                                         "height_km":  5.5,
+                                         "trace_max_km":  340.0
+                                     },
+                 "loaded_ambient_sounds":  {
+                                               "Amb_JVD_ForestGlobal":  {
+                                                                            "sound":  "Amb_JVD_DryForestBirds",
+                                                                            "is_playing":  true,
+                                                                            "spatial_loaded":  false
+                                                                        },
+                                               "Amb_JVD_River_Komutteri":  {
+                                                                               "sound":  "Amb_StreamLoop_TEMP",
+                                                                               "is_playing":  true,
+                                                                               "spatial_loaded":  true
+                                                                           },
+                                               "Amb_JVD_Village_Jamunamarathur":  {
+                                                                                      "sound":  "Amb_JVD_VillageAmbience",
+                                                                                      "is_playing":  true,
+                                                                                      "spatial_loaded":  true
+                                                                                  },
+                                               "Amb_JVD_WindGlobal":  {
+                                                                          "sound":  "Amb_JVD_AgriMeadow",
+                                                                          "is_playing":  true,
+                                                                          "spatial_loaded":  false
+                                                                      }
+                                           }
+             },
+    "time_of_day":  [
+                        "SW[Sunrise_0600]={\"label\":\"Sunrise_0600\",\"hour\":6.0,\"weather_state\":0,\"sun_pitch\":0.0,\"sun_intensity\":144.0,\"moon_pitch\":-38.0,\"fog_density\":0.00075,\"mpc\":{\"TimeOfDay\":6.0,\"NightFactor\":0.12,\"RainIntensity\":0.0,\"Wetness\":0.04,\"WindStrength\":0.16,\"CloudCoverage\":0.28,\"FogMultiplier\":1.25,\"SunMultiplier\":0.0,\"SkyMultiplier\":0.0},\"rain_niagara_visible\":false}",
+                        {
+                            "label":  "Sunrise_0600",
+                            "hour":  6.0,
+                            "weather_state":  0,
+                            "sun_pitch":  0.0,
+                            "sun_intensity":  144.0,
+                            "moon_pitch":  -38.0,
+                            "fog_density":  0.00075,
+                            "mpc":  {
+                                        "TimeOfDay":  6.0,
+                                        "NightFactor":  0.12,
+                                        "RainIntensity":  0.0,
+                                        "Wetness":  0.04,
+                                        "WindStrength":  0.16,
+                                        "CloudCoverage":  0.28,
+                                        "FogMultiplier":  1.25,
+                                        "SunMultiplier":  0.0,
+                                        "SkyMultiplier":  0.0
+                                    },
+                            "rain_niagara_visible":  false
+                        },
+                        "SW[Morning_0900]={\"label\":\"Morning_0900\",\"hour\":9.0,\"weather_state\":0,\"sun_pitch\":-45.96,\"sun_intensity\":60000.0,\"moon_pitch\":-38.0,\"fog_density\":0.00022,\"mpc\":{\"TimeOfDay\":9.0,\"NightFactor\":0.0,\"RainIntensity\":0.0,\"Wetness\":0.04,\"WindStrength\":0.16,\"CloudCoverage\":0.28,\"FogMultiplier\":1.1,\"SunMultiplier\":1.0,\"SkyMultiplier\":1.0},\"rain_niagara_visible\":false}",
+                        {
+                            "label":  "Morning_0900",
+                            "hour":  9.0,
+                            "weather_state":  0,
+                            "sun_pitch":  -45.96,
+                            "sun_intensity":  60000.0,
+                            "moon_pitch":  -38.0,
+                            "fog_density":  0.00022,
+                            "mpc":  {
+                                        "TimeOfDay":  9.0,
+                                        "NightFactor":  0.0,
+                                        "RainIntensity":  0.0,
+                                        "Wetness":  0.04,
+                                        "WindStrength":  0.16,
+                                        "CloudCoverage":  0.28,
+                                        "FogMultiplier":  1.1,
+                                        "SunMultiplier":  1.0,
+                                        "SkyMultiplier":  1.0
+                                    },
+                            "rain_niagara_visible":  false
+                        },
+                        "SW[Noon_1230]={\"label\":\"Noon_1230\",\"hour\":12.5,\"weather_state\":0,\"sun_pitch\":-64.44,\"sun_intensity\":60000.0,\"moon_pitch\":-38.0,\"fog_density\":0.0002,\"mpc\":{\"TimeOfDay\":12.5,\"NightFactor\":0.0,\"RainIntensity\":0.0,\"Wetness\":0.03,\"WindStrength\":0.14,\"CloudCoverage\":0.24,\"FogMultiplier\":1.0,\"SunMultiplier\":1.0,\"SkyMultiplier\":1.0},\"rain_niagara_visible\":false}",
+                        {
+                            "label":  "Noon_1230",
+                            "hour":  12.5,
+                            "weather_state":  0,
+                            "sun_pitch":  -64.44,
+                            "sun_intensity":  60000.0,
+                            "moon_pitch":  -38.0,
+                            "fog_density":  0.0002,
+                            "mpc":  {
+                                        "TimeOfDay":  12.5,
+                                        "NightFactor":  0.0,
+                                        "RainIntensity":  0.0,
+                                        "Wetness":  0.03,
+                                        "WindStrength":  0.14,
+                                        "CloudCoverage":  0.24,
+                                        "FogMultiplier":  1.0,
+                                        "SunMultiplier":  1.0,
+                                        "SkyMultiplier":  1.0
+                                    },
+                            "rain_niagara_visible":  false
+                        },
+                        "SW[Afternoon_1600]={\"label\":\"Afternoon_1600\",\"hour\":16.0,\"weather_state\":0,\"sun_pitch\":-32.5,\"sun_intensity\":60000.0,\"moon_pitch\":-38.0,\"fog_density\":0.00022,\"mpc\":{\"TimeOfDay\":16.0,\"NightFactor\":0.0,\"RainIntensity\":0.0,\"Wetness\":0.04,\"WindStrength\":0.18,\"CloudCoverage\":0.3,\"FogMultiplier\":1.1,\"SunMultiplier\":1.0,\"SkyMultiplier\":1.0},\"rain_niagara_visible\":false}",
+                        {
+                            "label":  "Afternoon_1600",
+                            "hour":  16.0,
+                            "weather_state":  0,
+                            "sun_pitch":  -32.5,
+                            "sun_intensity":  60000.0,
+                            "moon_pitch":  -38.0,
+                            "fog_density":  0.00022,
+                            "mpc":  {
+                                        "TimeOfDay":  16.0,
+                                        "NightFactor":  0.0,
+                                        "RainIntensity":  0.0,
+                                        "Wetness":  0.04,
+                                        "WindStrength":  0.18,
+                                        "CloudCoverage":  0.3,
+                                        "FogMultiplier":  1.1,
+                                        "SunMultiplier":  1.0,
+                                        "SkyMultiplier":  1.0
+                                    },
+                            "rain_niagara_visible":  false
+                        },
+                        "SW[Sunset_1800]={\"label\":\"Sunset_1800\",\"hour\":18.0,\"weather_state\":1,\"sun_pitch\":0.0,\"sun_intensity\":132.48,\"moon_pitch\":-38.0,\"fog_density\":0.00081,\"mpc\":{\"TimeOfDay\":18.0,\"NightFactor\":0.12,\"RainIntensity\":0.0,\"Wetness\":0.06,\"WindStrength\":0.24,\"CloudCoverage\":0.44,\"FogMultiplier\":1.35,\"SunMultiplier\":0.0,\"SkyMultiplier\":0.0},\"rain_niagara_visible\":false}",
+                        {
+                            "label":  "Sunset_1800",
+                            "hour":  18.0,
+                            "weather_state":  1,
+                            "sun_pitch":  0.0,
+                            "sun_intensity":  132.48,
+                            "moon_pitch":  -38.0,
+                            "fog_density":  0.00081,
+                            "mpc":  {
+                                        "TimeOfDay":  18.0,
+                                        "NightFactor":  0.12,
+                                        "RainIntensity":  0.0,
+                                        "Wetness":  0.06,
+                                        "WindStrength":  0.24,
+                                        "CloudCoverage":  0.44,
+                                        "FogMultiplier":  1.35,
+                                        "SunMultiplier":  0.0,
+                                        "SkyMultiplier":  0.0
+                                    },
+                            "rain_niagara_visible":  false
+                        },
+                        "SW[Night_2230]={\"label\":\"Night_2230\",\"hour\":22.5,\"weather_state\":0,\"sun_pitch\":-60.05,\"sun_intensity\":1200.0,\"moon_pitch\":-38.0,\"fog_density\":0.0006,\"mpc\":{\"TimeOfDay\":22.5,\"NightFactor\":1.0,\"RainIntensity\":0.0,\"Wetness\":0.0,\"WindStrength\":0.1,\"CloudCoverage\":0.08,\"FogMultiplier\":1.0,\"SunMultiplier\":0.0,\"SkyMultiplier\":0.0},\"rain_niagara_visible\":false}",
+                        {
+                            "label":  "Night_2230",
+                            "hour":  22.5,
+                            "weather_state":  0,
+                            "sun_pitch":  -60.05,
+                            "sun_intensity":  1200.0,
+                            "moon_pitch":  -38.0,
+                            "fog_density":  0.0006,
+                            "mpc":  {
+                                        "TimeOfDay":  22.5,
+                                        "NightFactor":  1.0,
+                                        "RainIntensity":  0.0,
+                                        "Wetness":  0.0,
+                                        "WindStrength":  0.1,
+                                        "CloudCoverage":  0.08,
+                                        "FogMultiplier":  1.0,
+                                        "SunMultiplier":  0.0,
+                                        "SkyMultiplier":  0.0
+                                    },
+                            "rain_niagara_visible":  false
+                        }
+                    ],
+    "weather_states":  [
+                           "SW[State0_Clear]={\"label\":\"State0_Clear\",\"hour\":11.0,\"weather_state\":0,\"sun_pitch\":-62.79,\"sun_intensity\":60000.0,\"moon_pitch\":-38.0,\"fog_density\":0.00022,\"mpc\":{\"TimeOfDay\":11.0,\"NightFactor\":0.0,\"RainIntensity\":0.0,\"Wetness\":0.04,\"WindStrength\":0.14,\"CloudCoverage\":0.26,\"FogMultiplier\":1.1,\"SunMultiplier\":1.0,\"SkyMultiplier\":1.0},\"rain_niagara_visible\":false}",
+                           {
+                               "label":  "State0_Clear",
+                               "hour":  11.0,
+                               "weather_state":  0,
+                               "sun_pitch":  -62.79,
+                               "sun_intensity":  60000.0,
+                               "moon_pitch":  -38.0,
+                               "fog_density":  0.00022,
+                               "mpc":  {
+                                           "TimeOfDay":  11.0,
+                                           "NightFactor":  0.0,
+                                           "RainIntensity":  0.0,
+                                           "Wetness":  0.04,
+                                           "WindStrength":  0.14,
+                                           "CloudCoverage":  0.26,
+                                           "FogMultiplier":  1.1,
+                                           "SunMultiplier":  1.0,
+                                           "SkyMultiplier":  1.0
+                                       },
+                               "rain_niagara_visible":  false
+                           },
+                           "SW[State1_Cloudy]={\"label\":\"State1_Cloudy\",\"hour\":11.0,\"weather_state\":1,\"sun_pitch\":-62.79,\"sun_intensity\":54000.0,\"moon_pitch\":-38.0,\"fog_density\":0.00027,\"mpc\":{\"TimeOfDay\":11.0,\"NightFactor\":0.0,\"RainIntensity\":0.0,\"Wetness\":0.1,\"WindStrength\":0.26,\"CloudCoverage\":0.5,\"FogMultiplier\":1.35,\"SunMultiplier\":0.9,\"SkyMultiplier\":0.92},\"rain_niagara_visible\":false}",
+                           {
+                               "label":  "State1_Cloudy",
+                               "hour":  11.0,
+                               "weather_state":  1,
+                               "sun_pitch":  -62.79,
+                               "sun_intensity":  54000.0,
+                               "moon_pitch":  -38.0,
+                               "fog_density":  0.00027,
+                               "mpc":  {
+                                           "TimeOfDay":  11.0,
+                                           "NightFactor":  0.0,
+                                           "RainIntensity":  0.0,
+                                           "Wetness":  0.1,
+                                           "WindStrength":  0.26,
+                                           "CloudCoverage":  0.5,
+                                           "FogMultiplier":  1.35,
+                                           "SunMultiplier":  0.9,
+                                           "SkyMultiplier":  0.92
+                                       },
+                               "rain_niagara_visible":  false
+                           },
+                           "SW[State2_LightRain]={\"label\":\"State2_LightRain\",\"hour\":11.0,\"weather_state\":2,\"sun_pitch\":-62.79,\"sun_intensity\":43200.0,\"moon_pitch\":-38.0,\"fog_density\":0.00037,\"mpc\":{\"TimeOfDay\":11.0,\"NightFactor\":0.0,\"RainIntensity\":0.35,\"Wetness\":0.45,\"WindStrength\":0.45,\"CloudCoverage\":0.68,\"FogMultiplier\":1.85,\"SunMultiplier\":0.72,\"SkyMultiplier\":0.8},\"rain_niagara_visible\":false}",
+                           {
+                               "label":  "State2_LightRain",
+                               "hour":  11.0,
+                               "weather_state":  2,
+                               "sun_pitch":  -62.79,
+                               "sun_intensity":  43200.0,
+                               "moon_pitch":  -38.0,
+                               "fog_density":  0.00037,
+                               "mpc":  {
+                                           "TimeOfDay":  11.0,
+                                           "NightFactor":  0.0,
+                                           "RainIntensity":  0.35,
+                                           "Wetness":  0.45,
+                                           "WindStrength":  0.45,
+                                           "CloudCoverage":  0.68,
+                                           "FogMultiplier":  1.85,
+                                           "SunMultiplier":  0.72,
+                                           "SkyMultiplier":  0.8
+                                       },
+                               "rain_niagara_visible":  false
+                           },
+                           "SW[State3_HeavyRain]={\"label\":\"State3_HeavyRain\",\"hour\":11.0,\"weather_state\":3,\"sun_pitch\":-62.79,\"sun_intensity\":22800.0,\"moon_pitch\":-38.0,\"fog_density\":0.00059,\"mpc\":{\"TimeOfDay\":11.0,\"NightFactor\":0.0,\"RainIntensity\":0.9,\"Wetness\":0.9,\"WindStrength\":0.82,\"CloudCoverage\":0.92,\"FogMultiplier\":2.95,\"SunMultiplier\":0.38,\"SkyMultiplier\":0.58},\"rain_niagara_visible\":true}",
+                           {
+                               "label":  "State3_HeavyRain",
+                               "hour":  11.0,
+                               "weather_state":  3,
+                               "sun_pitch":  -62.79,
+                               "sun_intensity":  22800.0,
+                               "moon_pitch":  -38.0,
+                               "fog_density":  0.00059,
+                               "mpc":  {
+                                           "TimeOfDay":  11.0,
+                                           "NightFactor":  0.0,
+                                           "RainIntensity":  0.9,
+                                           "Wetness":  0.9,
+                                           "WindStrength":  0.82,
+                                           "CloudCoverage":  0.92,
+                                           "FogMultiplier":  2.95,
+                                           "SunMultiplier":  0.38,
+                                           "SkyMultiplier":  0.58
+                                       },
+                               "rain_niagara_visible":  true
+                           },
+                           "SW[State4_Thunderstorm]={\"label\":\"State4_Thunderstorm\",\"hour\":11.0,\"weather_state\":4,\"sun_pitch\":-62.79,\"sun_intensity\":19200.0,\"moon_pitch\":-38.0,\"fog_density\":0.00071,\"mpc\":{\"TimeOfDay\":11.0,\"NightFactor\":0.0,\"RainIntensity\":1.0,\"Wetness\":1.0,\"WindStrength\":1.0,\"CloudCoverage\":1.0,\"FogMultiplier\":3.55,\"SunMultiplier\":0.32,\"SkyMultiplier\":0.52},\"rain_niagara_visible\":true}",
+                           {
+                               "label":  "State4_Thunderstorm",
+                               "hour":  11.0,
+                               "weather_state":  4,
+                               "sun_pitch":  -62.79,
+                               "sun_intensity":  19200.0,
+                               "moon_pitch":  -38.0,
+                               "fog_density":  0.00071,
+                               "mpc":  {
+                                           "TimeOfDay":  11.0,
+                                           "NightFactor":  0.0,
+                                           "RainIntensity":  1.0,
+                                           "Wetness":  1.0,
+                                           "WindStrength":  1.0,
+                                           "CloudCoverage":  1.0,
+                                           "FogMultiplier":  3.55,
+                                           "SunMultiplier":  0.32,
+                                           "SkyMultiplier":  0.52
+                                       },
+                               "rain_niagara_visible":  true
+                           },
+                           "SW[State5_ValleyMist]={\"label\":\"State5_ValleyMist\",\"hour\":7.2,\"weather_state\":5,\"sun_pitch\":-20.09,\"sun_intensity\":51600.0,\"moon_pitch\":-38.0,\"fog_density\":0.00038,\"mpc\":{\"TimeOfDay\":7.2,\"NightFactor\":0.0,\"RainIntensity\":0.04,\"Wetness\":0.18,\"WindStrength\":0.2,\"CloudCoverage\":0.42,\"FogMultiplier\":1.9,\"SunMultiplier\":0.86,\"SkyMultiplier\":0.88},\"rain_niagara_visible\":true}",
+                           {
+                               "label":  "State5_ValleyMist",
+                               "hour":  7.2,
+                               "weather_state":  5,
+                               "sun_pitch":  -20.09,
+                               "sun_intensity":  51600.0,
+                               "moon_pitch":  -38.0,
+                               "fog_density":  0.00038,
+                               "mpc":  {
+                                           "TimeOfDay":  7.2,
+                                           "NightFactor":  0.0,
+                                           "RainIntensity":  0.04,
+                                           "Wetness":  0.18,
+                                           "WindStrength":  0.2,
+                                           "CloudCoverage":  0.42,
+                                           "FogMultiplier":  1.9,
+                                           "SunMultiplier":  0.86,
+                                           "SkyMultiplier":  0.88
+                                       },
+                               "rain_niagara_visible":  true
+                           }
+                       ],
+    "weather_ramp_clear_to_storm":  {
+                                        "t0":  {
+                                                   "rain":  0.0,
+                                                   "cloud":  0.1,
+                                                   "vis":  false
+                                               },
+                                        "max_rain":  0.985,
+                                        "max_wind":  0.987,
+                                        "max_tp":  1.0,
+                                        "max_lt":  220000.0,
+                                        "vis_frames":  64,
+                                        "frames":  65,
+                                        "samples":  [
+                                                        {
+                                                            "frame":  1,
+                                                            "t":  0.11,
+                                                            "rain":  0.093,
+                                                            "wind":  0.229,
+                                                            "tp":  0.0
+                                                        },
+                                                        {
+                                                            "frame":  15,
+                                                            "t":  0.83,
+                                                            "rain":  0.579,
+                                                            "wind":  0.642,
+                                                            "tp":  0.0
+                                                        },
+                                                        {
+                                                            "frame":  35,
+                                                            "t":  1.94,
+                                                            "rain":  0.868,
+                                                            "wind":  0.888,
+                                                            "tp":  0.0
+                                                        }
+                                                    ],
+                                        "elapsed_s":  4.07
+                                    },
+    "world_map_live":  {
+                           "opened_by_m":  false,
+                           "in_viewport":  true,
+                           "status_jm":  "ACTIVE: TN_JAVADI (28.22 km REAL DEM) | Pos (m): X=3154, Y=-5136, Elev=725m | Fast Travel Locked",
+                           "ft_enabled":  false,
+                           "player_marker_jm":  [
+                                                    0.2924,
+                                                    0.3781
+                                                ],
+                           "atlas_vis":  {
+                                             "IMG_JavadiAtlas":  "\u003cSlateVisibility.VISIBLE: 0\u003e",
+                                             "IMG_KalrayanAtlas":  "\u003cSlateVisibility.COLLAPSED: 1\u003e",
+                                             "IMG_PachaimalaiAtlas":  "\u003cSlateVisibility.COLLAPSED: 1\u003e",
+                                             "IMG_KolliAtlas":  "\u003cSlateVisibility.COLLAPSED: 1\u003e",
+                                             "IMG_AnamalaiAtlas":  "\u003cSlateVisibility.COLLAPSED: 1\u003e"
+                                         },
+                           "jvd_pin_vis":  {
+                                               "PIN_JVD_Jamunamarathur":  "\u003cSlateVisibility.VISIBLE: 0\u003e",
+                                               "PIN_JVD_Kavalur":  "\u003cSlateVisibility.VISIBLE: 0\u003e",
+                                               "PIN_JVD_KomutteriLake":  "\u003cSlateVisibility.VISIBLE: 0\u003e",
+                                               "PIN_JVD_BeemaFalls":  "\u003cSlateVisibility.VISIBLE: 0\u003e",
+                                               "PIN_JVD_CheyyarFarm":  "\u003cSlateVisibility.VISIBLE: 0\u003e"
+                                           },
+                           "player_marker_kvl":  [
+                                                     0.1951,
+                                                     0.4156
+                                                 ],
+                           "status_kvl":  "ACTIVE: TN_JAVADI (28.22 km REAL DEM) | Pos (m): X=-4659, Y=-3485, Elev=705m | Fast Travel Locked",
+                           "closed_cleanly":  true
+                       }
+}
