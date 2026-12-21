@@ -1,0 +1,25 @@
+{
+  "notes": "Isolates C4 hydrology & transport actor runtime overhead via C4_ON vs C4_HIDDEN A/B on unpinned L_TN_JavadiHills (D3D11 SM5, 1280x720, i3-N305 / Intel UHD, 7.75 GiB RAM).",
+  "komutteri_riverbank_ab": {
+    "zone": "KomutteriRiverbank",
+    "c4_loaded_actors": 8,
+    "c4_hidden": {
+      "avg_ms": 28.51,
+      "fps": 35.08,
+      "p95_ms": 36.52,
+      "ws_mb": 1523.2,
+      "sys_free_mb": 1476.8
+    },
+    "c4_visible": {
+      "avg_ms": 28.13,
+      "fps": 35.55,
+      "p95_ms": 39.39,
+      "ws_mb": 1521.0,
+      "sys_free_mb": 1477.6
+    },
+    "delta_ms": -0.38,
+    "delta_fps": 0.47,
+    "c3b_zone_reference_fps": 34.12
+  },
+  "memory_pressure_note": "The unpinned 5-zone pass (stage5f_c4_performance_benchmark.json) ran while UE WS peaked at 2,217.4 MB with only 801.2 MB system RAM free (vs 1,374-1,521 MB WS and 1,477 MB free after GC/settle), explaining the temporary 29.22 FPS mean despite zero measured C4 GPU/CPU overhead."
+}
