@@ -1,0 +1,16 @@
+{
+  "notes": "Isolates C5 settlement, lantern, POI, and habitat actor overhead at KomutteriRiverbank on cold-relaunched unpinned L_TN_JavadiHills (D3D11 SM5, 1280x720, i3-N305 / Intel UHD, 7.75 GiB RAM).",
+  "komutteri_riverbank_ab": {
+    "zone": "KomutteriRiverbank",
+    "vc_material": "MI_TN_VolumetricClouds",
+    "loaded_settlement_poi_hab": 15,
+    "loaded_lanterns": 3,
+    "c5_all_on":   { "avg_ms": 37.71, "fps": 26.52, "min_ms": 20.87, "p95_ms": 66.35, "ws_mb": 1642.4, "sys_free_mb": 958.5 },
+    "lantern_off": { "avg_ms": 37.04, "fps": 27.00, "min_ms": 16.82, "p95_ms": 58.12, "ws_mb": 1642.5, "sys_free_mb": 951.6 },
+    "c5_all_off":  { "avg_ms": 37.91, "fps": 26.38, "min_ms": 21.18, "p95_ms": 61.31, "ws_mb": 1642.3, "sys_free_mb": 953.5 },
+    "c5_recheck":  { "avg_ms": 36.80, "fps": 27.18, "min_ms": 20.48, "p95_ms": 57.36, "ws_mb": 1635.5, "sys_free_mb": 953.6 },
+    "delta_on_minus_off_ms": -0.20,
+    "delta_recheck_minus_off_ms": -1.11
+  },
+  "memory_pressure_note": "Host free RAM was 951-1,008 MB during both the 5-zone pass (22.49 FPS mean, 1,664.1 MB WS) and A/B test (vs 1,477 MB free during C4's 35.55 FPS Komutteri reading). Hiding all 15 C5 actors and 3 lanterns produced zero speedup (26.38 vs 26.52/27.18 FPS)."
+}
