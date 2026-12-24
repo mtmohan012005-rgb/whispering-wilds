@@ -1,0 +1,1206 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 14376)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 584)
+VBCSCompiler prewarm took 51.65 ms
+Built from '6000.6/staging' branch; Version is '6000.6.3f1 (45d8eee7de74) revision 4577518'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Core' Language: 'en' Physical Memory: 7931 MB
+[Licensing::Module] Trying to connect to existing licensing client channel...
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-07T01:13:51Z
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mohan" at "2026-12-07T01:13:51.5944754Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 13988, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.2.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              cf3760feff044754adbcbd55e38f519b
+  Correlation Id:          cbcd694bc054a30285a71dd3e234ef2f
+  External correlation Id: 6197580089259746816
+  Machine Id:              r8Baj456OclkPBnQzehVz6LSj8k=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mohan" (connect: 0.00s, validation: 0.01s, handshake: 0.19s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mohan-notifications" at "2026-12-07T01:13:51.7872479Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-13T02:10:55Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-13T02:10:55Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Module] Licensing Background thread has ended after 0.22s
+
+COMMAND LINE ARGUMENTS:
+C:\Unity\6000.6.3f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity
+-quit
+-nographics
+-logFile
+C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\artifacts\unity_compile.log
+Successfully changed project path to: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity
+C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [13012]  Target information:
+
+Player connection [13012]  * "[IP] 10.44.211.212 [Port] 55504 [Flags] 2 [Guid] 4079015296 [EditorId] 4079015296 [Version] 1048832 [Id] WindowsEditor(7,MTMOHAN) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [13012] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [13012] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-16268" after 1.0 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-13T02:10:55Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Unity/6000.6.3f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unityUnity Data Store running and initialised
+Refreshing native plugins compatible for Editor in 2.63 ms, found 0 plugins.
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.3f1 (45d8eee7de74)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Unity/6000.6.3f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = 'C:/Unity/6000.6.3f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Unity/6000.6.3f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Unity/6000.6.3f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56268
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Unity/6000.6.3f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.008067 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  3.236 seconds
+Domain Reload Profiling: 4772ms
+	BeginReloadAssembly (428ms)
+		CreateAndSetChildDomain (26ms)
+	RebuildCommonClasses (17ms)
+	RebuildNativeTypeToScriptingClass (46ms)
+	initialDomainReloadingComplete (207ms)
+	LoadAllAssembliesAndSetupDomain (836ms)
+		LoadAssemblies (390ms)
+		TypeCache.Refresh (533ms)
+			TypeCache.ScanAssembly (497ms)
+		AnalyzeDomain (2ms)
+	FinalizeReload (3238ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (6ms)
+			InitializePlatformSupportModulesInManaged (9ms)
+			BeforeProcessingInitializeOnLoad (387ms)
+			ProcessInitializeOnLoadAttributes (343ms)
+			ProcessInitializeOnLoadMethodAttributes (1631ms)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-13T02:13:54Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 80 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.assistant@2.20.0-pre.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.assistant@ceb45b7b3ebd)
+    com.unity.ai.inference@2.6.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.inference@9a123aee5df7)
+    com.unity.ai.navigation@2.0.16 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.navigation@d0cf77b009bb)
+    com.unity.cloud.gltfast@6.20.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.cloud.gltfast@11ddc2436f97)
+    com.unity.collab-proxy@2.13.6 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4)
+    com.unity.ide.rider@3.0.38 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194)
+    com.unity.pipeline@0.8.0-exp.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.pipeline@62c08c808737)
+    com.unity.visualscripting@1.9.12 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.visualscripting@4edfcc09512f)
+    com.unity.xr.management@4.7.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.management@2ad85c7dd480)
+    com.unity.xr.core-utils@2.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.core-utils@a8b900321199)
+    com.unity.xr.legacyinputhelpers@3.0.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.legacyinputhelpers@3f62d634f63b)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.performance.profile-analyzer@1.4.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.performance.profile-analyzer@2bb26871883c)
+    com.unity.testtools.codecoverage@1.3.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.testtools.codecoverage@19a841221620)
+    com.unity.splines@2.9.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.splines@edbe9aefec91)
+    com.unity.dt.app-ui@2.1.11 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.dt.app-ui@cd5609b130ce)
+    com.unity.searcher@4.9.5 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+    com.unity.settings-manager@2.1.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+  Built-in packages:
+    com.unity.cinemachine@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.cinemachine@f53aa49b3acc)
+    com.unity.feature.development@1.0.2 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.feature.development@767aadbc6eb7)
+    com.unity.mathematics@1.4.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.render-pipelines.high-definition@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.high-definition@8aadf824e504)
+    com.unity.timeline@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.timeline@c56d56b0070b)
+    com.unity.test-framework@1.8.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.test-framework@80f691d4262b)
+    com.unity.ugui@2.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ugui@0727b404f3a0)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.render-pipelines.core@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.core@02d75770e4b3)
+    com.unity.shadergraph@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.shadergraph@1dd0fd24b57e)
+    com.unity.visualeffectgraph@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.visualeffectgraph@3c55eb193cdb)
+    com.unity.render-pipelines.high-definition-config@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.high-definition-config@399121e4b3f1)
+    com.unity.editorcoroutines@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.burst@2.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.collections@10fff0607388)
+    com.unity.2d.sprite@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.2d.sprite@26bcb5e737a2)
+    com.unity.graph-authoring@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.test-framework.performance@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.test-framework.performance@b6023decb532)
+  Git packages:
+    com.community.antigravity-unity@https://github.com/usmanbutt-dev/antigravity-unity.git (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.community.antigravity-unity@9d13ba48c1e2)
+    com.coplaydev.unity-mcp@https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.coplaydev.unity-mcp@045e809812a8)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.12 seconds
+Asset Packages/com.community.antigravity-unity/images has no meta file, but it's in an immutable folder. The asset will be ignored.
+Asset Packages/com.community.antigravity-unity/images/hero_banner_2to1.png has no meta file, but it's in an immutable folder. The asset will be ignored.
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Refreshing native plugins compatible for Editor in 19.16 ms, found 5 plugins.
+Starting: C:\Unity\6000.6.3f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 36s
+[1483/1979  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[BUSY       6s] Csc Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.dll (+2 others)
+[1955/1979 14s] Csc Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.dll (+2 others)
+Assets\_Project\Scripts\AutoRickshawPhysicsController.cs(16,66): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\AutoRickshawPhysicsController.cs(16,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Characters\CharacterAttirePhysicsManager.cs(51,30): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\Characters\CharacterAttirePhysicsManager.cs(119,100): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Characters\CharacterAttirePhysicsManager.cs(119,52): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(62,17): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\Investigation\TempleFolklorePuzzleController.cs(76,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Investigation\TempleFolklorePuzzleController.cs(76,27): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Investigation\TempleFolklorePuzzleController.cs(81,32): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\_Project\Scripts\Investigation\TempleFolklorePuzzleController.cs(86,65): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Investigation\TempleFolklorePuzzleController.cs(86,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Investigation\AcousticPillarInteractable.cs(33,26): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\_Project\Scripts\Diagnostics\RegionalSceneManager.Dialogue.cs(44,17): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\Diagnostics\RegionalSceneManager.Dialogue.cs(46,17): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\Display\DisplaySettingsManager.cs(217,17): warning CS0618: 'Screen.SetResolution(int, int, FullScreenMode, int)' is obsolete: 'SetResolution(int, int, FullScreenMode, int) is obsolete. Use SetResolution(int, int, FullScreenMode, RefreshRate) instead.'
+
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(164,26): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\Monitoring\RuntimeMonitorInstaller.cs(31,29): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\Display\DisplaySettingsManager.cs(347,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Display\DisplaySettingsManager.cs(347,17): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Investigation\StoneMechanism.cs(40,33): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(289,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(289,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(458,60): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(458,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\World\MonsoonRoadWetnessController.cs(44,21): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\World\MonsoonRoadWetnessController.cs(61,72): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\World\MonsoonRoadWetnessController.cs(61,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\World\PichavaramWaterOptimization.cs(31,21): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(555,23): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\Investigation\NavagrahaPedestalInteractable.cs(33,26): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\_Project\Scripts\World\PichavaramWaterOptimization.cs(46,72): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\World\PichavaramWaterOptimization.cs(46,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Investigation\HiddenArtifactPickup.cs(90,32): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\_Project\Scripts\Physics\AntigravityZoneManager.cs(136,34): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\Physics\AntigravityBodyState.cs(102,46): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Physics\AntigravityBodyState.cs(101,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(290,25): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(290,47): warning CS0618: 'UnityWebRequest.isHttpError' is obsolete: 'UnityWebRequest.isHttpError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ProtocolError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(292,38): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(297,29): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(403,21): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(403,43): warning CS0618: 'UnityWebRequest.isHttpError' is obsolete: 'UnityWebRequest.isHttpError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ProtocolError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(405,34): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(469,21): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(469,43): warning CS0618: 'UnityWebRequest.isHttpError' is obsolete: 'UnityWebRequest.isHttpError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ProtocolError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(471,34): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(559,21): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(559,43): warning CS0618: 'UnityWebRequest.isHttpError' is obsolete: 'UnityWebRequest.isHttpError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ProtocolError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(561,34): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(650,21): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+
+Assets\_Project\Scripts\Online\AuthService.cs(650,43): warning CS0618: 'UnityWebRequest.isHttpError' is obsolete: 'UnityWebRequest.isHttpError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ProtocolError) instead.'
+
+Assets\_Project\Scripts\Geography\StateMapHUDController.cs(55,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Geography\StateMapHUDController.cs(55,27): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Geography\StateMapHUDController.cs(355,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Geography\StateMapHUDController.cs(355,27): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Online\BackendFailoverManager.cs(73,17): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\Vehicles\RoyalEnfieldPhysicsController.cs(42,70): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Vehicles\RoyalEnfieldPhysicsController.cs(42,34): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\UI\AgricultureMoistureHUD.cs(65,37): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\QA\DirectionalLightAudit.cs(39,55): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\DirectionalLightAudit.cs(39,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Profiling\PerformanceBenchmarkManager.cs(548,13): warning CS0618: 'Screen.SetResolution(int, int, FullScreenMode, int)' is obsolete: 'SetResolution(int, int, FullScreenMode, int) is obsolete. Use SetResolution(int, int, FullScreenMode, RefreshRate) instead.'
+
+Assets\_Project\Scripts\QA\CharacterRuntimeSmokeTest.cs(424,95): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\CharacterRuntimeSmokeTest.cs(424,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\UI\LoginUI.cs(198,35): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+
+Assets\_Project\Scripts\UI\LoginUI.cs(198,58): warning CS0618: 'UnityWebRequest.isHttpError' is obsolete: 'UnityWebRequest.isHttpError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ProtocolError) instead.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(229,112): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(229,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(248,104): warning CS0618: 'RenderPipelineSettings.supportMSAA' is obsolete: '#from(2021.2)'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(398,22): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(288,50): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(288,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(455,57): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(455,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(465,51): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(465,26): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(473,50): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(473,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\QAStateMapCapture.cs(405,35): warning CS0618: 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(330,98): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(330,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(363,99): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(363,26): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(354,51): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(354,26): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(491,60): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(491,28): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\QAStateMapCapture.cs(468,34): warning CS0618: 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(401,50): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(401,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(401,98): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(401,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(528,56): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(528,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(464,50): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(464,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(492,109): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(492,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\UI\SettingsMenuController.cs(346,77): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\UI\SettingsMenuController.cs(346,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(521,105): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(521,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(690,50): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(690,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(713,57): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(713,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(533,105): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(533,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(551,105): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(551,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(561,105): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(561,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(756,92): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(756,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(790,102): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(790,26): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(806,57): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(806,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Profiling\M8Step3FullGameplayController.cs(698,26): warning CS0219: The variable 'advanced' is assigned but its value is never used
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(920,57): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(920,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(983,57): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(983,22): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(984,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(984,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(1191,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(1192,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(1279,68): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(1279,27): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Wildlife\WildlifeNavigationController.cs(33,40): warning CS0414: The field 'WildlifeNavigationController.climbDescentRate' is assigned but its value is never used
+
+Assets\_Project\Scripts\Vehicles\RoyalEnfieldPhysicsController.cs(34,40): warning CS0414: The field 'RoyalEnfieldPhysicsController.frontForkTravel' is assigned but its value is never used
+
+Assets\_Project\Scripts\Geography\StateMapRegionMarker.cs(28,22): warning CS0414: The field 'StateMapRegionMarker._isHovered' is assigned but its value is never used
+
+Assets\_Project\Scripts\Monitoring\RemediationEngine.cs(45,40): warning CS0414: The field 'RemediationEngine.verificationWindowSeconds' is assigned but its value is never used
+
+Assets\_Project\Scripts\World\PichavaramWaterOptimization.cs(20,40): warning CS0414: The field 'PichavaramWaterOptimization.rootCullDistance' is assigned but its value is never used
+
+Assets\_Project\Scripts\Profiling\PerformanceTelemetryOverlay.cs(20,42): warning CS0414: The field 'PerformanceTelemetryOverlay.toggleKey' is assigned but its value is never used
+
+Assets\_Project\Scripts\NPC\NPCActivityAnchor.cs(34,39): warning CS0414: The field 'NPCActivityAnchor.lockRotation' is assigned but its value is never used
+
+Assets\_Project\Scripts\Wildlife\WildlifeGroup.cs(13,50): warning CS0414: The field 'WildlifeGroup.species' is assigned but its value is never used
+
+Assets\_Project\Scripts\UI\MainMenuAnimator.cs(52,40): warning CS0414: The field 'MainMenuAnimator.ruleNoticeDelay' is assigned but its value is never used
+
+Assets\_Project\Scripts\World\WorldSimulationDebugOverlay.cs(22,42): warning CS0414: The field 'WorldSimulationDebugOverlay.toggleKey' is assigned but its value is never used
+
+Assets\_Project\Scripts\Diagnostics\RegionalSceneManager.Dialogue.cs(12,21): warning CS0414: The field 'RegionalSceneManager.currentDialogueIndex' is assigned but its value is never used
+
+Assets\_Project\Scripts\NPC\NPCNavigationController.cs(46,22): warning CS0414: The field 'NPCNavigationController.isRecoveringFromStuck' is assigned but its value is never used
+
+Assets\_Project\Scripts\Monitoring\RemediationEngine.cs(55,39): warning CS0414: The field 'RemediationEngine.requirePlayerConfirmation' is assigned but its value is never used
+
+Assets\_Project\Scripts\UI\CinematicIntroController.cs(78,40): warning CS0414: The field 'CinematicIntroController.menuFadeStart' is assigned but its value is never used
+
+Assets\_Project\Scripts\UI\CinematicIntroController.cs(80,40): warning CS0414: The field 'CinematicIntroController.menuFadeEnd' is assigned but its value is never used
+
+Assets\_Project\Scripts\UI\MainMenuAnimator.cs(59,40): warning CS0414: The field 'MainMenuAnimator.glowMaxAlpha' is assigned but its value is never used
+
+Assets\_Project\Scripts\Vehicles\RoyalEnfieldPhysicsController.cs(23,40): warning CS0414: The field 'RoyalEnfieldPhysicsController.engineFlywheelInertia' is assigned but its value is never used
+
+Assets\_Project\Scripts\UI\MainMenuAnimator.cs(57,40): warning CS0414: The field 'MainMenuAnimator.buttonSlideAmount' is assigned but its value is never used
+
+Assets\_Project\Scripts\Wildlife\WildlifeManager.cs(36,38): warning CS0414: The field 'WildlifeManager.poolCapacityPerSpecies' is assigned but its value is never used
+
+Assets\_Project\Scripts\NPC\NPCActivityAnchor.cs(30,41): warning CS0414: The field 'NPCActivityAnchor.activityPromptTa' is assigned but its value is never used
+
+Assets\_Project\Scripts\Monitoring\IncidentJournal.cs(125,14): warning CS0414: The field 'IncidentJournal._isDuplicate' is assigned but its value is never used
+
+Assets\_Project\Scripts\Monitoring\IncidentJournal.cs(59,43): warning UAC1015: Field 'CustomFields' is a dictionary type 'System.Collections.Generic.Dictionary<string, string>' but is missing [SerializeField]. Unity's dictionary serialization backend skips dictionary fields without [SerializeField], even when the field is public. Add [SerializeField] to serialize this field, or [NonSerialized] to make the intent explicit. Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/Manual/script-serialization-analyzer.html#uac1015)
+
+Assets\_Project\Scripts\Prototypes\MadrasCyberpunkDialogueEngine.cs(40,58): warning UAC1015: Field 'dialogueGraph' is a dictionary type 'System.Collections.Generic.Dictionary<string, WhisperingWilds.Prototypes.CyberpunkDialogueNode>' but is missing [SerializeField]. Unity's dictionary serialization backend skips dictionary fields without [SerializeField], even when the field is public. Add [SerializeField] to serialize this field, or [NonSerialized] to make the intent explicit. Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/Manual/script-serialization-analyzer.html#uac1015)
+[1956/1979  1s] Csc Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.Tests.PlayMode.dll (+2 others)
+Assets\_Project\Tests\PlayMode\CampaignProgressionTests.cs(242,41): warning CS0618: 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'
+
+Assets\_Project\Tests\PlayMode\Phase7AudioIntroPlayModeTests.cs(94,69): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Tests\PlayMode\Phase7AudioIntroPlayModeTests.cs(94,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Tests\PlayMode\CampaignProgressionTests.cs(1002,28): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+[1957/1979  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/WhisperingWilds.Tests.PlayMode.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.Tests.PlayMode.dll, with 151 defines and 292 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor
+[1958/1979  0s] CopyFiles Library/ScriptAssemblies/WhisperingWilds.Tests.PlayMode.pdb
+[1959/1979  0s] CopyFiles Library/ScriptAssemblies/WhisperingWilds.Tests.PlayMode.dll
+[BUSY       6s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/WhisperingWilds.dll (+pdb)
+[1960/1979  9s] Csc Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.Editor.dll (+2 others)
+Assets\_Project\Scripts\Editor\AddAudioMuteControls.cs(15,22): warning CS0618: 'Object.FindFirstObjectByType<T>(FindObjectsInactive)' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\Editor\AssignRegionalMusicClips.cs(39,37): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\_Project\Scripts\Editor\CaptureLoginInEngine.cs(20,26): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\_Project\Scripts\Editor\CaptureLoginInEngine.cs(21,38): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\_Project\Scripts\Editor\CaptureLoginInEngine.cs(22,27): warning CS0618: 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(56,75): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(56,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(172,76): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(172,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Editor\GenerateAudioAssets.cs(13,20): warning CS0219: The variable 'baseDir' is assigned but its value is never used
+
+Assets\_Project\Scripts\Editor\ProductionAssetPatchTools.cs(190,83): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Editor\ProductionAssetPatchTools.cs(190,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Editor\World\BuildMamallapuramShore.cs(820,24): warning CS0618: 'StaticEditorFlags.NavigationStatic' is obsolete: 'Enum member StaticEditorFlags.NavigationStatic has been deprecated. The precise selection of the objects is now done using NavMeshBuilder.CollectSources() and NavMeshBuildMarkup.'
+
+Assets\_Project\Scripts\Editor\QA\SceneVisualCapturePipeline.cs(308,73): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Editor\QA\SceneVisualCapturePipeline.cs(308,28): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Editor\World\BuildChennaiStreet.cs(95,72): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Editor\World\BuildChennaiStreet.cs(95,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Editor\World\BuildChennaiPopulation.cs(357,38): warning CS0618: 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'
+
+Assets\_Project\Scripts\Editor\World\BuildChettinadMansion.cs(1043,24): warning CS0618: 'StaticEditorFlags.NavigationStatic' is obsolete: 'Enum member StaticEditorFlags.NavigationStatic has been deprecated. The precise selection of the objects is now done using NavMeshBuilder.CollectSources() and NavMeshBuildMarkup.'
+
+Assets\_Project\Scripts\Editor\CreateWWAudioMixer.cs(510,33): warning UAC0005: AppDomain.GetAssemblies() in Unity may return already unloaded assemblies and result in errors or leaks. Use Unity APIs instead, such as 'CurrentAssemblies.GetLoadedAssemblies()' or 'TypeCache.GetTypesDerivedFrom()'.
+[1961/1979 11s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/WhisperingWilds.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.dll, with 151 defines and 319 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[1962/1979  0s] CopyFiles Library/ScriptAssemblies/WhisperingWilds.pdb
+[1963/1979  0s] CopyFiles Library/ScriptAssemblies/WhisperingWilds.dll
+[1964/1979  2s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/WhisperingWilds.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.Editor.dll, with 149 defines and 326 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor
+[1965/1979  0s] CopyFiles Library/ScriptAssemblies/WhisperingWilds.Editor.pdb
+[1966/1979  5s] Csc Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.Tests.Editor.dll (+2 others)
+[1967/1979  0s] CopyFiles Library/ScriptAssemblies/WhisperingWilds.Editor.dll
+[1968/1979  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/WhisperingWilds.Tests.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.Tests.Editor.dll, with 149 defines and 301 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor
+[1969/1979  0s] CopyFiles Library/ScriptAssemblies/WhisperingWilds.Tests.Editor.pdb
+[1970/1979  0s] CopyFiles Library/ScriptAssemblies/WhisperingWilds.Tests.Editor.dll
+[1971/1979 10s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll (+2 others)
+[1972/1979  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll, with 151 defines and 413 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor
+[1973/1979  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[1974/1979  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[1975/1979  0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[1976/1979  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 149 defines and 436 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor
+[1977/1979  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[1978/1979  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (36.07 seconds), 25 items updated, 1979 evaluated
+Assets\_Project\Scripts\AutoRickshawPhysicsController.cs(16,66): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\AutoRickshawPhysicsController.cs(16,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Characters\CharacterAttirePhysicsManager.cs(51,30): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\Characters\CharacterAttirePhysicsManager.cs(119,100): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Characters\CharacterAttirePhysicsManager.cs(119,52): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(62,17): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\Investigation\TempleFolklorePuzzleController.cs(76,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Investigation\TempleFolklorePuzzleController.cs(76,27): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Investigation\TempleFolklorePuzzleController.cs(81,32): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\Investigation\TempleFolklorePuzzleController.cs(86,65): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Investigation\TempleFolklorePuzzleController.cs(86,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Investigation\AcousticPillarInteractable.cs(33,26): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\Diagnostics\RegionalSceneManager.Dialogue.cs(44,17): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\Diagnostics\RegionalSceneManager.Dialogue.cs(46,17): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\Display\DisplaySettingsManager.cs(217,17): warning CS0618: 'Screen.SetResolution(int, int, FullScreenMode, int)' is obsolete: 'SetResolution(int, int, FullScreenMode, int) is obsolete. Use SetResolution(int, int, FullScreenMode, RefreshRate) instead.'
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(164,26): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\Monitoring\RuntimeMonitorInstaller.cs(31,29): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\Display\DisplaySettingsManager.cs(347,93): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Display\DisplaySettingsManager.cs(347,17): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Investigation\StoneMechanism.cs(40,33): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(289,61): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(289,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(458,60): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(458,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\World\MonsoonRoadWetnessController.cs(44,21): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\World\MonsoonRoadWetnessController.cs(61,72): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\World\MonsoonRoadWetnessController.cs(61,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\World\PichavaramWaterOptimization.cs(31,21): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\Diagnostics\MasterRuntimeFeatureValidator.cs(555,23): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\Investigation\NavagrahaPedestalInteractable.cs(33,26): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\World\PichavaramWaterOptimization.cs(46,72): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\World\PichavaramWaterOptimization.cs(46,40): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Investigation\HiddenArtifactPickup.cs(90,32): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\Physics\AntigravityZoneManager.cs(136,34): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\Physics\AntigravityBodyState.cs(102,46): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Physics\AntigravityBodyState.cs(101,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Online\AuthService.cs(290,25): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(290,47): warning CS0618: 'UnityWebRequest.isHttpError' is obsolete: 'UnityWebRequest.isHttpError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ProtocolError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(292,38): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(297,29): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(403,21): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(403,43): warning CS0618: 'UnityWebRequest.isHttpError' is obsolete: 'UnityWebRequest.isHttpError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ProtocolError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(405,34): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(469,21): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(469,43): warning CS0618: 'UnityWebRequest.isHttpError' is obsolete: 'UnityWebRequest.isHttpError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ProtocolError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(471,34): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(559,21): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(559,43): warning CS0618: 'UnityWebRequest.isHttpError' is obsolete: 'UnityWebRequest.isHttpError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ProtocolError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(561,34): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(650,21): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+Assets\_Project\Scripts\Online\AuthService.cs(650,43): warning CS0618: 'UnityWebRequest.isHttpError' is obsolete: 'UnityWebRequest.isHttpError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ProtocolError) instead.'
+Assets\_Project\Scripts\Geography\StateMapHUDController.cs(55,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Geography\StateMapHUDController.cs(55,27): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Geography\StateMapHUDController.cs(355,67): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Geography\StateMapHUDController.cs(355,27): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Online\BackendFailoverManager.cs(73,17): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\Vehicles\RoyalEnfieldPhysicsController.cs(42,70): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Vehicles\RoyalEnfieldPhysicsController.cs(42,34): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\UI\AgricultureMoistureHUD.cs(65,37): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\QA\DirectionalLightAudit.cs(39,55): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\DirectionalLightAudit.cs(39,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Profiling\PerformanceBenchmarkManager.cs(548,13): warning CS0618: 'Screen.SetResolution(int, int, FullScreenMode, int)' is obsolete: 'SetResolution(int, int, FullScreenMode, int) is obsolete. Use SetResolution(int, int, FullScreenMode, RefreshRate) instead.'
+Assets\_Project\Scripts\QA\CharacterRuntimeSmokeTest.cs(424,95): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\CharacterRuntimeSmokeTest.cs(424,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\UI\LoginUI.cs(198,35): warning CS0618: 'UnityWebRequest.isNetworkError' is obsolete: 'UnityWebRequest.isNetworkError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ConnectionError) instead.'
+Assets\_Project\Scripts\UI\LoginUI.cs(198,58): warning CS0618: 'UnityWebRequest.isHttpError' is obsolete: 'UnityWebRequest.isHttpError is deprecated. Use (UnityWebRequest.result == UnityWebRequest.Result.ProtocolError) instead.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(229,112): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(229,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(248,104): warning CS0618: 'RenderPipelineSettings.supportMSAA' is obsolete: '#from(2021.2)'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(398,22): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(288,50): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(288,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(455,57): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(455,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(465,51): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(465,26): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(473,50): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(473,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\QAStateMapCapture.cs(405,35): warning CS0618: 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(330,98): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(330,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(363,99): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(363,26): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(354,51): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(354,26): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(491,60): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(491,28): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\QAStateMapCapture.cs(468,34): warning CS0618: 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(401,50): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(401,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(401,98): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(401,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(528,56): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(528,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(464,50): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(464,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(492,109): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(492,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\UI\SettingsMenuController.cs(346,77): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\UI\SettingsMenuController.cs(346,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(521,105): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(521,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(690,50): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(690,24): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(713,57): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(713,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(533,105): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(533,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(551,105): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(551,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(561,105): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\QAVisualDiagnostics.cs(561,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(756,92): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(756,30): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(790,102): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(790,26): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsInactive, FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(806,57): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(806,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Profiling\M8Step3FullGameplayController.cs(698,26): warning CS0219: The variable 'advanced' is assigned but its value is never used
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(920,57): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(920,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(983,57): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(983,22): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(984,58): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\RuntimeVisualDiagnostics.cs(984,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(1191,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(1192,24): warning CS0618: 'Object.FindFirstObjectByType<T>()' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(1279,68): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\QA\StandaloneSmokeTest.cs(1279,27): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Wildlife\WildlifeNavigationController.cs(33,40): warning CS0414: The field 'WildlifeNavigationController.climbDescentRate' is assigned but its value is never used
+Assets\_Project\Scripts\Vehicles\RoyalEnfieldPhysicsController.cs(34,40): warning CS0414: The field 'RoyalEnfieldPhysicsController.frontForkTravel' is assigned but its value is never used
+Assets\_Project\Scripts\Geography\StateMapRegionMarker.cs(28,22): warning CS0414: The field 'StateMapRegionMarker._isHovered' is assigned but its value is never used
+Assets\_Project\Scripts\Monitoring\RemediationEngine.cs(45,40): warning CS0414: The field 'RemediationEngine.verificationWindowSeconds' is assigned but its value is never used
+Assets\_Project\Scripts\World\PichavaramWaterOptimization.cs(20,40): warning CS0414: The field 'PichavaramWaterOptimization.rootCullDistance' is assigned but its value is never used
+Assets\_Project\Scripts\Profiling\PerformanceTelemetryOverlay.cs(20,42): warning CS0414: The field 'PerformanceTelemetryOverlay.toggleKey' is assigned but its value is never used
+Assets\_Project\Scripts\NPC\NPCActivityAnchor.cs(34,39): warning CS0414: The field 'NPCActivityAnchor.lockRotation' is assigned but its value is never used
+Assets\_Project\Scripts\Wildlife\WildlifeGroup.cs(13,50): warning CS0414: The field 'WildlifeGroup.species' is assigned but its value is never used
+Assets\_Project\Scripts\UI\MainMenuAnimator.cs(52,40): warning CS0414: The field 'MainMenuAnimator.ruleNoticeDelay' is assigned but its value is never used
+Assets\_Project\Scripts\World\WorldSimulationDebugOverlay.cs(22,42): warning CS0414: The field 'WorldSimulationDebugOverlay.toggleKey' is assigned but its value is never used
+Assets\_Project\Scripts\Diagnostics\RegionalSceneManager.Dialogue.cs(12,21): warning CS0414: The field 'RegionalSceneManager.currentDialogueIndex' is assigned but its value is never used
+Assets\_Project\Scripts\NPC\NPCNavigationController.cs(46,22): warning CS0414: The field 'NPCNavigationController.isRecoveringFromStuck' is assigned but its value is never used
+Assets\_Project\Scripts\Monitoring\RemediationEngine.cs(55,39): warning CS0414: The field 'RemediationEngine.requirePlayerConfirmation' is assigned but its value is never used
+Assets\_Project\Scripts\UI\CinematicIntroController.cs(78,40): warning CS0414: The field 'CinematicIntroController.menuFadeStart' is assigned but its value is never used
+Assets\_Project\Scripts\UI\CinematicIntroController.cs(80,40): warning CS0414: The field 'CinematicIntroController.menuFadeEnd' is assigned but its value is never used
+Assets\_Project\Scripts\UI\MainMenuAnimator.cs(59,40): warning CS0414: The field 'MainMenuAnimator.glowMaxAlpha' is assigned but its value is never used
+Assets\_Project\Scripts\Vehicles\RoyalEnfieldPhysicsController.cs(23,40): warning CS0414: The field 'RoyalEnfieldPhysicsController.engineFlywheelInertia' is assigned but its value is never used
+Assets\_Project\Scripts\UI\MainMenuAnimator.cs(57,40): warning CS0414: The field 'MainMenuAnimator.buttonSlideAmount' is assigned but its value is never used
+Assets\_Project\Scripts\Wildlife\WildlifeManager.cs(36,38): warning CS0414: The field 'WildlifeManager.poolCapacityPerSpecies' is assigned but its value is never used
+Assets\_Project\Scripts\NPC\NPCActivityAnchor.cs(30,41): warning CS0414: The field 'NPCActivityAnchor.activityPromptTa' is assigned but its value is never used
+Assets\_Project\Scripts\Monitoring\IncidentJournal.cs(125,14): warning CS0414: The field 'IncidentJournal._isDuplicate' is assigned but its value is never used
+Assets\_Project\Scripts\Monitoring\IncidentJournal.cs(59,43): warning UAC1015: Field 'CustomFields' is a dictionary type 'System.Collections.Generic.Dictionary<string, string>' but is missing [SerializeField]. Unity's dictionary serialization backend skips dictionary fields without [SerializeField], even when the field is public. Add [SerializeField] to serialize this field, or [NonSerialized] to make the intent explicit. Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/Manual/script-serialization-analyzer.html#uac1015)
+Assets\_Project\Scripts\Prototypes\MadrasCyberpunkDialogueEngine.cs(40,58): warning UAC1015: Field 'dialogueGraph' is a dictionary type 'System.Collections.Generic.Dictionary<string, WhisperingWilds.Prototypes.CyberpunkDialogueNode>' but is missing [SerializeField]. Unity's dictionary serialization backend skips dictionary fields without [SerializeField], even when the field is public. Add [SerializeField] to serialize this field, or [NonSerialized] to make the intent explicit. Refer to the Serialization rules analyzer reference. (https://docs.unity3d.com/Manual/script-serialization-analyzer.html#uac1015)
+Assets\_Project\Tests\PlayMode\CampaignProgressionTests.cs(242,41): warning CS0618: 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'
+Assets\_Project\Tests\PlayMode\Phase7AudioIntroPlayModeTests.cs(94,69): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Tests\PlayMode\Phase7AudioIntroPlayModeTests.cs(94,29): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Tests\PlayMode\CampaignProgressionTests.cs(1002,28): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\Editor\AddAudioMuteControls.cs(15,22): warning CS0618: 'Object.FindFirstObjectByType<T>(FindObjectsInactive)' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\Editor\AssignRegionalMusicClips.cs(39,37): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\Editor\CaptureLoginInEngine.cs(20,26): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\Editor\CaptureLoginInEngine.cs(21,38): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\Editor\CaptureLoginInEngine.cs(22,27): warning CS0618: 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(56,75): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(56,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(172,76): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(172,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Editor\GenerateAudioAssets.cs(13,20): warning CS0219: The variable 'baseDir' is assigned but its value is never used
+Assets\_Project\Scripts\Editor\ProductionAssetPatchTools.cs(190,83): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Editor\ProductionAssetPatchTools.cs(190,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Editor\World\BuildMamallapuramShore.cs(820,24): warning CS0618: 'StaticEditorFlags.NavigationStatic' is obsolete: 'Enum member StaticEditorFlags.NavigationStatic has been deprecated. The precise selection of the objects is now done using NavMeshBuilder.CollectSources() and NavMeshBuildMarkup.'
+Assets\_Project\Scripts\Editor\QA\SceneVisualCapturePipeline.cs(308,73): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Editor\QA\SceneVisualCapturePipeline.cs(308,28): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Editor\World\BuildChennaiStreet.cs(95,72): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Editor\World\BuildChennaiStreet.cs(95,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Editor\World\BuildChennaiPopulation.cs(357,38): warning CS0618: 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'
+Assets\_Project\Scripts\Editor\World\BuildChettinadMansion.cs(1043,24): warning CS0618: 'StaticEditorFlags.NavigationStatic' is obsolete: 'Enum member StaticEditorFlags.NavigationStatic has been deprecated. The precise selection of the objects is now done using NavMeshBuilder.CollectSources() and NavMeshBuildMarkup.'
+Assets\_Project\Scripts\Editor\CreateWWAudioMixer.cs(510,33): warning UAC0005: AppDomain.GetAssemblies() in Unity may return already unloaded assemblies and result in errors or leaks. Use Unity APIs instead, such as 'CurrentAssemblies.GetLoadedAssemblies()' or 'TypeCache.GetTypesDerivedFrom()'.
+Total cache size 265442712
+Total cache size after purge 265442712, took 00:00:02.3205590
+AssetDatabase: script compilation time: 42.028517s
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 126.86 ms, found 5 plugins.
+Native extension for WindowsStandalone target not found
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-13T02:13:54Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Refreshing native plugins compatible for Editor in 56.72 ms, found 5 plugins.
+Start HTTP server: port:7800
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in 26.207 seconds
+Domain Reload Profiling: 49206ms
+	BeginReloadAssembly (1877ms)
+		DisableScriptedObjects (173ms)
+		CreateAndSetChildDomain (328ms)
+	RebuildCommonClasses (32ms)
+	RebuildNativeTypeToScriptingClass (49ms)
+	initialDomainReloadingComplete (1509ms)
+	LoadAllAssembliesAndSetupDomain (19524ms)
+		LoadAssemblies (15602ms)
+		TypeCache.Refresh (2984ms)
+			TypeCache.ScanAssembly (2634ms)
+		AnalyzeDomain (822ms)
+			BuildScriptInfoCaches (741ms)
+			ResolveRequiredComponents (56ms)
+	FinalizeReload (26215ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (9ms)
+			InitializePlatformSupportModulesInManaged (45ms)
+			BeforeProcessingInitializeOnLoad (1192ms)
+			ProcessInitializeOnLoadAttributes (14508ms)
+			ProcessInitializeOnLoadMethodAttributes (4827ms)
+			AfterProcessingInitializeOnLoad (46ms)
+			EditorAssembliesLoaded (27ms)
+		AwakeInstancesAfterBackupRestoration (185ms)
+Starting new worker id: 0 with log in C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Logs/AssetImportWorkerHW0.log
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 40.64 ms, found 5 plugins.
+Preloading 1 native plugins for Editor in 9.80 ms.
+
+Asset Pipeline Refresh (id=56e7de2bfce425f4795a0129e79b0831): Total: 107.866 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=35111 ms
+		Asset DB Callback time: managed=4418 ms, native=2010 ms
+		Scripting: domain reloads=1, domain reload time=23929 ms, compile time=42039 ms, other=354 ms
+		Project Asset Count: scripts=2907, non-scripts=7078
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 4.723ms
+	InvokePackagesCallback: 187.587ms
+	ApplyChangesToAssetFolders: 9.258ms
+	Scan: 647.860ms
+	Collect global state as custom dependencies: 774.792ms
+	OnSourceAssetsModified: 1.932ms
+	CategorizeScriptCompilationAssets: 342.893ms
+	ProcessAssetsWithTransientArtifactChanges: 717.122ms
+	CategorizeAssets: 3433.745ms
+	CompileScripts: 42039.053ms
+	ImportOutOfDateAssets: 26725.887ms (26594.243ms without children)
+		ReloadNativeAssets: 1.317ms
+		UnloadImportedAssets: 22.852ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 11.103ms
+		InitializingProgressBar: 1.284ms
+		ImportSchedulerStart: 95.058ms
+	PostProcessAllAssets: 7543.278ms
+		VCAutoAddAssetPostprocess 1670.171ms
+		XRBuildSystem.XRAssetImported 24.507ms
+		Canvas.OnAllAssetImport 4.225ms
+		PostProcessCallbackCreateDeferredMaterials 2.432ms
+		WindowTitlePostprocess 0.622ms
+		AssemblyValidation.PostprocessAllAssets 0.234ms
+		ShaderAssetModifiedCallback 0.189ms
+		SpeedTreeImporter.PostprocessAllAssets 0.135ms
+		MonoPostProcessAllAssets: 5818.693ms
+			AssetPostprocessor.OnPostprocessAllAssets 2636.746ms
+			SyncVS.PostprocessSyncProject 1446.347ms
+			HDRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 163.776ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 159.449ms
+			AssetCallbacks.OnPostprocessAllAssets 122.757ms
+			AssetReferenceReimportMonitor.OnPostprocessAllAssets 83.520ms
+			MaterialPostprocessor.OnPostprocessAllAssets 33.625ms
+			AssetChangedListener.OnPostprocessAllAssets 28.181ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 27.721ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 25.990ms
+			VFXGraphPreprocessor.OnPostprocessAllAssets 25.923ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 19.031ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 17.358ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 17.292ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 11.573ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 11.132ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 6.216ms
+			AssetChangeDetector.OnPostprocessAllAssets 5.298ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 4.800ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 4.525ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 4.247ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 4.231ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 4.064ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 3.134ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 3.022ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 2.963ms
+			SkillsProjectAssetPostprocessor.OnPostprocessAllAssets 2.163ms
+			ThemePostprocessor.OnPostprocessAllAssets 2.040ms
+			PostProcessor.OnPostprocessAllAssets 1.939ms
+			DomainReloadProcessor.OnPostprocessAllAssets 1.774ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 1.773ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 1.728ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 1.717ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 1.702ms
+			ModelAssetProcessor.OnPostprocessAllAssets 1.477ms
+			CinemachineSettings.OnPostprocessAllAssets 1.464ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 1.404ms
+			AssetEvents.OnPostprocessAllAssets 1.384ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 1.158ms
+			SamplePostprocessor.OnPostprocessAllAssets 1.009ms
+			TrackSelectedAssetsProcessor.OnPostprocessAllAssets 1.004ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.839ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.647ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.594ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.558ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.479ms
+	PostAssetChangesProfiler: 151.196ms
+	GatherAllCurrentPrimaryImportResultRevisions: 13.245ms
+	UnloadStreamsBegin: 2.838ms
+	PersistCurrentRevisions: 2.727ms
+	GenerateScriptTypeHashes: 23.385ms
+	GenerateScriptTypeSerializationHashes: 34.510ms
+	Untracked: 26257.177ms
+
+Application.AssetDatabase Initial Refresh End
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Scanning for USB devices : 40.469ms
+Initializing Unity extensions:
+
+Asset Pipeline Refresh (id=986dba881caf67c41b8c3d48180146e8): Total: 0.306 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=297 ms
+		Asset DB Callback time: managed=0 ms, native=6 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2907, non-scripts=7078
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 2.743ms
+	InvokePackagesCallback: 1.178ms
+	ApplyChangesToAssetFolders: 0.908ms
+	Collect global state as custom dependencies: 67.254ms
+	GatherAllCurrentPrimaryImportResultRevisions: 5.642ms
+	UnloadStreamsBegin: 21.114ms
+	Untracked: 86.414ms
+
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+UnityEditor.CodeEditorProjectSync:SyncEditorProject ()
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-The Whispering Wilds
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 13440 unused Assets / (11.8 MB). Loaded Objects now: 14470.
+Memory consumption went from 0.75 GB to 0.74 GB.
+Total: 310.208000 ms (FindLiveObjects: 4.544700 ms CreateObjectMapping: 4.277400 ms MarkObjects: 213.952600 ms  DeleteObjects: 86.090900 ms)
+
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-13T02:13:54Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Curl error 42: Callback aborted
+Curl error 42: Callback aborted
+Batchmode quit successfully invoked - shutting down!
+Pipeline Server stopped
+Importing 'GUID: 0000000000000000b000000000000000 - Path: ProjectSettings/EditorBuildSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 0000000000000000b000000000000000' -> (Import Result ID: '0d86854667ae43ee563307875647e567') in 0.102 seconds [static dependencies only]. Details - ImportResultOutputID=0a89a5c5f492143e0fa186859e17ba6f DependenciesID=ad82e3cd784aa0a32bbd3b2212a564f3 StaticDependenciesID=f5c7a95bcd04d6440a2b94c60f813673 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 21.64 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=79d883a743723d84eb4469fb8e184840): Total: 0.692 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=24 ms, native=471 ms
+		Asset DB Callback time: managed=53 ms, native=141 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2907, non-scripts=7078
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 1.056ms
+	ApplyChangesToAssetFolders: 1.377ms
+	Scan: 149.481ms
+	Collect global state as custom dependencies: 7.806ms
+	CategorizeScriptCompilationAssets: 2.286ms
+	ProcessAssetsWithTransientArtifactChanges: 8.872ms
+	CategorizeAssets: 22.672ms
+	ImportOutOfDateAssets: 146.489ms (1.249ms without children)
+		ImportManagerImport: 126.165ms (6.426ms without children)
+			UpdateCategorizedAssets: 0.105ms
+		ReloadNativeAssets: 9.761ms
+		UnloadImportedAssets: 0.547ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 4.266ms
+		ImportSchedulerStart: 4.467ms
+	PostProcessAllAssets: 187.602ms
+		XRBuildSystem.XRAssetImported 94.246ms
+		PostProcessCallbackCreateDeferredMaterials 1.780ms
+		VCAutoAddAssetPostprocess 1.750ms
+		ComputeShaderImportPostprocess 1.681ms
+		WindowTitlePostprocess 0.987ms
+		ShaderAssetModifiedCallback 0.060ms
+		RaytracingShaderImportPostprocess 0.060ms
+		MonoPostProcessAllAssets: 75.641ms
+			SyncVS.PostprocessSyncProject 32.003ms
+			AssetPostprocessor.OnPostprocessAllAssets 30.003ms
+			AssetChangedListener.OnPostprocessAllAssets 3.885ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.688ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.589ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.452ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 0.449ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 0.289ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.218ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.211ms
+			AssetReferenceReimportMonitor.OnPostprocessAllAssets 0.163ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.152ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.129ms
+			AssetChangeDetector.OnPostprocessAllAssets 0.123ms
+			SkillsProjectAssetPostprocessor.OnPostprocessAllAssets 0.118ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.111ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.109ms
+			PostProcessor.OnPostprocessAllAssets 0.108ms
+			HDRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.106ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.097ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.076ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.070ms
+			VFXGraphPreprocessor.OnPostprocessAllAssets 0.069ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.065ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.064ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.053ms
+	PostAssetChangesProfiler: 27.172ms
+	GatherAllCurrentPrimaryImportResultRevisions: 4.731ms
+	UnloadStreamsBegin: 0.181ms
+	PersistCurrentRevisions: 1.078ms
+	Untracked: 132.667ms
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-mohan-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-mohan channel disconnected successfully.
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

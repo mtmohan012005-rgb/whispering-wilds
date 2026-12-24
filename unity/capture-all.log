@@ -1,0 +1,1476 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 11492)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 14040)
+VBCSCompiler prewarm took 96.03 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-mohan doesn't exist
+Built from '6000.6/staging' branch; Version is '6000.6.3f1 (45d8eee7de74) revision 4577518'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Core' Language: 'en' Physical Memory: 7931 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-11-04T09:48:40Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 2616)
+
+COMMAND LINE ARGUMENTS:
+C:\Unity\6000.6.3f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+c:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity
+-executeMethod
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots.CaptureAll
+-logFile
+c:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\capture-all.log
+Successfully changed project path to: c:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity
+C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [17332]  Target information:
+
+Player connection [17332]  * "[IP] 10.114.73.130 [Port] 55504 [Flags] 2 [Guid] 3736196099 [EditorId] 3736196099 [Version] 1048832 [Id] WindowsEditor(7,MTMOHAN) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [17332] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [17332] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Starting IPC server.
+Waiting for clients to connect on \\.\pipe\Unity-LicenseClient-mohan, press Ctrl-C to exit.
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mohan" at "2026-11-04T09:48:40.8946114Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 2616, path: "C:/Unity/6000.6.3f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Package Manager] Connected to IPC stream "Upm-12312" after 0.6 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              84733a0366504cf09fe722e17f85eced
+  Correlation Id:          2b1d44419dfdd90ee40a652d031d344b
+  External correlation Id: 4007501117815284738
+  Machine Id:              r8Baj456OclkPBnQzehVz6LSj8k=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mohan" (connect: 0.86s, validation: 0.56s, handshake: 0.13s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mohan-notifications" at "2026-11-04T09:48:41.5809887Z"
+[Licensing::Module] Connected to LicensingClient (PId: 2616, launch time: 0.02, total connection time: 1.54s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.03
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 1.69s
+[Licensing::Module] Licensing is initialized (took 0.68s).
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 0aab7295e7cc3f82e1114b508e220fef
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - C:/Unity/6000.6.3f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unityUnity Data Store running and initialised
+Refreshing native plugins compatible for Editor in 3.06 ms, found 0 plugins.
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.3f1 (45d8eee7de74)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Unity/6000.6.3f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Intel(R) UHD Graphics (ID=0x46d0)
+    Vendor:   Intel
+    VRAM:     3965 MB
+    Driver:   32.0.101.7088
+Initialize mono
+Mono path[0] = 'C:/Unity/6000.6.3f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Unity/6000.6.3f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Unity/6000.6.3f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56312
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Unity/6000.6.3f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Unity/6000.6.3f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Registered in 0.020612 seconds.
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.908 seconds
+Domain Reload Profiling: 3460ms
+	BeginReloadAssembly (424ms)
+		CreateAndSetChildDomain (14ms)
+	RebuildCommonClasses (16ms)
+	RebuildNativeTypeToScriptingClass (42ms)
+	initialDomainReloadingComplete (233ms)
+	LoadAllAssembliesAndSetupDomain (834ms)
+		LoadAssemblies (395ms)
+		TypeCache.Refresh (557ms)
+			TypeCache.ScanAssembly (527ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (1911ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (4ms)
+			InitializePlatformSupportModulesInManaged (137ms)
+			BeforeProcessingInitializeOnLoad (279ms)
+			ProcessInitializeOnLoadAttributes (330ms)
+			ProcessInitializeOnLoadMethodAttributes (579ms)
+			EditorAssembliesLoaded (3ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 79 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.assistant@2.20.0-pre.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.assistant@ceb45b7b3ebd)
+    com.unity.ai.inference@2.6.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.inference@9a123aee5df7)
+    com.unity.cloud.gltfast@6.20.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.cloud.gltfast@11ddc2436f97)
+    com.unity.collab-proxy@2.13.6 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4)
+    com.unity.ide.rider@3.0.38 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194)
+    com.unity.pipeline@0.8.0-exp.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.pipeline@62c08c808737)
+    com.unity.visualscripting@1.9.12 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.visualscripting@4edfcc09512f)
+    com.unity.xr.management@4.7.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.management@2ad85c7dd480)
+    com.unity.xr.core-utils@2.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.core-utils@a8b900321199)
+    com.unity.xr.legacyinputhelpers@3.0.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.legacyinputhelpers@3f62d634f63b)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.performance.profile-analyzer@1.4.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.performance.profile-analyzer@2bb26871883c)
+    com.unity.testtools.codecoverage@1.3.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.testtools.codecoverage@19a841221620)
+    com.unity.splines@2.9.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.splines@edbe9aefec91)
+    com.unity.dt.app-ui@2.1.11 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.dt.app-ui@cd5609b130ce)
+    com.unity.searcher@4.9.5 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+    com.unity.settings-manager@2.1.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+  Built-in packages:
+    com.unity.cinemachine@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.cinemachine@f53aa49b3acc)
+    com.unity.feature.development@1.0.2 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.feature.development@767aadbc6eb7)
+    com.unity.mathematics@1.4.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.render-pipelines.high-definition@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.high-definition@8aadf824e504)
+    com.unity.timeline@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.timeline@c56d56b0070b)
+    com.unity.test-framework@1.8.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.test-framework@80f691d4262b)
+    com.unity.ugui@2.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ugui@0727b404f3a0)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.render-pipelines.core@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.core@02d75770e4b3)
+    com.unity.shadergraph@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.shadergraph@1dd0fd24b57e)
+    com.unity.visualeffectgraph@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.visualeffectgraph@3c55eb193cdb)
+    com.unity.render-pipelines.high-definition-config@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.high-definition-config@399121e4b3f1)
+    com.unity.editorcoroutines@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.burst@2.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.collections@10fff0607388)
+    com.unity.2d.sprite@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.2d.sprite@26bcb5e737a2)
+    com.unity.graph-authoring@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.test-framework.performance@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.test-framework.performance@b6023decb532)
+  Git packages:
+    com.community.antigravity-unity@https://github.com/usmanbutt-dev/antigravity-unity.git (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.community.antigravity-unity@9d13ba48c1e2)
+    com.coplaydev.unity-mcp@https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.coplaydev.unity-mcp@045e809812a8)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.13 seconds
+Asset Packages/com.community.antigravity-unity/images has no meta file, but it's in an immutable folder. The asset will be ignored.
+Asset Packages/com.community.antigravity-unity/images/hero_banner_2to1.png has no meta file, but it's in an immutable folder. The asset will be ignored.
+Refreshing native plugins compatible for Editor in 16.74 ms, found 5 plugins.
+Starting: C:\Unity\6000.6.3f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "C:\Unity\6000.6.3f1\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "C:\Unity\6000.6.3f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "C:\Unity\6000.6.3f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll" in favor of "C:\Unity\6000.6.3f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll"
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 1s475ms
+[1460/1938  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (1.25 seconds), 1 items updated, 1938 evaluated
+AssetDatabase: script compilation time: 3.773650s
+Total cache size 170269744
+Total cache size after purge 170269744, took 00:00:00.7047913
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 19.55 ms, found 5 plugins.
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Refreshing native plugins compatible for Editor in 10.57 ms, found 5 plugins.
+Start HTTP server: port:7800
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  9.535 seconds
+Domain Reload Profiling: 15342ms
+	BeginReloadAssembly (779ms)
+		DisableScriptedObjects (115ms)
+		CreateAndSetChildDomain (142ms)
+	RebuildCommonClasses (22ms)
+	RebuildNativeTypeToScriptingClass (46ms)
+	initialDomainReloadingComplete (350ms)
+	LoadAllAssembliesAndSetupDomain (4607ms)
+		LoadAssemblies (1779ms)
+		TypeCache.Refresh (1981ms)
+			TypeCache.ScanAssembly (1902ms)
+		AnalyzeDomain (511ms)
+			BuildScriptInfoCaches (477ms)
+			ResolveRequiredComponents (27ms)
+	FinalizeReload (9538ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (20ms)
+			InitializePlatformSupportModulesInManaged (41ms)
+			BeforeProcessingInitializeOnLoad (701ms)
+			ProcessInitializeOnLoadAttributes (5126ms)
+			ProcessInitializeOnLoadMethodAttributes (2551ms)
+			AfterProcessingInitializeOnLoad (22ms)
+			EditorAssembliesLoaded (10ms)
+		AwakeInstancesAfterBackupRestoration (89ms)
+Starting new worker id: 0 with log in C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Logs/AssetImportWorkerHW0.log
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+
+Asset Pipeline Refresh (id=dbf1a04aea724ee489fdedeb18f5b234): Total: 23.842 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=13301 ms
+		Asset DB Callback time: managed=188 ms, native=144 ms
+		Scripting: domain reloads=1, domain reload time=6144 ms, compile time=3781 ms, other=281 ms
+		Project Asset Count: scripts=2880, non-scripts=6975
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 150.831ms
+	ApplyChangesToAssetFolders: 2.047ms
+	Scan: 914.133ms
+	Collect global state as custom dependencies: 58.157ms
+	CategorizeScriptCompilationAssets: 186.986ms
+	ProcessAssetsWithTransientArtifactChanges: 640.651ms
+	CategorizeAssets: 1122.123ms
+	CompileScripts: 3781.164ms
+	ImportOutOfDateAssets: 9662.329ms (9603.485ms without children)
+		ReloadNativeAssets: 1.036ms
+		UnloadImportedAssets: 7.448ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 8.016ms
+		ImportSchedulerStart: 42.306ms
+	PostProcessAllAssets: 547.807ms
+		MonoPostProcessAllAssets: 547.620ms
+			SyncVS.PostprocessSyncProject 370.648ms
+			HDRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 71.749ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 10.564ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 7.802ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 6.844ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 6.413ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 3.197ms
+			AssetChangeDetector.OnPostprocessAllAssets 3.057ms
+			CinemachineSettings.OnPostprocessAllAssets 2.188ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 2.116ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 1.874ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 1.709ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 1.385ms
+			DomainReloadProcessor.OnPostprocessAllAssets 1.066ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.950ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.675ms
+	GatherAllCurrentPrimaryImportResultRevisions: 2.037ms
+	UnloadStreamsBegin: 4.120ms
+	PersistCurrentRevisions: 1.724ms
+	GenerateScriptTypeHashes: 11.771ms
+	GenerateScriptTypeSerializationHashes: 17.185ms
+	Untracked: 7075.878ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.12 seconds
+Scanning for USB devices : 15.410ms
+Initializing Unity extensions:
+Asset Pipeline Refresh (id=2c2ab2ae060c2dd4381b431246d6a3cf): Total: 0.022 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+UnityEditor.CodeEditorProjectSync:SyncEditorProject ()
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-The Whispering Wilds
+Worker ready: AssetImportWorkerHW0 0
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 13159 unused Assets / (23.2 MB). Loaded Objects now: 14471.
+Memory consumption went from 0.75 GB to 0.73 GB.
+Total: 167.857300 ms (FindLiveObjects: 2.795800 ms CreateObjectMapping: 4.025700 ms MarkObjects: 124.882700 ms  DeleteObjects: 34.353400 ms)
+
+<color=#00D2FF><b>[CaptureCinematicMenuScreenshots]</b></color> Opening 00_Boot scene...
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:25)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 25)
+
+Opening scene 'Assets/_Project/Scenes/00_Boot.unity'
+Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/00_Boot.unity'
+	Deserialize:            273.119 ms
+	Integration:            140.987 ms
+	Integration of assets:  4.431 ms
+	Thread Wait Time:       0.329 ms
+	Total Operation Time:   418.865 ms
+Unloading 2 unused Assets / (111.0 KB). Loaded Objects now: 16605.
+Memory consumption went from 0.71 GB to 0.71 GB.
+Total: 36.194200 ms (FindLiveObjects: 2.050400 ms CreateObjectMapping: 1.086600 ms MarkObjects: 32.128900 ms  DeleteObjects: 0.103800 ms)
+
+[CaptureCinematicMenuScreenshots] Saved 00_intro_temple_reveal_1920x1080.png (19,58,152 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:156)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 00_intro_temple_reveal_1600x900.png (12,65,718 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:156)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 00_intro_temple_reveal_1366x768.png (10,10,319 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:156)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 00_intro_title_reveal_1920x1080.png (17,13,743 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:171)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 00_intro_title_reveal_1600x900.png (12,76,245 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:171)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 00_intro_title_reveal_1366x768.png (10,18,667 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:171)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 01_main_menu_english_1920x1080.png (20,12,833 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:180)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 01_main_menu_english_1600x900.png (15,02,665 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:180)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 01_main_menu_english_1366x768.png (11,94,688 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:180)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 02_main_menu_tamil_1920x1080.png (20,12,939 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:186)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 02_main_menu_tamil_1600x900.png (15,03,244 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:186)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 02_main_menu_tamil_1366x768.png (11,94,810 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:186)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+<color=#00FF99><b>[LocalizedFontProvider]</b></color> Using project font asset from Resources/Fonts/TamilFont: TamilFont
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Localization.LocalizedFontProvider:EnsureResolved () (at Assets/_Project/Scripts/Localization/LocalizedFontProvider.cs:93)
+WhisperingWilds.Localization.LocalizedFontProvider:get_Font () (at Assets/_Project/Scripts/Localization/LocalizedFontProvider.cs:57)
+WhisperingWilds.Localization.LocalizedFontProvider:Apply (UnityEngine.UI.Text) (at Assets/_Project/Scripts/Localization/LocalizedFontProvider.cs:132)
+WhisperingWilds.UI.GameModeSelectionUI:ApplyLocalizedLabels () (at Assets/_Project/Scripts/UI/GameModeSelectionUI.cs:86)
+WhisperingWilds.UI.GameModeSelectionUI:SetVisible (bool) (at Assets/_Project/Scripts/UI/GameModeSelectionUI.cs:75)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:200)
+
+(Filename: Assets/_Project/Scripts/Localization/LocalizedFontProvider.cs Line: 93)
+
+[CaptureCinematicMenuScreenshots] Saved 03_game_mode_selection_1920x1080.png (19,74,905 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:201)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 03_game_mode_selection_1600x900.png (14,83,093 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:201)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 03_game_mode_selection_1366x768.png (11,78,070 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:201)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 04_multiplayer_lobby_1920x1080.png (20,68,445 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:222)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 04_multiplayer_lobby_1600x900.png (15,39,006 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:222)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 04_multiplayer_lobby_1366x768.png (12,14,990 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:222)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 05_previous_journey_1920x1080.png (20,46,741 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:232)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 05_previous_journey_1600x900.png (15,27,041 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:232)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 05_previous_journey_1366x768.png (11,44,033 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:232)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 06_backups_saves_local_1920x1080.png (16,27,644 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:242)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 06_backups_saves_local_1600x900.png (12,22,422 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:242)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 06_backups_saves_local_1366x768.png (9,70,614 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:242)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[SaveMigrator] Migrating save from schema v4 to v5.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Core.SaveMigrator:TryMigrate (WhisperingWilds.Core.GameSaveData,string&) (at Assets/_Project/Scripts/Core/SaveMigrator.cs:41)
+WhisperingWilds.Core.SaveSystem:TryReadValid (string,WhisperingWilds.Core.GameSaveData&,string&) (at Assets/_Project/Scripts/Core/SaveSystem.cs:697)
+WhisperingWilds.UI.SaveManagementUI:RefreshRestoreBackupTab () (at Assets/_Project/Scripts/UI/SaveManagementUI.cs:344)
+WhisperingWilds.UI.SaveManagementUI:SwitchTab (WhisperingWilds.UI.SaveManagementUI/SaveTab) (at Assets/_Project/Scripts/UI/SaveManagementUI.cs:135)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:245)
+
+(Filename: Assets/_Project/Scripts/Core/SaveMigrator.cs Line: 41)
+
+[CaptureCinematicMenuScreenshots] Saved 07_backups_saves_restore_1920x1080.png (16,39,149 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:246)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 07_backups_saves_restore_1600x900.png (12,30,816 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:246)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 07_backups_saves_restore_1366x768.png (9,77,871 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:246)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 08_backups_saves_cloud_1920x1080.png (16,45,607 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:250)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 08_backups_saves_cloud_1600x900.png (12,35,663 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:250)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 08_backups_saves_cloud_1366x768.png (9,82,413 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:250)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 09_settings_display_1920x1080.png (17,36,489 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:260)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 09_settings_display_1600x900.png (12,96,492 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:260)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 09_settings_display_1366x768.png (10,26,546 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:260)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 10_settings_quality_1920x1080.png (17,08,854 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:264)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 10_settings_quality_1600x900.png (12,76,134 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:264)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 10_settings_quality_1366x768.png (10,11,296 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:264)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 11_settings_audio_1920x1080.png (17,39,554 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:268)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 11_settings_audio_1600x900.png (12,98,826 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:268)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 11_settings_audio_1366x768.png (10,28,899 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:268)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 12_settings_controls_1920x1080.png (17,37,396 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:272)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 12_settings_controls_1600x900.png (12,97,463 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:272)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 12_settings_controls_1366x768.png (10,28,813 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:272)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 13_settings_accessibility_1920x1080.png (17,37,655 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:276)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 13_settings_accessibility_1600x900.png (12,96,963 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:276)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 13_settings_accessibility_1366x768.png (10,27,127 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:276)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 14_credits_english_1920x1080.png (18,22,596 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:287)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 14_credits_english_1600x900.png (13,62,039 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:287)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 14_credits_english_1366x768.png (10,79,376 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:287)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 15_credits_tamil_1920x1080.png (18,22,596 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:292)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 15_credits_tamil_1600x900.png (13,62,039 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:292)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 15_credits_tamil_1366x768.png (10,79,376 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:292)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 16_account_login_1920x1080.png (20,80,353 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:317)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 16_account_login_1600x900.png (15,48,120 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:317)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 16_account_login_1366x768.png (12,24,798 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:317)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 17_quit_confirmation_1920x1080.png (20,34,854 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:326)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 17_quit_confirmation_1600x900.png (10,56,552 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:326)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[CaptureCinematicMenuScreenshots] Saved 17_quit_confirmation_1366x768.png (8,41,981 bytes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureView (string,System.ValueTuple`3<int, int, string>[],UnityEngine.Camera,string,string) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:593)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:326)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 593)
+
+[Sequence] Captured frame 1: seq_01_intro_beginning.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:390)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 2: seq_02_intro_temple_reveal.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:399)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 3: seq_03_intro_title_reveal.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:414)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 4: seq_04_visible_main_menu_entrance.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:423)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 5: seq_05_account_button_hover.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:435)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 6: seq_06_account_button_click.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:450)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 7: seq_07_login_card_entrance.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:462)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 8: seq_08_login_screen_fully_visible.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:477)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 9: seq_09_back_to_menu_animation.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:496)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 10: seq_10_game_mode_selection.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:504)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 11: seq_11_multiplayer_lobby_numeric_code.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:517)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 12: seq_12_backups_and_saves.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:528)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 13: seq_13_settings_menu.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:538)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 14: seq_14_developer_credits.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:547)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+[Sequence] Captured frame 15: seq_15_quit_confirmation_dialog.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:<CaptureGameplaySequence>g__SaveSeqFrame|2_0 (string,WhisperingWilds.Editor.CaptureCinematicMenuScreenshots/<>c__DisplayClass2_0&) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:379)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureGameplaySequence (string,string,UnityEngine.Camera,System.ValueTuple`3<int, int, string>,System.Action,UnityEngine.GameObject,WhisperingWilds.UI.GameModeSelectionUI,WhisperingWilds.UI.SaveManagementUI,WhisperingWilds.UI.SettingsMenuUI,WhisperingWilds.UI.CreditsUI,WhisperingWilds.UI.LoginUI,WhisperingWilds.UI.ConfirmationDialog,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.GameObject) (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:556)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:333)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 379)
+
+<color=#00FF88><b>[CaptureCinematicMenuScreenshots]</b></color> All screenshots and gameplay sequence captured successfully!
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.CaptureCinematicMenuScreenshots:CaptureAll () (at Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs:343)
+
+(Filename: Assets/_Project/Scripts/Editor/CaptureCinematicMenuScreenshots.cs Line: 343)
+
+Batchmode quit successfully invoked - shutting down!
+Pipeline Server stopped
+Killing ADB server in 2.5485136 seconds.
+Importing 'GUID: 0000000000000000b000000000000000 - Path: ProjectSettings/EditorBuildSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 0000000000000000b000000000000000' -> (Import Result ID: '50a9641ea494506ce2dbe75015874cac') in 0.111 seconds [static dependencies only]. Details - ImportResultOutputID=0a89a5c5f492143e0fa186859e17ba6f DependenciesID=ea6374204c5dd42d0b05865b98c3f067 StaticDependenciesID=cea64c9ec71d425d16b9afc265106390 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 15.89 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=bc0d78bc64bd8c344980e493707b5043): Total: 1.714 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=14 ms, native=365 ms
+		Asset DB Callback time: managed=1273 ms, native=60 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2880, non-scripts=6975
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.598ms
+	ApplyChangesToAssetFolders: 1.431ms
+	Scan: 74.558ms
+	Collect global state as custom dependencies: 5.264ms
+	CategorizeScriptCompilationAssets: 0.940ms
+	ProcessAssetsWithTransientArtifactChanges: 3.001ms
+	CategorizeAssets: 22.963ms
+	ImportOutOfDateAssets: 150.113ms (1.319ms without children)
+		ImportManagerImport: 137.310ms (14.908ms without children)
+		ReloadNativeAssets: 1.289ms
+		UnloadImportedAssets: 2.368ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 4.529ms
+		ImportSchedulerStart: 3.269ms
+	PostProcessAllAssets: 1317.388ms
+		XRBuildSystem.XRAssetImported 22.740ms
+		VCAutoAddAssetPostprocess 0.839ms
+		PostProcessCallbackCreateDeferredMaterials 0.604ms
+		ObjectImages.AssetImported 0.402ms
+		MonoPostProcessAllAssets: 1285.805ms
+			AssetPostprocessor.OnPostprocessAllAssets 108.693ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 98.478ms
+			AssetReferenceReimportMonitor.OnPostprocessAllAssets 91.827ms
+			AssetCallbacks.OnPostprocessAllAssets 36.848ms
+			MaterialPostprocessor.OnPostprocessAllAssets 31.692ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 27.044ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 15.813ms
+			SyncVS.PostprocessSyncProject 14.712ms
+			VFXGraphPreprocessor.OnPostprocessAllAssets 13.580ms
+			AssetChangedListener.OnPostprocessAllAssets 11.269ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 9.888ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 9.319ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 6.774ms
+			ModelAssetProcessor.OnPostprocessAllAssets 3.850ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 3.588ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 3.245ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 3.119ms
+			SkillsProjectAssetPostprocessor.OnPostprocessAllAssets 2.616ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 2.473ms
+			PostProcessor.OnPostprocessAllAssets 2.183ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 2.136ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 1.900ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 1.578ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 1.538ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 1.518ms
+			AssetEvents.OnPostprocessAllAssets 1.457ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 1.081ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 1.045ms
+			ThemePostprocessor.OnPostprocessAllAssets 1.034ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.863ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.740ms
+			TrackSelectedAssetsProcessor.OnPostprocessAllAssets 0.638ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.319ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 0.303ms
+			HDRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.133ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.129ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.110ms
+			AssetChangeDetector.OnPostprocessAllAssets 0.099ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.061ms
+			CinemachineSettings.OnPostprocessAllAssets 0.050ms
+	PostAssetChangesProfiler: 28.168ms
+	GatherAllCurrentPrimaryImportResultRevisions: 6.178ms
+	UnloadStreamsBegin: 2.985ms
+	PersistCurrentRevisions: 0.785ms
+	Untracked: 101.876ms
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-mohan-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-mohan channel disconnected successfully.
+Shut down.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 0000000000002D90, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000004B08, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 00000000000011C8, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000002D90, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000004B08, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 00000000000011C8, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3260
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

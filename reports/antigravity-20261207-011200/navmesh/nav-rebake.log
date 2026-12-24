@@ -1,0 +1,1269 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 21172)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 2112)
+VBCSCompiler prewarm took 70.48 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mohan" at "2026-12-07T02:17:39.3371704Z"
+Built from '6000.6/staging' branch; Version is '6000.6.3f1 (45d8eee7de74) revision 4577518'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Core' Language: 'en' Physical Memory: 7931 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-07T02:17:39Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 13988, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.2.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              d854549e0cb2430f8847e70e562abbbf
+  Correlation Id:          cbcd694bc054a30285a71dd3e234ef2f
+  External correlation Id: 1953576721238068336
+  Machine Id:              r8Baj456OclkPBnQzehVz6LSj8k=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mohan" (connect: 0.00s, validation: 0.01s, handshake: 0.20s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mohan-notifications" at "2026-12-07T02:17:39.5401511Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-13T03:10:39Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-13T03:10:39Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Module] Licensing Background thread has ended after 0.23s
+
+COMMAND LINE ARGUMENTS:
+C:\Unity\6000.6.3f1\Editor\Unity.exe
+-batchmode
+-nographics
+-projectPath
+C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity
+-executeMethod
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake.RebakeMissingRegionNavMeshes
+-logFile
+C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\reports\antigravity-20261207-011200\navmesh\nav-rebake.log
+Successfully changed project path to: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity
+C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [5548]  Target information:
+
+Player connection [5548]  * "[IP] 10.44.211.212 [Port] 55504 [Flags] 2 [Guid] 3814499381 [EditorId] 3814499381 [Version] 1048832 [Id] WindowsEditor(7,MTMOHAN) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [5548] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [5548] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-15884" after 1.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-13T03:10:39Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 0aab7295e7cc3f82e1114b508e220fef
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - C:/Unity/6000.6.3f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unityUnity Data Store running and initialised
+Refreshing native plugins compatible for Editor in 5.01 ms, found 0 plugins.
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.3f1 (45d8eee7de74)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Unity/6000.6.3f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = 'C:/Unity/6000.6.3f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Unity/6000.6.3f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Unity/6000.6.3f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56884
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Unity/6000.6.3f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.013344 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.936 seconds
+Domain Reload Profiling: 3404ms
+	BeginReloadAssembly (360ms)
+		CreateAndSetChildDomain (17ms)
+	RebuildCommonClasses (16ms)
+	RebuildNativeTypeToScriptingClass (57ms)
+	initialDomainReloadingComplete (214ms)
+	LoadAllAssembliesAndSetupDomain (818ms)
+		LoadAssemblies (330ms)
+		TypeCache.Refresh (548ms)
+			TypeCache.ScanAssembly (514ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (1939ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (4ms)
+			InitializePlatformSupportModulesInManaged (6ms)
+			BeforeProcessingInitializeOnLoad (245ms)
+			ProcessInitializeOnLoadAttributes (243ms)
+			ProcessInitializeOnLoadMethodAttributes (904ms)
+			EditorAssembliesLoaded (3ms)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-13T03:17:42Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 80 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.assistant@2.20.0-pre.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.assistant@ceb45b7b3ebd)
+    com.unity.ai.inference@2.6.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.inference@9a123aee5df7)
+    com.unity.ai.navigation@2.0.16 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.navigation@d0cf77b009bb)
+    com.unity.cloud.gltfast@6.20.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.cloud.gltfast@11ddc2436f97)
+    com.unity.collab-proxy@2.13.6 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4)
+    com.unity.ide.rider@3.0.38 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194)
+    com.unity.pipeline@0.8.0-exp.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.pipeline@62c08c808737)
+    com.unity.visualscripting@1.9.12 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.visualscripting@4edfcc09512f)
+    com.unity.xr.management@4.7.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.management@2ad85c7dd480)
+    com.unity.xr.core-utils@2.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.core-utils@a8b900321199)
+    com.unity.xr.legacyinputhelpers@3.0.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.legacyinputhelpers@3f62d634f63b)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.performance.profile-analyzer@1.4.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.performance.profile-analyzer@2bb26871883c)
+    com.unity.testtools.codecoverage@1.3.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.testtools.codecoverage@19a841221620)
+    com.unity.splines@2.9.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.splines@edbe9aefec91)
+    com.unity.dt.app-ui@2.1.11 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.dt.app-ui@cd5609b130ce)
+    com.unity.searcher@4.9.5 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+    com.unity.settings-manager@2.1.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+  Built-in packages:
+    com.unity.cinemachine@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.cinemachine@f53aa49b3acc)
+    com.unity.feature.development@1.0.2 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.feature.development@767aadbc6eb7)
+    com.unity.mathematics@1.4.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.render-pipelines.high-definition@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.high-definition@8aadf824e504)
+    com.unity.timeline@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.timeline@c56d56b0070b)
+    com.unity.test-framework@1.8.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.test-framework@80f691d4262b)
+    com.unity.ugui@2.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ugui@0727b404f3a0)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.render-pipelines.core@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.core@02d75770e4b3)
+    com.unity.shadergraph@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.shadergraph@1dd0fd24b57e)
+    com.unity.visualeffectgraph@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.visualeffectgraph@3c55eb193cdb)
+    com.unity.render-pipelines.high-definition-config@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.high-definition-config@399121e4b3f1)
+    com.unity.editorcoroutines@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.burst@2.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.collections@10fff0607388)
+    com.unity.2d.sprite@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.2d.sprite@26bcb5e737a2)
+    com.unity.graph-authoring@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.test-framework.performance@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.test-framework.performance@b6023decb532)
+  Git packages:
+    com.community.antigravity-unity@https://github.com/usmanbutt-dev/antigravity-unity.git (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.community.antigravity-unity@9d13ba48c1e2)
+    com.coplaydev.unity-mcp@https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.coplaydev.unity-mcp@045e809812a8)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.11 seconds
+Asset Packages/com.community.antigravity-unity/images has no meta file, but it's in an immutable folder. The asset will be ignored.
+Asset Packages/com.community.antigravity-unity/images/hero_banner_2to1.png has no meta file, but it's in an immutable folder. The asset will be ignored.
+Refreshing native plugins compatible for Editor in 13.12 ms, found 5 plugins.
+Starting: C:\Unity\6000.6.3f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "C:\Unity\6000.6.3f1\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "C:\Unity\6000.6.3f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "C:\Unity\6000.6.3f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll" in favor of "C:\Unity\6000.6.3f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll"
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 2s634ms
+[ 333/1979  0s] WriteResponseFile Library/Bee/artifacts/rsp/4747638433968585886.rsp
+[1489/1979  1s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (2.50 seconds), 2 items updated, 1979 evaluated
+AssetDatabase: script compilation time: 5.159065s
+Begin MonoManager ReloadAssembly
+Total cache size 265442712
+Total cache size after purge 265442712, took 00:00:00.8619876
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 18.17 ms, found 5 plugins.
+Native extension for WindowsStandalone target not found
+Refreshing native plugins compatible for Editor in 15.66 ms, found 5 plugins.
+Start HTTP server: port:7800
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in 11.348 seconds
+Domain Reload Profiling: 21351ms
+	BeginReloadAssembly (571ms)
+		DisableScriptedObjects (64ms)
+		CreateAndSetChildDomain (98ms)
+	RebuildCommonClasses (19ms)
+	RebuildNativeTypeToScriptingClass (35ms)
+	initialDomainReloadingComplete (291ms)
+	LoadAllAssembliesAndSetupDomain (9072ms)
+		LoadAssemblies (6875ms)
+		TypeCache.Refresh (1528ms)
+			TypeCache.ScanAssembly (1441ms)
+		AnalyzeDomain (439ms)
+			BuildScriptInfoCaches (410ms)
+			ResolveRequiredComponents (22ms)
+	FinalizeReload (11362ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (5ms)
+			InitializePlatformSupportModulesInManaged (6ms)
+			BeforeProcessingInitializeOnLoad (500ms)
+			ProcessInitializeOnLoadAttributes (5407ms)
+			ProcessInitializeOnLoadMethodAttributes (3668ms)
+			AfterProcessingInitializeOnLoad (62ms)
+			EditorAssembliesLoaded (13ms)
+		AwakeInstancesAfterBackupRestoration (354ms)
+Starting new worker id: 0 with log in C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Logs/AssetImportWorkerHW0.log
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+
+Asset Pipeline Refresh (id=500fd1af6f4d9784e8720db312d18824): Total: 34.949 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=18907 ms
+		Asset DB Callback time: managed=200 ms, native=153 ms
+		Scripting: domain reloads=1, domain reload time=10270 ms, compile time=5168 ms, other=248 ms
+		Project Asset Count: scripts=2907, non-scripts=7079
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.992ms
+	InvokePackagesCallback: 165.513ms
+	ApplyChangesToAssetFolders: 2.541ms
+	Scan: 1058.893ms
+	Collect global state as custom dependencies: 152.319ms
+	OnSourceAssetsModified: 0.859ms
+	CategorizeScriptCompilationAssets: 1883.446ms
+	ProcessAssetsWithTransientArtifactChanges: 394.373ms
+	CategorizeAssets: 1839.111ms
+	CompileScripts: 5168.471ms
+	ImportOutOfDateAssets: 11576.781ms (11467.451ms without children)
+		ReloadNativeAssets: 1.514ms
+		UnloadImportedAssets: 26.544ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 6.738ms
+		ImportSchedulerStart: 74.483ms
+	PostProcessAllAssets: 503.802ms
+		MonoPostProcessAllAssets: 503.480ms
+			SyncVS.PostprocessSyncProject 320.024ms
+			HDRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 71.948ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 16.151ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 8.218ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 6.964ms
+			AssetChangeDetector.OnPostprocessAllAssets 4.512ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 3.619ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 3.320ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 2.646ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 1.959ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 1.321ms
+			DomainReloadProcessor.OnPostprocessAllAssets 1.157ms
+			CinemachineSettings.OnPostprocessAllAssets 1.094ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 1.064ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 1.064ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.938ms
+	GatherAllCurrentPrimaryImportResultRevisions: 1.365ms
+	UnloadStreamsBegin: 2.458ms
+	PersistCurrentRevisions: 1.550ms
+	GenerateScriptTypeHashes: 21.310ms
+	GenerateScriptTypeSerializationHashes: 29.076ms
+	Untracked: 12408.220ms
+
+Application.AssetDatabase Initial Refresh End
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Scanning for USB devices : 16.509ms
+Initializing Unity extensions:
+Asset Pipeline Refresh (id=e43a87ecc523b4844ae493e71e3efc4f): Total: 0.034 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+UnityEditor.CodeEditorProjectSync:SyncEditorProject ()
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-The Whispering Wilds
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 13442 unused Assets / (11.2 MB). Loaded Objects now: 14466.
+Memory consumption went from 0.72 GB to 0.71 GB.
+Total: 127.588700 ms (FindLiveObjects: 3.417300 ms CreateObjectMapping: 2.452600 ms MarkObjects: 102.702200 ms  DeleteObjects: 17.997000 ms)
+
+Opening scene 'Assets/_Project/Scenes/08_Ancient_Temple_Ruins.unity'
+Unloading 30 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/08_Ancient_Temple_Ruins.unity'
+	Deserialize:            129.207 ms
+	Integration:            257.607 ms
+	Integration of assets:  0.365 ms
+	Thread Wait Time:       0.036 ms
+	Total Operation Time:   387.216 ms
+Unloading 2 unused Assets / (109.9 KB). Loaded Objects now: 16116.
+Memory consumption went from 0.69 GB to 0.69 GB.
+Total: 36.496700 ms (FindLiveObjects: 1.444200 ms CreateObjectMapping: 0.532500 ms MarkObjects: 33.692000 ms  DeleteObjects: 0.098300 ms)
+
+Importing 'GUID: bf35c78f6a89dbb4d88a6a3fc5177a5f - Path: Assets/_Project/NavMeshData/08_Ancient_Temple_Ruins' with importer (DefaultImporter)
+Imported 'GUID: bf35c78f6a89dbb4d88a6a3fc5177a5f' -> (Import Result ID: '2ff71fd965c71ab3ef87efab9ad4c5a8') in 0.053 seconds [static dependencies only]. Details - ImportResultOutputID=7932012c1c239044ff1c061a2e31ebd8 DependenciesID=2753bb3441122202f1bcd35c99173e61 StaticDependenciesID=35a97764a644d65b829ba060fa8e2a74 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.AssetDatabase:CreateFolder (string,string)
+WhisperingWilds.Editor.EcologyNavMeshBaker:EnsureFolder (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:391)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:163)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 21.18 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=fa290668e1bb583418e636f0564a2de6): Total: 2.020 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=13 ms, native=677 ms
+		Asset DB Callback time: managed=1256 ms, native=71 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2908, non-scripts=7079
+		Asset File Changes: new=1, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	ApplyChangesToAssetFolders: 0.634ms
+	Scan: 173.957ms
+	Collect global state as custom dependencies: 3.280ms
+	OnSourceAssetsModified: 2.953ms
+	CategorizeScriptCompilationAssets: 0.075ms
+	ProcessAssetsWithTransientArtifactChanges: 4.767ms
+	CategorizeAssets: 272.314ms
+	ImportOutOfDateAssets: 75.676ms (1.504ms without children)
+		ImportManagerImport: 66.197ms (7.154ms without children)
+			UpdateCategorizedAssets: 0.097ms
+		ReloadNativeAssets: 0.321ms
+		UnloadImportedAssets: 0.300ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 3.778ms
+		ImportSchedulerStart: 3.552ms
+	PostProcessAllAssets: 1335.010ms
+		XRBuildSystem.XRAssetImported 43.170ms
+		VersionControlSettings.HiddenFilePostprocess 0.152ms
+		PostProcessCallbackCreateDeferredMaterials 0.134ms
+		MonoPostProcessAllAssets: 1288.524ms
+			AssetPostprocessor.OnPostprocessAllAssets 257.084ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 134.859ms
+			AssetReferenceReimportMonitor.OnPostprocessAllAssets 106.421ms
+			SyncVS.PostprocessSyncProject 47.299ms
+			AssetCallbacks.OnPostprocessAllAssets 45.874ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 20.014ms
+			MaterialPostprocessor.OnPostprocessAllAssets 15.242ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 12.856ms
+			AssetChangedListener.OnPostprocessAllAssets 11.679ms
+			VFXGraphPreprocessor.OnPostprocessAllAssets 11.128ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 9.836ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 6.110ms
+			ModelAssetProcessor.OnPostprocessAllAssets 3.431ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 3.292ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 3.207ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 2.814ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 2.688ms
+			PostProcessor.OnPostprocessAllAssets 2.559ms
+			SkillsProjectAssetPostprocessor.OnPostprocessAllAssets 1.513ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 1.404ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 1.299ms
+			ThemePostprocessor.OnPostprocessAllAssets 1.186ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.945ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.933ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.928ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.775ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.772ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.770ms
+			AssetEvents.OnPostprocessAllAssets 0.588ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.468ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.446ms
+			TrackSelectedAssetsProcessor.OnPostprocessAllAssets 0.348ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.331ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 0.214ms
+			AssetChangeDetector.OnPostprocessAllAssets 0.136ms
+			HDRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.112ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.065ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.059ms
+	PostAssetChangesProfiler: 36.707ms
+	GatherAllCurrentPrimaryImportResultRevisions: 2.875ms
+	UnloadStreamsBegin: 3.022ms
+	PersistCurrentRevisions: 2.043ms
+	UnloadStreamsEnd: 0.288ms
+	Untracked: 78.707ms
+
+Asset Pipeline Refresh (id=f2bedab395c0a16468a77df7b772e92a): Total: 0.004 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: c4c233bfdd19e81489ec6e8556fa0f42 - Path: Assets/_Project/NavMeshData/08_Ancient_Temple_Ruins/08_Ancient_Temple_Ruins.asset' with importer (NativeFormatImporter)
+Imported 'GUID: c4c233bfdd19e81489ec6e8556fa0f42' -> (Import Result ID: '6699f4a52423d3f01db380fcd8f483de') in 0.016 seconds [static dependencies only]. Details - ImportResultOutputID=0a0bdcf29b96f36998a95492b6da0c6a DependenciesID=3c5351b6c7a2cea2dca8b63f5ac2b933 StaticDependenciesID=632925987abb2efe766de1697510b9b3 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.AssetDatabase:CreateAsset (UnityEngine.Object,string)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:167)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 15.48 ms, found 5 plugins.
+Asset Pipeline Refresh (id=3799a5766d451dc45aa8dd706af40ad5): Total: 0.275 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: c4c233bfdd19e81489ec6e8556fa0f42 - Path: Assets/_Project/NavMeshData/08_Ancient_Temple_Ruins/08_Ancient_Temple_Ruins.asset' with importer (NativeFormatImporter)
+Imported 'GUID: c4c233bfdd19e81489ec6e8556fa0f42' -> (Import Result ID: '6699f4a52423d3f01db380fcd8f483de') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=0a0bdcf29b96f36998a95492b6da0c6a DependenciesID=3c5351b6c7a2cea2dca8b63f5ac2b933 StaticDependenciesID=632925987abb2efe766de1697510b9b3 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.AssetDatabase:ImportAsset (string,UnityEditor.ImportAssetOptions)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:169)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 21.41 ms, found 5 plugins.
+Asset Pipeline Refresh (id=79fdef0593cb00d4a9dec010287d4e94): Total: 0.108 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[EcologyNavMeshBaker] Assets/_Project/Scenes/08_Ancient_Temple_Ruins.unity: baked 288 sources -> 716 navmesh triangles at 'Assets/_Project/NavMeshData/08_Ancient_Temple_Ruins/08_Ancient_Temple_Ruins.asset'.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:193)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs Line: 193)
+
+Importing 'GUID: 0000000000000000b000000000000000 - Path: ProjectSettings/EditorBuildSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 0000000000000000b000000000000000' -> (Import Result ID: 'f375425be3d7dcfa5646a5119ed28478') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=0a89a5c5f492143e0fa186859e17ba6f DependenciesID=6837db5921fcacaf21c5933b4f7c3fd5 StaticDependenciesID=4effb2a87ae3a12e791408cafecfcbcd 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveSceneInternal (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:196)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 11.86 ms, found 5 plugins.
+Asset Pipeline Refresh (id=2c2ca54f16c8a5d4cb1ee60921723c8c): Total: 0.093 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: af7553a3c9a45fd4fa0d5108ea1fb1f4 - Path: Assets/_Project/Scenes/08_Ancient_Temple_Ruins.unity' with importer (DefaultImporter)
+Imported 'GUID: af7553a3c9a45fd4fa0d5108ea1fb1f4' -> (Import Result ID: '69c82ee0eaf97af8c1b398372ff324a2') in 0.014 seconds [static dependencies only]. Details - ImportResultOutputID=3d50228c097e95659728b0ce4e674f62 DependenciesID=59d21594aa485f248f4b30e2382f0216 StaticDependenciesID=f89dce82ed57db597885ac4ad8e4c6b3 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveSceneInternal (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:196)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 18.05 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=fab30b8ded73ec2449ba5f927dfdddc0): Total: 0.340 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=310 ms
+		Asset DB Callback time: managed=5 ms, native=23 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2908, non-scripts=7080
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	ApplyChangesToAssetFolders: 0.530ms
+	Scan: 85.889ms
+	Collect global state as custom dependencies: 2.616ms
+	OnSourceAssetsModified: 0.105ms
+	ProcessAssetsWithTransientArtifactChanges: 0.282ms
+	CategorizeAssets: 173.523ms
+	ImportOutOfDateAssets: 20.308ms (0.516ms without children)
+		ImportManagerImport: 16.824ms (0.834ms without children)
+		ReloadNativeAssets: 0.132ms
+		UnloadImportedAssets: 0.375ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.823ms
+		ImportSchedulerStart: 0.624ms
+	PostProcessAllAssets: 72.620ms
+		XRBuildSystem.XRAssetImported 3.523ms
+		MonoPostProcessAllAssets: 68.207ms
+			SyncVS.PostprocessSyncProject 63.823ms
+			AssetChangedListener.OnPostprocessAllAssets 0.847ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 0.583ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.433ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.203ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.197ms
+			AssetPostprocessor.OnPostprocessAllAssets 0.163ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.159ms
+			SkillsProjectAssetPostprocessor.OnPostprocessAllAssets 0.110ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.060ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.053ms
+	PostAssetChangesProfiler: 18.781ms
+	GatherAllCurrentPrimaryImportResultRevisions: 2.226ms
+	PersistCurrentRevisions: 0.861ms
+	UnloadStreamsEnd: 0.388ms
+	Untracked: 12.974ms
+
+[NavRebake] Assets/_Project/Scenes/08_Ancient_Temple_Ruins.unity => OK
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:28)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs Line: 28)
+
+Opening scene 'Assets/_Project/Scenes/09_Madurai_Meenakshi.unity'
+Unloading 25 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/09_Madurai_Meenakshi.unity'
+	Deserialize:            135.575 ms
+	Integration:            315.151 ms
+	Integration of assets:  10.799 ms
+	Thread Wait Time:       -1.233 ms
+	Total Operation Time:   460.292 ms
+Unloading 333 unused Assets / (1.5 MB). Loaded Objects now: 16559.
+Memory consumption went from 0.73 GB to 0.72 GB.
+Total: 48.484500 ms (FindLiveObjects: 3.085800 ms CreateObjectMapping: 1.993000 ms MarkObjects: 39.856800 ms  DeleteObjects: 2.649400 ms)
+
+[EcologyNavMeshBaker] 09_Madurai_Meenakshi: ensured navigation components on 5 simulated entities.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.EcologyNavMeshBaker:EnsureNavigationComponents (UnityEngine.SceneManagement.Scene) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:54)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:136)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs Line: 54)
+
+Importing 'GUID: 510666466f649b4448c11628b8984573 - Path: Assets/_Project/NavMeshData/09_Madurai_Meenakshi' with importer (DefaultImporter)
+Imported 'GUID: 510666466f649b4448c11628b8984573' -> (Import Result ID: '8258930d613b304e928025e96cd7b795') in 0.025 seconds [static dependencies only]. Details - ImportResultOutputID=3bb687cd70fd9afb2fac1f8a1c43e245 DependenciesID=30cb6596f104b49921428e0483b15ba8 StaticDependenciesID=5b9cf846c78aec03c2da82b3ea49a180 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.AssetDatabase:CreateFolder (string,string)
+WhisperingWilds.Editor.EcologyNavMeshBaker:EnsureFolder (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:391)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:163)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 9.98 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=3e55fe956a6c9c244847ca0bb255accc): Total: 0.353 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=1 ms, native=308 ms
+		Asset DB Callback time: managed=10 ms, native=32 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2909, non-scripts=7080
+		Asset File Changes: new=1, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.587ms
+	ApplyChangesToAssetFolders: 0.550ms
+	Scan: 72.300ms
+	Collect global state as custom dependencies: 5.092ms
+	OnSourceAssetsModified: 0.915ms
+	ProcessAssetsWithTransientArtifactChanges: 0.665ms
+	CategorizeAssets: 138.395ms
+	ImportOutOfDateAssets: 34.852ms (0.734ms without children)
+		ImportManagerImport: 29.885ms (1.798ms without children)
+		ReloadNativeAssets: 1.077ms
+		UnloadImportedAssets: 0.207ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.308ms
+		ImportSchedulerStart: 0.623ms
+	PostProcessAllAssets: 52.283ms
+		XRBuildSystem.XRAssetImported 16.273ms
+		PostProcessCallbackCreateDeferredMaterials 0.449ms
+		VersionControlSettings.HiddenFilePostprocess 0.114ms
+		MonoPostProcessAllAssets: 34.429ms
+			SyncVS.PostprocessSyncProject 27.502ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.988ms
+			AssetChangedListener.OnPostprocessAllAssets 0.870ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.817ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 0.815ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.702ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 0.203ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.175ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.162ms
+			AssetPostprocessor.OnPostprocessAllAssets 0.112ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.104ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.069ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.056ms
+	PostAssetChangesProfiler: 15.466ms
+	GatherAllCurrentPrimaryImportResultRevisions: 1.576ms
+	UnloadStreamsBegin: 1.280ms
+	PersistCurrentRevisions: 0.702ms
+	UnloadStreamsEnd: 0.306ms
+	Untracked: 24.202ms
+
+Asset Pipeline Refresh (id=9e600431bda650b49ac5eae9c79b6006): Total: 0.002 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: d8aeddbeb308c3f42bc1cae16e9e69f3 - Path: Assets/_Project/NavMeshData/09_Madurai_Meenakshi/09_Madurai_Meenakshi.asset' with importer (NativeFormatImporter)
+Imported 'GUID: d8aeddbeb308c3f42bc1cae16e9e69f3' -> (Import Result ID: '12df3a66899fb52ab4d389a8f97335af') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=6d1d7edc36bf8cc2eb928fe2ac1f23ec DependenciesID=3d09644a81846528d51b1875f501a03d StaticDependenciesID=dd6751dc28396a7241a2e6bf2aadbe91 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.AssetDatabase:CreateAsset (UnityEngine.Object,string)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:167)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 7.31 ms, found 5 plugins.
+Asset Pipeline Refresh (id=059a4d93d80135c47a803409da778b83): Total: 0.238 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: d8aeddbeb308c3f42bc1cae16e9e69f3 - Path: Assets/_Project/NavMeshData/09_Madurai_Meenakshi/09_Madurai_Meenakshi.asset' with importer (NativeFormatImporter)
+Imported 'GUID: d8aeddbeb308c3f42bc1cae16e9e69f3' -> (Import Result ID: '12df3a66899fb52ab4d389a8f97335af') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=6d1d7edc36bf8cc2eb928fe2ac1f23ec DependenciesID=3d09644a81846528d51b1875f501a03d StaticDependenciesID=dd6751dc28396a7241a2e6bf2aadbe91 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.AssetDatabase:ImportAsset (string,UnityEditor.ImportAssetOptions)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:169)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 8.05 ms, found 5 plugins.
+Asset Pipeline Refresh (id=8c24e79cab7bf8a4ea47269ed0f2abf1): Total: 0.058 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[EcologyNavMeshBaker] Assets/_Project/Scenes/09_Madurai_Meenakshi.unity: baked 103 sources -> 371 navmesh triangles at 'Assets/_Project/NavMeshData/09_Madurai_Meenakshi/09_Madurai_Meenakshi.asset'.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:193)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs Line: 193)
+
+Importing 'GUID: af7553a3c9a45fd4fa0d5108ea1fb1f9 - Path: Assets/_Project/Scenes/09_Madurai_Meenakshi.unity' with importer (DefaultImporter)
+Imported 'GUID: af7553a3c9a45fd4fa0d5108ea1fb1f9' -> (Import Result ID: '8e0eab44d3a534204fe5b6ba73c76edf') in 0.018 seconds [static dependencies only]. Details - ImportResultOutputID=5e1cd1c3a02d6b468b89c4f42f3980b0 DependenciesID=02500ea93b280fcdf7d2bf085793d5fc StaticDependenciesID=60d11346eecca4298478f8cc70d9f887 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveSceneInternal (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:196)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 7.60 ms, found 5 plugins.
+Asset Pipeline Refresh (id=a828cb226c260fa4cb5f783a7b8383cb): Total: 0.196 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[NavRebake] Assets/_Project/Scenes/09_Madurai_Meenakshi.unity => OK
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:28)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs Line: 28)
+
+Opening scene 'Assets/_Project/Scenes/10_Kanyakumari_Cape.unity'
+Unloading 19 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/10_Kanyakumari_Cape.unity'
+	Deserialize:            11.738 ms
+	Integration:            50.284 ms
+	Integration of assets:  0.032 ms
+	Thread Wait Time:       0.011 ms
+	Total Operation Time:   62.064 ms
+Unloading 411 unused Assets / (13.8 MB). Loaded Objects now: 16547.
+Memory consumption went from 0.74 GB to 0.72 GB.
+Total: 47.550400 ms (FindLiveObjects: 1.676900 ms CreateObjectMapping: 0.962900 ms MarkObjects: 43.431500 ms  DeleteObjects: 0.655700 ms)
+
+[EcologyNavMeshBaker] 10_Kanyakumari_Cape: ensured navigation components on 5 simulated entities.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.EcologyNavMeshBaker:EnsureNavigationComponents (UnityEngine.SceneManagement.Scene) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:54)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:136)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs Line: 54)
+
+Importing 'GUID: bec64dec22b48f34fbdaac57aae6a406 - Path: Assets/_Project/NavMeshData/10_Kanyakumari_Cape' with importer (DefaultImporter)
+Imported 'GUID: bec64dec22b48f34fbdaac57aae6a406' -> (Import Result ID: '470ea86f7bd08babab67dd81f2b20f52') in 0.024 seconds [static dependencies only]. Details - ImportResultOutputID=de1fe2296a0a2f5d11b6e57860178287 DependenciesID=608b871464f20386e167f900656af6f7 StaticDependenciesID=6e596d0161724498b040f0f09f4108da 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.AssetDatabase:CreateFolder (string,string)
+WhisperingWilds.Editor.EcologyNavMeshBaker:EnsureFolder (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:391)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:163)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 13.52 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=6b4d56fb3aa31a84d898e449801c48dc): Total: 0.417 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=368 ms
+		Asset DB Callback time: managed=3 ms, native=44 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2910, non-scripts=7081
+		Asset File Changes: new=1, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	ApplyChangesToAssetFolders: 0.692ms
+	Scan: 76.183ms
+	Collect global state as custom dependencies: 3.457ms
+	OnSourceAssetsModified: 0.106ms
+	CategorizeScriptCompilationAssets: 0.076ms
+	ProcessAssetsWithTransientArtifactChanges: 0.828ms
+	CategorizeAssets: 192.527ms
+	ImportOutOfDateAssets: 34.156ms (1.108ms without children)
+		ImportManagerImport: 28.021ms (0.766ms without children)
+			UpdateCategorizedAssets: 0.056ms
+		ReloadNativeAssets: 0.247ms
+		UnloadImportedAssets: 0.359ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 3.284ms
+		ImportSchedulerStart: 1.126ms
+	PostProcessAllAssets: 71.844ms
+		XRBuildSystem.XRAssetImported 25.872ms
+		VersionControlSettings.HiddenFilePostprocess 0.084ms
+		MonoPostProcessAllAssets: 45.588ms
+			SyncVS.PostprocessSyncProject 43.526ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.201ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.167ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.161ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 0.148ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.135ms
+			AssetPostprocessor.OnPostprocessAllAssets 0.110ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 0.060ms
+	PostAssetChangesProfiler: 18.901ms
+	GatherAllCurrentPrimaryImportResultRevisions: 1.592ms
+	UnloadStreamsBegin: 0.500ms
+	PersistCurrentRevisions: 1.408ms
+	UnloadStreamsEnd: 0.742ms
+	Untracked: 18.760ms
+
+Asset Pipeline Refresh (id=bf6661d6e5773bb4693cb0633cd0b22a): Total: 0.003 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: ba4731c65adcf6b478689cdf87c713ae - Path: Assets/_Project/NavMeshData/10_Kanyakumari_Cape/10_Kanyakumari_Cape.asset' with importer (NativeFormatImporter)
+Imported 'GUID: ba4731c65adcf6b478689cdf87c713ae' -> (Import Result ID: '675209e26e059e7e52de87192b2ef9a2') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=d27dd6733dc8844916480d04cb508cdf DependenciesID=4e8ff223552a4ad71c0c2c9751194b63 StaticDependenciesID=dbf27a2eeeb7b5684f3545d8964322be 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.AssetDatabase:CreateAsset (UnityEngine.Object,string)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:167)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 8.40 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=8c3cdc663c8e9b745a01a295e5ceacf0): Total: 0.306 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=290 ms
+		Asset DB Callback time: managed=2 ms, native=12 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=2910, non-scripts=7082
+		Asset File Changes: new=1, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	ApplyChangesToAssetFolders: 0.545ms
+	Scan: 67.913ms
+	Collect global state as custom dependencies: 2.032ms
+	OnSourceAssetsModified: 0.111ms
+	ProcessAssetsWithTransientArtifactChanges: 0.437ms
+	CategorizeAssets: 185.988ms
+	ImportOutOfDateAssets: 10.491ms (1.257ms without children)
+		ImportManagerImport: 5.688ms (1.011ms without children)
+		ReloadNativeAssets: 0.167ms
+		UnloadImportedAssets: 0.448ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.248ms
+		ImportSchedulerStart: 0.668ms
+	PostProcessAllAssets: 32.075ms
+		XRBuildSystem.XRAssetImported 2.871ms
+		VersionControlSettings.HiddenFilePostprocess 0.095ms
+		MonoPostProcessAllAssets: 28.682ms
+			SyncVS.PostprocessSyncProject 27.275ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.138ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.132ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 0.106ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.088ms
+			AssetPostprocessor.OnPostprocessAllAssets 0.072ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.068ms
+	PostAssetChangesProfiler: 9.382ms
+	GatherAllCurrentPrimaryImportResultRevisions: 1.413ms
+	PersistCurrentRevisions: 0.678ms
+	UnloadStreamsEnd: 0.285ms
+	Untracked: 13.921ms
+
+Importing 'GUID: ba4731c65adcf6b478689cdf87c713ae - Path: Assets/_Project/NavMeshData/10_Kanyakumari_Cape/10_Kanyakumari_Cape.asset' with importer (NativeFormatImporter)
+Imported 'GUID: ba4731c65adcf6b478689cdf87c713ae' -> (Import Result ID: '675209e26e059e7e52de87192b2ef9a2') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=d27dd6733dc8844916480d04cb508cdf DependenciesID=4e8ff223552a4ad71c0c2c9751194b63 StaticDependenciesID=dbf27a2eeeb7b5684f3545d8964322be 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.AssetDatabase:ImportAsset (string,UnityEditor.ImportAssetOptions)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:169)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 8.65 ms, found 5 plugins.
+Asset Pipeline Refresh (id=21fdbcbc8481b114498b47e56cd22dd2): Total: 0.064 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[EcologyNavMeshBaker] Assets/_Project/Scenes/10_Kanyakumari_Cape.unity: baked 60 sources -> 179 navmesh triangles at 'Assets/_Project/NavMeshData/10_Kanyakumari_Cape/10_Kanyakumari_Cape.asset'.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:193)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs Line: 193)
+
+Importing 'GUID: af7553a3c9a45fd4fa0d5108ea1fb1fa - Path: Assets/_Project/Scenes/10_Kanyakumari_Cape.unity' with importer (DefaultImporter)
+Imported 'GUID: af7553a3c9a45fd4fa0d5108ea1fb1fa' -> (Import Result ID: '09ec9d1a734431eca1b57ecd5258ab09') in 0.014 seconds [static dependencies only]. Details - ImportResultOutputID=404715f5cf585f24c2a2ddd04a6e2115 DependenciesID=5b8e70b333b8d2d14dd05d342cfd8ed1 StaticDependenciesID=d605b5c5a105d2314a8cf72031edcb25 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveSceneInternal (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:196)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 8.94 ms, found 5 plugins.
+Asset Pipeline Refresh (id=6adee7668c8f1ac4a89b1ae494e82398): Total: 0.211 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[NavRebake] Assets/_Project/Scenes/10_Kanyakumari_Cape.unity => OK
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:28)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs Line: 28)
+
+Opening scene 'Assets/_Project/Scenes/11_Agasthyamalai_Wilds.unity'
+Unloading 19 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/11_Agasthyamalai_Wilds.unity'
+	Deserialize:            20.578 ms
+	Integration:            74.070 ms
+	Integration of assets:  0.046 ms
+	Thread Wait Time:       0.088 ms
+	Total Operation Time:   94.782 ms
+Unloading 528 unused Assets / (2.5 MB). Loaded Objects now: 16803.
+Memory consumption went from 0.73 GB to 0.72 GB.
+Total: 36.543300 ms (FindLiveObjects: 1.668700 ms CreateObjectMapping: 0.857600 ms MarkObjects: 32.519500 ms  DeleteObjects: 0.691500 ms)
+
+[EcologyNavMeshBaker] 11_Agasthyamalai_Wilds: ensured navigation components on 6 simulated entities.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.EcologyNavMeshBaker:EnsureNavigationComponents (UnityEngine.SceneManagement.Scene) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:54)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:136)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs Line: 54)
+
+Importing 'GUID: 8c202bcc7b729d74f8acf01474db2348 - Path: Assets/_Project/NavMeshData/11_Agasthyamalai_Wilds' with importer (DefaultImporter)
+Imported 'GUID: 8c202bcc7b729d74f8acf01474db2348' -> (Import Result ID: 'ac2989b0113f564a050901d4647395db') in 0.022 seconds [static dependencies only]. Details - ImportResultOutputID=47062cc1ed3e6eb6255736501b32e0d2 DependenciesID=11a96516831f3f8843adb30cde1e5454 StaticDependenciesID=e77e10d3cf39256e339af8407c2eaa6d 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.AssetDatabase:CreateFolder (string,string)
+WhisperingWilds.Editor.EcologyNavMeshBaker:EnsureFolder (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:391)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:163)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 9.43 ms, found 5 plugins.
+Asset Pipeline Refresh (id=a0239cd47be761a47b9dcb51c87382e6): Total: 0.292 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=dca54f802cc186946b98c10cd954dd82): Total: 0.003 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: c27580bd3d036f14bbd747c53c2ce904 - Path: Assets/_Project/NavMeshData/11_Agasthyamalai_Wilds/11_Agasthyamalai_Wilds.asset' with importer (NativeFormatImporter)
+Imported 'GUID: c27580bd3d036f14bbd747c53c2ce904' -> (Import Result ID: 'd56df3de091c2105e7d13dcf305be02c') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=fa115f59ebb83e381a1f7ceef3e046b8 DependenciesID=5c244b3d910f45a26937ee76382e3b93 StaticDependenciesID=29e62bc7ac78c1848fac61f6b9fc4a5a 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.AssetDatabase:CreateAsset (UnityEngine.Object,string)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:167)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 11.10 ms, found 5 plugins.
+Asset Pipeline Refresh (id=76c3abfc35248604499cd682842df6cd): Total: 0.215 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: c27580bd3d036f14bbd747c53c2ce904 - Path: Assets/_Project/NavMeshData/11_Agasthyamalai_Wilds/11_Agasthyamalai_Wilds.asset' with importer (NativeFormatImporter)
+Imported 'GUID: c27580bd3d036f14bbd747c53c2ce904' -> (Import Result ID: 'd56df3de091c2105e7d13dcf305be02c') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=fa115f59ebb83e381a1f7ceef3e046b8 DependenciesID=5c244b3d910f45a26937ee76382e3b93 StaticDependenciesID=29e62bc7ac78c1848fac61f6b9fc4a5a 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.AssetDatabase:ImportAsset (string,UnityEditor.ImportAssetOptions)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:169)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 9.12 ms, found 5 plugins.
+Asset Pipeline Refresh (id=8a191e3ec45852f46add17674d838b31): Total: 0.068 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[EcologyNavMeshBaker] Assets/_Project/Scenes/11_Agasthyamalai_Wilds.unity: baked 72 sources -> 279 navmesh triangles at 'Assets/_Project/NavMeshData/11_Agasthyamalai_Wilds/11_Agasthyamalai_Wilds.asset'.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:193)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs Line: 193)
+
+Importing 'GUID: af7553a3c9a45fd4fa0d5108ea1fb1fb - Path: Assets/_Project/Scenes/11_Agasthyamalai_Wilds.unity' with importer (DefaultImporter)
+Imported 'GUID: af7553a3c9a45fd4fa0d5108ea1fb1fb' -> (Import Result ID: 'bb06dd5037b445218e518916478187f7') in 0.014 seconds [static dependencies only]. Details - ImportResultOutputID=5c44377ad367ed7e367c0b5f77be9270 DependenciesID=b56b89a7c041d9924d8612884e841a68 StaticDependenciesID=72c71ec5dbabc8f39f2d10195c0f03f0 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveSceneInternal (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene)
+WhisperingWilds.Editor.EcologyNavMeshBaker:BakeScene (string) (at Assets/_Project/Scripts/Editor/EcologyNavMeshBaker.cs:196)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:27)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 7.11 ms, found 5 plugins.
+Asset Pipeline Refresh (id=3b8a2fd2d8e02974aa0cc14a5186942e): Total: 0.219 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[NavRebake] Assets/_Project/Scenes/11_Agasthyamalai_Wilds.unity => OK
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionNavMeshRebake:RebakeMissingRegionNavMeshes () (at Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs:28)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionNavMeshRebake.cs Line: 28)
+
+MonoPathRemapper: Attempts to remap: 25834; Successful remaps: 16
+Serialized file version minimum: 23, current 23
+Pipeline Server stopped
+Worker ready: AssetImportWorkerHW0 0
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-mohan-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-mohan channel disconnected successfully.
+Worker process still running after shutdown timeout - Worker ID: 0, Name: AssetImportWorkerHW0
+Waited for 1 workers to exit gracefully, force killed 1 workers
+WorkerManagerASIO did not receive session closed signal from shut down worker (0/1 closed)
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 00000000000049DC, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 00000000000004EC, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 00000000000049DC, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 00000000000004EC, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3252
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796609935835,"processId":15884,"allocatedMemory":20777869,"memoryLabels":[{"Default":256628},{"Permanent":15516},{"NewDelete":69863},{"Thread":4198024},{"Manager":35485},{"VertexData":8},{"Geometry":816},{"Texture":24},{"Shader":853789},{"Material":68},{"GfxDevice":55968},{"Animation":4920},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":27392},{"Input":42840},{"JobScheduler":256},{"TextLib":336},{"Mono":48},{"MonoCode":320},{"ScriptingNativeRuntime":1346184},{"BaseObject":48720},{"Resource":1252},{"Renderer":2376},{"Transform":4685},{"File":22298},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":562513},{"StaticString":3808},{"Utility":2673718},{"Curl":2696},{"PoolAlloc":2984},{"AI":80},{"TypeTree":14869},{"ScriptManager":12656},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":4328},{"CloudService":7296},{"WebRequest":4882},{"VR":49650},{"SceneManager":608},{"Video":64},{"LazyScriptCache":32},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":768},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14456},{"Identifiers":7152},{"Gui":128},{"EditorUtility":141265},{"VersionControl":8},{"Undo":931},{"AssetDatabase":9840873},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":40441},{"Upm":1912},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":260},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3620},{"Windowing":456},{"Licensing":12757},{"AssetReference":32},{"IPCStream":32}]}
+~StackAllocator(ALLOC_TEMP_MAIN) m_LastAlloc not NULL. Did you forget to call FreeAllStackAllocations()? To get more information, run app with -diag-temp-memory-leak-validation cmd line argument

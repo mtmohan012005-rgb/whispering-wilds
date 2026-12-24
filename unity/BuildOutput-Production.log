@@ -1,0 +1,46 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 27416)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 27388)
+VBCSCompiler prewarm took 178.60 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.3f1 (45d8eee7de74) revision 4577518'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Core' Language: 'en' Physical Memory: 7931 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-11-05T14:49:48Z
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mohan" at "2026-11-05T14:49:48.8916832Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 8044, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.0.20004_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              78b775b8d22d4a0e920d3b5dc8396693
+  Correlation Id:          a5550a20c5f49f2cb374e6aa7f67cbfa
+  External correlation Id: 5021633656719616266
+  Machine Id:              r8Baj456OclkPBnQzehVz6LSj8k=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mohan" (connect: 0.00s, validation: 0.03s, handshake: 0.29s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mohan-notifications" at "2026-11-05T14:49:49.2138478Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.01
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.40s
+
+COMMAND LINE ARGUMENTS:
+C:\Unity\6000.6.3f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity
+-nographics
+-logFile
+C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\BuildOutput-Production.log
+-executeMethod
+WhisperingWilds.Editor.BuildPipelineAutomation.BuildProductionWindowsFromCommandLine
+Successfully changed project path to: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity
+C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 1

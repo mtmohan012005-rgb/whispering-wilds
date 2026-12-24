@@ -1,0 +1,1294 @@
+Mono path[0] = 'C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Build/Windows_QA/TheWhisperingWilds_QA_Data/Managed'
+Mono config path = 'C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Build/Windows_QA/MonoBleedingEdge/etc'
+Starting managed debugger on port 56900
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=0.0.0.0:56900
+CodeReloadManager initialized
+Found 1 interfaces on host : 0) 10.44.211.212
+Player connection [20884]  Target information:
+
+Player connection [20884]  * "[IP] 10.44.211.212 [Port] 55000 [Flags] 2 [Guid] 3957480900 [EditorId] 1462305125 [Version] 1048832 [Id] WindowsPlayer(2,MTMOHAN) [Debug] 1 [PackageName] WindowsPlayer [ProjectName] The Whispering Wilds" 
+
+Player connection [20884] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.3f1 (45d8eee7de74)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Build/Windows_QA/TheWhisperingWilds_QA_Data/UnitySubsystems
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Intel(R) UHD Graphics (ID=0x46d0)
+    Vendor:   Intel
+    VRAM:     3965 MB
+    Driver:   32.0.101.7088
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.030 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+ScriptableRuntimeReflectionSystemSettings.system is assigned more than once. Only a the last instance will be used. (Last instance , New instance UnityEngine.Rendering.HighDefinition.HDRuntimeReflectionSystem)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:LogFormat (UnityEngine.LogType,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:138)
+UnityEngine.Debug:LogWarningFormat (string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:230)
+UnityEngine.Experimental.Rendering.ScriptableRuntimeReflectionSystemSettings:set_system (UnityEngine.Experimental.Rendering.IScriptableRuntimeReflectionSystem) (at C:/build/output/unity/unity/Runtime/Export/Camera/ScriptableRuntimeReflectionSystemSettings.bindings.cs:26)
+UnityEngine.Rendering.HighDefinition.HDRuntimeReflectionSystem:ResetStaticsOnLoad () (at ./Library/PackageCache/com.unity.render-pipelines.high-definition@8aadf824e504/Runtime/Lighting/Reflection/HDRuntimeReflectionSystem.cs:36)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 230)
+
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 1.514800 ms
+[PerformanceBenchmarkManager] CLI: benchmark scene filter set to 'Chennai'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:ParseCommandLineArgs () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:329)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:308)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[PerformanceBenchmarkManager] CLI: benchmark duration set to 90s
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:ParseCommandLineArgs () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:336)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:308)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[PerformanceBenchmarkManager] CLI: quality tier set to 1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:ParseCommandLineArgs () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:347)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:308)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: Low, FOV: 80, MasterVol: 0.35, Sens: 2.25, Shake: True)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.UI.SettingsMenuController:ApplyAllSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/SettingsMenuController.cs:359)
+WhisperingWilds.UI.SettingsMenuController:LoadSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/SettingsMenuController.cs:155)
+WhisperingWilds.UI.SettingsMenuController:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/SettingsMenuController.cs:103)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[RegionalClimateSystem]</b></color> Loaded climate profile: Chennai Urban Coast (Coastal)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.World.RegionalClimateSystem:SetRegion (string) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/World/RegionalClimateSystem.cs:85)
+WhisperingWilds.World.RegionalClimateSystem:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/World/RegionalClimateSystem.cs:46)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#FFCC00><b>[WorldTimeSystem]</b></color> Seasonal calendar transition: NortheastMonsoon (வடகிழக்குப் பருவமழை)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.World.WorldTimeSystem:UpdateSeasonAndPhase (bool,bool) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/World/WorldTimeSystem.cs:187)
+WhisperingWilds.World.WorldTimeSystem:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/World/WorldTimeSystem.cs:98)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#FFD700><b>[CinematicIntro]</b></color> PlayIntroOnStartup=True
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.UI.CinematicIntroController:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/CinematicIntroController.cs:162)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00FF99><b>[LocalizedFontProvider]</b></color> Using project font asset from Resources/Fonts/TamilFont: TamilFont
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Localization.LocalizedFontProvider:EnsureResolved () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Localization/LocalizedFontProvider.cs:93)
+WhisperingWilds.Localization.LocalizedFontProvider:get_Font () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Localization/LocalizedFontProvider.cs:57)
+WhisperingWilds.Online.CoopLobbyUI:NewText (string,UnityEngine.RectTransform,string,int,UnityEngine.FontStyle,UnityEngine.Color,UnityEngine.TextAnchor) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Online/CoopLobbyUI.cs:544)
+WhisperingWilds.Online.CoopLobbyUI:BuildUI () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Online/CoopLobbyUI.cs:426)
+WhisperingWilds.Online.CoopLobbyUI:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Online/CoopLobbyUI.cs:102)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at C:/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:AddComponent<WhisperingWilds.Online.CoopLobbyUI> () (at C:/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:269)
+WhisperingWilds.Online.CoopLobbyUI:EnsureInstance () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Online/CoopLobbyUI.cs:86)
+WhisperingWilds.Online.CoopLobbyUI:Bootstrap () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Online/CoopLobbyUI.cs:68)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[RuntimeMonitorInstaller] Installed RuntimeMonitor
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Monitoring.RuntimeMonitorInstaller:Bootstrap () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Monitoring/RuntimeMonitorInstaller.cs:48)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[RuntimeMonitorInstaller] Installed PerformanceDetector
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Monitoring.RuntimeMonitorInstaller:Bootstrap () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Monitoring/RuntimeMonitorInstaller.cs:54)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[IncidentJournal] Loaded 100 records from disk
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Monitoring.IncidentJournal:LoadFromDisk () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Monitoring/IncidentJournal.cs:403)
+WhisperingWilds.Monitoring.IncidentJournal:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Monitoring/IncidentJournal.cs:145)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at C:/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:AddComponent<WhisperingWilds.Monitoring.IncidentJournal> () (at C:/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:269)
+WhisperingWilds.Monitoring.RuntimeMonitorInstaller:Bootstrap () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Monitoring/RuntimeMonitorInstaller.cs:59)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[RuntimeMonitorInstaller] Installed IncidentJournal
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Monitoring.RuntimeMonitorInstaller:Bootstrap () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Monitoring/RuntimeMonitorInstaller.cs:60)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[RuntimeMonitorInstaller] Installed RemediationEngine
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Monitoring.RuntimeMonitorInstaller:Bootstrap () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Monitoring/RuntimeMonitorInstaller.cs:66)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[SoundscapeManager] Auto-loaded 27 regional/environmental audio clips from Resources.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Audio.RegionalSoundscapeManager:AutoLoadAudioClips () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Audio/RegionalSoundscapeManager.cs:328)
+WhisperingWilds.Audio.RegionalSoundscapeManager:EnsureInitialized () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Audio/RegionalSoundscapeManager.cs:88)
+WhisperingWilds.Audio.RegionalSoundscapeManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Audio/RegionalSoundscapeManager.cs:103)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type) (at C:/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:264)
+UnityEngine.GameObject:AddComponent<WhisperingWilds.Audio.RegionalSoundscapeManager> () (at C:/build/output/unity/unity/Runtime/Export/Scripting/GameObject.bindings.cs:269)
+WhisperingWilds.Monitoring.RuntimeMonitorInstaller:Bootstrap () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Monitoring/RuntimeMonitorInstaller.cs:74)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[RuntimeMonitorInstaller] Installed RegionalSoundscapeManager
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Monitoring.RuntimeMonitorInstaller:Bootstrap () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Monitoring/RuntimeMonitorInstaller.cs:76)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[RuntimeMonitorInstaller] Monitoring system bootstrapped
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Monitoring.RuntimeMonitorInstaller:Bootstrap () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Monitoring/RuntimeMonitorInstaller.cs:79)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00FF99><b>[GraphicsPerformanceManager]</b></color> Authoritative profile applied: Low (Low) - ShadowDist: 40m, Budget: 512MB
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.GraphicsPerformanceManager:ApplyProfile (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:508)
+WhisperingWilds.UI.SettingsMenuController:ApplyAllSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/SettingsMenuController.cs:304)
+WhisperingWilds.UI.SettingsMenuController:SaveSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/SettingsMenuController.cs:296)
+WhisperingWilds.UI.SettingsMenuController:OnApplicationPause (bool) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/SettingsMenuController.cs:219)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[GraphicsPerformanceManager]</b></color> User render-scale override cleared; adaptive tuning resumed at tier band base 1.00.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.GraphicsPerformanceManager:SetUserRenderScale (System.Nullable`1<single>) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:148)
+WhisperingWilds.UI.SettingsMenuController:ApplyUserRenderScale () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/SettingsMenuController.cs:236)
+WhisperingWilds.UI.SettingsMenuController:ApplyAllSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/SettingsMenuController.cs:314)
+WhisperingWilds.UI.SettingsMenuController:SaveSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/SettingsMenuController.cs:296)
+WhisperingWilds.UI.SettingsMenuController:OnApplicationPause (bool) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/SettingsMenuController.cs:219)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: Low, FOV: 80, MasterVol: 0.35, Sens: 2.25, Shake: True)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.UI.SettingsMenuController:ApplyAllSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/SettingsMenuController.cs:359)
+WhisperingWilds.UI.SettingsMenuController:SaveSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/SettingsMenuController.cs:296)
+WhisperingWilds.UI.SettingsMenuController:OnApplicationPause (bool) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/SettingsMenuController.cs:219)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[GameManager]</b></color> Game state changed to: MainMenu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Core.GameManager:SetGameState (WhisperingWilds.Core.GameState) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Core/GameManager.cs:143)
+WhisperingWilds.UI.TitleMenuController:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/UI/TitleMenuController.cs:113)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[PerformanceBenchmarkManager] Standalone auto-start: loading benchmark scene 'WW_Benchmark_Chennai'...
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:514)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[BenchmarkSessionFlag] Benchmark session flag SET - next benchmark scene will auto-run.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Profiling.BenchmarkSessionFlag:Activate () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/BenchmarkSceneBootstrapper.cs:91)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:518)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+Unloading 8 Unused Serialized files (Serialized files now loaded: 0)
+<color=#00D2FF><b>[WorldPersistence]</b></color> Loaded world state from 2026-12-06T18:03:30.7083296Z.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Persistence.WorldPersistenceManager:LoadAndApplyWorldState () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Persistence/WorldPersistenceManager.cs:751)
+WhisperingWilds.Persistence.WorldPersistenceManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Persistence/WorldPersistenceManager.cs:79)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#FFCC00><b>[WorldTimeSystem]</b></color> Seasonal calendar transition: Winter (குளிர்காலம்)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.World.WorldTimeSystem:UpdateSeasonAndPhase (bool,bool) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/World/WorldTimeSystem.cs:187)
+WhisperingWilds.World.WorldTimeSystem:SetCalendarAndClock (int,int,int,single) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/World/WorldTimeSystem.cs:244)
+WhisperingWilds.Persistence.WorldPersistenceManager:LoadAndApplyWorldState () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Persistence/WorldPersistenceManager.cs:782)
+WhisperingWilds.Persistence.WorldPersistenceManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Persistence/WorldPersistenceManager.cs:79)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[MemoryManager]</b></color> Configured budget for Low: 1536MB (Textures: 512MB, Meshes: 256MB)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.MemoryManager:ConfigureForTier (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/MemoryManager.cs:143)
+WhisperingWilds.Quality.MemoryManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/MemoryManager.cs:62)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[DisplaySettingsManager]</b></color> 1366x768 @60Hz, mode=FullscreenExclusive, vSync=False, cap=-1, uiScale=Medium (8 modes)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Display.DisplaySettingsManager:LoadAndApply () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Display/DisplaySettingsManager.cs:387)
+WhisperingWilds.Display.DisplaySettingsManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Display/DisplaySettingsManager.cs:110)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[LocalizationManager]</b></color> Active language: English (950 keys loaded)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Localization.LocalizationManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Localization/LocalizationManager.cs:1211)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00FF99><b>[GraphicsPerformanceManager]</b></color> Authoritative profile applied: Low (Low) - ShadowDist: 40m, Budget: 512MB
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.GraphicsPerformanceManager:ApplyProfile (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:508)
+WhisperingWilds.Quality.GraphicsPerformanceManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:130)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[MemoryManager]</b></color> Configured budget for Low: 1536MB (Textures: 512MB, Meshes: 256MB)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.MemoryManager:ConfigureForTier (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/MemoryManager.cs:143)
+WhisperingWilds.Quality.MemoryManager:<Start>b__22_0 (WhisperingWilds.Quality.QualityTier,WhisperingWilds.Quality.QualityPresetSettings) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/MemoryManager.cs:63)
+WhisperingWilds.Quality.GraphicsPerformanceManager:ApplyProfile (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:509)
+WhisperingWilds.Quality.GraphicsPerformanceManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:130)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00FF99><b>[GraphicsPerformanceManager]</b></color> Authoritative profile applied: Low (Low) - ShadowDist: 40m, Budget: 512MB
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.GraphicsPerformanceManager:ApplyProfile (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:508)
+WhisperingWilds.Quality.QualityPresetManager:ApplyPreset (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/QualityPresetManager.cs:209)
+WhisperingWilds.Quality.QualityPresetManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/QualityPresetManager.cs:188)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[MemoryManager]</b></color> Configured budget for Low: 1536MB (Textures: 512MB, Meshes: 256MB)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.MemoryManager:ConfigureForTier (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/MemoryManager.cs:143)
+WhisperingWilds.Quality.MemoryManager:<Start>b__22_0 (WhisperingWilds.Quality.QualityTier,WhisperingWilds.Quality.QualityPresetSettings) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/MemoryManager.cs:63)
+WhisperingWilds.Quality.GraphicsPerformanceManager:ApplyProfile (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:509)
+WhisperingWilds.Quality.QualityPresetManager:ApplyPreset (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/QualityPresetManager.cs:209)
+WhisperingWilds.Quality.QualityPresetManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/QualityPresetManager.cs:188)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00FF99><b>[QualityPresetManager]</b></color> Applied preset: Low (Low) - ShadowDist: 40m, Budget: 512MB
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.QualityPresetManager:ApplyPreset (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/QualityPresetManager.cs:238)
+WhisperingWilds.Quality.QualityPresetManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/QualityPresetManager.cs:188)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[GameManager]</b></color> Game state changed to: Boot
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Core.GameManager:SetGameState (WhisperingWilds.Core.GameState) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Core/GameManager.cs:143)
+WhisperingWilds.Core.GameManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Core/GameManager.cs:75)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+=======================================================================
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:102)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:71)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+🌿 STARTING RUNTIME AUDIT FOR '00_Boot' (காட்டு வழி • தடம்) 🌿
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:103)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:71)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+=======================================================================
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:104)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:71)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_00_Boot.json
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:145)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:71)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+=======================================================================
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:152)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:71)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+🏁 RUNTIME AUDIT COMPLETE: PASS: 3 | FAIL: 0 | NOT_TESTED: 11 | BLOCKED: 0 | OPTIONAL: 0
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:153)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:71)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+=======================================================================
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:154)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:71)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+UnloadTime: 45.077200 ms
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Carve Granite Vilakku
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipe (string,string,string,string,int,System.ValueTuple`2<string, int>[]) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:331)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipes () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:256)
+WhisperingWilds.Gameplay.ArtisanContent:EnsureInitialized () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:77)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:53)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Dress Ammi-Kallu Stone
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipe (string,string,string,string,int,System.ValueTuple`2<string, int>[]) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:331)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipes () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:262)
+WhisperingWilds.Gameplay.ArtisanContent:EnsureInitialized () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:77)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:53)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Shape Oiled Relief Slab
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipe (string,string,string,string,int,System.ValueTuple`2<string, int>[]) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:331)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipes () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:268)
+WhisperingWilds.Gameplay.ArtisanContent:EnsureInitialized () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:77)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:53)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Press Wet Athangudi Tile
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipe (string,string,string,string,int,System.ValueTuple`2<string, int>[]) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:331)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipes () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:274)
+WhisperingWilds.Gameplay.ArtisanContent:EnsureInitialized () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:77)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:53)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Carve Teak Door Rosette
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipe (string,string,string,string,int,System.ValueTuple`2<string, int>[]) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:331)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipes () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:280)
+WhisperingWilds.Gameplay.ArtisanContent:EnsureInitialized () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:77)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:53)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Weave Malli String
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipe (string,string,string,string,int,System.ValueTuple`2<string, int>[]) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:331)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipes () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:286)
+WhisperingWilds.Gameplay.ArtisanContent:EnsureInitialized () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:77)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:53)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Weave Marigold Toranam
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipe (string,string,string,string,int,System.ValueTuple`2<string, int>[]) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:331)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipes () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:292)
+WhisperingWilds.Gameplay.ArtisanContent:EnsureInitialized () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:77)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:53)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Steep Kadambam Petals
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipe (string,string,string,string,int,System.ValueTuple`2<string, int>[]) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:331)
+WhisperingWilds.Gameplay.ArtisanContent:RegisterRecipes () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:298)
+WhisperingWilds.Gameplay.ArtisanContent:EnsureInitialized () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Data/ArtisanContent.cs:77)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:53)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Filter Coffee
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Field Notebook
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Split Firewood Bundle
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Lash Bamboo Poles
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Plane Teak Plank
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Dress Vengai Beam
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Cure Mullet Karuvadu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Cure Backwater Pearlspot
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Salt-Cure Tiger Prawns
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Cure Kaveri Hilsa Fillet
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Set Clay-Pot Curd
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Churn Fresh Butter
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Simmer Golden Ghee
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Blend Shed Field Compost
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Grind Idli-Dosa Batter
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Wash & Cut Vegetables
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Grind Ammi Spice Paste
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Clean & Spice Catch
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Steam Idli & Sambar
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Roast Ghee Naati Dosa
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Simmer Ghee Ven Pongal
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Mix Clay-Pot Curd Rice
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Prepare Thanjavur Rice Meal
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Simmer Clay-Pot Meen Kuzhambu
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Roast Karaikudi Prawn Fry
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Fry Country Egg Masala
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Brew Nilgiris Masala Chai
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Simmer Banana Panchamirtham
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Inventory.CraftingManager:LearnRecipe (WhisperingWilds.Data.RecipeData) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:128)
+WhisperingWilds.Inventory.CraftingManager:EnsureOpeningRecipesKnown () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:57)
+WhisperingWilds.Inventory.CraftingManager:Awake () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Inventory/CraftingManager.cs:40)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+=======================================================================
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:102)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:OnSceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:89)
+UnityEngine.SceneManagement.SceneManager:Internal_SceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/build/output/unity/unity/Runtime/Export/SceneManager/SceneManager.cs:244)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+🌿 STARTING RUNTIME AUDIT FOR 'WW_Benchmark_Chennai' (காட்டு வழி • தடம்) 🌿
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:103)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:OnSceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:89)
+UnityEngine.SceneManagement.SceneManager:Internal_SceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/build/output/unity/unity/Runtime/Export/SceneManager/SceneManager.cs:244)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+=======================================================================
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:104)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:OnSceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:89)
+UnityEngine.SceneManagement.SceneManager:Internal_SceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/build/output/unity/unity/Runtime/Export/SceneManager/SceneManager.cs:244)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_WW_Benchmark_Chennai.json
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:145)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:OnSceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:89)
+UnityEngine.SceneManagement.SceneManager:Internal_SceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/build/output/unity/unity/Runtime/Export/SceneManager/SceneManager.cs:244)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+=======================================================================
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:152)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:OnSceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:89)
+UnityEngine.SceneManagement.SceneManager:Internal_SceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/build/output/unity/unity/Runtime/Export/SceneManager/SceneManager.cs:244)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+🏁 RUNTIME AUDIT COMPLETE: PASS: 3 | FAIL: 1 | NOT_TESTED: 10 | BLOCKED: 0 | OPTIONAL: 0
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:153)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:OnSceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:89)
+UnityEngine.SceneManagement.SceneManager:Internal_SceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/build/output/unity/unity/Runtime/Export/SceneManager/SceneManager.cs:244)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+=======================================================================
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:RunAudit () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:154)
+WhisperingWilds.Diagnostics.MasterRuntimeFeatureValidator:OnSceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs:89)
+UnityEngine.SceneManagement.SceneManager:Internal_SceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at C:/build/output/unity/unity/Runtime/Export/SceneManager/SceneManager.cs:244)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+Unloading 31 unused Assets / (341.2 KB). Loaded Objects now: 5090.
+Memory consumption went from 264.3 MB to 263.9 MB.
+Total: 9.306600 ms (FindLiveObjects: 0.485200 ms CreateObjectMapping: 0.171900 ms MarkObjects: 8.012900 ms  DeleteObjects: 0.545700 ms)
+
+[BenchmarkSceneBootstrapper] Activating benchmark in scene: WW_Benchmark_Chennai
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Profiling.BenchmarkSceneBootstrapper:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/BenchmarkSceneBootstrapper.cs:64)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00FF99><b>[GraphicsPerformanceManager]</b></color> Authoritative profile applied: Low (Low) - ShadowDist: 40m, Budget: 512MB
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.GraphicsPerformanceManager:ApplyProfile (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:508)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:ApplyControlledBenchmarkSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:544)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager/<RunBenchmarkRoutine>d__74:MoveNext () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:563)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at C:/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+UnityEngine.MonoBehaviour:StartCoroutineManaged2 (System.Collections.IEnumerator)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator) (at C:/build/output/unity/unity/Runtime/Export/Scripting/MonoBehaviour.bindings.cs:114)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:StartBenchmark () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:534)
+WhisperingWilds.Profiling.BenchmarkSceneBootstrapper:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/BenchmarkSceneBootstrapper.cs:65)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[MemoryManager]</b></color> Configured budget for Low: 1536MB (Textures: 512MB, Meshes: 256MB)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.MemoryManager:ConfigureForTier (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/MemoryManager.cs:143)
+WhisperingWilds.Quality.MemoryManager:<Start>b__22_0 (WhisperingWilds.Quality.QualityTier,WhisperingWilds.Quality.QualityPresetSettings) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/MemoryManager.cs:63)
+WhisperingWilds.Quality.GraphicsPerformanceManager:ApplyProfile (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:509)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:ApplyControlledBenchmarkSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:544)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager/<RunBenchmarkRoutine>d__74:MoveNext () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:563)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at C:/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+UnityEngine.MonoBehaviour:StartCoroutineManaged2 (System.Collections.IEnumerator)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator) (at C:/build/output/unity/unity/Runtime/Export/Scripting/MonoBehaviour.bindings.cs:114)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:StartBenchmark () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:534)
+WhisperingWilds.Profiling.BenchmarkSceneBootstrapper:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/BenchmarkSceneBootstrapper.cs:65)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[GraphicsPerformanceManager]</b></color> User render-scale override applied: 1.00 via HDRP dynamic resolution.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.GraphicsPerformanceManager:SetUserRenderScale (System.Nullable`1<single>) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:158)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:ApplyControlledBenchmarkSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:545)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager/<RunBenchmarkRoutine>d__74:MoveNext () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:563)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at C:/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+UnityEngine.MonoBehaviour:StartCoroutineManaged2 (System.Collections.IEnumerator)
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator) (at C:/build/output/unity/unity/Runtime/Export/Scripting/MonoBehaviour.bindings.cs:114)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:StartBenchmark () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:534)
+WhisperingWilds.Profiling.BenchmarkSceneBootstrapper:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/BenchmarkSceneBootstrapper.cs:65)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: 0 plots, 0 crops, 0 fruit trees, 0 timber trees, 0 fishing spots, 0 crab traps, 0 livestock pens, 0 artisan nodes, 0 artisan stations, 1 cooking hearths, 1 prep benches.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Vegetation.VegetationManager:DiscoverVegetationInScene () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Vegetation/VegetationManager.cs:146)
+WhisperingWilds.Vegetation.VegetationManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Vegetation/VegetationManager.cs:69)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[WorldStreamingManager] Region 'chennai' authored no streaming cells. Streaming evaluation is inactive for this region; this is a content gap, not a failure.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:LogWarning (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:223)
+WhisperingWilds.World.WorldStreamingManager:PruneCellsForRegion (string) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/World/WorldStreamingManager.cs:336)
+WhisperingWilds.World.WorldStreamingManager:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/World/WorldStreamingManager.cs:95)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 223)
+
+<color=#FFAA00><b>[NPCNavigation]</b></color> Scene 'WW_Benchmark_Chennai' has no baked NavMesh within 15m of spawn (5.50, 0.50, 3.00). NPC stays in safe stationary fallback mode without console spam.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:LogWarning (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:223)
+WhisperingWilds.NPC.NPCNavigationController:Start () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/NPC/NPCNavigationController.cs:90)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 223)
+
+<color=#00FF99><b>[GraphicsPerformanceManager]</b></color> Authoritative profile applied: Low (Low) - ShadowDist: 40m, Budget: 512MB
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.GraphicsPerformanceManager:ApplyProfile (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:508)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:ApplyControlledBenchmarkSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:544)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager/<RunBenchmarkRoutine>d__74:MoveNext () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:566)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at C:/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[MemoryManager]</b></color> Configured budget for Low: 1536MB (Textures: 512MB, Meshes: 256MB)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.MemoryManager:ConfigureForTier (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/MemoryManager.cs:143)
+WhisperingWilds.Quality.MemoryManager:<Start>b__22_0 (WhisperingWilds.Quality.QualityTier,WhisperingWilds.Quality.QualityPresetSettings) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/MemoryManager.cs:63)
+WhisperingWilds.Quality.GraphicsPerformanceManager:ApplyProfile (WhisperingWilds.Quality.QualityTier) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:509)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:ApplyControlledBenchmarkSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:544)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager/<RunBenchmarkRoutine>d__74:MoveNext () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:566)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at C:/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+<color=#00D2FF><b>[GraphicsPerformanceManager]</b></color> User render-scale override applied: 1.00 via HDRP dynamic resolution.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:130)
+WhisperingWilds.Quality.GraphicsPerformanceManager:SetUserRenderScale (System.Nullable`1<single>) (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs:158)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager:ApplyControlledBenchmarkSettings () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:545)
+WhisperingWilds.Profiling.PerformanceBenchmarkManager/<RunBenchmarkRoutine>d__74:MoveNext () (at C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs:566)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr) (at C:/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 130)
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed
+PlayerConnection::Cleanup##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796581501330,"processId":12660,"allocatedMemory":1094089,"memoryLabels":[{"Default":5368},{"Thread":1872},{"Manager":537046},{"GfxDevice":72},{"GfxThread":5376},{"Animation":200},{"Serialization":17208},{"Input":2440},{"ScriptingNativeRuntime":511352},{"BaseObject":22560},{"String":1542},{"PoolAlloc":960},{"ScriptManager":5696},{"CodeReload":440},{"CloudService":288},{"WebRequest":3865},{"VR":1928},{"Video":144},{"NativeArray":372},{"Subsystems":96},{"Gui":264},{"CoreBusinessMetrics":128}]}

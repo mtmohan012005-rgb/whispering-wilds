@@ -1,0 +1,776 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="105" result="Passed" total="105" passed="105" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:37Z" duration="5.3726786">
+  <test-suite type="TestSuite" id="1000" name="The Whispering Wilds" fullname="The Whispering Wilds" runstate="Runnable" testcasecount="105" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:37Z" duration="5.372679" total="105" passed="105" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1123" name="Assembly-CSharp-Editor.dll" fullname="C:/Users/mohan/.gemini/antigravity-ide/scratch/whispering-wilds/unity/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="105" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:37Z" duration="5.320973" total="105" passed="105" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18684" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1124" name="WhisperingWilds" fullname="WhisperingWilds" runstate="Runnable" testcasecount="105" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:37Z" duration="5.316955" total="105" passed="105" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1125" name="Tests" fullname="WhisperingWilds.Tests" runstate="Runnable" testcasecount="105" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:37Z" duration="5.315143" total="105" passed="105" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1127" name="EditMode" fullname="WhisperingWilds.Tests.EditMode" runstate="Runnable" testcasecount="58" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:34Z" duration="2.404027" total="58" passed="58" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1056" name="AccessibilityTests" fullname="WhisperingWilds.Tests.EditMode.AccessibilityTests" classname="WhisperingWilds.Tests.EditMode.AccessibilityTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.511592" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1060" name="AccessibilitySettings_UseDistinctKeys" fullname="WhisperingWilds.Tests.EditMode.AccessibilityTests.AccessibilitySettings_UseDistinctKeys" methodname="AccessibilitySettings_UseDistinctKeys" classname="WhisperingWilds.Tests.EditMode.AccessibilityTests" runstate="Runnable" seed="1527337277" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.146784" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1059" name="MotionAndShakeSettings_SurviveRoundTrip" fullname="WhisperingWilds.Tests.EditMode.AccessibilityTests.MotionAndShakeSettings_SurviveRoundTrip" methodname="MotionAndShakeSettings_SurviveRoundTrip" classname="WhisperingWilds.Tests.EditMode.AccessibilityTests" runstate="Runnable" seed="597488497" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.150978" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: False)
+<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: False)
+]]></output>
+              </test-case>
+              <test-case id="1057" name="SubtitleSettings_SurviveRoundTrip" fullname="WhisperingWilds.Tests.EditMode.AccessibilityTests.SubtitleSettings_SurviveRoundTrip" methodname="SubtitleSettings_SurviveRoundTrip" classname="WhisperingWilds.Tests.EditMode.AccessibilityTests" runstate="Runnable" seed="494562004" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.041567" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+]]></output>
+              </test-case>
+              <test-case id="1058" name="SubtitleSize_AllOfferedSizesRoundTrip" fullname="WhisperingWilds.Tests.EditMode.AccessibilityTests.SubtitleSize_AllOfferedSizesRoundTrip" methodname="SubtitleSize_AllOfferedSizesRoundTrip" classname="WhisperingWilds.Tests.EditMode.AccessibilityTests" runstate="Runnable" seed="2008390791" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.042949" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1061" name="AudioSettingsTests" fullname="WhisperingWilds.Tests.EditMode.AudioSettingsTests" classname="WhisperingWilds.Tests.EditMode.AudioSettingsTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.106071" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1062" name="DefaultBusVolumes_AreAsAuthored" fullname="WhisperingWilds.Tests.EditMode.AudioSettingsTests.DefaultBusVolumes_AreAsAuthored" methodname="DefaultBusVolumes_AreAsAuthored" classname="WhisperingWilds.Tests.EditMode.AudioSettingsTests" runstate="Runnable" seed="2034721898" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.019531" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1063" name="Setters_ClampIntoZeroToOneRange" fullname="WhisperingWilds.Tests.EditMode.AudioSettingsTests.Setters_ClampIntoZeroToOneRange" methodname="Setters_ClampIntoZeroToOneRange" classname="WhisperingWilds.Tests.EditMode.AudioSettingsTests" runstate="Runnable" seed="1329590587" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.062826" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1064" name="SettingsController_AppliesAudioWithoutThrowingWithoutManager" fullname="WhisperingWilds.Tests.EditMode.AudioSettingsTests.SettingsController_AppliesAudioWithoutThrowingWithoutManager" methodname="SettingsController_AppliesAudioWithoutThrowingWithoutManager" classname="WhisperingWilds.Tests.EditMode.AudioSettingsTests" runstate="Runnable" seed="815946993" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.016243" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 0.5, Sens: 1, Shake: True)
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1065" name="DisplaySettingsTests" fullname="WhisperingWilds.Tests.EditMode.DisplaySettingsTests" classname="WhisperingWilds.Tests.EditMode.DisplaySettingsTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.022036" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1069" name="DefaultMode_IsFullHdAt60Hz" fullname="WhisperingWilds.Tests.EditMode.DisplaySettingsTests.DefaultMode_IsFullHdAt60Hz" methodname="DefaultMode_IsFullHdAt60Hz" classname="WhisperingWilds.Tests.EditMode.DisplaySettingsTests" runstate="Runnable" seed="1999116129" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.001843" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1067" name="LegacyUiScaleToLevel_MapsBucketsAsDocumented" fullname="WhisperingWilds.Tests.EditMode.DisplaySettingsTests.LegacyUiScaleToLevel_MapsBucketsAsDocumented" methodname="LegacyUiScaleToLevel_MapsBucketsAsDocumented" classname="WhisperingWilds.Tests.EditMode.DisplaySettingsTests" runstate="Runnable" seed="139282643" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.010550" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1066" name="PlayerPrefsKeyConstants_AreStable" fullname="WhisperingWilds.Tests.EditMode.DisplaySettingsTests.PlayerPrefsKeyConstants_AreStable" methodname="PlayerPrefsKeyConstants_AreStable" classname="WhisperingWilds.Tests.EditMode.DisplaySettingsTests" runstate="Runnable" seed="1279290261" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.001201" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1068" name="UiScaleFactor_MapsBucketsAsDocumented" fullname="WhisperingWilds.Tests.EditMode.DisplaySettingsTests.UiScaleFactor_MapsBucketsAsDocumented" methodname="UiScaleFactor_MapsBucketsAsDocumented" classname="WhisperingWilds.Tests.EditMode.DisplaySettingsTests" runstate="Runnable" seed="832869015" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.001332" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1070" name="UiScaleLevel_OrderIsStable" fullname="WhisperingWilds.Tests.EditMode.DisplaySettingsTests.UiScaleLevel_OrderIsStable" methodname="UiScaleLevel_OrderIsStable" classname="WhisperingWilds.Tests.EditMode.DisplaySettingsTests" runstate="Runnable" seed="334108982" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.000847" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1071" name="InputRebindTests" fullname="WhisperingWilds.Tests.EditMode.InputRebindTests" classname="WhisperingWilds.Tests.EditMode.InputRebindTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.078082" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1072" name="ActionAsset_ContainsCanonicalKeyboardBindings" fullname="WhisperingWilds.Tests.EditMode.InputRebindTests.ActionAsset_ContainsCanonicalKeyboardBindings" methodname="ActionAsset_ContainsCanonicalKeyboardBindings" classname="WhisperingWilds.Tests.EditMode.InputRebindTests" runstate="Runnable" seed="2009984423" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.029780" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1073" name="ActionAsset_ContainsGamepadFallbacks" fullname="WhisperingWilds.Tests.EditMode.InputRebindTests.ActionAsset_ContainsGamepadFallbacks" methodname="ActionAsset_ContainsGamepadFallbacks" classname="WhisperingWilds.Tests.EditMode.InputRebindTests" runstate="Runnable" seed="159186483" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.013736" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1074" name="PlayerInputHandler_ExposesCanonicalDefaultBindings" fullname="WhisperingWilds.Tests.EditMode.InputRebindTests.PlayerInputHandler_ExposesCanonicalDefaultBindings" methodname="PlayerInputHandler_ExposesCanonicalDefaultBindings" classname="WhisperingWilds.Tests.EditMode.InputRebindTests" runstate="Runnable" seed="1550836011" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.010449" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1075" name="SimulatedMovement_ReadsRawGamepadVector" fullname="WhisperingWilds.Tests.EditMode.InputRebindTests.SimulatedMovement_ReadsRawGamepadVector" methodname="SimulatedMovement_ReadsRawGamepadVector" classname="WhisperingWilds.Tests.EditMode.InputRebindTests" runstate="Runnable" seed="1424594973" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:32Z" duration="0.017028" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1076" name="LocalizationTests" fullname="WhisperingWilds.Tests.EditMode.LocalizationTests" classname="WhisperingWilds.Tests.EditMode.LocalizationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:33Z" duration="0.393744" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1078" name="EveryEntry_HasNonEmptyEnglishAndTamilValues" fullname="WhisperingWilds.Tests.EditMode.LocalizationTests.EveryEntry_HasNonEmptyEnglishAndTamilValues" methodname="EveryEntry_HasNonEmptyEnglishAndTamilValues" classname="WhisperingWilds.Tests.EditMode.LocalizationTests" runstate="Runnable" seed="1378859663" result="Passed" start-time="2026-10-06 16:13:32Z" end-time="2026-10-06 16:13:33Z" duration="0.292981" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1079" name="FormatPlaceholderCounts_MatchAcrossLanguages" fullname="WhisperingWilds.Tests.EditMode.LocalizationTests.FormatPlaceholderCounts_MatchAcrossLanguages" methodname="FormatPlaceholderCounts_MatchAcrossLanguages" classname="WhisperingWilds.Tests.EditMode.LocalizationTests" runstate="Runnable" seed="1485782544" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.021051" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1081" name="HarvestAndPluckPrompts_NoLongerEmbedControlHints" fullname="WhisperingWilds.Tests.EditMode.LocalizationTests.HarvestAndPluckPrompts_NoLongerEmbedControlHints" methodname="HarvestAndPluckPrompts_NoLongerEmbedControlHints" classname="WhisperingWilds.Tests.EditMode.LocalizationTests" runstate="Runnable" seed="1931241238" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.016319" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1077" name="RequiredRuntimeKeys_ExistForBothLanguages" fullname="WhisperingWilds.Tests.EditMode.LocalizationTests.RequiredRuntimeKeys_ExistForBothLanguages" methodname="RequiredRuntimeKeys_ExistForBothLanguages" classname="WhisperingWilds.Tests.EditMode.LocalizationTests" runstate="Runnable" seed="2110349335" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.020450" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1080" name="TitleAndSubtitle_AreNotScriptMongrels" fullname="WhisperingWilds.Tests.EditMode.LocalizationTests.TitleAndSubtitle_AreNotScriptMongrels" methodname="TitleAndSubtitle_AreNotScriptMongrels" classname="WhisperingWilds.Tests.EditMode.LocalizationTests" runstate="Runnable" seed="200177049" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.001229" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1082" name="VegetableStageKeys_ExistForThreeStagesInBothLanguages" fullname="WhisperingWilds.Tests.EditMode.LocalizationTests.VegetableStageKeys_ExistForThreeStagesInBothLanguages" methodname="VegetableStageKeys_ExistForThreeStagesInBothLanguages" classname="WhisperingWilds.Tests.EditMode.LocalizationTests" runstate="Runnable" seed="2146346338" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.005944" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1083" name="PlayerControlsTests" fullname="WhisperingWilds.Tests.EditMode.PlayerControlsTests" classname="WhisperingWilds.Tests.EditMode.PlayerControlsTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.278577" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1090" name="InputHandler_ClearSimulation_ResetsState" fullname="WhisperingWilds.Tests.EditMode.PlayerControlsTests.InputHandler_ClearSimulation_ResetsState" methodname="InputHandler_ClearSimulation_ResetsState" classname="WhisperingWilds.Tests.EditMode.PlayerControlsTests" runstate="Runnable" seed="1907130898" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.164422" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1084" name="InputHandler_DefaultsAreClean" fullname="WhisperingWilds.Tests.EditMode.PlayerControlsTests.InputHandler_DefaultsAreClean" methodname="InputHandler_DefaultsAreClean" classname="WhisperingWilds.Tests.EditMode.PlayerControlsTests" runstate="Runnable" seed="234027522" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.003487" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1087" name="InputHandler_SimulatedCrouch_EnablesCrouching" fullname="WhisperingWilds.Tests.EditMode.PlayerControlsTests.InputHandler_SimulatedCrouch_EnablesCrouching" methodname="InputHandler_SimulatedCrouch_EnablesCrouching" classname="WhisperingWilds.Tests.EditMode.PlayerControlsTests" runstate="Runnable" seed="1588636565" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.010563" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1085" name="InputHandler_SimulatedForwardMovement_SetsMoveInput" fullname="WhisperingWilds.Tests.EditMode.PlayerControlsTests.InputHandler_SimulatedForwardMovement_SetsMoveInput" methodname="InputHandler_SimulatedForwardMovement_SetsMoveInput" classname="WhisperingWilds.Tests.EditMode.PlayerControlsTests" runstate="Runnable" seed="1980458965" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.004128" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1089" name="InputHandler_SimulatedInteract_TriggersInteract" fullname="WhisperingWilds.Tests.EditMode.PlayerControlsTests.InputHandler_SimulatedInteract_TriggersInteract" methodname="InputHandler_SimulatedInteract_TriggersInteract" classname="WhisperingWilds.Tests.EditMode.PlayerControlsTests" runstate="Runnable" seed="2074375972" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.007429" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1088" name="InputHandler_SimulatedJump_TriggersJump" fullname="WhisperingWilds.Tests.EditMode.PlayerControlsTests.InputHandler_SimulatedJump_TriggersJump" methodname="InputHandler_SimulatedJump_TriggersJump" classname="WhisperingWilds.Tests.EditMode.PlayerControlsTests" runstate="Runnable" seed="1745184078" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.003376" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1086" name="InputHandler_SimulatedSprint_EnablesSprinting" fullname="WhisperingWilds.Tests.EditMode.PlayerControlsTests.InputHandler_SimulatedSprint_EnablesSprinting" methodname="InputHandler_SimulatedSprint_EnablesSprinting" classname="WhisperingWilds.Tests.EditMode.PlayerControlsTests" runstate="Runnable" seed="676660396" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.002592" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1091" name="PlayerMovement_InitializesWithComponents" fullname="WhisperingWilds.Tests.EditMode.PlayerControlsTests.PlayerMovement_InitializesWithComponents" methodname="PlayerMovement_InitializesWithComponents" classname="WhisperingWilds.Tests.EditMode.PlayerControlsTests" runstate="Runnable" seed="195354704" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.022842" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1092" name="SaveSettingsCompatibilityTests" fullname="WhisperingWilds.Tests.EditMode.SaveSettingsCompatibilityTests" classname="WhisperingWilds.Tests.EditMode.SaveSettingsCompatibilityTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.151402" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1095" name="LoadSettings_BehavesWithDefaultsWhenNothingPersisted" fullname="WhisperingWilds.Tests.EditMode.SaveSettingsCompatibilityTests.LoadSettings_BehavesWithDefaultsWhenNothingPersisted" methodname="LoadSettings_BehavesWithDefaultsWhenNothingPersisted" classname="WhisperingWilds.Tests.EditMode.SaveSettingsCompatibilityTests" runstate="Runnable" seed="1174451336" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.030114" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+]]></output>
+              </test-case>
+              <test-case id="1094" name="SaveFilenames_NeverCollideWithSettingsNamespace" fullname="WhisperingWilds.Tests.EditMode.SaveSettingsCompatibilityTests.SaveFilenames_NeverCollideWithSettingsNamespace" methodname="SaveFilenames_NeverCollideWithSettingsNamespace" classname="WhisperingWilds.Tests.EditMode.SaveSettingsCompatibilityTests" runstate="Runnable" seed="1173427050" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.015925" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1093" name="SaveSettings_DoesNotModifyFilesOutsidePlayerPrefs" fullname="WhisperingWilds.Tests.EditMode.SaveSettingsCompatibilityTests.SaveSettings_DoesNotModifyFilesOutsidePlayerPrefs" methodname="SaveSettings_DoesNotModifyFilesOutsidePlayerPrefs" classname="WhisperingWilds.Tests.EditMode.SaveSettingsCompatibilityTests" runstate="Runnable" seed="1457696645" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.097962" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1096" name="SettingsIntegrationTests" fullname="WhisperingWilds.Tests.EditMode.SettingsIntegrationTests" classname="WhisperingWilds.Tests.EditMode.SettingsIntegrationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.298614" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1100" name="ApplyAllSettings_IsSafeWithoutAnyManagersPresent" fullname="WhisperingWilds.Tests.EditMode.SettingsIntegrationTests.ApplyAllSettings_IsSafeWithoutAnyManagersPresent" methodname="ApplyAllSettings_IsSafeWithoutAnyManagersPresent" classname="WhisperingWilds.Tests.EditMode.SettingsIntegrationTests" runstate="Runnable" seed="1871500096" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.122364" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+]]></output>
+              </test-case>
+              <test-case id="1101" name="FovSetting_SurvivesRoundTrip" fullname="WhisperingWilds.Tests.EditMode.SettingsIntegrationTests.FovSetting_SurvivesRoundTrip" methodname="FovSetting_SurvivesRoundTrip" classname="WhisperingWilds.Tests.EditMode.SettingsIntegrationTests" runstate="Runnable" seed="831203123" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.023146" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 85, MasterVol: 1, Sens: 1, Shake: True)
+<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 85, MasterVol: 1, Sens: 1, Shake: True)
+]]></output>
+              </test-case>
+              <test-case id="1099" name="PlayerInputHandler_UsesInspectorDefaultsWhenNoSettingsController" fullname="WhisperingWilds.Tests.EditMode.SettingsIntegrationTests.PlayerInputHandler_UsesInspectorDefaultsWhenNoSettingsController" methodname="PlayerInputHandler_UsesInspectorDefaultsWhenNoSettingsController" classname="WhisperingWilds.Tests.EditMode.SettingsIntegrationTests" runstate="Runnable" seed="796015023" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.067908" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1098" name="SaveSettings_WritesOnlyTheSettingsNamespaceKeys" fullname="WhisperingWilds.Tests.EditMode.SettingsIntegrationTests.SaveSettings_WritesOnlyTheSettingsNamespaceKeys" methodname="SaveSettings_WritesOnlyTheSettingsNamespaceKeys" classname="WhisperingWilds.Tests.EditMode.SettingsIntegrationTests" runstate="Runnable" seed="1970647667" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.024940" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+]]></output>
+              </test-case>
+              <test-case id="1097" name="SaveThenLoad_RestoresEverySetting" fullname="WhisperingWilds.Tests.EditMode.SettingsIntegrationTests.SaveThenLoad_RestoresEverySetting" methodname="SaveThenLoad_RestoresEverySetting" classname="WhisperingWilds.Tests.EditMode.SettingsIntegrationTests" runstate="Runnable" seed="1695849020" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:33Z" duration="0.028871" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 85, MasterVol: 0.4, Sens: 2.5, Shake: True)
+<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 85, MasterVol: 0.4, Sens: 2.5, Shake: True)
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1102" name="Step4ChennaiGameplayTests" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-10-06 16:13:33Z" end-time="2026-10-06 16:13:34Z" duration="0.536827" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1104" name="Catalog_QuestObjectivesTargetDeclaredIdentifiers" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.Catalog_QuestObjectivesTargetDeclaredIdentifiers" methodname="Catalog_QuestObjectivesTargetDeclaredIdentifiers" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="1011757651" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.015263" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1105" name="Catalog_RecipeIngredientsResolveAndAreDistinct" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.Catalog_RecipeIngredientsResolveAndAreDistinct" methodname="Catalog_RecipeIngredientsResolveAndAreDistinct" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="1855934568" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.103215" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1103" name="Catalog_ResolvesEveryOpeningIdentifier" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.Catalog_ResolvesEveryOpeningIdentifier" methodname="Catalog_ResolvesEveryOpeningIdentifier" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="1684707360" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.003816" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1118" name="CraftingHistory_RestoresCountsWithoutReplayingEvents" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.CraftingHistory_RestoresCountsWithoutReplayingEvents" methodname="CraftingHistory_RestoresCountsWithoutReplayingEvents" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="539063035" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.012858" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1106" name="GameplayEventBus_AdvancesMatchingTalkObjective" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.GameplayEventBus_AdvancesMatchingTalkObjective" methodname="GameplayEventBus_AdvancesMatchingTalkObjective" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="1980000101" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.067371" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[Quest]</b></color> Accepted quest: First Day in George Town (ஜார்ஜ் டவுனில் முதல் நாள்)
+<color=#00FF88><b>[Quest]</b></color> Progress on quest_first_day_george_town - talk_murugan: 1
+]]></output>
+              </test-case>
+              <test-case id="1110" name="GameplayEventBus_EmptyTargetIdIsRejected" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.GameplayEventBus_EmptyTargetIdIsRejected" methodname="GameplayEventBus_EmptyTargetIdIsRejected" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="422062688" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.020009" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[Quest]</b></color> Accepted quest: First Day in George Town (ஜார்ஜ் டவுனில் முதல் நாள்)
+[GameplayEventBus] Ignoring event of type TalkToNPC with empty targetId.
+[GameplayEventBus] Ignoring event of type TalkToNPC with empty targetId.
+]]></output>
+              </test-case>
+              <test-case id="1107" name="GameplayEventBus_IgnoresProgressForUntrackedIdentifiers" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.GameplayEventBus_IgnoresProgressForUntrackedIdentifiers" methodname="GameplayEventBus_IgnoresProgressForUntrackedIdentifiers" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="1957087994" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.016985" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[Quest]</b></color> Accepted quest: First Day in George Town (ஜார்ஜ் டவுனில் முதல் நாள்)
+]]></output>
+              </test-case>
+              <test-case id="1109" name="GameplayEventBus_UnknownObjectiveTypeIsNotAnError" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.GameplayEventBus_UnknownObjectiveTypeIsNotAnError" methodname="GameplayEventBus_UnknownObjectiveTypeIsNotAnError" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="1270746724" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.004292" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1111" name="Inventory_CraftResultIsNotReportedAsCollected" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.Inventory_CraftResultIsNotReportedAsCollected" methodname="Inventory_CraftResultIsNotReportedAsCollected" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="1247505771" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.079193" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1113" name="Inventory_FullInventoryRejectsEntirely" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.Inventory_FullInventoryRejectsEntirely" methodname="Inventory_FullInventoryRejectsEntirely" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="735977730" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.001792" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1116" name="Inventory_MergeSaturatesOnDuplicateEntries" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.Inventory_MergeSaturatesOnDuplicateEntries" methodname="Inventory_MergeSaturatesOnDuplicateEntries" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="723159318" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.019135" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Inventory] Item 'item_tea_leaves' restored partially: 480/2147483647. Capacity or weight limit reached.
+]]></output>
+              </test-case>
+              <test-case id="1114" name="Inventory_RestoredCountSaturatesWithoutOverflow" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.Inventory_RestoredCountSaturatesWithoutOverflow" methodname="Inventory_RestoredCountSaturatesWithoutOverflow" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="561402966" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.006402" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Inventory] Item 'item_tea_leaves' restored partially: 480/2147483647. Capacity or weight limit reached.
+]]></output>
+              </test-case>
+              <test-case id="1115" name="Inventory_UnknownItemIdInSaveIsSkippedNotThrown" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.Inventory_UnknownItemIdInSaveIsSkippedNotThrown" methodname="Inventory_UnknownItemIdInSaveIsSkippedNotThrown" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="2126451800" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.005075" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Inventory] Save references unknown item 'item_that_does_not_exist'; skipping it.
+]]></output>
+              </test-case>
+              <test-case id="1112" name="Inventory_WeightLimitedAddAcceptsPartialStack" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.Inventory_WeightLimitedAddAcceptsPartialStack" methodname="Inventory_WeightLimitedAddAcceptsPartialStack" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="1543179142" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.003100" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1117" name="NPCInteractionLog_RecordsOnceAndRestoresSilently" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.NPCInteractionLog_RecordsOnceAndRestoresSilently" methodname="NPCInteractionLog_RecordsOnceAndRestoresSilently" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="1244162259" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.009163" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1122" name="OpeningDialogue_MuruganRevealsLedgerClueOnlyAfterTalkObjective" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.OpeningDialogue_MuruganRevealsLedgerClueOnlyAfterTalkObjective" methodname="OpeningDialogue_MuruganRevealsLedgerClueOnlyAfterTalkObjective" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="569783601" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.011132" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1121" name="OpeningDialogue_ResolvesForBothResidentsAndIsBilingual" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.OpeningDialogue_ResolvesForBothResidentsAndIsBilingual" methodname="OpeningDialogue_ResolvesForBothResidentsAndIsBilingual" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="751700257" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.014776" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1120" name="PhotoJournal_AllTargetIdsRoundTripsThroughCapture" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.PhotoJournal_AllTargetIdsRoundTripsThroughCapture" methodname="PhotoJournal_AllTargetIdsRoundTripsThroughCapture" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="1300741534" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.015942" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1119" name="PhotoJournal_TracksTargetsAndRestoresSilently" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.PhotoJournal_TracksTargetsAndRestoresSilently" methodname="PhotoJournal_TracksTargetsAndRestoresSilently" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="1078290424" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.002291" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1108" name="QuestManager_SatisfyingAnObjectiveAdvancesTheStage" fullname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests.QuestManager_SatisfyingAnObjectiveAdvancesTheStage" methodname="QuestManager_SatisfyingAnObjectiveAdvancesTheStage" classname="WhisperingWilds.Tests.EditMode.Step4ChennaiGameplayTests" runstate="Runnable" seed="702688128" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.019867" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[Quest]</b></color> Accepted quest: First Day in George Town (ஜார்ஜ் டவுனில் முதல் நாள்)
+<color=#00FF88><b>[Quest]</b></color> Progress on quest_first_day_george_town - talk_murugan: 1
+<color=#00FF88><b>[Quest]</b></color> Progress on quest_first_day_george_town - talk_velu: 1
+<color=#00D2FF><b>[Quest]</b></color> Advanced to stage 2 for quest: First Day in George Town
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1007" name="SettingsBehaviorTests" fullname="WhisperingWilds.Tests.SettingsBehaviorTests" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.125278" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1024" name="DefaultModeIsAPlausibleResolution" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.DefaultModeIsAPlausibleResolution" methodname="DefaultModeIsAPlausibleResolution" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="1850954768" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.001456" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="DisplayModeShowsRefreshRateOnlyWhenKnown" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.DisplayModeShowsRefreshRateOnlyWhenKnown" methodname="DisplayModeShowsRefreshRateOnlyWhenKnown" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="628251560" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.002447" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="EveryDatabaseKeyIsUnique" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.EveryDatabaseKeyIsUnique" methodname="EveryDatabaseKeyIsUnique" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="1254258247" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.002493" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="EveryEntryHasEnglishText" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.EveryEntryHasEnglishText" methodname="EveryEntryHasEnglishText" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="709943466" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.038319" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="EveryEntryHasTamilText" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.EveryEntryHasTamilText" methodname="EveryEntryHasTamilText" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="1331086112" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.002223" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="EveryQualityTierHasAPreset" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.EveryQualityTierHasAPreset" methodname="EveryQualityTierHasAPreset" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="1085536144" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.009280" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="FiveQualityTiersAreSelectable" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.FiveQualityTiersAreSelectable" methodname="FiveQualityTiersAreSelectable" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="1643392303" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.018359" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="FormatPlaceholdersMatchAcrossLanguages" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.FormatPlaceholdersMatchAcrossLanguages" methodname="FormatPlaceholdersMatchAcrossLanguages" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="1879148725" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.002136" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="KeysRequestedByMenuAndHudAllExist" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.KeysRequestedByMenuAndHudAllExist" methodname="KeysRequestedByMenuAndHudAllExist" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="35077784" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.001927" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1023" name="LegacyUiScaleFloatMapsToLevel" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.LegacyUiScaleFloatMapsToLevel" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.009791" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1017" name="LegacyUiScaleFloatMapsToLevel(0.7f,Small)" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.LegacyUiScaleFloatMapsToLevel(0.7f,Small)" methodname="LegacyUiScaleFloatMapsToLevel" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="1490498787" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.001287" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1018" name="LegacyUiScaleFloatMapsToLevel(0.9f,Small)" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.LegacyUiScaleFloatMapsToLevel(0.9f,Small)" methodname="LegacyUiScaleFloatMapsToLevel" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="654955470" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.000762" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1019" name="LegacyUiScaleFloatMapsToLevel(1.0f,Medium)" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.LegacyUiScaleFloatMapsToLevel(1.0f,Medium)" methodname="LegacyUiScaleFloatMapsToLevel" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="1556735912" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.000832" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1020" name="LegacyUiScaleFloatMapsToLevel(1.1f,Medium)" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.LegacyUiScaleFloatMapsToLevel(1.1f,Medium)" methodname="LegacyUiScaleFloatMapsToLevel" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="2108949604" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.000398" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1021" name="LegacyUiScaleFloatMapsToLevel(1.25f,Large)" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.LegacyUiScaleFloatMapsToLevel(1.25f,Large)" methodname="LegacyUiScaleFloatMapsToLevel" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="279535673" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.000613" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1022" name="LegacyUiScaleFloatMapsToLevel(2.0f,Large)" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.LegacyUiScaleFloatMapsToLevel(2.0f,Large)" methodname="LegacyUiScaleFloatMapsToLevel" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="91822786" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.001624" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1012" name="NoEntryHasWhitespaceOnlyTamil" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.NoEntryHasWhitespaceOnlyTamil" methodname="NoEntryHasWhitespaceOnlyTamil" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="400322534" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.002165" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="QualityPresetStaticTableIsTheOnlySourceOfTiers" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.QualityPresetStaticTableIsTheOnlySourceOfTiers" methodname="QualityPresetStaticTableIsTheOnlySourceOfTiers" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="1392656860" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.001146" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="QualityTiersRenderScaleIncreasesWithQuality" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.QualityTiersRenderScaleIncreasesWithQuality" methodname="QualityTiersRenderScaleIncreasesWithQuality" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="2125032620" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.002461" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="SelectableTiersAreOrderedCheapestToMostExpensive" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.SelectableTiersAreOrderedCheapestToMostExpensive" methodname="SelectableTiersAreOrderedCheapestToMostExpensive" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="1329684912" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.001338" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="UiScaleFactorScalesAroundOneToOne" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.UiScaleFactorScalesAroundOneToOne" methodname="UiScaleFactorScalesAroundOneToOne" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="346211028" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.014980" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="UiScaleLevelsAreOrderedSmallestToLargest" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.UiScaleLevelsAreOrderedSmallestToLargest" methodname="UiScaleLevelsAreOrderedSmallestToLargest" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="555217467" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.000873" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="UnknownKeyIsReportedAsMissing" fullname="WhisperingWilds.Tests.SettingsBehaviorTests.UnknownKeyIsReportedAsMissing" methodname="UnknownKeyIsReportedAsMissing" classname="WhisperingWilds.Tests.SettingsBehaviorTests" runstate="Runnable" seed="47806760" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.001290" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestSuite" id="1126" name="Step24" fullname="WhisperingWilds.Tests.Step24" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:35Z" duration="0.393315" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1045" name="DisplaySettingsIntegrationTests" fullname="WhisperingWilds.Tests.Step24.DisplaySettingsIntegrationTests" classname="WhisperingWilds.Tests.Step24.DisplaySettingsIntegrationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.042072" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1047" name="FrameLimitClamped_ToRange" fullname="WhisperingWilds.Tests.Step24.DisplaySettingsIntegrationTests.FrameLimitClamped_ToRange" methodname="FrameLimitClamped_ToRange" classname="WhisperingWilds.Tests.Step24.DisplaySettingsIntegrationTests" runstate="Runnable" seed="1153627048" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.035689" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1046" name="FrameLimitUnlimited_PersistsAsNegativeOne" fullname="WhisperingWilds.Tests.Step24.DisplaySettingsIntegrationTests.FrameLimitUnlimited_PersistsAsNegativeOne" methodname="FrameLimitUnlimited_PersistsAsNegativeOne" classname="WhisperingWilds.Tests.Step24.DisplaySettingsIntegrationTests" runstate="Runnable" seed="1887072566" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.003765" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1031" name="InputBindingIntegrationTests" fullname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests" classname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.141456" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1037" name="ActionModes_DefaultToHold" fullname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests.ActionModes_DefaultToHold" methodname="ActionModes_DefaultToHold" classname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests" runstate="Runnable" seed="23580938" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.025142" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1035" name="ConflictDetection_FlagsSharedKeys" fullname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests.ConflictDetection_FlagsSharedKeys" methodname="ConflictDetection_FlagsSharedKeys" classname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests" runstate="Runnable" seed="1432871226" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.009054" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1032" name="Defaults_MatchShippedLayout" fullname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests.Defaults_MatchShippedLayout" methodname="Defaults_MatchShippedLayout" classname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests" runstate="Runnable" seed="1304962610" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.013737" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1033" name="Rebind_PersistsToPlayerPrefs" fullname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests.Rebind_PersistsToPlayerPrefs" methodname="Rebind_PersistsToPlayerPrefs" classname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests" runstate="Runnable" seed="1515579520" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.024097" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1034" name="ResetToDefaults_ClearsRebinds" fullname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests.ResetToDefaults_ClearsRebinds" methodname="ResetToDefaults_ClearsRebinds" classname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests" runstate="Runnable" seed="1850834450" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.018460" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1036" name="SimulationHook_DrivesLiveQueries" fullname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests.SimulationHook_DrivesLiveQueries" methodname="SimulationHook_DrivesLiveQueries" classname="WhisperingWilds.Tests.Step24.InputBindingIntegrationTests" runstate="Runnable" seed="1156372017" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.045193" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1048" name="LocalizationCoverageTests" fullname="WhisperingWilds.Tests.Step24.LocalizationCoverageTests" classname="WhisperingWilds.Tests.Step24.LocalizationCoverageTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.049085" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1051" name="LookupApi_ResolvesAndFallsBack" fullname="WhisperingWilds.Tests.Step24.LocalizationCoverageTests.LookupApi_ResolvesAndFallsBack" methodname="LookupApi_ResolvesAndFallsBack" classname="WhisperingWilds.Tests.Step24.LocalizationCoverageTests" runstate="Runnable" seed="1327800548" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.032091" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#FFCC00><b>[LocalizationManager]</b></color> Missing localization key: 'not.a.real.key.xyz'. Falling back to the key placeholder. Add it to LocalizationDatabase.
+]]></output>
+              </test-case>
+              <test-case id="1050" name="NoKeyLeaksMissingPrefix" fullname="WhisperingWilds.Tests.Step24.LocalizationCoverageTests.NoKeyLeaksMissingPrefix" methodname="NoKeyLeaksMissingPrefix" classname="WhisperingWilds.Tests.Step24.LocalizationCoverageTests" runstate="Runnable" seed="222176854" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.008808" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1049" name="RegionKey_AddedAndBilingual" fullname="WhisperingWilds.Tests.Step24.LocalizationCoverageTests.RegionKey_AddedAndBilingual" methodname="RegionKey_AddedAndBilingual" classname="WhisperingWilds.Tests.Step24.LocalizationCoverageTests" runstate="Runnable" seed="2037505502" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.001291" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1052" name="SaveSettingsCompatibilityTests" fullname="WhisperingWilds.Tests.Step24.SaveSettingsCompatibilityTests" classname="WhisperingWilds.Tests.Step24.SaveSettingsCompatibilityTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.039703" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1055" name="EmptySave_DefaultsToEnglish" fullname="WhisperingWilds.Tests.Step24.SaveSettingsCompatibilityTests.EmptySave_DefaultsToEnglish" methodname="EmptySave_DefaultsToEnglish" classname="WhisperingWilds.Tests.Step24.SaveSettingsCompatibilityTests" runstate="Runnable" seed="463985307" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.004219" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1053" name="LanguagePreference_SurvivesJsonRoundTrip" fullname="WhisperingWilds.Tests.Step24.SaveSettingsCompatibilityTests.LanguagePreference_SurvivesJsonRoundTrip" methodname="LanguagePreference_SurvivesJsonRoundTrip" classname="WhisperingWilds.Tests.Step24.SaveSettingsCompatibilityTests" runstate="Runnable" seed="605558165" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.031003" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1054" name="SchemaVersion_IsCurrent" fullname="WhisperingWilds.Tests.Step24.SaveSettingsCompatibilityTests.SchemaVersion_IsCurrent" methodname="SchemaVersion_IsCurrent" classname="WhisperingWilds.Tests.Step24.SaveSettingsCompatibilityTests" runstate="Runnable" seed="2127859200" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.000817" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1038" name="SettingsPersistenceIntegrationTests" fullname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests" classname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:35Z" duration="0.116201" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1042" name="AudioVolumes_ReachLiveMixer" fullname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests.AudioVolumes_ReachLiveMixer" methodname="AudioVolumes_ReachLiveMixer" classname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests" runstate="Runnable" seed="1441905784" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.015075" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1043" name="FovSetting_AppliesToMainCamera" fullname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests.FovSetting_AppliesToMainCamera" methodname="FovSetting_AppliesToMainCamera" classname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests" runstate="Runnable" seed="2037050237" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.055842" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 90, MasterVol: 1, Sens: 1, Shake: True)
+]]></output>
+              </test-case>
+              <test-case id="1041" name="SetAccessibility_PersistsOptions" fullname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests.SetAccessibility_PersistsOptions" methodname="SetAccessibility_PersistsOptions" classname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests" runstate="Runnable" seed="631047040" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.008090" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+]]></output>
+              </test-case>
+              <test-case id="1040" name="SetAudioVolumes_PersistsAllSixBuses" fullname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests.SetAudioVolumes_PersistsAllSixBuses" methodname="SetAudioVolumes_PersistsAllSixBuses" classname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests" runstate="Runnable" seed="1799066135" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:34Z" duration="0.007257" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 0.4, Sens: 1, Shake: True)
+]]></output>
+              </test-case>
+              <test-case id="1039" name="SetControls_PersistsAndReloads" fullname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests.SetControls_PersistsAndReloads" methodname="SetControls_PersistsAndReloads" classname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests" runstate="Runnable" seed="398061633" result="Passed" start-time="2026-10-06 16:13:34Z" end-time="2026-10-06 16:13:35Z" duration="0.016358" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 0.5, Shake: True)
+<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+]]></output>
+              </test-case>
+              <test-case id="1044" name="SprintToggle_SyncsToInputBindingManager" fullname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests.SprintToggle_SyncsToInputBindingManager" methodname="SprintToggle_SyncsToInputBindingManager" classname="WhisperingWilds.Tests.Step24.SettingsPersistenceIntegrationTests" runstate="Runnable" seed="1889491370" result="Passed" start-time="2026-10-06 16:13:35Z" end-time="2026-10-06 16:13:35Z" duration="0.004739" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 1, Sens: 1, Shake: True)
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1001" name="TamilFontCoverageTests" fullname="WhisperingWilds.Tests.TamilFontCoverageTests" classname="WhisperingWilds.Tests.TamilFontCoverageTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-06 16:13:35Z" end-time="2026-10-06 16:13:37Z" duration="2.388833" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1004" name="AllRequiredStringsRenderWithoutMissingGlyphs" fullname="WhisperingWilds.Tests.TamilFontCoverageTests.AllRequiredStringsRenderWithoutMissingGlyphs" methodname="AllRequiredStringsRenderWithoutMissingGlyphs" classname="WhisperingWilds.Tests.TamilFontCoverageTests" runstate="Runnable" seed="1836634578" result="Passed" start-time="2026-10-06 16:13:35Z" end-time="2026-10-06 16:13:37Z" duration="2.367210" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[<color=#FFCC00><b>[LocalizedFontProvider]</b></color> Using OS font 'Nirmala UI'. Not redistributed in builds; add an OFL Tamil font under Assets/_Project/Fonts before release.
+]]></output>
+            </test-case>
+            <test-case id="1003" name="EveryAssignedTamilCodepointHasAGlyph" fullname="WhisperingWilds.Tests.TamilFontCoverageTests.EveryAssignedTamilCodepointHasAGlyph" methodname="EveryAssignedTamilCodepointHasAGlyph" classname="WhisperingWilds.Tests.TamilFontCoverageTests" runstate="Runnable" seed="756804606" result="Passed" start-time="2026-10-06 16:13:37Z" end-time="2026-10-06 16:13:37Z" duration="0.007207" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="LongTamilSentenceRendersCompletely" fullname="WhisperingWilds.Tests.TamilFontCoverageTests.LongTamilSentenceRendersCompletely" methodname="LongTamilSentenceRendersCompletely" classname="WhisperingWilds.Tests.TamilFontCoverageTests" runstate="Runnable" seed="442158746" result="Passed" start-time="2026-10-06 16:13:37Z" end-time="2026-10-06 16:13:37Z" duration="0.001404" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="ResolvedFontIsReportedAsTamilCapable" fullname="WhisperingWilds.Tests.TamilFontCoverageTests.ResolvedFontIsReportedAsTamilCapable" methodname="ResolvedFontIsReportedAsTamilCapable" classname="WhisperingWilds.Tests.TamilFontCoverageTests" runstate="Runnable" seed="508089183" result="Passed" start-time="2026-10-06 16:13:37Z" end-time="2026-10-06 16:13:37Z" duration="0.001324" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="TamilAndLatinDigitsShareOneFont" fullname="WhisperingWilds.Tests.TamilFontCoverageTests.TamilAndLatinDigitsShareOneFont" methodname="TamilAndLatinDigitsShareOneFont" classname="WhisperingWilds.Tests.TamilFontCoverageTests" runstate="Runnable" seed="162458951" result="Passed" start-time="2026-10-06 16:13:37Z" end-time="2026-10-06 16:13:37Z" duration="0.000962" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

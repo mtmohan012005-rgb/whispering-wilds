@@ -1,117 +1,12 @@
-# ===========================================================================
-# The Whispering Wilds — Unreal Engine 5.8.4 (Blueprint-only)
-# Unreal-specific ignore rules.
-#
-# Intent: generated/derived output is never tracked; authored input always is.
-# Specifically NOT ignored: TheWhisperingWilds.uproject, Config/, Content/,
-# Source/, Plugins/, and project documentation.
-# ===========================================================================
-
-# --- Unreal build output --------------------------------------------------
-Binaries/
+﻿Saved/
 Intermediate/
 DerivedDataCache/
-Saved/
-Build/Receipts/
-
-# --- Compiled / generated binaries ---------------------------------------
-*.dll
-*.exe
-*.pdb
-*.lib
-*.exp
-*.obj
-*.o
-*.target
-*.modules
-*.dep
-*.version
-*.so
-*.dylib
-
-# --- IDE / generated project files ---------------------------------------
+Binaries/
+Build/
+Builds/
 .vs/
-.vscode/
 .idea/
-*.sln
-*.suo
-*.user
-*.userosscache
-*.sln.docstates
-*.VC.db
-*.VC.opendb
-*.opensdf
-*.sdf
-*.code-workspace
-*.xcworkspace
-*.xcodeproj/
-.vsconfig
-
-# --- Temporary logs and generated build files ----------------------------
-*.log
-*.tmp
-*.temp
-*.bak
-*.orig
-*.rej
-*.swp
-*~
-*.stackdump
-*.dmp
-*.pdb
-*.sym
-*.cache
-*.pid
-*.lock
-*.lscache
-build.log
-Log*.txt
-
-# --- Unreal intermediate / autosave artefacts -----------------------------
-*.sav
-*.autosave
-AutoSaves/
-*_BuiltData.umap
-*.umap.bak
-
-# --- Crash / automation output -------------------------------------------
-Crashes/
-Automation/
-Profiling/
-TestResults/
-*.xunit.xml
-
-# --- OS noise ------------------------------------------------------------
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-.DS_Store
-._*
-$RECYCLE.BIN/
-*.lnk
-
-# --- Secrets and user data (defensive: never track these) ----------------
+.vscode/
+node_modules/
+__pycache__/
 .env
-.env.*
-!.env.example
-*.pem
-*.key
-*.pfx
-*.p12
-*.keystore
-*.jks
-secrets.json
-serviceAccount*.json
-*service-account*.json
-firebase-admin*.json
-id_rsa*
-id_ed25519*
-credentials
-.aws/
-.npmrc
-.htpasswd
-
-# --- Local user configuration (contains machine-specific paths) ----------
-# DefaultEngine.ini and friends ARE tracked; per-user overrides are not.
-Saved/Config/
-UserSettings.ini

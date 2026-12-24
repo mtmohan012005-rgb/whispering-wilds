@@ -1,0 +1,1085 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 15376)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 648)
+VBCSCompiler prewarm took 68.45 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.3f1 (45d8eee7de74) revision 4577518'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mohan" at "2026-12-06T18:36:50.1876068Z"
+OS: 'Windows 11  (10.0.26300) Core' Language: 'en' Physical Memory: 7931 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-06T18:36:50Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 13988, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.2.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              7c7e2ff6b41d4ad4905f12c017648d44
+  Correlation Id:          cbcd694bc054a30285a71dd3e234ef2f
+  External correlation Id: 7536144066831077387
+  Machine Id:              r8Baj456OclkPBnQzehVz6LSj8k=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mohan" (connect: 0.00s, validation: 0.00s, handshake: 0.17s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mohan-notifications" at "2026-12-06T18:36:50.3638936Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-12T19:33:17Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-12T19:33:17Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Module] Licensing Background thread has ended after 0.20s
+
+COMMAND LINE ARGUMENTS:
+C:\Unity\6000.6.3f1\Editor\Unity.exe
+-batchmode
+-nographics
+-projectPath
+C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity
+-executeMethod
+WhisperingWilds.Editor.QA.ProductionLightingFix.FixDirectionalShadowCasting
+-logFile
+C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\reports\unity-prodlight-fix2-20261207.log
+Successfully changed project path to: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity
+C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [13128]  Target information:
+
+Player connection [13128]  * "[IP] 10.44.211.212 [Port] 55504 [Flags] 2 [Guid] 4045384048 [EditorId] 4045384048 [Version] 1048832 [Id] WindowsEditor(7,MTMOHAN) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [13128] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [13128] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-16180" after 0.5 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-12T19:33:17Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 0aab7295e7cc3f82e1114b508e220fef
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - C:/Unity/6000.6.3f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unityUnity Data Store running and initialised
+Refreshing native plugins compatible for Editor in 2.46 ms, found 0 plugins.
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.3f1 (45d8eee7de74)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Unity/6000.6.3f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = 'C:/Unity/6000.6.3f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Unity/6000.6.3f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Unity/6000.6.3f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56180
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Unity/6000.6.3f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.009803 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  2.451 seconds
+Domain Reload Profiling: 3771ms
+	BeginReloadAssembly (335ms)
+		CreateAndSetChildDomain (12ms)
+	RebuildCommonClasses (11ms)
+	RebuildNativeTypeToScriptingClass (38ms)
+	initialDomainReloadingComplete (180ms)
+	LoadAllAssembliesAndSetupDomain (754ms)
+		LoadAssemblies (314ms)
+		TypeCache.Refresh (490ms)
+			TypeCache.ScanAssembly (457ms)
+		AnalyzeDomain (2ms)
+	FinalizeReload (2453ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (4ms)
+			InitializePlatformSupportModulesInManaged (4ms)
+			BeforeProcessingInitializeOnLoad (252ms)
+			ProcessInitializeOnLoadAttributes (271ms)
+			ProcessInitializeOnLoadMethodAttributes (1393ms)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-12T19:36:53Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 80 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.assistant@2.20.0-pre.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.assistant@ceb45b7b3ebd)
+    com.unity.ai.inference@2.6.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.inference@9a123aee5df7)
+    com.unity.ai.navigation@2.0.16 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.navigation@d0cf77b009bb)
+    com.unity.cloud.gltfast@6.20.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.cloud.gltfast@11ddc2436f97)
+    com.unity.collab-proxy@2.13.6 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4)
+    com.unity.ide.rider@3.0.38 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194)
+    com.unity.pipeline@0.8.0-exp.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.pipeline@62c08c808737)
+    com.unity.visualscripting@1.9.12 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.visualscripting@4edfcc09512f)
+    com.unity.xr.management@4.7.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.management@2ad85c7dd480)
+    com.unity.xr.core-utils@2.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.core-utils@a8b900321199)
+    com.unity.xr.legacyinputhelpers@3.0.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.legacyinputhelpers@3f62d634f63b)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.performance.profile-analyzer@1.4.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.performance.profile-analyzer@2bb26871883c)
+    com.unity.testtools.codecoverage@1.3.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.testtools.codecoverage@19a841221620)
+    com.unity.splines@2.9.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.splines@edbe9aefec91)
+    com.unity.dt.app-ui@2.1.11 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.dt.app-ui@cd5609b130ce)
+    com.unity.searcher@4.9.5 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+    com.unity.settings-manager@2.1.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+  Built-in packages:
+    com.unity.cinemachine@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.cinemachine@f53aa49b3acc)
+    com.unity.feature.development@1.0.2 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.feature.development@767aadbc6eb7)
+    com.unity.mathematics@1.4.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.render-pipelines.high-definition@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.high-definition@8aadf824e504)
+    com.unity.timeline@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.timeline@c56d56b0070b)
+    com.unity.test-framework@1.8.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.test-framework@80f691d4262b)
+    com.unity.ugui@2.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ugui@0727b404f3a0)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.render-pipelines.core@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.core@02d75770e4b3)
+    com.unity.shadergraph@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.shadergraph@1dd0fd24b57e)
+    com.unity.visualeffectgraph@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.visualeffectgraph@3c55eb193cdb)
+    com.unity.render-pipelines.high-definition-config@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.high-definition-config@399121e4b3f1)
+    com.unity.editorcoroutines@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.burst@2.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.collections@10fff0607388)
+    com.unity.2d.sprite@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.2d.sprite@26bcb5e737a2)
+    com.unity.graph-authoring@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.test-framework.performance@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.test-framework.performance@b6023decb532)
+  Git packages:
+    com.community.antigravity-unity@https://github.com/usmanbutt-dev/antigravity-unity.git (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.community.antigravity-unity@9d13ba48c1e2)
+    com.coplaydev.unity-mcp@https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.coplaydev.unity-mcp@045e809812a8)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.07 seconds
+Asset Packages/com.community.antigravity-unity/images has no meta file, but it's in an immutable folder. The asset will be ignored.
+Asset Packages/com.community.antigravity-unity/images/hero_banner_2to1.png has no meta file, but it's in an immutable folder. The asset will be ignored.
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Refreshing native plugins compatible for Editor in 19.25 ms, found 5 plugins.
+Starting: C:\Unity\6000.6.3f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "C:\Unity\6000.6.3f1\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "C:\Unity\6000.6.3f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "C:\Unity\6000.6.3f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll" in favor of "C:\Unity\6000.6.3f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll"
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 10s
+[1485/1979  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[1963/1979  3s] Csc Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.Editor.dll (+2 others)
+Assets\_Project\Scripts\Editor\AddAudioMuteControls.cs(15,22): warning CS0618: 'Object.FindFirstObjectByType<T>(FindObjectsInactive)' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+
+Assets\_Project\Scripts\Editor\AssignRegionalMusicClips.cs(39,37): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(56,75): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(56,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(172,76): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(172,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Editor\CaptureLoginInEngine.cs(20,26): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\_Project\Scripts\Editor\CaptureLoginInEngine.cs(21,38): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\_Project\Scripts\Editor\CaptureLoginInEngine.cs(22,27): warning CS0618: 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+
+Assets\_Project\Scripts\Editor\GenerateAudioAssets.cs(13,20): warning CS0219: The variable 'baseDir' is assigned but its value is never used
+
+Assets\_Project\Scripts\Editor\World\BuildMamallapuramShore.cs(820,24): warning CS0618: 'StaticEditorFlags.NavigationStatic' is obsolete: 'Enum member StaticEditorFlags.NavigationStatic has been deprecated. The precise selection of the objects is now done using NavMeshBuilder.CollectSources() and NavMeshBuildMarkup.'
+
+Assets\_Project\Scripts\Editor\QA\SceneVisualCapturePipeline.cs(308,73): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Editor\QA\SceneVisualCapturePipeline.cs(308,28): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Editor\ProductionAssetPatchTools.cs(190,83): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Editor\ProductionAssetPatchTools.cs(190,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Editor\World\BuildChennaiStreet.cs(95,72): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\_Project\Scripts\Editor\World\BuildChennaiStreet.cs(95,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+
+Assets\_Project\Scripts\Editor\World\BuildChennaiPopulation.cs(357,38): warning CS0618: 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'
+
+Assets\_Project\Scripts\Editor\World\BuildChettinadMansion.cs(1043,24): warning CS0618: 'StaticEditorFlags.NavigationStatic' is obsolete: 'Enum member StaticEditorFlags.NavigationStatic has been deprecated. The precise selection of the objects is now done using NavMeshBuilder.CollectSources() and NavMeshBuildMarkup.'
+
+Assets\_Project\Scripts\Editor\CreateWWAudioMixer.cs(510,33): warning UAC0005: AppDomain.GetAssemblies() in Unity may return already unloaded assemblies and result in errors or leaks. Use Unity APIs instead, such as 'CurrentAssemblies.GetLoadedAssemblies()' or 'TypeCache.GetTypesDerivedFrom()'.
+[1964/1979  1s] Csc Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.Tests.Editor.dll (+2 others)
+[1965/1979  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/WhisperingWilds.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.Editor.dll, with 149 defines and 326 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor
+[1966/1979  0s] CopyFiles Library/ScriptAssemblies/WhisperingWilds.Editor.pdb
+[1967/1979  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/WhisperingWilds.Tests.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.Tests.Editor.dll, with 149 defines and 301 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor
+[1968/1979  0s] CopyFiles Library/ScriptAssemblies/WhisperingWilds.Tests.Editor.pdb
+[1969/1979  0s] CopyFiles Library/ScriptAssemblies/WhisperingWilds.Editor.dll
+[1970/1979  0s] CopyFiles Library/ScriptAssemblies/WhisperingWilds.Tests.Editor.dll
+[1971/1979  5s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll (+2 others)
+[1972/1979  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll, with 151 defines and 413 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor
+[1973/1979  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[1974/1979  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[1975/1979  0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[1976/1979  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 149 defines and 436 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.CodeReloadInPlaceILPostProcessor
+[1977/1979  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+[1978/1979  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+*** Tundra build success (10.45 seconds), 17 items updated, 1979 evaluated
+Assets\_Project\Scripts\Editor\AddAudioMuteControls.cs(15,22): warning CS0618: 'Object.FindFirstObjectByType<T>(FindObjectsInactive)' is obsolete: 'FindFirstObjectByType has been deprecated because it relies on instance ID ordering. Use FindAnyObjectByType instead, which does not depend on ordering.'
+Assets\_Project\Scripts\Editor\AssignRegionalMusicClips.cs(39,37): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(56,75): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(56,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(172,76): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Editor\World\WWLightingSetup.cs(172,31): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Editor\CaptureLoginInEngine.cs(20,26): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\Editor\CaptureLoginInEngine.cs(21,38): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\Editor\CaptureLoginInEngine.cs(22,27): warning CS0618: 'Object.FindObjectOfType<T>(bool)' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindAnyObjectByType instead.'
+Assets\_Project\Scripts\Editor\GenerateAudioAssets.cs(13,20): warning CS0219: The variable 'baseDir' is assigned but its value is never used
+Assets\_Project\Scripts\Editor\World\BuildMamallapuramShore.cs(820,24): warning CS0618: 'StaticEditorFlags.NavigationStatic' is obsolete: 'Enum member StaticEditorFlags.NavigationStatic has been deprecated. The precise selection of the objects is now done using NavMeshBuilder.CollectSources() and NavMeshBuildMarkup.'
+Assets\_Project\Scripts\Editor\QA\SceneVisualCapturePipeline.cs(308,73): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Editor\QA\SceneVisualCapturePipeline.cs(308,28): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Editor\ProductionAssetPatchTools.cs(190,83): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Editor\ProductionAssetPatchTools.cs(190,32): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Editor\World\BuildChennaiStreet.cs(95,72): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\_Project\Scripts\Editor\World\BuildChennaiStreet.cs(95,23): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+Assets\_Project\Scripts\Editor\World\BuildChennaiPopulation.cs(357,38): warning CS0618: 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'
+Assets\_Project\Scripts\Editor\World\BuildChettinadMansion.cs(1043,24): warning CS0618: 'StaticEditorFlags.NavigationStatic' is obsolete: 'Enum member StaticEditorFlags.NavigationStatic has been deprecated. The precise selection of the objects is now done using NavMeshBuilder.CollectSources() and NavMeshBuildMarkup.'
+Assets\_Project\Scripts\Editor\CreateWWAudioMixer.cs(510,33): warning UAC0005: AppDomain.GetAssemblies() in Unity may return already unloaded assemblies and result in errors or leaks. Use Unity APIs instead, such as 'CurrentAssemblies.GetLoadedAssemblies()' or 'TypeCache.GetTypesDerivedFrom()'.
+Total cache size 267690816
+Total cache size after purge 267690816, took 00:00:01.2026568
+AssetDatabase: script compilation time: 14.659481s
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Editors/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.cinemachine/Editor/Obsolete/CinemachineVirtualCameraBaseEditor.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 12.48 ms, found 5 plugins.
+Native extension for WindowsStandalone target not found
+Refreshing native plugins compatible for Editor in 20.52 ms, found 5 plugins.
+Start HTTP server: port:7800
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  7.670 seconds
+Domain Reload Profiling: 12337ms
+	BeginReloadAssembly (673ms)
+		DisableScriptedObjects (71ms)
+		CreateAndSetChildDomain (122ms)
+	RebuildCommonClasses (34ms)
+	RebuildNativeTypeToScriptingClass (43ms)
+	initialDomainReloadingComplete (325ms)
+	LoadAllAssembliesAndSetupDomain (3587ms)
+		LoadAssemblies (1779ms)
+		TypeCache.Refresh (1253ms)
+			TypeCache.ScanAssembly (1190ms)
+		AnalyzeDomain (388ms)
+			BuildScriptInfoCaches (358ms)
+			ResolveRequiredComponents (25ms)
+	FinalizeReload (7675ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (6ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (403ms)
+			ProcessInitializeOnLoadAttributes (4288ms)
+			ProcessInitializeOnLoadMethodAttributes (2174ms)
+			AfterProcessingInitializeOnLoad (19ms)
+			EditorAssembliesLoaded (10ms)
+		AwakeInstancesAfterBackupRestoration (57ms)
+Starting new worker id: 0 with log in C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Logs/AssetImportWorkerHW0.log
+Importing 'GUID: d19f4f8a13b6edb48b986a47ec96402e - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapShadowMaskIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.10 seconds
+Imported 'GUID: d19f4f8a13b6edb48b986a47ec96402e' -> (Import Result ID: 'a109b5fc3bd65f3472b49269f6238ce6') in 0.834 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b8ff5daa2afe83eed349ea2aaf6877e9 DependenciesID=60340f5e376382215a473087654ad562 StaticDependenciesID=9fd4e9b2e1ad89e7cbffc601eff4d03f 
+Importing 'GUID: 737a1597422c12547a8714d76a9406ec - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferDebug.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 737a1597422c12547a8714d76a9406ec' -> (Import Result ID: '9b0057275843ce56bcba77d7cc16b1da') in 0.045 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f435c26a49897ecf7727d6c79bd81811 DependenciesID=f776c67b6a6f23a8e7db72d4235466ab StaticDependenciesID=b513b01e29d0aa4d28825e4d4fb57fb4 
+Importing 'GUID: f32463968f29423cad25aee15a14b9f1 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/PunctualLightSampling.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: f32463968f29423cad25aee15a14b9f1' -> (Import Result ID: '7ae18c4bd40ca7f1a8c25d382bd5b1cc') in 0.039 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6d78e0a3a375ee7b57446cb8343083c2 DependenciesID=24f117c784f964a5927f522b1a1bbc57 StaticDependenciesID=b63d74c4e924df89cb98a36e44fc1845 
+Importing 'GUID: 1451d029813b192429211be28181beab - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapNormalIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 1451d029813b192429211be28181beab' -> (Import Result ID: '22146e14ab4b7c3eeb3272ad830a6f9a') in 0.019 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5c29376ab996001b41a80d783be58efa DependenciesID=249856a2f5e5accd73559aaf9d99c2e7 StaticDependenciesID=5afd8eadeec03e368f74c3a5603c453d 
+Importing 'GUID: 94a070d33e408384bafc1dea4a565df9 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/RenderingLayerMask/TraceRenderingLayerMask.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 94a070d33e408384bafc1dea4a565df9' -> (Import Result ID: '8ebc8eae57a551d65d6bbd39a9eaa254') in 0.023 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=aaee117ee35182a10677bfac0d77fd8b DependenciesID=c2e53f48fcf1c769bb0ea7b699f2226e StaticDependenciesID=25a592d065c9c4788553066128367c57 
+Importing 'GUID: 94a39d12848d8d64ca962a72b74e7c50 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/Estimation.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 94a39d12848d8d64ca962a72b74e7c50' -> (Import Result ID: 'e59679318ec24ff8fc0eceed7e5d937f') in 0.020 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1d36d1101e377316d0c3a34acbe3087d DependenciesID=57c3e565f5c44d81ec92d060b41bb7ff StaticDependenciesID=ffb0a11028fb7b99287455d15347e1d8 
+Importing 'GUID: f5ba4d424d4566249b3d94cf81a3e916 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectDirectionalAndEnvironmentIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: f5ba4d424d4566249b3d94cf81a3e916' -> (Import Result ID: 'b71f3151ca72f1d915766cea9f49e149') in 0.020 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6e468c2f2f76c3cabaf860625c04d2fd DependenciesID=ba2bf3459468a879fb8c47a0d39c9460 StaticDependenciesID=d4bdfd2147f181839dcd88d16b4cc45b 
+Importing 'GUID: 7624adbeb148b5c48ab5ab660cc2602a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapIndirectIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 7624adbeb148b5c48ab5ab660cc2602a' -> (Import Result ID: 'd3f44faacd07f32b1d9174ec154b4e9f') in 0.020 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1c862460f5cdeb535aa01f1b55fb9ca5 DependenciesID=e852a05730a63d93ddaf4bbda99c9d6b StaticDependenciesID=637eaa30376abb268136eb146f59c034 
+Importing 'GUID: 5951703b3d165764c95c653e98350884 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectBRDFIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 5951703b3d165764c95c653e98350884' -> (Import Result ID: '566177f375cf57dff3d38aee01b6dccc') in 0.021 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9787126b5ba7b161099d0971490bee99 DependenciesID=3343125d4393262b45b8098ec00ea98e StaticDependenciesID=059ad849da4bff5dcc29e3cff7813344 
+Importing 'GUID: 99ac6221b6ecd7b479be13e8b9866300 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/PathTracing/Shaders/TerrainRayMarchingTest.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 99ac6221b6ecd7b479be13e8b9866300' -> (Import Result ID: 'cfde852d0afd82a0d2bd013db3319456') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9bf7ca2aef9c40965cc45e939289b32f DependenciesID=b86cec575ad1e142d0da2a10bd25a135 StaticDependenciesID=dc53200b7c0c8c0e6f9de4f99348b559 
+Importing 'GUID: e9f4de6d1e07fb94f9a60d35b618f724 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: e9f4de6d1e07fb94f9a60d35b618f724' -> (Import Result ID: 'af0c1c3cce61bdb89e2a5d82f61e90fe') in 0.023 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7f3c33a809b6009012d59f642c711ee2 DependenciesID=b8cc31de422706a51fac013f7a8f8dc4 StaticDependenciesID=3c625e26646b7228663e0de2b2c1d69b 
+Importing 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/DynamicGI/DynamicGISkyOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d' -> (Import Result ID: 'aa811f72e653f937ca2e66e41c815140') in 0.024 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8a3772ab513c59e34627a0aab7f5d569 DependenciesID=3818010f74d7f9b0bf7102ed0009a8f3 StaticDependenciesID=72ee5fda06862b709c15f6cbb7db6f05 
+Importing 'GUID: 5bbebdef5916845478fcef13fa10d89f - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectStochasticLightIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 5bbebdef5916845478fcef13fa10d89f' -> (Import Result ID: '127767489f7acd9d5625298fa2bd291a') in 0.023 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4c6e9b1275b0936eccb7b73551ea58d8 DependenciesID=8ddc41adfe1db5ce0f5c43266c3b6243 StaticDependenciesID=471ca71b6b19c4611a46691a7356c8a6 
+Importing 'GUID: 1c410815c01ce1d4d82c645c0cd45747 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapAOIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 1c410815c01ce1d4d82c645c0cd45747' -> (Import Result ID: '4c0da1c2f4dde063d7d633d7dd80d803') in 0.021 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a29f6f4c738f7ece91caa5e2b6b4896b DependenciesID=61a085323d90439913e7f3f48814bc30 StaticDependenciesID=219d1b7269d01f2442d424f53e04d073 
+Importing 'GUID: 2c32233d92a2d0745930664c087c5c9a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationValidity.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 2c32233d92a2d0745930664c087c5c9a' -> (Import Result ID: 'd0cd53d7f6abe36be4c479407909ab48') in 0.022 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c85460bfb4313b49cd01e0e4dde23b40 DependenciesID=b3bc6cf767e73b3cfb6bb7b7f44671aa StaticDependenciesID=89ce6b5e76d568c473e42bb2e82d857d 
+Importing 'GUID: ace95ac84e213794891b4bd7c9b3c158 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapValidityIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: ace95ac84e213794891b4bd7c9b3c158' -> (Import Result ID: '75a2879eafcecf4707066a5f10579d3e') in 0.020 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=db228b4c9ee13acf0995d537f29fa19c DependenciesID=5a7381bab70c667cabab6d101598e075 StaticDependenciesID=af3a8789fbe725883be9c99ebb7cf5e2 
+Importing 'GUID: 5ecdabd800f05984696f22ba95284516 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationIndirect.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 5ecdabd800f05984696f22ba95284516' -> (Import Result ID: '1fcba5fcb13faffa3b8fadaae0706735') in 0.027 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5538f3e88b3e4e6371db4962aa16194c DependenciesID=1b3ed79e383c1782863579991947ac71 StaticDependenciesID=1ad901001e2e557153e1de5753d25220 
+Importing 'GUID: 6e0b547bab30a804c8123974120d583f - Path: Packages/com.unity.render-pipelines.core/Tests/Runtime/PathTracing/PathIteratorTest.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 6e0b547bab30a804c8123974120d583f' -> (Import Result ID: 'aeea32adcd72fa9cb7dd14c5310e9d44') in 0.025 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=599cfe14078963784a7a6007120288a7 DependenciesID=8684c1c3c21f038a7501f48dd1b53ff9 StaticDependenciesID=e24ea404bb4dabe55ffbcaa7b840b299 
+Importing 'GUID: de3013e16d99f2746ab1735ec06a660b - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: de3013e16d99f2746ab1735ec06a660b' -> (Import Result ID: '94e891a2d0af6c84870ce812ff60a786') in 0.020 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=58d198f232e39a72278899d1ad3162aa DependenciesID=90885d87bcda958616d1296c002131b0 StaticDependenciesID=d23a0c4a2896e547ad436f2fd232bb27 
+Importing 'GUID: fe7f1a959d1d3f544a208b7e8805e6cd - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationDirectDirectionalAndEnvironment.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: fe7f1a959d1d3f544a208b7e8805e6cd' -> (Import Result ID: '400dc3e17732b1226ab57782d8e0cdc8') in 0.019 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=40bc80fe7f4c2b0f573b835878478f37 DependenciesID=b19d76558432093595f5004557a8c713 StaticDependenciesID=b8525778ccd6bf87644fae631483c773 
+Importing 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationDirectStochasticLight.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c' -> (Import Result ID: 'c0d5fb713983c1c9cd9e503e53fded28') in 0.020 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f485dc1b03e8a352e858b59d049c7a78 DependenciesID=39f999b2ff1f0f14262462617804b4fa StaticDependenciesID=bb23e9aed0fe8778db1283cad6c57003 
+Importing 'GUID: ff2cbab5da58bf04d82c5f34037ed123 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/VirtualOffset/TraceVirtualOffset.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: ff2cbab5da58bf04d82c5f34037ed123' -> (Import Result ID: 'fed92f4cb0d010191b521aa833ad4dc7') in 0.022 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9076eacc0b2abbb8af7fb95e90a38c6d DependenciesID=49a9f403de6fed631f965c7c8ce6acc5 StaticDependenciesID=577fb2ca56f9c9cef1dba593cc7f61b6 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 10.54 ms, found 5 plugins.
+
+Asset Pipeline Refresh (id=d08cf2caa6589bc43b6bd3f96bdd5515): Total: 34.756 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=46 (actual=22, local cache=24, cache server=0)
+		Asset DB Process Time: managed=9 ms, native=12270 ms
+		Asset DB Callback time: managed=1397 ms, native=1133 ms
+		Scripting: domain reloads=1, domain reload time=4984 ms, compile time=14672 ms, other=288 ms
+		Project Asset Count: scripts=2907, non-scripts=7078
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 84.291ms
+	ApplyChangesToAssetFolders: 1.591ms
+	Scan: 428.103ms
+	Collect global state as custom dependencies: 61.488ms
+	OnSourceAssetsModified: 1.524ms
+	CategorizeScriptCompilationAssets: 279.484ms
+	ProcessAssetsWithTransientArtifactChanges: 442.591ms
+	CategorizeAssets: 1003.739ms
+	CompileScripts: 14672.337ms
+	ImportOutOfDateAssets: 9176.921ms (7736.778ms without children)
+		ImportManagerImport: 1393.766ms (6.721ms without children)
+			UpdateCategorizedAssets: 4.188ms
+		ReloadNativeAssets: 1.161ms
+		UnloadImportedAssets: 4.385ms
+		ReloadImportedAssets: 4.323ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 5.535ms
+		ImportSchedulerStart: 33.448ms
+	PostProcessAllAssets: 2644.156ms
+		ComputeShaderImportPostprocess 350.538ms
+		RaytracingShaderImportPostprocess 342.421ms
+		VCAutoAddAssetPostprocess 329.181ms
+		XRBuildSystem.XRAssetImported 3.063ms
+		WindowTitlePostprocess 0.818ms
+		PostProcessCallbackCreateDeferredMaterials 0.186ms
+		ShaderAssetModifiedCallback 0.096ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.076ms
+		AssemblyValidation.PostprocessAllAssets 0.067ms
+		SpeedTreeImporter.PostprocessAllAssets 0.059ms
+		BlockShaderImporter.PostprocessAllAssets 0.058ms
+		MonoPostProcessAllAssets: 1608.479ms
+			AssetPostprocessor.OnPostprocessAllAssets 616.745ms
+			SyncVS.PostprocessSyncProject 218.965ms
+			AssetReferenceReimportMonitor.OnPostprocessAllAssets 70.184ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 58.007ms
+			AssetCallbacks.OnPostprocessAllAssets 45.823ms
+			HDRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 45.359ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 15.587ms
+			MaterialPostprocessor.OnPostprocessAllAssets 8.213ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 7.654ms
+			VFXGraphPreprocessor.OnPostprocessAllAssets 6.092ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 4.696ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 4.598ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 3.819ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 3.582ms
+			AssetChangedListener.OnPostprocessAllAssets 3.167ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 3.127ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 2.435ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 2.302ms
+			AssetChangeDetector.OnPostprocessAllAssets 2.172ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 1.688ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 1.609ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 1.543ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 1.331ms
+			CinemachineSettings.OnPostprocessAllAssets 1.320ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 1.212ms
+			SkillsProjectAssetPostprocessor.OnPostprocessAllAssets 1.144ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 1.129ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 1.018ms
+			PostProcessor.OnPostprocessAllAssets 1.010ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.931ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.929ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.727ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.701ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.662ms
+			DomainReloadProcessor.OnPostprocessAllAssets 0.622ms
+			AssetEvents.OnPostprocessAllAssets 0.580ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.527ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.506ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.499ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.426ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.390ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.382ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.372ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.359ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.302ms
+			TrackSelectedAssetsProcessor.OnPostprocessAllAssets 0.224ms
+	PostAssetChangesProfiler: 20.537ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.820ms
+	UnloadStreamsBegin: 2.751ms
+	PersistCurrentRevisions: 1.967ms
+	GenerateScriptTypeHashes: 10.745ms
+	GenerateScriptTypeSerializationHashes: 17.240ms
+	Untracked: 6067.803ms
+
+Application.AssetDatabase Initial Refresh End
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Scanning for USB devices : 11.158ms
+Initializing Unity extensions:
+Asset Pipeline Refresh (id=070744b8e93ad11429a811df3a74aacc): Total: 0.029 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+UnityEditor.CodeEditorProjectSync:SyncEditorProject ()
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-The Whispering Wilds
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 13474 unused Assets / (14.4 MB). Loaded Objects now: 14468.
+Memory consumption went from 0.75 GB to 0.73 GB.
+Total: 65.198200 ms (FindLiveObjects: 1.992400 ms CreateObjectMapping: 1.473400 ms MarkObjects: 39.190400 ms  DeleteObjects: 19.489900 ms)
+
+Opening scene 'Assets/_Project/Scenes/00_Boot.unity'
+Unloading 13 Unused Serialized files (Serialized files now loaded: 0)
+Refreshing native plugins compatible for Editor in 7.20 ms, found 5 plugins.
+Loaded scene 'Assets/_Project/Scenes/00_Boot.unity'
+	Deserialize:            156.338 ms
+	Integration:            105.563 ms
+	Integration of assets:  11.778 ms
+	Thread Wait Time:       0.000 ms
+	Total Operation Time:   273.679 ms
+Unloading 2 unused Assets / (111.1 KB). Loaded Objects now: 16815.
+Memory consumption went from 0.71 GB to 0.71 GB.
+Total: 35.513100 ms (FindLiveObjects: 1.634500 ms CreateObjectMapping: 0.497900 ms MarkObjects: 32.197600 ms  DeleteObjects: 0.124100 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/00_Boot.unity: directional=0 shadowCastingKept=0 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/01_StateMap_TamilNadu.unity'
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/01_StateMap_TamilNadu.unity'
+	Deserialize:            13.044 ms
+	Integration:            33.883 ms
+	Integration of assets:  0.005 ms
+	Thread Wait Time:       0.034 ms
+	Total Operation Time:   46.967 ms
+Unloading 42 unused Assets / (0.6 MB). Loaded Objects now: 14575.
+Memory consumption went from 0.71 GB to 0.71 GB.
+Total: 39.979700 ms (FindLiveObjects: 1.259900 ms CreateObjectMapping: 0.561100 ms MarkObjects: 36.954400 ms  DeleteObjects: 0.236100 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/01_StateMap_TamilNadu.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/02_Chennai_GeorgeTown.unity'
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/02_Chennai_GeorgeTown.unity'
+	Deserialize:            64.709 ms
+	Integration:            409.228 ms
+	Integration of assets:  0.914 ms
+	Thread Wait Time:       -0.061 ms
+	Total Operation Time:   474.790 ms
+Unloading 25 unused Assets / (0.8 MB). Loaded Objects now: 16560.
+Memory consumption went from 0.72 GB to 0.72 GB.
+Total: 39.566700 ms (FindLiveObjects: 2.009900 ms CreateObjectMapping: 1.081900 ms MarkObjects: 34.001900 ms  DeleteObjects: 1.627400 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/02_Chennai_GeorgeTown.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/03_Pichavaram_Wetlands.unity'
+Unloading 53 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/03_Pichavaram_Wetlands.unity'
+	Deserialize:            9.971 ms
+	Integration:            86.424 ms
+	Integration of assets:  1.336 ms
+	Thread Wait Time:       0.038 ms
+	Total Operation Time:   97.769 ms
+Unloading 502 unused Assets / (470.7 KB). Loaded Objects now: 15438.
+Memory consumption went from 0.72 GB to 0.72 GB.
+Total: 40.072500 ms (FindLiveObjects: 1.719100 ms CreateObjectMapping: 1.430400 ms MarkObjects: 34.888700 ms  DeleteObjects: 1.190900 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/03_Pichavaram_Wetlands.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/04_Thanjavur_Delta.unity'
+Unloading 26 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/04_Thanjavur_Delta.unity'
+	Deserialize:            13.115 ms
+	Integration:            34.775 ms
+	Integration of assets:  0.028 ms
+	Thread Wait Time:       0.026 ms
+	Total Operation Time:   47.943 ms
+Unloading 149 unused Assets / (152.9 KB). Loaded Objects now: 15534.
+Memory consumption went from 0.72 GB to 0.72 GB.
+Total: 42.106600 ms (FindLiveObjects: 1.375800 ms CreateObjectMapping: 0.627300 ms MarkObjects: 38.671000 ms  DeleteObjects: 0.379000 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/04_Thanjavur_Delta.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/05_Chettinad_Mansion.unity'
+Serialized reference type mismatch: field 'dials' expects 'MansionDial' but the stored reference is a 'MonoBehaviour'. The reference is treated as null (and serialized as null in player builds). Re-assign the field in the Inspector to fix it.
+Serialized reference type mismatch: field 'dials' expects 'MansionDial' but the stored reference is a 'MonoBehaviour'. The reference is treated as null (and serialized as null in player builds). Re-assign the field in the Inspector to fix it.
+Serialized reference type mismatch: field 'dials' expects 'MansionDial' but the stored reference is a 'MonoBehaviour'. The reference is treated as null (and serialized as null in player builds). Re-assign the field in the Inspector to fix it.
+Unloading 15 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/05_Chettinad_Mansion.unity'
+	Deserialize:            35.795 ms
+	Integration:            60.191 ms
+	Integration of assets:  0.024 ms
+	Thread Wait Time:       0.040 ms
+	Total Operation Time:   96.049 ms
+Unloading 338 unused Assets / (301.7 KB). Loaded Objects now: 16733.
+Memory consumption went from 0.72 GB to 0.72 GB.
+Total: 51.842200 ms (FindLiveObjects: 2.096600 ms CreateObjectMapping: 0.724000 ms MarkObjects: 46.607400 ms  DeleteObjects: 0.951700 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/05_Chettinad_Mansion.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/06_Mamallapuram_Shore.unity'
+Unloading 17 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/06_Mamallapuram_Shore.unity'
+	Deserialize:            20.126 ms
+	Integration:            64.986 ms
+	Integration of assets:  0.021 ms
+	Thread Wait Time:       0.108 ms
+	Total Operation Time:   85.242 ms
+Unloading 345 unused Assets / (270.8 KB). Loaded Objects now: 16435.
+Memory consumption went from 0.72 GB to 0.72 GB.
+Total: 46.408300 ms (FindLiveObjects: 1.823600 ms CreateObjectMapping: 1.569800 ms MarkObjects: 41.553100 ms  DeleteObjects: 0.511900 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/06_Mamallapuram_Shore.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/07_Nilgiris_Sanctuary.unity'
+Unloading 24 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/07_Nilgiris_Sanctuary.unity'
+	Deserialize:            10.861 ms
+	Integration:            59.968 ms
+	Integration of assets:  0.039 ms
+	Thread Wait Time:       0.052 ms
+	Total Operation Time:   70.920 ms
+Unloading 612 unused Assets / (0.6 MB). Loaded Objects now: 15741.
+Memory consumption went from 0.72 GB to 0.72 GB.
+Total: 50.212300 ms (FindLiveObjects: 2.732600 ms CreateObjectMapping: 1.176900 ms MarkObjects: 44.473800 ms  DeleteObjects: 0.961800 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/07_Nilgiris_Sanctuary.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/08_Ancient_Temple_Ruins.unity'
+Unloading 21 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/08_Ancient_Temple_Ruins.unity'
+	Deserialize:            44.943 ms
+	Integration:            47.903 ms
+	Integration of assets:  0.178 ms
+	Thread Wait Time:       0.035 ms
+	Total Operation Time:   93.059 ms
+Unloading 590 unused Assets / (2.8 MB). Loaded Objects now: 16124.
+Memory consumption went from 0.72 GB to 0.72 GB.
+Total: 39.845900 ms (FindLiveObjects: 1.842800 ms CreateObjectMapping: 0.829600 ms MarkObjects: 34.656200 ms  DeleteObjects: 1.729000 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/08_Ancient_Temple_Ruins.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/09_Madurai_Meenakshi.unity'
+Unloading 21 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/09_Madurai_Meenakshi.unity'
+	Deserialize:            23.999 ms
+	Integration:            80.021 ms
+	Integration of assets:  1.020 ms
+	Thread Wait Time:       0.103 ms
+	Total Operation Time:   105.142 ms
+Unloading 167 unused Assets / (349.8 KB). Loaded Objects now: 16522.
+Memory consumption went from 0.72 GB to 0.72 GB.
+Total: 36.418100 ms (FindLiveObjects: 1.748800 ms CreateObjectMapping: 0.917500 ms MarkObjects: 32.424200 ms  DeleteObjects: 0.587100 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/09_Madurai_Meenakshi.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/10_Kanyakumari_Cape.unity'
+Unloading 27 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/10_Kanyakumari_Cape.unity'
+	Deserialize:            12.879 ms
+	Integration:            40.473 ms
+	Integration of assets:  0.034 ms
+	Thread Wait Time:       0.032 ms
+	Total Operation Time:   53.418 ms
+Unloading 245 unused Assets / (207.2 KB). Loaded Objects now: 16510.
+Memory consumption went from 0.72 GB to 0.72 GB.
+Total: 35.462900 ms (FindLiveObjects: 1.612800 ms CreateObjectMapping: 0.616700 ms MarkObjects: 32.043800 ms  DeleteObjects: 0.328400 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/10_Kanyakumari_Cape.unity: directional=2 shadowCastingKept=1 changed=True
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Importing 'GUID: 0000000000000000b000000000000000 - Path: ProjectSettings/EditorBuildSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 0000000000000000b000000000000000' -> (Import Result ID: 'f375425be3d7dcfa5646a5119ed28478') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=0a89a5c5f492143e0fa186859e17ba6f DependenciesID=6837db5921fcacaf21c5933b4f7c3fd5 StaticDependenciesID=4effb2a87ae3a12e791408cafecfcbcd 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveSceneInternal (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:48)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 7.92 ms, found 5 plugins.
+Asset Pipeline Refresh (id=04d72ce5722c2514095f41d080353772): Total: 0.110 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: af7553a3c9a45fd4fa0d5108ea1fb1fa - Path: Assets/_Project/Scenes/10_Kanyakumari_Cape.unity' with importer (DefaultImporter)
+Imported 'GUID: af7553a3c9a45fd4fa0d5108ea1fb1fa' -> (Import Result ID: '59f7c4494943b1b769327fee455f6287') in 0.014 seconds [static dependencies only]. Details - ImportResultOutputID=404715f5cf585f24c2a2ddd04a6e2115 DependenciesID=daad2c51b4903515061b0034b7fede6f StaticDependenciesID=9c3e892b4dabd953152998cdaa7f5920 
+[Antigravity] Project files synchronized.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Community.Antigravity.AntigravityEditor:SyncAll () (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:148)
+Community.Antigravity.AntigravityEditor:SyncIfNeeded (string[],string[],string[],string[],string[]) (at ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs:158)
+UnityEditor.CodeEditorProjectSync:PostprocessSyncProject (string[],string[],string[],string[],string[])
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveSceneInternal (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene,string,bool)
+UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:48)
+
+(Filename: ./Library/PackageCache/com.community.antigravity-unity@9d13ba48c1e2/Editor/AntigravityEditor.cs Line: 148)
+
+Refreshing native plugins compatible for Editor in 9.22 ms, found 5 plugins.
+Asset Pipeline Refresh (id=216f796f968dd544fa54cf37a39e16d0): Total: 0.200 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Opening scene 'Assets/_Project/Scenes/11_Agasthyamalai_Wilds.unity'
+Unloading 23 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/11_Agasthyamalai_Wilds.unity'
+	Deserialize:            18.733 ms
+	Integration:            77.022 ms
+	Integration of assets:  0.048 ms
+	Thread Wait Time:       0.040 ms
+	Total Operation Time:   95.842 ms
+Unloading 527 unused Assets / (2.5 MB). Loaded Objects now: 16797.
+Memory consumption went from 0.73 GB to 0.73 GB.
+Total: 40.257800 ms (FindLiveObjects: 1.685000 ms CreateObjectMapping: 0.659100 ms MarkObjects: 36.247900 ms  DeleteObjects: 0.826600 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/11_Agasthyamalai_Wilds.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/WW_Benchmark_Chennai.unity'
+Unloading 16 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/WW_Benchmark_Chennai.unity'
+	Deserialize:            5.654 ms
+	Integration:            19.697 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       0.032 ms
+	Total Operation Time:   25.386 ms
+Unloading 775 unused Assets / (1.1 MB). Loaded Objects now: 15041.
+Memory consumption went from 0.72 GB to 0.72 GB.
+Total: 36.114700 ms (FindLiveObjects: 1.639500 ms CreateObjectMapping: 0.628400 ms MarkObjects: 32.068400 ms  DeleteObjects: 0.923400 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/WW_Benchmark_Chennai.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/WW_Benchmark_Pichavaram.unity'
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/WW_Benchmark_Pichavaram.unity'
+	Deserialize:            6.758 ms
+	Integration:            19.412 ms
+	Integration of assets:  0.004 ms
+	Thread Wait Time:       0.097 ms
+	Total Operation Time:   26.270 ms
+Unloading 81 unused Assets / (138.2 KB). Loaded Objects now: 15002.
+Memory consumption went from 0.72 GB to 0.72 GB.
+Total: 33.845600 ms (FindLiveObjects: 1.253100 ms CreateObjectMapping: 0.464100 ms MarkObjects: 30.851300 ms  DeleteObjects: 0.256900 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/WW_Benchmark_Pichavaram.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/WW_Benchmark_Delta.unity'
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/WW_Benchmark_Delta.unity'
+	Deserialize:            5.764 ms
+	Integration:            19.544 ms
+	Integration of assets:  0.006 ms
+	Thread Wait Time:       0.070 ms
+	Total Operation Time:   25.384 ms
+Unloading 58 unused Assets / (102.2 KB). Loaded Objects now: 15021.
+Memory consumption went from 0.72 GB to 0.72 GB.
+Total: 34.677500 ms (FindLiveObjects: 1.249200 ms CreateObjectMapping: 0.447300 ms MarkObjects: 32.027400 ms  DeleteObjects: 0.213500 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/WW_Benchmark_Delta.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+Opening scene 'Assets/_Project/Scenes/WW_Benchmark_Nilgiris.unity'
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_Project/Scenes/WW_Benchmark_Nilgiris.unity'
+	Deserialize:            6.704 ms
+	Integration:            23.573 ms
+	Integration of assets:  0.007 ms
+	Thread Wait Time:       0.115 ms
+	Total Operation Time:   30.399 ms
+Worker ready: AssetImportWorkerHW0 0
+Unloading 69 unused Assets / (Unknown). Loaded Objects now: 15113.
+Memory consumption went from 0.72 GB to 0.72 GB.
+Total: 39.931100 ms (FindLiveObjects: 1.877400 ms CreateObjectMapping: 1.253300 ms MarkObjects: 35.685500 ms  DeleteObjects: 0.247500 ms)
+
+[ProdLightFix] Assets/_Project/Scenes/WW_Benchmark_Nilgiris.unity: directional=1 shadowCastingKept=1 changed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+WhisperingWilds.Editor.QA.ProductionLightingFix:FixDirectionalShadowCasting () (at Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs:46)
+
+(Filename: Assets/_Project/Scripts/Editor/QA/ProductionLightingFix.cs Line: 46)
+
+MonoPathRemapper: Attempts to remap: 25890; Successful remaps: 16
+Serialized file version minimum: 23, current 23
+Pipeline Server stopped
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-mohan-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-mohan channel disconnected successfully.
+Worker process still running after shutdown timeout - Worker ID: 0, Name: AssetImportWorkerHW0
+Waited for 1 workers to exit gracefully, force killed 1 workers
+WorkerManagerASIO did not receive session closed signal from shut down worker (0/1 closed)
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 0000000000001078, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000003FA8, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000001078, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000003FA8, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3244
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796582270037,"processId":16180,"allocatedMemory":21572849,"memoryLabels":[{"Default":256501},{"Permanent":15516},{"NewDelete":69671},{"Thread":4198024},{"Manager":822173},{"VertexData":8},{"Geometry":816},{"Texture":24},{"Shader":855837},{"Material":68},{"GfxDevice":55968},{"Animation":8888},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":52992},{"Input":42840},{"JobScheduler":256},{"TextLib":336},{"Mono":48},{"MonoCode":64},{"ScriptingNativeRuntime":1346184},{"BaseObject":48720},{"Resource":1252},{"Renderer":2376},{"Transform":4685},{"File":58086},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":536217},{"StaticString":3808},{"Utility":2673718},{"Curl":2579},{"PoolAlloc":3080},{"AI":80},{"TypeTree":14869},{"ScriptManager":12656},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":360},{"CloudService":7296},{"WebRequest":5167},{"VR":49650},{"SceneManager":608},{"Video":64},{"LazyScriptCache":32},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":768},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14456},{"Identifiers":7152},{"Gui":128},{"EditorUtility":138072},{"VersionControl":8},{"Undo":931},{"AssetDatabase":9840873},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":40441},{"Upm":1912},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":260},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3620},{"Windowing":456},{"Licensing":12757},{"AssetReference":32},{"IPCStream":32}]}
+~StackAllocator(ALLOC_TEMP_MAIN) m_LastAlloc not NULL. Did you forget to call FreeAllStackAllocations()? To get more information, run app with -diag-temp-memory-leak-validation cmd line argument

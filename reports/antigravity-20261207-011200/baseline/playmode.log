@@ -1,0 +1,1901 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 21496)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 2756)
+VBCSCompiler prewarm took 76.86 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mohan" at "2026-12-07T01:25:55.5945223Z"
+Built from '6000.6/staging' branch; Version is '6000.6.3f1 (45d8eee7de74) revision 4577518'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Core' Language: 'en' Physical Memory: 7931 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-07T01:25:55Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 13988, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.2.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              a0c1422066e743d791e163b181cfe79f
+  Correlation Id:          cbcd694bc054a30285a71dd3e234ef2f
+  External correlation Id: 328762008513157303
+  Machine Id:              r8Baj456OclkPBnQzehVz6LSj8k=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mohan" (connect: 0.00s, validation: 0.01s, handshake: 0.17s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mohan-notifications" at "2026-12-07T01:25:55.7724583Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-13T02:19:45Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Module] Licensing Background thread has ended after 0.19s
+
+COMMAND LINE ARGUMENTS:
+C:\Unity\6000.6.3f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity
+-runTests
+-testPlatform
+PlayMode
+-testResults
+C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\reports\antigravity-20261207-011200\baseline\playmode.xml
+-logFile
+C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\reports\antigravity-20261207-011200\baseline\playmode.log
+Successfully changed project path to: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity
+C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [9420]  Target information:
+
+Player connection [9420]  * "[IP] 10.44.211.212 [Port] 55504 [Flags] 2 [Guid] 1583582126 [EditorId] 1583582126 [Version] 1048832 [Id] WindowsEditor(7,MTMOHAN) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [9420] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [9420] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-16832" after 0.9 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-13T02:19:45Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 0aab7295e7cc3f82e1114b508e220fef
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - C:/Unity/6000.6.3f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unityUnity Data Store running and initialised
+Refreshing native plugins compatible for Editor in 2.99 ms, found 0 plugins.
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.3f1 (45d8eee7de74)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Unity/6000.6.3f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Intel(R) UHD Graphics (ID=0x46d0)
+    Vendor:   Intel
+    VRAM:     3965 MB
+    Driver:   32.0.101.7088
+Initialize mono
+Mono path[0] = 'C:/Unity/6000.6.3f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Unity/6000.6.3f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Unity/6000.6.3f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56832
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Unity/6000.6.3f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.009176 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  2.654 seconds
+Domain Reload Profiling: 4024ms
+	BeginReloadAssembly (382ms)
+		CreateAndSetChildDomain (3ms)
+	RebuildCommonClasses (20ms)
+	RebuildNativeTypeToScriptingClass (64ms)
+	initialDomainReloadingComplete (177ms)
+	LoadAllAssembliesAndSetupDomain (724ms)
+		LoadAssemblies (370ms)
+		TypeCache.Refresh (482ms)
+			TypeCache.ScanAssembly (452ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (2657ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (4ms)
+			InitializePlatformSupportModulesInManaged (5ms)
+			BeforeProcessingInitializeOnLoad (266ms)
+			ProcessInitializeOnLoadAttributes (251ms)
+			ProcessInitializeOnLoadMethodAttributes (1594ms)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-DY45-CNGT-QY8Y-Q9F6-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2027-01-13T02:25:58Z
+[Licensing::Module] License group:
+  Id: 13469986873358-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 80 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.assistant@2.20.0-pre.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.assistant@ceb45b7b3ebd)
+    com.unity.ai.inference@2.6.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.inference@9a123aee5df7)
+    com.unity.ai.navigation@2.0.16 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ai.navigation@d0cf77b009bb)
+    com.unity.cloud.gltfast@6.20.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.cloud.gltfast@11ddc2436f97)
+    com.unity.collab-proxy@2.13.6 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4)
+    com.unity.ide.rider@3.0.38 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194)
+    com.unity.pipeline@0.8.0-exp.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.pipeline@62c08c808737)
+    com.unity.visualscripting@1.9.12 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.visualscripting@4edfcc09512f)
+    com.unity.xr.management@4.7.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.management@2ad85c7dd480)
+    com.unity.xr.core-utils@2.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.core-utils@a8b900321199)
+    com.unity.xr.legacyinputhelpers@3.0.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.xr.legacyinputhelpers@3f62d634f63b)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.performance.profile-analyzer@1.4.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.performance.profile-analyzer@2bb26871883c)
+    com.unity.testtools.codecoverage@1.3.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.testtools.codecoverage@19a841221620)
+    com.unity.splines@2.9.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.splines@edbe9aefec91)
+    com.unity.dt.app-ui@2.1.11 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.dt.app-ui@cd5609b130ce)
+    com.unity.searcher@4.9.5 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+    com.unity.settings-manager@2.1.1 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+  Built-in packages:
+    com.unity.cinemachine@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.cinemachine@f53aa49b3acc)
+    com.unity.feature.development@1.0.2 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.feature.development@767aadbc6eb7)
+    com.unity.mathematics@1.4.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.render-pipelines.high-definition@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.high-definition@8aadf824e504)
+    com.unity.timeline@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.timeline@c56d56b0070b)
+    com.unity.test-framework@1.8.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.test-framework@80f691d4262b)
+    com.unity.ugui@2.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ugui@0727b404f3a0)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.render-pipelines.core@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.core@02d75770e4b3)
+    com.unity.shadergraph@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.shadergraph@1dd0fd24b57e)
+    com.unity.visualeffectgraph@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.visualeffectgraph@3c55eb193cdb)
+    com.unity.render-pipelines.high-definition-config@17.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.render-pipelines.high-definition-config@399121e4b3f1)
+    com.unity.editorcoroutines@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.burst@2.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.collections@10fff0607388)
+    com.unity.2d.sprite@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.2d.sprite@26bcb5e737a2)
+    com.unity.graph-authoring@1.0.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.test-framework.performance@6.6.0 (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.unity.test-framework.performance@b6023decb532)
+  Git packages:
+    com.community.antigravity-unity@https://github.com/usmanbutt-dev/antigravity-unity.git (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.community.antigravity-unity@9d13ba48c1e2)
+    com.coplaydev.unity-mcp@https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main (location: C:\Users\mohan\.gemini\antigravity\scratch\whispering-wilds\unity\Library\PackageCache\com.coplaydev.unity-mcp@045e809812a8)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.11 seconds
+Asset Packages/com.community.antigravity-unity/images has no meta file, but it's in an immutable folder. The asset will be ignored.
+Asset Packages/com.community.antigravity-unity/images/hero_banner_2to1.png has no meta file, but it's in an immutable folder. The asset will be ignored.
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Refreshing native plugins compatible for Editor in 8.58 ms, found 5 plugins.
+Starting: C:\Unity\6000.6.3f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity
+DisplayProgressbar: Compiling Scripts
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "C:\Unity\6000.6.3f1\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "C:\Unity\6000.6.3f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "C:\Unity\6000.6.3f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll" in favor of "C:\Unity\6000.6.3f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll"
+ExitCode: 3 Duration: 5s622ms
+[1483/1979  1s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[1955/1979  4s] Csc Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.dll (+2 others)
+##### CommandLine
+"C:\Unity\6000.6.3f1\Editor\Data\DotNetSdk\dotnet.exe" exec "C:/Unity/6000.6.3f1/Editor/Data/DotNetSdk/sdk/8.0.318/Roslyn/bincore/csc.dll" /nostdlib /noconfig /shared "@Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.rsp" "@Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.rsp2"
+##### Contents of Library\Bee\artifacts\1900b0aE.dag\WhisperingWilds.rsp
+-target:library
+-out:"Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.dll"
+-refout:"Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.ref.dll"
+-define:UNITY_6000_6_3
+-define:UNITY_6000_6
+-define:UNITY_6000
+-define:UNITY_5_3_OR_NEWER
+-define:UNITY_5_4_OR_NEWER
+-define:UNITY_5_5_OR_NEWER
+-define:UNITY_5_6_OR_NEWER
+-define:UNITY_2017_1_OR_NEWER
+-define:UNITY_2017_2_OR_NEWER
+-define:UNITY_2017_3_OR_NEWER
+-define:UNITY_2017_4_OR_NEWER
+-define:UNITY_2018_1_OR_NEWER
+-define:UNITY_2018_2_OR_NEWER
+-define:UNITY_2018_3_OR_NEWER
+-define:UNITY_2018_4_OR_NEWER
+-define:UNITY_2019_1_OR_NEWER
+-define:UNITY_2019_2_OR_NEWER
+-define:UNITY_2019_3_OR_NEWER
+-define:UNITY_2019_4_OR_NEWER
+-define:UNITY_2020_1_OR_NEWER
+-define:UNITY_2020_2_OR_NEWER
+-define:UNITY_2020_3_OR_NEWER
+-define:UNITY_2021_1_OR_NEWER
+-define:UNITY_2021_2_OR_NEWER
+-define:UNITY_2021_3_OR_NEWER
+-define:UNITY_2022_1_OR_NEWER
+-define:UNITY_2022_2_OR_NEWER
+-define:UNITY_2022_3_OR_NEWER
+-define:UNITY_2023_1_OR_NEWER
+-define:UNITY_2023_2_OR_NEWER
+-define:UNITY_2023_3_OR_NEWER
+-define:UNITY_6000_0_OR_NEWER
+-define:UNITY_6000_1_OR_NEWER
+-define:UNITY_6000_2_OR_NEWER
+-define:UNITY_6000_3_OR_NEWER
+-define:UNITY_6000_4_OR_NEWER
+-define:UNITY_6000_5_OR_NEWER
+-define:UNITY_6000_6_OR_NEWER
+-define:PLATFORM_ARCH_64
+-define:UNITY_64
+-define:UNITY_INCLUDE_TESTS
+-define:UNITY_ENABLE_CLOUD_SERVICES_ENGINE_DIAGNOSTICS_MANAGED
+-define:ENABLE_AR
+-define:ENABLE_AUDIO
+-define:ENABLE_AUDIO_SCRIPTABLE_PIPELINE
+-define:ENABLE_BURST
+-define:ENABLE_CACHING
+-define:ENABLE_CLOTH
+-define:ENABLE_EVENT_QUEUE
+-define:ENABLE_MICROPHONE
+-define:ENABLE_MULTIPLE_DISPLAYS
+-define:ENABLE_PHYSICS
+-define:ENABLE_TEXTURE_STREAMING
+-define:ENABLE_VIRTUALTEXTURING
+-define:ENABLE_LZMA
+-define:ENABLE_UNITYEVENTS
+-define:ENABLE_VR
+-define:ENABLE_WEBCAM
+-define:ENABLE_UNITYWEBREQUEST
+-define:ENABLE_WWW
+-define:ENABLE_CLOUD_SERVICES
+-define:ENABLE_CLOUD_SERVICES_ADS
+-define:ENABLE_CLOUD_SERVICES_USE_WEBREQUEST
+-define:ENABLE_UNITY_CONSENT
+-define:ENABLE_UNITY_CLOUD_IDENTIFIERS
+-define:ENABLE_CLOUD_SERVICES_CRASH_REPORTING
+-define:ENABLE_CLOUD_SERVICES_NATIVE_CRASH_REPORTING
+-define:ENABLE_CLOUD_SERVICES_PURCHASING
+-define:ENABLE_CLOUD_SERVICES_ANALYTICS
+-define:ENABLE_CLOUD_SERVICES_BUILD
+-define:ENABLE_EDITOR_GAME_SERVICES
+-define:ENABLE_UNITY_GAME_SERVICES_ANALYTICS_SUPPORT
+-define:ENABLE_CLOUD_LICENSE
+-define:ENABLE_EDITOR_HUB_LICENSE
+-define:ENABLE_WEBSOCKET_CLIENT
+-define:ENABLE_GENERATE_NATIVE_PLUGINS_FOR_ASSEMBLIES_API
+-define:ENABLE_DIRECTOR_AUDIO
+-define:ENABLE_DIRECTOR_TEXTURE
+-define:ENABLE_MANAGED_JOBS
+-define:ENABLE_MANAGED_TRANSFORM_JOBS
+-define:ENABLE_MANAGED_ANIMATION_JOBS
+-define:ENABLE_MANAGED_AUDIO_JOBS
+-define:ENABLE_MANAGED_UNITYTLS
+-define:INCLUDE_DYNAMIC_GI
+-define:ENABLE_SCRIPTING_GC_WBARRIERS
+-define:PLATFORM_SUPPORTS_MONO
+-define:RENDER_SOFTWARE_CURSOR
+-define:ENABLE_MARSHALLING_TESTS
+-define:ENABLE_VIDEO
+-define:ENABLE_NAVIGATION_OFFMESHLINK_TO_NAVMESHLINK
+-define:ENABLE_ACCELERATOR_CLIENT_DEBUGGING
+-define:ENABLE_ACCESSIBILITY_SCREEN_READER
+-define:TEXTCORE_1_0_OR_NEWER
+-define:EDITOR_ONLY_NAVMESH_BUILDER_DEPRECATED
+-define:INCLUDE_UNIFIED_RAYTRACING_COMPUTE_BACKEND
+-define:INCLUDE_UNIFIED_RAYTRACING_HARDWARE_BACKEND
+-define:PLATFORM_STANDALONE_WIN
+-define:PLATFORM_STANDALONE
+-define:UNITY_STANDALONE_WIN
+-define:UNITY_STANDALONE
+-define:ENABLE_RUNTIME_GI
+-define:ENABLE_MOVIES
+-define:ENABLE_NETWORK
+-define:ENABLE_NVIDIA
+-define:ENABLE_AMD
+-define:ENABLE_CRUNCH_TEXTURE_COMPRESSION
+-define:ENABLE_CLOUD_SERVICES_ENGINE_DIAGNOSTICS
+-define:ENABLE_OUT_OF_PROCESS_CRASH_HANDLER
+-define:ENABLE_CLUSTER_SYNC
+-define:ENABLE_CLUSTERINPUT
+-define:PLATFORM_UPDATES_TIME_OUTSIDE_OF_PLAYER_LOOP
+-define:GFXDEVICE_WAITFOREVENT_MESSAGEPUMP
+-define:PLATFORM_USES_EXPLICIT_MEMORY_MANAGER_INITIALIZER
+-define:PLATFORM_SUPPORTS_WAIT_FOR_PRESENTATION
+-define:PLATFORM_SUPPORTS_SPLIT_GRAPHICS_JOBS
+-define:UNITY_SUPPORTS_GRAPHICS_API_VALIDATION
+-define:PLATFORM_USES_VULKAN_OLD_SWAPCHAIN
+-define:USE_READ_ASYNC_MANAGED_API
+-define:ENABLE_MONO
+-define:NET_STANDARD_2_0
+-define:NET_STANDARD
+-define:NET_STANDARD_2_1
+-define:NETSTANDARD
+-define:NETSTANDARD2_1
+-define:ENABLE_PROFILER
+-define:UNITY_INCLUDE_INSTRUMENTATION
+-define:DEBUG
+-define:TRACE
+-define:UNITY_ASSERTIONS
+-define:UNITY_ENABLE_CHECKS
+-define:UNITY_EDITOR
+-define:UNITY_EDITOR_64
+-define:UNITY_EDITOR_WIN
+-define:ENABLE_UNITY_COLLECTIONS_CHECKS
+-define:ENABLE_BURST_AOT
+-define:UNITY_TEAM_LICENSE
+-define:ENABLE_CUSTOM_RENDER_TEXTURE
+-define:ENABLE_DIRECTOR
+-define:ENABLE_LOCALIZATION
+-define:ENABLE_SPRITES
+-define:ENABLE_TERRAIN
+-define:ENABLE_TILEMAP
+-define:ENABLE_TIMELINE
+-define:ENABLE_INPUT_SYSTEM
+-define:TEXTCORE_FONT_ENGINE_1_5_OR_NEWER
+-define:TEXTCORE_TEXT_ENGINE_1_5_OR_NEWER
+-define:TEXTCORE_FONT_ENGINE_1_6_OR_NEWER
+-define:APP_UI_EDITOR_ONLY
+-define:CSHARP_7_OR_LATER
+-define:CSHARP_7_3_OR_NEWER
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/Microsoft.Bcl.AsyncInterfaces.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/Microsoft.Extensions.DependencyInjection.Abstractions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/Microsoft.Extensions.Logging.Abstractions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.Collections.Immutable.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.Diagnostics.DiagnosticSource.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.IO.Hashing.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.Reflection.Metadata.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.Runtime.CompilerServices.Unsafe.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.Text.Encodings.Web.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.Text.Json.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/Bootstrap/Unity.Scripting.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEditor.Graphs.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.AIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.AccessibilityModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.AdaptivePerformanceModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.AnimationWindowModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.AssetComplianceModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.BuildAnalysisModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.BuildProfileModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.BurstModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ClothModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ContentLoadModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.CoreBusinessMetricsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.CoreModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.DeviceSimulatorModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.DiagnosticsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.EditorToolbarModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.EmbreeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GenericRemoteModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GraphToolkitModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GraphViewModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GraphicsStateCollectionSerializerModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GridAndSnapModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GridModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.HierarchyModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.LightingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.MathematicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.MediaModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.MultiplayerModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.Physics2DModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.PhysicsCore2DModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.PhysicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.PlayModeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.PresetsUIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ProjectAuditorModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.PropertiesModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.QuickInstallModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.QuickSearchModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SafeModeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SceneTemplateModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SceneViewModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ShaderBuildSettingsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ShaderCompilationModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ShaderFoundryModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ShaderPreprocessorModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SketchUpModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SpriteMaskModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SpriteShapeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SubstanceModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SyntaxTreeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TerrainModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TextCoreFontEngineModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TextCoreTextEngineModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TextRenderingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TilemapModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TimelineFoundationModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TreeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.U2DModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UIAutomationModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UIBuilderModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UIElementsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UIElementsSamplesModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UIToolkitAuthoringModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UmbraModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UnityConnectModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.VFXModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.VectorGraphicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.VideoModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.XRModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ARModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AccessibilityModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AdaptivePerformanceModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AndroidJNIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AnimationModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AssetBundleModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AudioModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.BurstModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ClothModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ClusterInputModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ClusterRendererModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ContentLoadModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.CoreModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.CrashReportingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.DSPGraphModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.DirectorModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.GIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.GameCenterModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.GraphicsStateCollectionSerializerModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.GridModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.HierarchyCoreModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.HotReloadModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.IMGUIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.IdentifiersModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ImageConversionModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.InputForUIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.InputLegacyModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.InputModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.InsightsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.JSONSerializeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.LocalizationModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ManagedKernelModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.MarshallingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.MathematicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.MultiplayerModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ParticleSystemModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.PerformanceReportingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.Physics2DModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.PhysicsBackendPhysXModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.PhysicsCore2DModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.PhysicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.PropertiesModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.RenderAs2DModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ScreenCaptureModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ScriptingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ShaderVariantAnalyticsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.SpriteMaskModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.SpriteShapeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.StreamingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.SubstanceModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.SubsystemsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TLSModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TerrainModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TerrainPhysicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TetgenModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TextCoreFontEngineModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TextCoreTextEngineModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TextRenderingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TilemapModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TimelineFoundationModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.U2DRuntimeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UIElementsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UmbraModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityAnalyticsCommonModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityAnalyticsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityConnectModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityConsentModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityCurlModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestAssetBundleModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestAudioModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestTextureModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestWWWModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.VFXModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.VectorGraphicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.VehiclesModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.VideoModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.VirtualTexturingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.WindModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.XRModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/Extensions/2.0.0/System.Runtime.InteropServices.WindowsRuntime.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.ComponentModel.Composition.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Core.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Data.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Drawing.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.IO.Compression.FileSystem.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Net.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Numerics.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Runtime.Serialization.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.ServiceModel.Web.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Transactions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Web.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Windows.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Xml.Linq.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Xml.Serialization.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Xml.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/mscorlib.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/Microsoft.Win32.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.AppContext.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Buffers.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Collections.Concurrent.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Collections.NonGeneric.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Collections.Specialized.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Collections.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.ComponentModel.EventBasedAsync.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.ComponentModel.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.ComponentModel.TypeConverter.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.ComponentModel.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Console.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Data.Common.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.Contracts.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.Debug.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.FileVersionInfo.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.Process.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.StackTrace.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.TextWriterTraceListener.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.Tools.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.TraceSource.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.Tracing.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Drawing.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Dynamic.Runtime.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Globalization.Calendars.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Globalization.Extensions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Globalization.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.Compression.ZipFile.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.Compression.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.FileSystem.DriveInfo.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.FileSystem.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.FileSystem.Watcher.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.FileSystem.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.IsolatedStorage.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.MemoryMappedFiles.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.Pipes.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.UnmanagedMemoryStream.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Linq.Expressions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Linq.Parallel.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Linq.Queryable.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Linq.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Memory.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.Http.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.NameResolution.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.NetworkInformation.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.Ping.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.Requests.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.Security.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.Sockets.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.WebHeaderCollection.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.WebSockets.Client.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.WebSockets.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Numerics.Vectors.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.ObjectModel.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.DispatchProxy.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.Emit.ILGeneration.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.Emit.Lightweight.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.Emit.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.Extensions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Resources.Reader.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Resources.ResourceManager.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Resources.Writer.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.CompilerServices.VisualC.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Extensions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Handles.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.InteropServices.RuntimeInformation.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.InteropServices.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Numerics.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Serialization.Formatters.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Serialization.Json.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Serialization.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Serialization.Xml.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Claims.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Cryptography.Algorithms.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Cryptography.Csp.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Cryptography.Encoding.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Cryptography.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Cryptography.X509Certificates.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Principal.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.SecureString.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Text.Encoding.Extensions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Text.Encoding.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Text.RegularExpressions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.Overlapped.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.Tasks.Extensions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.Tasks.Parallel.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.Tasks.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.Thread.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.ThreadPool.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.Timer.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.ValueTuple.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.ReaderWriter.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XDocument.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XPath.XDocument.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XPath.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlDocument.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlSerializer.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/ref/2.1.0/netstandard.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll"
+-r:"Library/PackageCache/com.unity.ai.assistant@ceb45b7b3ebd/Modules/Unity.AI.Toolkit.Sdk/Editor/AiEditorToolsSdk.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/TextMateSharp/Onigwrap/OnigwrapPlastic.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/TextMateSharp/TextMateSharpPlastic.Grammars.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/TextMateSharp/TextMateSharpPlastic.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/Unity.Plastic.Antlr3.Runtime.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/Unity.Plastic.Newtonsoft.Json.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/log4netPlastic.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/unityplastic.dll"
+-r:"Library/PackageCache/com.unity.collections@10fff0607388/Unity.Collections.LowLevel.ILSupport/Unity.Collections.LowLevel.ILSupport.dll"
+-r:"Library/PackageCache/com.unity.ext.nunit@0198eae3b53e/net472/unity-custom/nunit.framework.dll"
+-r:"Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff/Mono.Cecil.dll"
+-r:"Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64/Runtime/Newtonsoft.Json.dll"
+-r:"Library/PackageCache/com.unity.pipeline@62c08c808737/Runtime/Plugins/CodeAnalysis/UnityPipeline.Microsoft.CodeAnalysis.CSharp.dll"
+-r:"Library/PackageCache/com.unity.pipeline@62c08c808737/Runtime/Plugins/CodeAnalysis/UnityPipeline.Microsoft.CodeAnalysis.dll"
+-r:"Library/PackageCache/com.unity.pipeline@62c08c808737/Runtime/Plugins/CodeAnalysis/UnityPipeline.System.Collections.Immutable.dll"
+-r:"Library/PackageCache/com.unity.pipeline@62c08c808737/Runtime/Plugins/CodeAnalysis/UnityPipeline.System.Reflection.Metadata.dll"
+-r:"Library/PackageCache/com.unity.pipeline@62c08c808737/Runtime/Plugins/CodeAnalysis/UnityPipeline.System.Runtime.CompilerServices.Unsafe.dll"
+-r:"Library/PackageCache/com.unity.testtools.codecoverage@19a841221620/lib/ReportGenerator/ReportGeneratorMerged.dll"
+-r:"Library/PackageCache/com.unity.visualscripting@4edfcc09512f/Editor/VisualScripting.Core/Dependencies/DotNetZip/Unity.VisualScripting.IonicZip.dll"
+-r:"Library/PackageCache/com.unity.visualscripting@4edfcc09512f/Editor/VisualScripting.Core/Dependencies/YamlDotNet/Unity.VisualScripting.YamlDotNet.dll"
+-r:"Library/PackageCache/com.unity.visualscripting@4edfcc09512f/Editor/VisualScripting.Core/EditorAssetResources/Unity.VisualScripting.TextureAssets.dll"
+-r:"Library/PackageCache/com.unity.visualscripting@4edfcc09512f/Runtime/VisualScripting.Flow/Dependencies/NCalc/Unity.VisualScripting.Antlr3.Runtime.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.Collections.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.InputSystem.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.RenderPipelines.Core.Runtime.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.RenderPipelines.HighDefinition.Runtime.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.ref.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/analyzers/dotnet/roslyn4.0/cs/Microsoft.Extensions.Logging.Generators.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/analyzers/dotnet/roslyn4.0/cs/System.Text.Json.SourceGeneration.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/Tools/BuildPipeline/Unity.Analyzers.Common/Unity.Analyzers.Common.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/Tools/BuildPipeline/Unity.Analyzers.LongLiving/Unity.Analyzers.LongLiving.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/Tools/BuildPipeline/Unity.SourceGenerators/Unity.Properties.SourceGenerator.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/Tools/BuildPipeline/Unity.SourceGenerators/Unity.SourceGenerators.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/Tools/BuildPipeline/Unity.SourceGenerators/Unity.UIToolkit.SourceGenerator.dll"
+"Assets/_Project/Scripts/Audio/AudioManager.cs"
+"Assets/_Project/Scripts/Audio/CarnaticSwaraLibrary.cs"
+"Assets/_Project/Scripts/Audio/RegionalSoundscapeManager.cs"
+"Assets/_Project/Scripts/Audio/SurfaceAudioController.cs"
+"Assets/_Project/Scripts/Audio/WWAudioMixerRef.cs"
+"Assets/_Project/Scripts/Audio/WildlifeAudioObserver.cs"
+"Assets/_Project/Scripts/AutoRickshawPhysicsController.cs"
+"Assets/_Project/Scripts/Camera/CameraController.cs"
+"Assets/_Project/Scripts/Campaign/EndingController.cs"
+"Assets/_Project/Scripts/Campaign/QuestEndingBridge.cs"
+"Assets/_Project/Scripts/Campaign/SangamHorizonsExpansion.cs"
+"Assets/_Project/Scripts/Characters/CharacterAttirePhysicsManager.cs"
+"Assets/_Project/Scripts/Characters/CharacterIdleVariationController.cs"
+"Assets/_Project/Scripts/Characters/CharacterLookAtController.cs"
+"Assets/_Project/Scripts/Characters/CharacterPrefabCatalog.cs"
+"Assets/_Project/Scripts/Characters/CharacterProceduralEmoteAnimator.cs"
+"Assets/_Project/Scripts/Characters/CharacterRagdollController.cs"
+"Assets/_Project/Scripts/Characters/PlayerVisualState.cs"
+"Assets/_Project/Scripts/Core/AssetManager.cs"
+"Assets/_Project/Scripts/Core/CampaignFlow.cs"
+"Assets/_Project/Scripts/Core/GameManager.cs"
+"Assets/_Project/Scripts/Core/ProgressSnapshotStore.cs"
+"Assets/_Project/Scripts/Core/SaveManager.cs"
+"Assets/_Project/Scripts/Core/SaveMigrator.cs"
+"Assets/_Project/Scripts/Core/SaveSystem.cs"
+"Assets/_Project/Scripts/Data/ArtisanContent.cs"
+"Assets/_Project/Scripts/Data/ChennaiOpeningContent.cs"
+"Assets/_Project/Scripts/Data/ChettinadMansionContent.cs"
+"Assets/_Project/Scripts/Data/ClueData.cs"
+"Assets/_Project/Scripts/Data/CookingContent.cs"
+"Assets/_Project/Scripts/Data/FarmContent.cs"
+"Assets/_Project/Scripts/Data/FishermanContent.cs"
+"Assets/_Project/Scripts/Data/GameDataCatalog.cs"
+"Assets/_Project/Scripts/Data/ItemData.cs"
+"Assets/_Project/Scripts/Data/LivestockContent.cs"
+"Assets/_Project/Scripts/Data/MainCharacterData.cs"
+"Assets/_Project/Scripts/Data/MamallapuramShoreContent.cs"
+"Assets/_Project/Scripts/Data/NilgirisSanctuaryContent.cs"
+"Assets/_Project/Scripts/Data/PichavaramContent.cs"
+"Assets/_Project/Scripts/Data/QuestData.cs"
+"Assets/_Project/Scripts/Data/RecipeData.cs"
+"Assets/_Project/Scripts/Data/SangamHorizonsContent.cs"
+"Assets/_Project/Scripts/Data/ThanjavurDeltaContent.cs"
+"Assets/_Project/Scripts/Data/WoodcutterContent.cs"
+"Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs"
+"Assets/_Project/Scripts/Diagnostics/RegionalSceneManager.Dialogue.cs"
+"Assets/_Project/Scripts/Display/DisplaySettingsManager.cs"
+"Assets/_Project/Scripts/Economy/VendorInteraction.cs"
+"Assets/_Project/Scripts/Economy/VendorSystem.cs"
+"Assets/_Project/Scripts/Environment/AutoAudioPropagation.cs"
+"Assets/_Project/Scripts/Environment/MonsoonalWaterSystem.cs"
+"Assets/_Project/Scripts/Environment/PuddleDecalController.cs"
+"Assets/_Project/Scripts/Environment/TimeAndWeatherManager.cs"
+"Assets/_Project/Scripts/Gameplay/AgricultureSystem.cs"
+"Assets/_Project/Scripts/Gameplay/ArtisanDefinition.cs"
+"Assets/_Project/Scripts/Gameplay/ArtisanGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/ArtisanResourceNodeInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/ArtisanState.cs"
+"Assets/_Project/Scripts/Gameplay/ArtisanStationInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/ArtisanVendorInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/CookingCatalog.cs"
+"Assets/_Project/Scripts/Gameplay/CookingGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/CookingHearthInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/CookingPrepStationInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/CookingState.cs"
+"Assets/_Project/Scripts/Gameplay/CookingStorageInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/CookingVendorInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/CrabTrapInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/DairyChurnInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FarmGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/FarmRoutineInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FarmVendorInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FishermanDryingRackInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FishermanGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/FishermanRoutineInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FishermanState.cs"
+"Assets/_Project/Scripts/Gameplay/FishermanVendorInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FishingSpotInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FishingWaterDefinition.cs"
+"Assets/_Project/Scripts/Gameplay/GameplayContentRegistry.cs"
+"Assets/_Project/Scripts/Gameplay/GameplayEventBus.cs"
+"Assets/_Project/Scripts/Gameplay/GameplayEventInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/GameplayRegionBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/LivestockDefinition.cs"
+"Assets/_Project/Scripts/Gameplay/LivestockGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/LivestockPenInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/LivestockRoutineInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/LivestockState.cs"
+"Assets/_Project/Scripts/Gameplay/LivestockVendorInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/MarketCatalog.cs"
+"Assets/_Project/Scripts/Gameplay/MarketEconomyManager.cs"
+"Assets/_Project/Scripts/Gameplay/MarketGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/PhotoModeController.cs"
+"Assets/_Project/Scripts/Gameplay/PlayerShopStallInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/PlayerVitalsManager.cs"
+"Assets/_Project/Scripts/Gameplay/WholesaleOrderBoardInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/WoodcutterGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/WoodcutterRoutineInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/WoodcutterState.cs"
+"Assets/_Project/Scripts/Gameplay/WoodcutterStationInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/WoodcutterVendorInteractable.cs"
+"Assets/_Project/Scripts/Geography/RegionCell.cs"
+"Assets/_Project/Scripts/Geography/StateMapCameraController.cs"
+"Assets/_Project/Scripts/Geography/StateMapHUDController.cs"
+"Assets/_Project/Scripts/Geography/StateMapRegionMarker.cs"
+"Assets/_Project/Scripts/Geography/TamilNaduGeoReference.cs"
+"Assets/_Project/Scripts/Geography/TamilNaduMapData.cs"
+"Assets/_Project/Scripts/Geography/TamilNaduStateMapBootstrap.cs"
+"Assets/_Project/Scripts/Geography/TamilNaduStateMapView.cs"
+"Assets/_Project/Scripts/Geography/TamilPlaceNames.cs"
+"Assets/_Project/Scripts/Inventory/CraftingHistory.cs"
+"Assets/_Project/Scripts/Inventory/CraftingManager.cs"
+"Assets/_Project/Scripts/Inventory/InventoryManager.cs"
+"Assets/_Project/Scripts/Inventory/RegionalCraftingSystem.cs"
+"Assets/_Project/Scripts/Investigation/AcousticPillarInteractable.cs"
+"Assets/_Project/Scripts/Investigation/AcousticPillarPuzzle.cs"
+"Assets/_Project/Scripts/Investigation/DiscoveryLog.cs"
+"Assets/_Project/Scripts/Investigation/HiddenArtifactPickup.cs"
+"Assets/_Project/Scripts/Investigation/InvestigationManager.cs"
+"Assets/_Project/Scripts/Investigation/NavagrahaPedestalInteractable.cs"
+"Assets/_Project/Scripts/Investigation/NavagrahaShadowPuzzle.cs"
+"Assets/_Project/Scripts/Investigation/PuzzleStateStore.cs"
+"Assets/_Project/Scripts/Investigation/StoneMechanism.cs"
+"Assets/_Project/Scripts/Investigation/TempleFolklorePuzzleController.cs"
+"Assets/_Project/Scripts/Localization/LocalizationManager.cs"
+"Assets/_Project/Scripts/Localization/LocalizedFontProvider.cs"
+"Assets/_Project/Scripts/Localization/LocalizedText.cs"
+"Assets/_Project/Scripts/Monitoring/IncidentJournal.cs"
+"Assets/_Project/Scripts/Monitoring/PerformanceDetector.cs"
+"Assets/_Project/Scripts/Monitoring/RemediationEngine.cs"
+"Assets/_Project/Scripts/Monitoring/RuntimeMonitor.cs"
+"Assets/_Project/Scripts/Monitoring/RuntimeMonitorInstaller.cs"
+"Assets/_Project/Scripts/NPC/HubNPCController.cs"
+"Assets/_Project/Scripts/NPC/MainCharacterRegistry.cs"
+"Assets/_Project/Scripts/NPC/NPCActivityAnchor.cs"
+"Assets/_Project/Scripts/NPC/NPCAnimationDriver.cs"
+"Assets/_Project/Scripts/NPC/NPCCharacter.cs"
+"Assets/_Project/Scripts/NPC/NPCInteractionLog.cs"
+"Assets/_Project/Scripts/NPC/NPCMemoryStore.cs"
+"Assets/_Project/Scripts/NPC/NPCNavigationController.cs"
+"Assets/_Project/Scripts/NPC/NPCPerformanceTierManager.cs"
+"Assets/_Project/Scripts/NPC/NPCRoutineBootstrap.cs"
+"Assets/_Project/Scripts/NPC/NPCScheduleAction.cs"
+"Assets/_Project/Scripts/NPC/NPCScheduleManager.cs"
+"Assets/_Project/Scripts/NPC/NPCSocialCatalog.cs"
+"Assets/_Project/Scripts/NPC/NPCSocialManager.cs"
+"Assets/_Project/Scripts/NPC/NPCSocietyManager.cs"
+"Assets/_Project/Scripts/NPC/NPCState.cs"
+"Assets/_Project/Scripts/NPC/NPCStateMachine.cs"
+"Assets/_Project/Scripts/NPC/NPCVoiceBarkPlayer.cs"
+"Assets/_Project/Scripts/NPC/NPCWallet.cs"
+"Assets/_Project/Scripts/Online/AuthService.cs"
+"Assets/_Project/Scripts/Online/BackendConnectionConfig.cs"
+"Assets/_Project/Scripts/Online/BackendFailoverManager.cs"
+"Assets/_Project/Scripts/Online/CloudSaveManager.cs"
+"Assets/_Project/Scripts/Online/CoopLobbyUI.cs"
+"Assets/_Project/Scripts/Online/MiniJson.cs"
+"Assets/_Project/Scripts/Online/MultiplayerSocialManager.cs"
+"Assets/_Project/Scripts/Online/PlayerTradeManager.cs"
+"Assets/_Project/Scripts/Online/RealtimeManager.cs"
+"Assets/_Project/Scripts/Online/RoomWorldStateSnapshot.cs"
+"Assets/_Project/Scripts/Online/SocketIOClient.cs"
+"Assets/_Project/Scripts/Persistence/WorldPersistenceManager.cs"
+"Assets/_Project/Scripts/Persistence/WorldStateData.cs"
+"Assets/_Project/Scripts/Photography/PhotoJournal.cs"
+"Assets/_Project/Scripts/Photography/PhotoTarget.cs"
+"Assets/_Project/Scripts/Physics/AntigravityBodyState.cs"
+"Assets/_Project/Scripts/Physics/AntigravityPhysicsPersistence.cs"
+"Assets/_Project/Scripts/Physics/AntigravityZoneManager.cs"
+"Assets/_Project/Scripts/Physics/GravityFieldSolver.cs"
+"Assets/_Project/Scripts/Platform/SteamManager.cs"
+"Assets/_Project/Scripts/Player/FootIkSolverJob.cs"
+"Assets/_Project/Scripts/Player/IInteractable.cs"
+"Assets/_Project/Scripts/Player/InputBindingManager.cs"
+"Assets/_Project/Scripts/Player/InputManager.cs"
+"Assets/_Project/Scripts/Player/PlayerAnimationStateController.cs"
+"Assets/_Project/Scripts/Player/PlayerAppearanceManager.cs"
+"Assets/_Project/Scripts/Player/PlayerEmoteController.cs"
+"Assets/_Project/Scripts/Player/PlayerIKRiggedController.cs"
+"Assets/_Project/Scripts/Player/PlayerInputHandler.cs"
+"Assets/_Project/Scripts/Player/PlayerInteractor.cs"
+"Assets/_Project/Scripts/Player/PlayerManager.cs"
+"Assets/_Project/Scripts/Player/PlayerMovement.cs"
+"Assets/_Project/Scripts/Player/VeshtiClothPhysicsController.cs"
+"Assets/_Project/Scripts/Profiling/BenchmarkSceneBootstrapper.cs"
+"Assets/_Project/Scripts/Profiling/M8FullGameplayBenchmarkController.cs"
+"Assets/_Project/Scripts/Profiling/M8Step3FullGameplayController.cs"
+"Assets/_Project/Scripts/Profiling/NilgirisPhysicsBenchmark.cs"
+"Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs"
+"Assets/_Project/Scripts/Profiling/PerformanceTelemetryOverlay.cs"
+"Assets/_Project/Scripts/Prototypes/CholaMaritimeTacticsManager.cs"
+"Assets/_Project/Scripts/Prototypes/MadrasCyberpunkDialogueEngine.cs"
+"Assets/_Project/Scripts/QA/CharacterRuntimeSmokeTest.cs"
+"Assets/_Project/Scripts/QA/DirectionalLightAudit.cs"
+"Assets/_Project/Scripts/QA/QAStateMapCapture.cs"
+"Assets/_Project/Scripts/QA/QAVisualDiagnostics.cs"
+"Assets/_Project/Scripts/QA/RuntimeAutomatedSmokeTest.cs"
+"Assets/_Project/Scripts/QA/RuntimeEcologyAcceptanceTest.cs"
+"Assets/_Project/Scripts/QA/RuntimeVisualDiagnostics.cs"
+"Assets/_Project/Scripts/QA/StandaloneSmokeTest.cs"
+"Assets/_Project/Scripts/QA/ZeroGAssetAuditTool.cs"
+"Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs"
+"Assets/_Project/Scripts/Quality/MemoryManager.cs"
+"Assets/_Project/Scripts/Quality/QualityPresetManager.cs"
+"Assets/_Project/Scripts/Quests/QuestManager.cs"
+"Assets/_Project/Scripts/RealWorldSurfaceBridge.cs"
+"Assets/_Project/Scripts/Traversal/RegionalTravelManager.cs"
+"Assets/_Project/Scripts/Traversal/TravelEncounterSystem.cs"
+"Assets/_Project/Scripts/UI/AgricultureMoistureHUD.cs"
+"Assets/_Project/Scripts/UI/ArtisanStatusHUD.cs"
+"Assets/_Project/Scripts/UI/CinematicIntroController.cs"
+"Assets/_Project/Scripts/UI/ConfirmationDialog.cs"
+"Assets/_Project/Scripts/UI/CookingStatusHUD.cs"
+"Assets/_Project/Scripts/UI/CreditsUI.cs"
+"Assets/_Project/Scripts/UI/DialogueUI.cs"
+"Assets/_Project/Scripts/UI/FishermanStatusHUD.cs"
+"Assets/_Project/Scripts/UI/ForestryStatusHUD.cs"
+"Assets/_Project/Scripts/UI/GameModeSelectionUI.cs"
+"Assets/_Project/Scripts/UI/GameplayJournalUI.cs"
+"Assets/_Project/Scripts/UI/HUDManager.cs"
+"Assets/_Project/Scripts/UI/HighRealismInterfacePatch.cs"
+"Assets/_Project/Scripts/UI/HighRealismTitleLayout.cs"
+"Assets/_Project/Scripts/UI/InGameMiniMapCompass.cs"
+"Assets/_Project/Scripts/UI/InGamePauseMenuUI.cs"
+"Assets/_Project/Scripts/UI/IntroductionTutorialUI.cs"
+"Assets/_Project/Scripts/UI/LivestockStatusHUD.cs"
+"Assets/_Project/Scripts/UI/LoginUI.cs"
+"Assets/_Project/Scripts/UI/MainMenuAnimator.cs"
+"Assets/_Project/Scripts/UI/MarketEconomyHUD.cs"
+"Assets/_Project/Scripts/UI/MarketShopUI.cs"
+"Assets/_Project/Scripts/UI/MenuButtonAnimator.cs"
+"Assets/_Project/Scripts/UI/MultiplayerChatHUD.cs"
+"Assets/_Project/Scripts/UI/MultiplayerSocialUI.cs"
+"Assets/_Project/Scripts/UI/NPCSocialHUD.cs"
+"Assets/_Project/Scripts/UI/NPCSocialUI.cs"
+"Assets/_Project/Scripts/UI/ObjectiveTrackerHUD.cs"
+"Assets/_Project/Scripts/UI/PlayerVitalsHUD.cs"
+"Assets/_Project/Scripts/UI/SaveManagementUI.cs"
+"Assets/_Project/Scripts/UI/SavedGamesUI.cs"
+"Assets/_Project/Scripts/UI/SettingsMenuController.cs"
+"Assets/_Project/Scripts/UI/SettingsMenuUI.cs"
+"Assets/_Project/Scripts/UI/StateMapUI.cs"
+"Assets/_Project/Scripts/UI/TitleMenuController.cs"
+"Assets/_Project/Scripts/UI/VendorUI.cs"
+"Assets/_Project/Scripts/UI/WildlifeViewfinderHUD.cs"
+"Assets/_Project/Scripts/Vegetation/CropInstance.cs"
+"Assets/_Project/Scripts/Vegetation/FarmPlot.cs"
+"Assets/_Project/Scripts/Vegetation/FruitTreeInstance.cs"
+"Assets/_Project/Scripts/Vegetation/PlantCategory.cs"
+"Assets/_Project/Scripts/Vegetation/PlantDefinition.cs"
+"Assets/_Project/Scripts/Vegetation/TimberSpeciesDefinition.cs"
+"Assets/_Project/Scripts/Vegetation/TimberTreeInstance.cs"
+"Assets/_Project/Scripts/Vegetation/VegetationManager.cs"
+"Assets/_Project/Scripts/Vehicles/RoyalEnfieldPhysicsController.cs"
+"Assets/_Project/Scripts/Wildlife/AnimalAIController.cs"
+"Assets/_Project/Scripts/Wildlife/NilgiriTahrBehavior.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeDefinition.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeEcologySystem.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeEntity.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeFoodSource.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeGroup.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeHabitatZone.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeManager.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeNavigationController.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifePopulationState.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeSimulation.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeSpawner.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeSpecies.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeWaterSource.cs"
+"Assets/_Project/Scripts/World/AncientTempleLevelController.cs"
+"Assets/_Project/Scripts/World/ArrivalTrigger.cs"
+"Assets/_Project/Scripts/World/CoopWorldSync.cs"
+"Assets/_Project/Scripts/World/CulturalObjectCatalog.cs"
+"Assets/_Project/Scripts/World/KeyLockedDoor.cs"
+"Assets/_Project/Scripts/World/MansionPuzzleController.cs"
+"Assets/_Project/Scripts/World/MonsoonRoadWetnessController.cs"
+"Assets/_Project/Scripts/World/NavMeshSceneLink.cs"
+"Assets/_Project/Scripts/World/PichavaramWaterOptimization.cs"
+"Assets/_Project/Scripts/World/RegionUnlocks.cs"
+"Assets/_Project/Scripts/World/RegionalClimateProfile.cs"
+"Assets/_Project/Scripts/World/RegionalClimateSystem.cs"
+"Assets/_Project/Scripts/World/RegionalSceneManager.cs"
+"Assets/_Project/Scripts/World/TamilNaduGeography.cs"
+"Assets/_Project/Scripts/World/TamilNaduSeason.cs"
+"Assets/_Project/Scripts/World/TimeOfDayManager.cs"
+"Assets/_Project/Scripts/World/TrafficSystem.cs"
+"Assets/_Project/Scripts/World/WeatherSystem.cs"
+"Assets/_Project/Scripts/World/WorldSimulationDebugOverlay.cs"
+"Assets/_Project/Scripts/World/WorldStreamingManager.cs"
+"Assets/_Project/Scripts/World/WorldTimeSystem.cs"
+-langversion:9.0
+/deterministic
+/optimize+
+/debug:portable
+/nologo
+/RuntimeMetadataVersion:v4.0.30319
+/nowarn:0169
+/nowarn:0649
+/nowarn:0282
+/nowarn:1701
+/nowarn:1702
+/utf8output
+/preferreduilang:en-US
+/additionalfile:"Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.UnityAdditionalFile.txt"
+##### Custom Environment Variables
+DOTNET_HOST_PATH=C:\Unity\6000.6.3f1\Editor\Data\DotNetSdk\dotnet.exe
+DOTNET_MULTILEVEL_LOOKUP=0
+DOTNET_SYSTEM_GLOBALIZATION_USENLS=1
+##### ExitCode
+1
+##### Output
+Assets\_Project\Scripts\Online\CoopLobbyUI.cs(82,28): error CS0111: Type 'CoopLobbyUI' already defines a member called 'Hide' with the same parameter types
+*** Tundra build failed (5.50 seconds), 2 items updated, 1979 evaluated
+## Script Compilation Error for: Csc Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.dll (+2 others)
+## CmdLine: "C:\Unity\6000.6.3f1\Editor\Data\DotNetSdk\dotnet.exe" exec "C:/Unity/6000.6.3f1/Editor/Data/DotNetSdk/sdk/8.0.318/Roslyn/bincore/csc.dll" /nostdlib /noconfig /shared "@Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.rsp" "@Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.rsp2"
+## Output:
+Assets\_Project\Scripts\Online\CoopLobbyUI.cs(82,28): error CS0111: Type 'CoopLobbyUI' already defines a member called 'Hide' with the same parameter types
+
+Assets\_Project\Scripts\Online\CoopLobbyUI.cs(82,28): error CS0111: Type 'CoopLobbyUI' already defines a member called 'Hide' with the same parameter types
+AssetDatabase: script compilation time: 7.615801s
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: C:\Unity\6000.6.3f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity
+Total cache size 265442712
+Total cache size after purge 265442712, took 00:00:01.6742655
+## Script Compilation Error for: Csc Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.dll (+2 others)
+## CmdLine: "C:\Unity\6000.6.3f1\Editor\Data\DotNetSdk\dotnet.exe" exec "C:/Unity/6000.6.3f1/Editor/Data/DotNetSdk/sdk/8.0.318/Roslyn/bincore/csc.dll" /nostdlib /noconfig /shared "@Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.rsp" "@Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.rsp2"
+## Output:
+Assets\_Project\Scripts\Online\CoopLobbyUI.cs(82,28): error CS0111: Type 'CoopLobbyUI' already defines a member called 'Hide' with the same parameter types
+
+ExitCode: 3 Duration: 5s697ms
+[1483/1979  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[1955/1979  4s] Csc Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.dll (+2 others)
+##### CommandLine
+"C:\Unity\6000.6.3f1\Editor\Data\DotNetSdk\dotnet.exe" exec "C:/Unity/6000.6.3f1/Editor/Data/DotNetSdk/sdk/8.0.318/Roslyn/bincore/csc.dll" /nostdlib /noconfig /shared "@Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.rsp" "@Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.rsp2"
+##### Contents of Library\Bee\artifacts\1900b0aE.dag\WhisperingWilds.rsp
+-target:library
+-out:"Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.dll"
+-refout:"Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.ref.dll"
+-define:UNITY_6000_6_3
+-define:UNITY_6000_6
+-define:UNITY_6000
+-define:UNITY_5_3_OR_NEWER
+-define:UNITY_5_4_OR_NEWER
+-define:UNITY_5_5_OR_NEWER
+-define:UNITY_5_6_OR_NEWER
+-define:UNITY_2017_1_OR_NEWER
+-define:UNITY_2017_2_OR_NEWER
+-define:UNITY_2017_3_OR_NEWER
+-define:UNITY_2017_4_OR_NEWER
+-define:UNITY_2018_1_OR_NEWER
+-define:UNITY_2018_2_OR_NEWER
+-define:UNITY_2018_3_OR_NEWER
+-define:UNITY_2018_4_OR_NEWER
+-define:UNITY_2019_1_OR_NEWER
+-define:UNITY_2019_2_OR_NEWER
+-define:UNITY_2019_3_OR_NEWER
+-define:UNITY_2019_4_OR_NEWER
+-define:UNITY_2020_1_OR_NEWER
+-define:UNITY_2020_2_OR_NEWER
+-define:UNITY_2020_3_OR_NEWER
+-define:UNITY_2021_1_OR_NEWER
+-define:UNITY_2021_2_OR_NEWER
+-define:UNITY_2021_3_OR_NEWER
+-define:UNITY_2022_1_OR_NEWER
+-define:UNITY_2022_2_OR_NEWER
+-define:UNITY_2022_3_OR_NEWER
+-define:UNITY_2023_1_OR_NEWER
+-define:UNITY_2023_2_OR_NEWER
+-define:UNITY_2023_3_OR_NEWER
+-define:UNITY_6000_0_OR_NEWER
+-define:UNITY_6000_1_OR_NEWER
+-define:UNITY_6000_2_OR_NEWER
+-define:UNITY_6000_3_OR_NEWER
+-define:UNITY_6000_4_OR_NEWER
+-define:UNITY_6000_5_OR_NEWER
+-define:UNITY_6000_6_OR_NEWER
+-define:PLATFORM_ARCH_64
+-define:UNITY_64
+-define:UNITY_INCLUDE_TESTS
+-define:UNITY_ENABLE_CLOUD_SERVICES_ENGINE_DIAGNOSTICS_MANAGED
+-define:ENABLE_AR
+-define:ENABLE_AUDIO
+-define:ENABLE_AUDIO_SCRIPTABLE_PIPELINE
+-define:ENABLE_BURST
+-define:ENABLE_CACHING
+-define:ENABLE_CLOTH
+-define:ENABLE_EVENT_QUEUE
+-define:ENABLE_MICROPHONE
+-define:ENABLE_MULTIPLE_DISPLAYS
+-define:ENABLE_PHYSICS
+-define:ENABLE_TEXTURE_STREAMING
+-define:ENABLE_VIRTUALTEXTURING
+-define:ENABLE_LZMA
+-define:ENABLE_UNITYEVENTS
+-define:ENABLE_VR
+-define:ENABLE_WEBCAM
+-define:ENABLE_UNITYWEBREQUEST
+-define:ENABLE_WWW
+-define:ENABLE_CLOUD_SERVICES
+-define:ENABLE_CLOUD_SERVICES_ADS
+-define:ENABLE_CLOUD_SERVICES_USE_WEBREQUEST
+-define:ENABLE_UNITY_CONSENT
+-define:ENABLE_UNITY_CLOUD_IDENTIFIERS
+-define:ENABLE_CLOUD_SERVICES_CRASH_REPORTING
+-define:ENABLE_CLOUD_SERVICES_NATIVE_CRASH_REPORTING
+-define:ENABLE_CLOUD_SERVICES_PURCHASING
+-define:ENABLE_CLOUD_SERVICES_ANALYTICS
+-define:ENABLE_CLOUD_SERVICES_BUILD
+-define:ENABLE_EDITOR_GAME_SERVICES
+-define:ENABLE_UNITY_GAME_SERVICES_ANALYTICS_SUPPORT
+-define:ENABLE_CLOUD_LICENSE
+-define:ENABLE_EDITOR_HUB_LICENSE
+-define:ENABLE_WEBSOCKET_CLIENT
+-define:ENABLE_GENERATE_NATIVE_PLUGINS_FOR_ASSEMBLIES_API
+-define:ENABLE_DIRECTOR_AUDIO
+-define:ENABLE_DIRECTOR_TEXTURE
+-define:ENABLE_MANAGED_JOBS
+-define:ENABLE_MANAGED_TRANSFORM_JOBS
+-define:ENABLE_MANAGED_ANIMATION_JOBS
+-define:ENABLE_MANAGED_AUDIO_JOBS
+-define:ENABLE_MANAGED_UNITYTLS
+-define:INCLUDE_DYNAMIC_GI
+-define:ENABLE_SCRIPTING_GC_WBARRIERS
+-define:PLATFORM_SUPPORTS_MONO
+-define:RENDER_SOFTWARE_CURSOR
+-define:ENABLE_MARSHALLING_TESTS
+-define:ENABLE_VIDEO
+-define:ENABLE_NAVIGATION_OFFMESHLINK_TO_NAVMESHLINK
+-define:ENABLE_ACCELERATOR_CLIENT_DEBUGGING
+-define:ENABLE_ACCESSIBILITY_SCREEN_READER
+-define:TEXTCORE_1_0_OR_NEWER
+-define:EDITOR_ONLY_NAVMESH_BUILDER_DEPRECATED
+-define:INCLUDE_UNIFIED_RAYTRACING_COMPUTE_BACKEND
+-define:INCLUDE_UNIFIED_RAYTRACING_HARDWARE_BACKEND
+-define:PLATFORM_STANDALONE_WIN
+-define:PLATFORM_STANDALONE
+-define:UNITY_STANDALONE_WIN
+-define:UNITY_STANDALONE
+-define:ENABLE_RUNTIME_GI
+-define:ENABLE_MOVIES
+-define:ENABLE_NETWORK
+-define:ENABLE_NVIDIA
+-define:ENABLE_AMD
+-define:ENABLE_CRUNCH_TEXTURE_COMPRESSION
+-define:ENABLE_CLOUD_SERVICES_ENGINE_DIAGNOSTICS
+-define:ENABLE_OUT_OF_PROCESS_CRASH_HANDLER
+-define:ENABLE_CLUSTER_SYNC
+-define:ENABLE_CLUSTERINPUT
+-define:PLATFORM_UPDATES_TIME_OUTSIDE_OF_PLAYER_LOOP
+-define:GFXDEVICE_WAITFOREVENT_MESSAGEPUMP
+-define:PLATFORM_USES_EXPLICIT_MEMORY_MANAGER_INITIALIZER
+-define:PLATFORM_SUPPORTS_WAIT_FOR_PRESENTATION
+-define:PLATFORM_SUPPORTS_SPLIT_GRAPHICS_JOBS
+-define:UNITY_SUPPORTS_GRAPHICS_API_VALIDATION
+-define:PLATFORM_USES_VULKAN_OLD_SWAPCHAIN
+-define:USE_READ_ASYNC_MANAGED_API
+-define:ENABLE_MONO
+-define:NET_STANDARD_2_0
+-define:NET_STANDARD
+-define:NET_STANDARD_2_1
+-define:NETSTANDARD
+-define:NETSTANDARD2_1
+-define:ENABLE_PROFILER
+-define:UNITY_INCLUDE_INSTRUMENTATION
+-define:DEBUG
+-define:TRACE
+-define:UNITY_ASSERTIONS
+-define:UNITY_ENABLE_CHECKS
+-define:UNITY_EDITOR
+-define:UNITY_EDITOR_64
+-define:UNITY_EDITOR_WIN
+-define:ENABLE_UNITY_COLLECTIONS_CHECKS
+-define:ENABLE_BURST_AOT
+-define:UNITY_TEAM_LICENSE
+-define:ENABLE_CUSTOM_RENDER_TEXTURE
+-define:ENABLE_DIRECTOR
+-define:ENABLE_LOCALIZATION
+-define:ENABLE_SPRITES
+-define:ENABLE_TERRAIN
+-define:ENABLE_TILEMAP
+-define:ENABLE_TIMELINE
+-define:ENABLE_INPUT_SYSTEM
+-define:TEXTCORE_FONT_ENGINE_1_5_OR_NEWER
+-define:TEXTCORE_TEXT_ENGINE_1_5_OR_NEWER
+-define:TEXTCORE_FONT_ENGINE_1_6_OR_NEWER
+-define:APP_UI_EDITOR_ONLY
+-define:CSHARP_7_OR_LATER
+-define:CSHARP_7_3_OR_NEWER
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/Microsoft.Bcl.AsyncInterfaces.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/Microsoft.Extensions.DependencyInjection.Abstractions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/Microsoft.Extensions.Logging.Abstractions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.Collections.Immutable.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.Diagnostics.DiagnosticSource.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.IO.Hashing.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.Reflection.Metadata.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.Runtime.CompilerServices.Unsafe.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.Text.Encodings.Web.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/ref/System.Text.Json.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/Bootstrap/Unity.Scripting.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEditor.Graphs.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.AIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.AccessibilityModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.AdaptivePerformanceModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.AnimationWindowModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.AssetComplianceModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.BuildAnalysisModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.BuildProfileModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.BurstModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ClothModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ContentLoadModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.CoreBusinessMetricsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.CoreModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.DeviceSimulatorModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.DiagnosticsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.EditorToolbarModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.EmbreeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GenericRemoteModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GraphToolkitModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GraphViewModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GraphicsStateCollectionSerializerModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GridAndSnapModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.GridModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.HierarchyModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.LightingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.MathematicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.MediaModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.MultiplayerModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.Physics2DModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.PhysicsCore2DModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.PhysicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.PlayModeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.PresetsUIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ProjectAuditorModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.PropertiesModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.QuickInstallModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.QuickSearchModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SafeModeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SceneTemplateModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SceneViewModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ShaderBuildSettingsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ShaderCompilationModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ShaderFoundryModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.ShaderPreprocessorModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SketchUpModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SpriteMaskModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SpriteShapeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SubstanceModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.SyntaxTreeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TerrainModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TextCoreFontEngineModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TextCoreTextEngineModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TextRenderingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TilemapModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TimelineFoundationModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.TreeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.U2DModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UIAutomationModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UIBuilderModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UIElementsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UIElementsSamplesModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UIToolkitAuthoringModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UmbraModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.UnityConnectModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.VFXModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.VectorGraphicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.VideoModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.XRModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEditor.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ARModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AccessibilityModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AdaptivePerformanceModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AndroidJNIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AnimationModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AssetBundleModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.AudioModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.BurstModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ClothModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ClusterInputModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ClusterRendererModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ContentLoadModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.CoreModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.CrashReportingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.DSPGraphModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.DirectorModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.GIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.GameCenterModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.GraphicsStateCollectionSerializerModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.GridModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.HierarchyCoreModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.HotReloadModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.IMGUIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.IdentifiersModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ImageConversionModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.InputForUIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.InputLegacyModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.InputModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.InsightsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.JSONSerializeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.LocalizationModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ManagedKernelModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.MarshallingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.MathematicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.MultiplayerModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ParticleSystemModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.PerformanceReportingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.Physics2DModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.PhysicsBackendPhysXModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.PhysicsCore2DModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.PhysicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.PropertiesModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.RenderAs2DModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ScreenCaptureModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ScriptingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.ShaderVariantAnalyticsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.SpriteMaskModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.SpriteShapeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.StreamingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.SubstanceModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.SubsystemsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TLSModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TerrainModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TerrainPhysicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TetgenModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TextCoreFontEngineModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TextCoreTextEngineModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TextRenderingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TilemapModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.TimelineFoundationModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.U2DRuntimeModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UIElementsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UIModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UmbraModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityAnalyticsCommonModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityAnalyticsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityConnectModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityConsentModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityCurlModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestAssetBundleModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestAudioModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestTextureModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestWWWModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.VFXModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.VectorGraphicsModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.VehiclesModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.VideoModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.VirtualTexturingModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.WindModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.XRModule.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/Managed/UnityEngine/UnityEngine.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/Extensions/2.0.0/System.Runtime.InteropServices.WindowsRuntime.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.ComponentModel.Composition.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Core.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Data.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Drawing.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.IO.Compression.FileSystem.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Net.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Numerics.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Runtime.Serialization.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.ServiceModel.Web.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Transactions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Web.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Windows.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Xml.Linq.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Xml.Serialization.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.Xml.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/mscorlib.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/Microsoft.Win32.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.AppContext.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Buffers.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Collections.Concurrent.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Collections.NonGeneric.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Collections.Specialized.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Collections.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.ComponentModel.EventBasedAsync.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.ComponentModel.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.ComponentModel.TypeConverter.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.ComponentModel.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Console.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Data.Common.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.Contracts.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.Debug.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.FileVersionInfo.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.Process.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.StackTrace.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.TextWriterTraceListener.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.Tools.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.TraceSource.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Diagnostics.Tracing.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Drawing.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Dynamic.Runtime.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Globalization.Calendars.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Globalization.Extensions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Globalization.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.Compression.ZipFile.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.Compression.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.FileSystem.DriveInfo.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.FileSystem.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.FileSystem.Watcher.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.FileSystem.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.IsolatedStorage.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.MemoryMappedFiles.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.Pipes.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.UnmanagedMemoryStream.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.IO.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Linq.Expressions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Linq.Parallel.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Linq.Queryable.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Linq.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Memory.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.Http.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.NameResolution.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.NetworkInformation.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.Ping.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.Requests.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.Security.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.Sockets.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.WebHeaderCollection.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.WebSockets.Client.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Net.WebSockets.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Numerics.Vectors.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.ObjectModel.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.DispatchProxy.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.Emit.ILGeneration.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.Emit.Lightweight.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.Emit.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.Extensions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Reflection.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Resources.Reader.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Resources.ResourceManager.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Resources.Writer.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.CompilerServices.VisualC.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Extensions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Handles.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.InteropServices.RuntimeInformation.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.InteropServices.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Numerics.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Serialization.Formatters.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Serialization.Json.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Serialization.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.Serialization.Xml.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Runtime.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Claims.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Cryptography.Algorithms.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Cryptography.Csp.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Cryptography.Encoding.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Cryptography.Primitives.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Cryptography.X509Certificates.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.Principal.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Security.SecureString.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Text.Encoding.Extensions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Text.Encoding.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Text.RegularExpressions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.Overlapped.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.Tasks.Extensions.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.Tasks.Parallel.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.Tasks.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.Thread.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.ThreadPool.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.Timer.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.ValueTuple.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.ReaderWriter.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XDocument.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XPath.XDocument.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XPath.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlDocument.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlSerializer.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/NetStandard/ref/2.1.0/netstandard.dll"
+-r:"C:/Unity/6000.6.3f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll"
+-r:"Library/PackageCache/com.unity.ai.assistant@ceb45b7b3ebd/Modules/Unity.AI.Toolkit.Sdk/Editor/AiEditorToolsSdk.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/TextMateSharp/Onigwrap/OnigwrapPlastic.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/TextMateSharp/TextMateSharpPlastic.Grammars.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/TextMateSharp/TextMateSharpPlastic.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/Unity.Plastic.Antlr3.Runtime.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/Unity.Plastic.Newtonsoft.Json.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/log4netPlastic.dll"
+-r:"Library/PackageCache/com.unity.collab-proxy@4628d2ba6ea4/Lib/Editor/unityplastic.dll"
+-r:"Library/PackageCache/com.unity.collections@10fff0607388/Unity.Collections.LowLevel.ILSupport/Unity.Collections.LowLevel.ILSupport.dll"
+-r:"Library/PackageCache/com.unity.ext.nunit@0198eae3b53e/net472/unity-custom/nunit.framework.dll"
+-r:"Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff/Mono.Cecil.dll"
+-r:"Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64/Runtime/Newtonsoft.Json.dll"
+-r:"Library/PackageCache/com.unity.pipeline@62c08c808737/Runtime/Plugins/CodeAnalysis/UnityPipeline.Microsoft.CodeAnalysis.CSharp.dll"
+-r:"Library/PackageCache/com.unity.pipeline@62c08c808737/Runtime/Plugins/CodeAnalysis/UnityPipeline.Microsoft.CodeAnalysis.dll"
+-r:"Library/PackageCache/com.unity.pipeline@62c08c808737/Runtime/Plugins/CodeAnalysis/UnityPipeline.System.Collections.Immutable.dll"
+-r:"Library/PackageCache/com.unity.pipeline@62c08c808737/Runtime/Plugins/CodeAnalysis/UnityPipeline.System.Reflection.Metadata.dll"
+-r:"Library/PackageCache/com.unity.pipeline@62c08c808737/Runtime/Plugins/CodeAnalysis/UnityPipeline.System.Runtime.CompilerServices.Unsafe.dll"
+-r:"Library/PackageCache/com.unity.testtools.codecoverage@19a841221620/lib/ReportGenerator/ReportGeneratorMerged.dll"
+-r:"Library/PackageCache/com.unity.visualscripting@4edfcc09512f/Editor/VisualScripting.Core/Dependencies/DotNetZip/Unity.VisualScripting.IonicZip.dll"
+-r:"Library/PackageCache/com.unity.visualscripting@4edfcc09512f/Editor/VisualScripting.Core/Dependencies/YamlDotNet/Unity.VisualScripting.YamlDotNet.dll"
+-r:"Library/PackageCache/com.unity.visualscripting@4edfcc09512f/Editor/VisualScripting.Core/EditorAssetResources/Unity.VisualScripting.TextureAssets.dll"
+-r:"Library/PackageCache/com.unity.visualscripting@4edfcc09512f/Runtime/VisualScripting.Flow/Dependencies/NCalc/Unity.VisualScripting.Antlr3.Runtime.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.Collections.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.InputSystem.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.RenderPipelines.Core.Runtime.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.RenderPipelines.HighDefinition.Runtime.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.ref.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.ref.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/analyzers/dotnet/roslyn4.0/cs/Microsoft.Extensions.Logging.Generators.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/BCLExtensions/TargetingPacks/netstandard2.1/analyzers/dotnet/roslyn4.0/cs/System.Text.Json.SourceGeneration.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/Tools/BuildPipeline/Unity.Analyzers.Common/Unity.Analyzers.Common.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/Tools/BuildPipeline/Unity.Analyzers.LongLiving/Unity.Analyzers.LongLiving.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/Tools/BuildPipeline/Unity.SourceGenerators/Unity.Properties.SourceGenerator.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/Tools/BuildPipeline/Unity.SourceGenerators/Unity.SourceGenerators.dll"
+-analyzer:"C:/Unity/6000.6.3f1/Editor/Data/Tools/BuildPipeline/Unity.SourceGenerators/Unity.UIToolkit.SourceGenerator.dll"
+"Assets/_Project/Scripts/Audio/AudioManager.cs"
+"Assets/_Project/Scripts/Audio/CarnaticSwaraLibrary.cs"
+"Assets/_Project/Scripts/Audio/RegionalSoundscapeManager.cs"
+"Assets/_Project/Scripts/Audio/SurfaceAudioController.cs"
+"Assets/_Project/Scripts/Audio/WWAudioMixerRef.cs"
+"Assets/_Project/Scripts/Audio/WildlifeAudioObserver.cs"
+"Assets/_Project/Scripts/AutoRickshawPhysicsController.cs"
+"Assets/_Project/Scripts/Camera/CameraController.cs"
+"Assets/_Project/Scripts/Campaign/EndingController.cs"
+"Assets/_Project/Scripts/Campaign/QuestEndingBridge.cs"
+"Assets/_Project/Scripts/Campaign/SangamHorizonsExpansion.cs"
+"Assets/_Project/Scripts/Characters/CharacterAttirePhysicsManager.cs"
+"Assets/_Project/Scripts/Characters/CharacterIdleVariationController.cs"
+"Assets/_Project/Scripts/Characters/CharacterLookAtController.cs"
+"Assets/_Project/Scripts/Characters/CharacterPrefabCatalog.cs"
+"Assets/_Project/Scripts/Characters/CharacterProceduralEmoteAnimator.cs"
+"Assets/_Project/Scripts/Characters/CharacterRagdollController.cs"
+"Assets/_Project/Scripts/Characters/PlayerVisualState.cs"
+"Assets/_Project/Scripts/Core/AssetManager.cs"
+"Assets/_Project/Scripts/Core/CampaignFlow.cs"
+"Assets/_Project/Scripts/Core/GameManager.cs"
+"Assets/_Project/Scripts/Core/ProgressSnapshotStore.cs"
+"Assets/_Project/Scripts/Core/SaveManager.cs"
+"Assets/_Project/Scripts/Core/SaveMigrator.cs"
+"Assets/_Project/Scripts/Core/SaveSystem.cs"
+"Assets/_Project/Scripts/Data/ArtisanContent.cs"
+"Assets/_Project/Scripts/Data/ChennaiOpeningContent.cs"
+"Assets/_Project/Scripts/Data/ChettinadMansionContent.cs"
+"Assets/_Project/Scripts/Data/ClueData.cs"
+"Assets/_Project/Scripts/Data/CookingContent.cs"
+"Assets/_Project/Scripts/Data/FarmContent.cs"
+"Assets/_Project/Scripts/Data/FishermanContent.cs"
+"Assets/_Project/Scripts/Data/GameDataCatalog.cs"
+"Assets/_Project/Scripts/Data/ItemData.cs"
+"Assets/_Project/Scripts/Data/LivestockContent.cs"
+"Assets/_Project/Scripts/Data/MainCharacterData.cs"
+"Assets/_Project/Scripts/Data/MamallapuramShoreContent.cs"
+"Assets/_Project/Scripts/Data/NilgirisSanctuaryContent.cs"
+"Assets/_Project/Scripts/Data/PichavaramContent.cs"
+"Assets/_Project/Scripts/Data/QuestData.cs"
+"Assets/_Project/Scripts/Data/RecipeData.cs"
+"Assets/_Project/Scripts/Data/SangamHorizonsContent.cs"
+"Assets/_Project/Scripts/Data/ThanjavurDeltaContent.cs"
+"Assets/_Project/Scripts/Data/WoodcutterContent.cs"
+"Assets/_Project/Scripts/Diagnostics/MasterRuntimeFeatureValidator.cs"
+"Assets/_Project/Scripts/Diagnostics/RegionalSceneManager.Dialogue.cs"
+"Assets/_Project/Scripts/Display/DisplaySettingsManager.cs"
+"Assets/_Project/Scripts/Economy/VendorInteraction.cs"
+"Assets/_Project/Scripts/Economy/VendorSystem.cs"
+"Assets/_Project/Scripts/Environment/AutoAudioPropagation.cs"
+"Assets/_Project/Scripts/Environment/MonsoonalWaterSystem.cs"
+"Assets/_Project/Scripts/Environment/PuddleDecalController.cs"
+"Assets/_Project/Scripts/Environment/TimeAndWeatherManager.cs"
+"Assets/_Project/Scripts/Gameplay/AgricultureSystem.cs"
+"Assets/_Project/Scripts/Gameplay/ArtisanDefinition.cs"
+"Assets/_Project/Scripts/Gameplay/ArtisanGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/ArtisanResourceNodeInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/ArtisanState.cs"
+"Assets/_Project/Scripts/Gameplay/ArtisanStationInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/ArtisanVendorInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/CookingCatalog.cs"
+"Assets/_Project/Scripts/Gameplay/CookingGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/CookingHearthInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/CookingPrepStationInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/CookingState.cs"
+"Assets/_Project/Scripts/Gameplay/CookingStorageInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/CookingVendorInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/CrabTrapInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/DairyChurnInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FarmGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/FarmRoutineInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FarmVendorInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FishermanDryingRackInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FishermanGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/FishermanRoutineInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FishermanState.cs"
+"Assets/_Project/Scripts/Gameplay/FishermanVendorInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FishingSpotInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/FishingWaterDefinition.cs"
+"Assets/_Project/Scripts/Gameplay/GameplayContentRegistry.cs"
+"Assets/_Project/Scripts/Gameplay/GameplayEventBus.cs"
+"Assets/_Project/Scripts/Gameplay/GameplayEventInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/GameplayRegionBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/LivestockDefinition.cs"
+"Assets/_Project/Scripts/Gameplay/LivestockGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/LivestockPenInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/LivestockRoutineInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/LivestockState.cs"
+"Assets/_Project/Scripts/Gameplay/LivestockVendorInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/MarketCatalog.cs"
+"Assets/_Project/Scripts/Gameplay/MarketEconomyManager.cs"
+"Assets/_Project/Scripts/Gameplay/MarketGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/PhotoModeController.cs"
+"Assets/_Project/Scripts/Gameplay/PlayerShopStallInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/PlayerVitalsManager.cs"
+"Assets/_Project/Scripts/Gameplay/WholesaleOrderBoardInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/WoodcutterGameplayBootstrap.cs"
+"Assets/_Project/Scripts/Gameplay/WoodcutterRoutineInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/WoodcutterState.cs"
+"Assets/_Project/Scripts/Gameplay/WoodcutterStationInteractable.cs"
+"Assets/_Project/Scripts/Gameplay/WoodcutterVendorInteractable.cs"
+"Assets/_Project/Scripts/Geography/RegionCell.cs"
+"Assets/_Project/Scripts/Geography/StateMapCameraController.cs"
+"Assets/_Project/Scripts/Geography/StateMapHUDController.cs"
+"Assets/_Project/Scripts/Geography/StateMapRegionMarker.cs"
+"Assets/_Project/Scripts/Geography/TamilNaduGeoReference.cs"
+"Assets/_Project/Scripts/Geography/TamilNaduMapData.cs"
+"Assets/_Project/Scripts/Geography/TamilNaduStateMapBootstrap.cs"
+"Assets/_Project/Scripts/Geography/TamilNaduStateMapView.cs"
+"Assets/_Project/Scripts/Geography/TamilPlaceNames.cs"
+"Assets/_Project/Scripts/Inventory/CraftingHistory.cs"
+"Assets/_Project/Scripts/Inventory/CraftingManager.cs"
+"Assets/_Project/Scripts/Inventory/InventoryManager.cs"
+"Assets/_Project/Scripts/Inventory/RegionalCraftingSystem.cs"
+"Assets/_Project/Scripts/Investigation/AcousticPillarInteractable.cs"
+"Assets/_Project/Scripts/Investigation/AcousticPillarPuzzle.cs"
+"Assets/_Project/Scripts/Investigation/DiscoveryLog.cs"
+"Assets/_Project/Scripts/Investigation/HiddenArtifactPickup.cs"
+"Assets/_Project/Scripts/Investigation/InvestigationManager.cs"
+"Assets/_Project/Scripts/Investigation/NavagrahaPedestalInteractable.cs"
+"Assets/_Project/Scripts/Investigation/NavagrahaShadowPuzzle.cs"
+"Assets/_Project/Scripts/Investigation/PuzzleStateStore.cs"
+"Assets/_Project/Scripts/Investigation/StoneMechanism.cs"
+"Assets/_Project/Scripts/Investigation/TempleFolklorePuzzleController.cs"
+"Assets/_Project/Scripts/Localization/LocalizationManager.cs"
+"Assets/_Project/Scripts/Localization/LocalizedFontProvider.cs"
+"Assets/_Project/Scripts/Localization/LocalizedText.cs"
+"Assets/_Project/Scripts/Monitoring/IncidentJournal.cs"
+"Assets/_Project/Scripts/Monitoring/PerformanceDetector.cs"
+"Assets/_Project/Scripts/Monitoring/RemediationEngine.cs"
+"Assets/_Project/Scripts/Monitoring/RuntimeMonitor.cs"
+"Assets/_Project/Scripts/Monitoring/RuntimeMonitorInstaller.cs"
+"Assets/_Project/Scripts/NPC/HubNPCController.cs"
+"Assets/_Project/Scripts/NPC/MainCharacterRegistry.cs"
+"Assets/_Project/Scripts/NPC/NPCActivityAnchor.cs"
+"Assets/_Project/Scripts/NPC/NPCAnimationDriver.cs"
+"Assets/_Project/Scripts/NPC/NPCCharacter.cs"
+"Assets/_Project/Scripts/NPC/NPCInteractionLog.cs"
+"Assets/_Project/Scripts/NPC/NPCMemoryStore.cs"
+"Assets/_Project/Scripts/NPC/NPCNavigationController.cs"
+"Assets/_Project/Scripts/NPC/NPCPerformanceTierManager.cs"
+"Assets/_Project/Scripts/NPC/NPCRoutineBootstrap.cs"
+"Assets/_Project/Scripts/NPC/NPCScheduleAction.cs"
+"Assets/_Project/Scripts/NPC/NPCScheduleManager.cs"
+"Assets/_Project/Scripts/NPC/NPCSocialCatalog.cs"
+"Assets/_Project/Scripts/NPC/NPCSocialManager.cs"
+"Assets/_Project/Scripts/NPC/NPCSocietyManager.cs"
+"Assets/_Project/Scripts/NPC/NPCState.cs"
+"Assets/_Project/Scripts/NPC/NPCStateMachine.cs"
+"Assets/_Project/Scripts/NPC/NPCVoiceBarkPlayer.cs"
+"Assets/_Project/Scripts/NPC/NPCWallet.cs"
+"Assets/_Project/Scripts/Online/AuthService.cs"
+"Assets/_Project/Scripts/Online/BackendConnectionConfig.cs"
+"Assets/_Project/Scripts/Online/BackendFailoverManager.cs"
+"Assets/_Project/Scripts/Online/CloudSaveManager.cs"
+"Assets/_Project/Scripts/Online/CoopLobbyUI.cs"
+"Assets/_Project/Scripts/Online/MiniJson.cs"
+"Assets/_Project/Scripts/Online/MultiplayerSocialManager.cs"
+"Assets/_Project/Scripts/Online/PlayerTradeManager.cs"
+"Assets/_Project/Scripts/Online/RealtimeManager.cs"
+"Assets/_Project/Scripts/Online/RoomWorldStateSnapshot.cs"
+"Assets/_Project/Scripts/Online/SocketIOClient.cs"
+"Assets/_Project/Scripts/Persistence/WorldPersistenceManager.cs"
+"Assets/_Project/Scripts/Persistence/WorldStateData.cs"
+"Assets/_Project/Scripts/Photography/PhotoJournal.cs"
+"Assets/_Project/Scripts/Photography/PhotoTarget.cs"
+"Assets/_Project/Scripts/Physics/AntigravityBodyState.cs"
+"Assets/_Project/Scripts/Physics/AntigravityPhysicsPersistence.cs"
+"Assets/_Project/Scripts/Physics/AntigravityZoneManager.cs"
+"Assets/_Project/Scripts/Physics/GravityFieldSolver.cs"
+"Assets/_Project/Scripts/Platform/SteamManager.cs"
+"Assets/_Project/Scripts/Player/FootIkSolverJob.cs"
+"Assets/_Project/Scripts/Player/IInteractable.cs"
+"Assets/_Project/Scripts/Player/InputBindingManager.cs"
+"Assets/_Project/Scripts/Player/InputManager.cs"
+"Assets/_Project/Scripts/Player/PlayerAnimationStateController.cs"
+"Assets/_Project/Scripts/Player/PlayerAppearanceManager.cs"
+"Assets/_Project/Scripts/Player/PlayerEmoteController.cs"
+"Assets/_Project/Scripts/Player/PlayerIKRiggedController.cs"
+"Assets/_Project/Scripts/Player/PlayerInputHandler.cs"
+"Assets/_Project/Scripts/Player/PlayerInteractor.cs"
+"Assets/_Project/Scripts/Player/PlayerManager.cs"
+"Assets/_Project/Scripts/Player/PlayerMovement.cs"
+"Assets/_Project/Scripts/Player/VeshtiClothPhysicsController.cs"
+"Assets/_Project/Scripts/Profiling/BenchmarkSceneBootstrapper.cs"
+"Assets/_Project/Scripts/Profiling/M8FullGameplayBenchmarkController.cs"
+"Assets/_Project/Scripts/Profiling/M8Step3FullGameplayController.cs"
+"Assets/_Project/Scripts/Profiling/NilgirisPhysicsBenchmark.cs"
+"Assets/_Project/Scripts/Profiling/PerformanceBenchmarkManager.cs"
+"Assets/_Project/Scripts/Profiling/PerformanceTelemetryOverlay.cs"
+"Assets/_Project/Scripts/Prototypes/CholaMaritimeTacticsManager.cs"
+"Assets/_Project/Scripts/Prototypes/MadrasCyberpunkDialogueEngine.cs"
+"Assets/_Project/Scripts/QA/CharacterRuntimeSmokeTest.cs"
+"Assets/_Project/Scripts/QA/DirectionalLightAudit.cs"
+"Assets/_Project/Scripts/QA/QAStateMapCapture.cs"
+"Assets/_Project/Scripts/QA/QAVisualDiagnostics.cs"
+"Assets/_Project/Scripts/QA/RuntimeAutomatedSmokeTest.cs"
+"Assets/_Project/Scripts/QA/RuntimeEcologyAcceptanceTest.cs"
+"Assets/_Project/Scripts/QA/RuntimeVisualDiagnostics.cs"
+"Assets/_Project/Scripts/QA/StandaloneSmokeTest.cs"
+"Assets/_Project/Scripts/QA/ZeroGAssetAuditTool.cs"
+"Assets/_Project/Scripts/Quality/GraphicsPerformanceManager.cs"
+"Assets/_Project/Scripts/Quality/MemoryManager.cs"
+"Assets/_Project/Scripts/Quality/QualityPresetManager.cs"
+"Assets/_Project/Scripts/Quests/QuestManager.cs"
+"Assets/_Project/Scripts/RealWorldSurfaceBridge.cs"
+"Assets/_Project/Scripts/Traversal/RegionalTravelManager.cs"
+"Assets/_Project/Scripts/Traversal/TravelEncounterSystem.cs"
+"Assets/_Project/Scripts/UI/AgricultureMoistureHUD.cs"
+"Assets/_Project/Scripts/UI/ArtisanStatusHUD.cs"
+"Assets/_Project/Scripts/UI/CinematicIntroController.cs"
+"Assets/_Project/Scripts/UI/ConfirmationDialog.cs"
+"Assets/_Project/Scripts/UI/CookingStatusHUD.cs"
+"Assets/_Project/Scripts/UI/CreditsUI.cs"
+"Assets/_Project/Scripts/UI/DialogueUI.cs"
+"Assets/_Project/Scripts/UI/FishermanStatusHUD.cs"
+"Assets/_Project/Scripts/UI/ForestryStatusHUD.cs"
+"Assets/_Project/Scripts/UI/GameModeSelectionUI.cs"
+"Assets/_Project/Scripts/UI/GameplayJournalUI.cs"
+"Assets/_Project/Scripts/UI/HUDManager.cs"
+"Assets/_Project/Scripts/UI/HighRealismInterfacePatch.cs"
+"Assets/_Project/Scripts/UI/HighRealismTitleLayout.cs"
+"Assets/_Project/Scripts/UI/InGameMiniMapCompass.cs"
+"Assets/_Project/Scripts/UI/InGamePauseMenuUI.cs"
+"Assets/_Project/Scripts/UI/IntroductionTutorialUI.cs"
+"Assets/_Project/Scripts/UI/LivestockStatusHUD.cs"
+"Assets/_Project/Scripts/UI/LoginUI.cs"
+"Assets/_Project/Scripts/UI/MainMenuAnimator.cs"
+"Assets/_Project/Scripts/UI/MarketEconomyHUD.cs"
+"Assets/_Project/Scripts/UI/MarketShopUI.cs"
+"Assets/_Project/Scripts/UI/MenuButtonAnimator.cs"
+"Assets/_Project/Scripts/UI/MultiplayerChatHUD.cs"
+"Assets/_Project/Scripts/UI/MultiplayerSocialUI.cs"
+"Assets/_Project/Scripts/UI/NPCSocialHUD.cs"
+"Assets/_Project/Scripts/UI/NPCSocialUI.cs"
+"Assets/_Project/Scripts/UI/ObjectiveTrackerHUD.cs"
+"Assets/_Project/Scripts/UI/PlayerVitalsHUD.cs"
+"Assets/_Project/Scripts/UI/SaveManagementUI.cs"
+"Assets/_Project/Scripts/UI/SavedGamesUI.cs"
+"Assets/_Project/Scripts/UI/SettingsMenuController.cs"
+"Assets/_Project/Scripts/UI/SettingsMenuUI.cs"
+"Assets/_Project/Scripts/UI/StateMapUI.cs"
+"Assets/_Project/Scripts/UI/TitleMenuController.cs"
+"Assets/_Project/Scripts/UI/VendorUI.cs"
+"Assets/_Project/Scripts/UI/WildlifeViewfinderHUD.cs"
+"Assets/_Project/Scripts/Vegetation/CropInstance.cs"
+"Assets/_Project/Scripts/Vegetation/FarmPlot.cs"
+"Assets/_Project/Scripts/Vegetation/FruitTreeInstance.cs"
+"Assets/_Project/Scripts/Vegetation/PlantCategory.cs"
+"Assets/_Project/Scripts/Vegetation/PlantDefinition.cs"
+"Assets/_Project/Scripts/Vegetation/TimberSpeciesDefinition.cs"
+"Assets/_Project/Scripts/Vegetation/TimberTreeInstance.cs"
+"Assets/_Project/Scripts/Vegetation/VegetationManager.cs"
+"Assets/_Project/Scripts/Vehicles/RoyalEnfieldPhysicsController.cs"
+"Assets/_Project/Scripts/Wildlife/AnimalAIController.cs"
+"Assets/_Project/Scripts/Wildlife/NilgiriTahrBehavior.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeDefinition.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeEcologySystem.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeEntity.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeFoodSource.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeGroup.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeHabitatZone.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeManager.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeNavigationController.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifePopulationState.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeSimulation.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeSpawner.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeSpecies.cs"
+"Assets/_Project/Scripts/Wildlife/WildlifeWaterSource.cs"
+"Assets/_Project/Scripts/World/AncientTempleLevelController.cs"
+"Assets/_Project/Scripts/World/ArrivalTrigger.cs"
+"Assets/_Project/Scripts/World/CoopWorldSync.cs"
+"Assets/_Project/Scripts/World/CulturalObjectCatalog.cs"
+"Assets/_Project/Scripts/World/KeyLockedDoor.cs"
+"Assets/_Project/Scripts/World/MansionPuzzleController.cs"
+"Assets/_Project/Scripts/World/MonsoonRoadWetnessController.cs"
+"Assets/_Project/Scripts/World/NavMeshSceneLink.cs"
+"Assets/_Project/Scripts/World/PichavaramWaterOptimization.cs"
+"Assets/_Project/Scripts/World/RegionUnlocks.cs"
+"Assets/_Project/Scripts/World/RegionalClimateProfile.cs"
+"Assets/_Project/Scripts/World/RegionalClimateSystem.cs"
+"Assets/_Project/Scripts/World/RegionalSceneManager.cs"
+"Assets/_Project/Scripts/World/TamilNaduGeography.cs"
+"Assets/_Project/Scripts/World/TamilNaduSeason.cs"
+"Assets/_Project/Scripts/World/TimeOfDayManager.cs"
+"Assets/_Project/Scripts/World/TrafficSystem.cs"
+"Assets/_Project/Scripts/World/WeatherSystem.cs"
+"Assets/_Project/Scripts/World/WorldSimulationDebugOverlay.cs"
+"Assets/_Project/Scripts/World/WorldStreamingManager.cs"
+"Assets/_Project/Scripts/World/WorldTimeSystem.cs"
+-langversion:9.0
+/deterministic
+/optimize+
+/debug:portable
+/nologo
+/RuntimeMetadataVersion:v4.0.30319
+/nowarn:0169
+/nowarn:0649
+/nowarn:0282
+/nowarn:1701
+/nowarn:1702
+/utf8output
+/preferreduilang:en-US
+/additionalfile:"Library/Bee/artifacts/1900b0aE.dag/WhisperingWilds.UnityAdditionalFile.txt"
+##### Custom Environment Variables
+DOTNET_HOST_PATH=C:\Unity\6000.6.3f1\Editor\Data\DotNetSdk\dotnet.exe
+DOTNET_MULTILEVEL_LOOKUP=0
+DOTNET_SYSTEM_GLOBALIZATION_USENLS=1
+##### ExitCode
+1
+##### Output
+Assets\_Project\Scripts\Online\CoopLobbyUI.cs(82,28): error CS0111: Type 'CoopLobbyUI' already defines a member called 'Hide' with the same parameter types
+*** Tundra build failed (5.63 seconds), 2 items updated, 1979 evaluated
+Assets\_Project\Scripts\Online\CoopLobbyUI.cs(82,28): error CS0111: Type 'CoopLobbyUI' already defines a member called 'Hide' with the same parameter types
+Scripts have compiler errors.
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 1

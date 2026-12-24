@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="52" result="Passed" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:33Z" duration="18.8733555">
+  <test-suite type="TestSuite" id="1067" name="The Whispering Wilds" fullname="The Whispering Wilds" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:33Z" duration="18.873356" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1130" name="WhisperingWilds.Tests.PlayMode.dll" fullname="C:/Users/mohan/.gemini/antigravity/scratch/whispering-wilds/unity/Library/ScriptAssemblies/WhisperingWilds.Tests.PlayMode.dll" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:33Z" duration="18.854796" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="15364" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+      <test-suite type="TestSuite" id="1131" name="WhisperingWilds" fullname="WhisperingWilds" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:33Z" duration="18.852831" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+        <test-suite type="TestSuite" id="1132" name="Tests" fullname="WhisperingWilds.Tests" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:33Z" duration="18.851409" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+          <test-suite type="TestSuite" id="1133" name="PlayMode" fullname="WhisperingWilds.Tests.PlayMode" runstate="Runnable" testcasecount="52" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:33Z" duration="18.849621" total="52" passed="52" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+            <test-suite type="TestFixture" id="1071" name="CampaignProgressionTests" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.482106" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+
+IgnoreFailingMessages:true
+]]></output>
+              <test-case id="1089" name="CampaignFlow_ResetCampaign_ResetsAllSystems" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.CampaignFlow_ResetCampaign_ResetsAllSystems" methodname="CampaignFlow_ResetCampaign_ResetsAllSystems" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="466388298" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.147875" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00FF99><b>[RegionUnlocks]</b></color> Destination opened: chettinad
+<color=#FFD700><b>[Investigation]</b></color> DISCOVERED CLUE: Murugan's Tea Ledger (Document)
+]]></output>
+              </test-case>
+              <test-case id="1094" name="ChennaiContent_HasClues" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.ChennaiContent_HasClues" methodname="ChennaiContent_HasClues" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1643139835" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.008405" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1090" name="EndingController_EvaluateEnding_ReturnsFallbackC_WhenNoProgress" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.EndingController_EvaluateEnding_ReturnsFallbackC_WhenNoProgress" methodname="EndingController_EvaluateEnding_ReturnsFallbackC_WhenNoProgress" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1620845637" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.024090" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#888888><b>[Ending]</b></color> ENDING C: The Shadowed Sanctuary (fallback)
+]]></output>
+              </test-case>
+              <test-case id="1091" name="EndingController_ResetForNewGame_ClearsState" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.EndingController_ResetForNewGame_ClearsState" methodname="EndingController_ResetForNewGame_ClearsState" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1941246879" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.009060" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1092" name="EndingController_SnapshotAndRestore_PreservesState" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.EndingController_SnapshotAndRestore_PreservesState" methodname="EndingController_SnapshotAndRestore_PreservesState" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1781464254" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.010712" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1093" name="GameplayContentRegistry_AllRegions_Initialized" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.GameplayContentRegistry_AllRegions_Initialized" methodname="GameplayContentRegistry_AllRegions_Initialized" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="25922005" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.004650" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1096" name="IntroPreference_CanBeDisabled" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.IntroPreference_CanBeDisabled" methodname="IntroPreference_CanBeDisabled" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="418749523" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.006026" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1095" name="IntroPreference_DefaultPlaysIntro" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.IntroPreference_DefaultPlaysIntro" methodname="IntroPreference_DefaultPlaysIntro" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1099611008" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.003501" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1078" name="InvestigationManager_DiscoverClueById_RecordsClue" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.InvestigationManager_DiscoverClueById_RecordsClue" methodname="InvestigationManager_DiscoverClueById_RecordsClue" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="201001918" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.005246" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#FFD700><b>[Investigation]</b></color> DISCOVERED CLUE: Murugan's Tea Ledger (Document)
+]]></output>
+              </test-case>
+              <test-case id="1079" name="InvestigationManager_DuplicateClue_ReturnsFalse" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.InvestigationManager_DuplicateClue_ReturnsFalse" methodname="InvestigationManager_DuplicateClue_ReturnsFalse" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1502158405" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.004852" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#FFD700><b>[Investigation]</b></color> DISCOVERED CLUE: Murugan's Tea Ledger (Document)
+]]></output>
+              </test-case>
+              <test-case id="1080" name="InvestigationManager_ResetState_ClearsClues" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.InvestigationManager_ResetState_ClearsClues" methodname="InvestigationManager_ResetState_ClearsClues" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1893202384" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.005251" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#FFD700><b>[Investigation]</b></color> DISCOVERED CLUE: Murugan's Tea Ledger (Document)
+]]></output>
+              </test-case>
+              <test-case id="1098" name="PlayerDataProtection_PlayerPrefs_RestoredAfterTests" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.PlayerDataProtection_PlayerPrefs_RestoredAfterTests" methodname="PlayerDataProtection_PlayerPrefs_RestoredAfterTests" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1501959322" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.004903" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1097" name="PlayerDataProtection_TestSuite_DoesNotDamageRealSave" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.PlayerDataProtection_TestSuite_DoesNotDamageRealSave" methodname="PlayerDataProtection_TestSuite_DoesNotDamageRealSave" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="967883446" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.011383" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1100" name="PlayerPrefsType_Float_PreservedAfterBackupRestore" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.PlayerPrefsType_Float_PreservedAfterBackupRestore" methodname="PlayerPrefsType_Float_PreservedAfterBackupRestore" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="802782896" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.005107" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1105" name="PlayerPrefsType_GamePreferences_NotCorruptedByQA" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.PlayerPrefsType_GamePreferences_NotCorruptedByQA" methodname="PlayerPrefsType_GamePreferences_NotCorruptedByQA" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="413375355" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.004497" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1099" name="PlayerPrefsType_Int_PreservedAfterBackupRestore" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.PlayerPrefsType_Int_PreservedAfterBackupRestore" methodname="PlayerPrefsType_Int_PreservedAfterBackupRestore" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="994474429" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.003954" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1102" name="PlayerPrefsType_NonExistentKey_DeletedAfterRestore" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.PlayerPrefsType_NonExistentKey_DeletedAfterRestore" methodname="PlayerPrefsType_NonExistentKey_DeletedAfterRestore" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1048909893" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.003390" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1101" name="PlayerPrefsType_String_PreservedAfterBackupRestore" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.PlayerPrefsType_String_PreservedAfterBackupRestore" methodname="PlayerPrefsType_String_PreservedAfterBackupRestore" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="719599594" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.003357" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1104" name="PlayerPrefsType_TearDown_RestoresAfterFailedTest" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.PlayerPrefsType_TearDown_RestoresAfterFailedTest" methodname="PlayerPrefsType_TearDown_RestoresAfterFailedTest" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1470917793" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.003565" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1103" name="PlayerPrefsType_TestKey_CleanedUpAfterRestore" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.PlayerPrefsType_TestKey_CleanedUpAfterRestore" methodname="PlayerPrefsType_TestKey_CleanedUpAfterRestore" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1765172875" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.003348" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1076" name="RegionUnlocks_CanUnlockRegion" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.RegionUnlocks_CanUnlockRegion" methodname="RegionUnlocks_CanUnlockRegion" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1753537525" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.004378" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00FF99><b>[RegionUnlocks]</b></color> Destination opened: chettinad
+]]></output>
+              </test-case>
+              <test-case id="1072" name="RegionUnlocks_Chennai_IsUnlockedByDefault" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.RegionUnlocks_Chennai_IsUnlockedByDefault" methodname="RegionUnlocks_Chennai_IsUnlockedByDefault" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1408263450" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.002596" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1077" name="RegionUnlocks_DuplicateUnlock_ReturnsFalse" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.RegionUnlocks_DuplicateUnlock_ReturnsFalse" methodname="RegionUnlocks_DuplicateUnlock_ReturnsFalse" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="968876371" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.005634" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00FF99><b>[RegionUnlocks]</b></color> Destination opened: chettinad
+]]></output>
+              </test-case>
+              <test-case id="1073" name="RegionUnlocks_Pichavaram_UnlockedByDefault" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.RegionUnlocks_Pichavaram_UnlockedByDefault" methodname="RegionUnlocks_Pichavaram_UnlockedByDefault" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="292970281" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.003539" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1075" name="RegionUnlocks_ProgressionOrder_IsCorrectOrder" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.RegionUnlocks_ProgressionOrder_IsCorrectOrder" methodname="RegionUnlocks_ProgressionOrder_IsCorrectOrder" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1482440301" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.003958" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1074" name="RegionUnlocks_ResetForNewGame_ResetsToStartingRegions" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.RegionUnlocks_ResetForNewGame_ResetsToStartingRegions" methodname="RegionUnlocks_ResetForNewGame_ResetsToStartingRegions" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="2084651515" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.008042" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00FF99><b>[RegionUnlocks]</b></color> Destination opened: chettinad
+<color=#00FF99><b>[RegionUnlocks]</b></color> Destination opened: mamallapuram
+<color=#00FF99><b>[RegionUnlocks]</b></color> Destination opened: nilgiris
+]]></output>
+              </test-case>
+              <test-case id="1083" name="SaveSystem_CaptureSnapshot_CreatesValidData" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.SaveSystem_CaptureSnapshot_CreatesValidData" methodname="SaveSystem_CaptureSnapshot_CreatesValidData" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1401074950" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.005594" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1086" name="SaveSystem_CorruptPrimaryWithValidBackup_RecoverFromBackup" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.SaveSystem_CorruptPrimaryWithValidBackup_RecoverFromBackup" methodname="SaveSystem_CorruptPrimaryWithValidBackup_RecoverFromBackup" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1706134841" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.039049" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#FF4444><b>[SaveSystem]</b></color> Primary save is invalid: Malformed JSON: JSON parse error: Invalid value.. Attempting backup...
+<color=#FFCC00><b>[SaveSystem]</b></color> Primary save is corrupt (Malformed JSON: JSON parse error: Invalid value.). Recovered campaign from backup.
+]]></output>
+              </test-case>
+              <test-case id="1085" name="SaveSystem_CorruptSave_ReturnsNull" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.SaveSystem_CorruptSave_ReturnsNull" methodname="SaveSystem_CorruptSave_ReturnsNull" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="2030762507" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.015237" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#FF4444><b>[SaveSystem]</b></color> Primary save is invalid: Malformed JSON: JSON parse error: Invalid value.. Attempting backup...
+<color=#FF4444><b>[SaveSystem]</b></color> Primary save is corrupt (Malformed JSON: JSON parse error: Invalid value.) and backup is unreadable (File not found.).
+]]></output>
+              </test-case>
+              <test-case id="1082" name="SaveSystem_GameSaveData_SchemaVersionIsCorrect" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.SaveSystem_GameSaveData_SchemaVersionIsCorrect" methodname="SaveSystem_GameSaveData_SchemaVersionIsCorrect" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="2053335160" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.003554" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1088" name="SaveSystem_LoadGame_NoSave_ReturnsNull" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.SaveSystem_LoadGame_NoSave_ReturnsNull" methodname="SaveSystem_LoadGame_NoSave_ReturnsNull" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="142103806" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.006928" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[SaveSystem] No save file found.
+]]></output>
+              </test-case>
+              <test-case id="1087" name="SaveSystem_NoSave_HasValidSaveReturnsFalse" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.SaveSystem_NoSave_HasValidSaveReturnsFalse" methodname="SaveSystem_NoSave_HasValidSaveReturnsFalse" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="1022163037" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.004830" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1084" name="SaveSystem_SaveAndLoad_RoundTrip" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.SaveSystem_SaveAndLoad_RoundTrip" methodname="SaveSystem_SaveAndLoad_RoundTrip" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="993155334" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.033855" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00FF88><b>[SaveSystem]</b></color> Save data loaded (schema v5). Remaining appearance changes: 5
+]]></output>
+              </test-case>
+              <test-case id="1081" name="SaveSystem_SaveFilePath_EndsWithExpectedFilename" fullname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests.SaveSystem_SaveFilePath_EndsWithExpectedFilename" methodname="SaveSystem_SaveFilePath_EndsWithExpectedFilename" classname="WhisperingWilds.Tests.PlayMode.CampaignProgressionTests" runstate="Runnable" seed="233883326" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:14Z" duration="0.005214" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1106" name="DairyProductionDiagnosticPlayModeTests" fullname="WhisperingWilds.Tests.PlayMode.DairyProductionDiagnosticPlayModeTests" classname="WhisperingWilds.Tests.PlayMode.DairyProductionDiagnosticPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:18Z" duration="3.302123" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+              <test-case id="1107" name="BuffaloPen_TendedDaily_ReportsProduction" fullname="WhisperingWilds.Tests.PlayMode.DairyProductionDiagnosticPlayModeTests.BuffaloPen_TendedDaily_ReportsProduction" methodname="BuffaloPen_TendedDaily_ReportsProduction" classname="WhisperingWilds.Tests.PlayMode.DairyProductionDiagnosticPlayModeTests" runstate="Runnable" seed="2135479555" result="Passed" start-time="2026-12-07 01:45:14Z" end-time="2026-12-07 01:45:18Z" duration="3.293144" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+<color=#00D2FF><b>[RegionalClimateSystem]</b></color> Loaded climate profile: Chennai Urban Coast (Coastal)
+<color=#FFCC00><b>[WorldTimeSystem]</b></color> Seasonal calendar transition: NortheastMonsoon (வடகிழக்குப் பருவமழை)
+<color=#00D2FF><b>[SettingsMenuController]</b></color> Settings applied (Tier: High, FOV: 75, MasterVol: 0.9, Sens: 1, Shake: True)
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Filter Coffee
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Field Notebook
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Split Firewood Bundle
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Lash Bamboo Poles
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Plane Teak Plank
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Dress Vengai Beam
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Cure Mullet Karuvadu
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Cure Backwater Pearlspot
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Salt-Cure Tiger Prawns
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Cure Kaveri Hilsa Fillet
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Set Clay-Pot Curd
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Churn Fresh Butter
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Simmer Golden Ghee
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Blend Shed Field Compost
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Carve Granite Vilakku
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Dress Ammi-Kallu Stone
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Shape Oiled Relief Slab
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Press Wet Athangudi Tile
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Carve Teak Door Rosette
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Weave Malli String
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Weave Marigold Toranam
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Steep Kadambam Petals
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Grind Idli-Dosa Batter
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Wash & Cut Vegetables
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Grind Ammi Spice Paste
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Clean & Spice Catch
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Steam Idli & Sambar
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Roast Ghee Naati Dosa
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Simmer Ghee Ven Pongal
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Mix Clay-Pot Curd Rice
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Prepare Thanjavur Rice Meal
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Simmer Clay-Pot Meen Kuzhambu
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Roast Karaikudi Prawn Fry
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Fry Country Egg Masala
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Brew Nilgiris Masala Chai
+<color=#00D2FF><b>[Crafting]</b></color> Discovered new regional recipe: Simmer Banana Panchamirtham
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '04_Thanjavur_Delta' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_04_Thanjavur_Delta.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 3 | FAIL: 2 | NOT_TESTED: 8 | BLOCKED: 0 | OPTIONAL: 1
+=======================================================================
+<color=#00D2FF><b>[WorldPersistence]</b></color> Loaded world state from 2026-12-06T19:17:08.1995801Z.
+<color=#FFCC00><b>[WorldTimeSystem]</b></color> Seasonal calendar transition: Summer (கோடைக்காலம்)
+<color=#FFCC00><b>[Farm Bootstrap]</b></color> Thanjavur farm and Arumugam ledger are present.
+<color=#FFCC55><b>[Livestock Bootstrap]</b></color> Thanjavur cattle shed, four pens, dairy churn, bullock cart depot, and Kalaiyarasi cooperative ready.
+<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: 3 plots, 3 crops, 0 fruit trees, 0 timber trees, 0 fishing spots, 0 crab traps, 4 livestock pens, 0 artisan nodes, 0 artisan stations, 1 cooking hearths, 1 prep benches.
+<color=#FFCC00><b>[Offline Catch-Up]</b></color> Player was away for 1.0 real hours -> Advancing world by 1.0 game days.
+<color=#00D2FF><b>[WorldTimeSystem]</b></color> Advancing batch world simulation by 23.25 hours...
+<color=#77DD77><b>[Vegetation]</b></color> Botanical growth simulation advanced by 1.0 days (Season: Summer, RainBonus: 0.00).
+<color=#00D2FF><b>[WeatherSystem]</b></color> Commencing smooth transition: Clear -> HotClear over 10.0s
+<color=#FFCC00><b>[Farm Bootstrap]</b></color> Thanjavur farm and Arumugam ledger are present.
+<color=#FFCC55><b>[Livestock Bootstrap]</b></color> Thanjavur cattle shed, four pens, dairy churn, bullock cart depot, and Kalaiyarasi cooperative ready.
+<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: 3 plots, 3 crops, 0 fruit trees, 0 timber trees, 0 fishing spots, 0 crab traps, 4 livestock pens, 0 artisan nodes, 0 artisan stations, 1 cooking hearths, 1 prep benches.
+[WorldStreamingManager] Region 'chennai' authored no streaming cells. Streaming evaluation is inactive for this region; this is a content gap, not a failure.
+<color=#00D2FF><b>[MemoryManager]</b></color> Configured budget for High: 6144MB (Textures: 2048MB, Meshes: 1024MB)
+<color=#00FF99><b>[GraphicsPerformanceManager]</b></color> Authoritative profile applied: High (High) - ShadowDist: 150m, Budget: 2048MB
+<color=#00D2FF><b>[MemoryManager]</b></color> Configured budget for High: 6144MB (Textures: 2048MB, Meshes: 1024MB)
+[GameManager] Active region: delta
+<color=#FFCC55><b>[Livestock Bootstrap]</b></color> Thanjavur cattle shed, four pens, dairy churn, bullock cart depot, and Kalaiyarasi cooperative ready.
+[DIAG] START pen=delta_pen_murrah_buffalo species=livestock_murrah_buffalo satiety=0 hydration=0 health=0 cleanliness=0 production=0.6178375 ready=0 trough=0.0399998426
+[DIAG] day=1 refilled=True 'Filled the stone cattle trough with cool water (4 pens hydrated).' fed=False 'Need Paddy Straw & Green Fodder to feed Dairy Buffalo. Buy fodder at the cattle shed rack.' watered=True 'Watered Dairy Buffalo from the cattle-shed stone trough.' satiety=0 hydration=0.274999976 health=0 production=0.6178375 ready=0 trough=0.81
+[DIAG] day=2 refilled=True 'Filled the stone cattle trough with cool water (4 pens hydrated).' fed=False 'Need Paddy Straw & Green Fodder to feed Dairy Buffalo. Buy fodder at the cattle shed rack.' watered=True 'Watered Dairy Buffalo from the cattle-shed stone trough.' satiety=0 hydration=0.274999976 health=0 production=0.6178375 ready=0 trough=0.81
+[DIAG] day=3 refilled=True 'Filled the stone cattle trough with cool water (1 pens hydrated).' fed=False 'Need Paddy Straw & Green Fodder to feed Dairy Buffalo. Buy fodder at the cattle shed rack.' watered=True 'Watered Dairy Buffalo from the cattle-shed stone trough.' satiety=0 hydration=0.274999976 health=0 production=0.6178375 ready=0 trough=0.81
+[DIAG] day=4 refilled=True 'Filled the stone cattle trough with cool water (1 pens hydrated).' fed=False 'Need Paddy Straw & Green Fodder to feed Dairy Buffalo. Buy fodder at the cattle shed rack.' watered=True 'Watered Dairy Buffalo from the cattle-shed stone trough.' satiety=0 hydration=0.274999976 health=0 production=0.6178375 ready=0 trough=0.81
+[DIAG] day=5 refilled=True 'Filled the stone cattle trough with cool water (1 pens hydrated).' fed=False 'Need Paddy Straw & Green Fodder to feed Dairy Buffalo. Buy fodder at the cattle shed rack.' watered=True 'Watered Dairy Buffalo from the cattle-shed stone trough.' satiety=0 hydration=0.274999976 health=0 production=0.6178375 ready=0 trough=0.81
+[DIAG] day=6 refilled=True 'Filled the stone cattle trough with cool water (1 pens hydrated).' fed=False 'Need Paddy Straw & Green Fodder to feed Dairy Buffalo. Buy fodder at the cattle shed rack.' watered=True 'Watered Dairy Buffalo from the cattle-shed stone trough.' satiety=0 hydration=0.274999976 health=0 production=0.6178375 ready=0 trough=0.81
+[DIAG] day=7 refilled=True 'Filled the stone cattle trough with cool water (1 pens hydrated).' fed=False 'Need Paddy Straw & Green Fodder to feed Dairy Buffalo. Buy fodder at the cattle shed rack.' watered=True 'Watered Dairy Buffalo from the cattle-shed stone trough.' satiety=0 hydration=0.274999976 health=0 production=0.6178375 ready=0 trough=0.81
+[DIAG] day=8 refilled=True 'Filled the stone cattle trough with cool water (1 pens hydrated).' fed=False 'Need Paddy Straw & Green Fodder to feed Dairy Buffalo. Buy fodder at the cattle shed rack.' watered=True 'Watered Dairy Buffalo from the cattle-shed stone trough.' satiety=0 hydration=0.274999976 health=0 production=0.6178375 ready=0 trough=0.81
+[DIAG] day=9 refilled=True 'Filled the stone cattle trough with cool water (1 pens hydrated).' fed=False 'Need Paddy Straw & Green Fodder to feed Dairy Buffalo. Buy fodder at the cattle shed rack.' watered=True 'Watered Dairy Buffalo from the cattle-shed stone trough.' satiety=0 hydration=0.274999976 health=0 production=0.6178375 ready=0 trough=0.81
+[DIAG] day=10 refilled=True 'Filled the stone cattle trough with cool water (1 pens hydrated).' fed=False 'Need Paddy Straw & Green Fodder to feed Dairy Buffalo. Buy fodder at the cattle shed rack.' watered=True 'Watered Dairy Buffalo from the cattle-shed stone trough.' satiety=0 hydration=0.274999976 health=0 production=0.6178375 ready=0 trough=0.81
+[DIAG] day=11 refilled=True 'Filled the stone cattle trough with cool water (1 pens hydrated).' fed=False 'Need Paddy Straw & Green Fodder to feed Dairy Buffalo. Buy fodder at the cattle shed rack.' watered=True 'Watered Dairy Buffalo from the cattle-shed stone trough.' satiety=0 hydration=0.274999976 health=0 production=0.6178375 ready=0 trough=0.81
+[DIAG] day=12 refilled=True 'Filled the stone cattle trough with cool water (1 pens hydrated).' fed=False 'Need Paddy Straw & Green Fodder to feed Dairy Buffalo. Buy fodder at the cattle shed rack.' watered=True 'Watered Dairy Buffalo from the cattle-shed stone trough.' satiety=0 hydration=0.274999976 health=0 production=0.6178375 ready=0 trough=0.81
+[DIAG] END harvested=False 'Dairy Buffalo has no milk or eggs ready yet (62%).' ready=0 freshMilk 0->0
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1108" name="LivingNPCSocietyPhase6PlayModeTests" fullname="WhisperingWilds.Tests.PlayMode.LivingNPCSocietyPhase6PlayModeTests" classname="WhisperingWilds.Tests.PlayMode.LivingNPCSocietyPhase6PlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-07 01:45:18Z" end-time="2026-12-07 01:45:21Z" duration="3.307692" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1109" name="SevenTamilNaduRegions_RunLivingNPCSocietyCyclesAndTownEconomyUI" fullname="WhisperingWilds.Tests.PlayMode.LivingNPCSocietyPhase6PlayModeTests.SevenTamilNaduRegions_RunLivingNPCSocietyCyclesAndTownEconomyUI" methodname="SevenTamilNaduRegions_RunLivingNPCSocietyCyclesAndTownEconomyUI" classname="WhisperingWilds.Tests.PlayMode.LivingNPCSocietyPhase6PlayModeTests" runstate="Runnable" seed="1955232496" result="Passed" start-time="2026-12-07 01:45:18Z" end-time="2026-12-07 01:45:21Z" duration="3.292171" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '02_Chennai_GeorgeTown' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_02_Chennai_GeorgeTown.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 3 | FAIL: 15 | NOT_TESTED: 6 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+<color=#00FF99><b>[GraphicsPerformanceManager]</b></color> Authoritative profile applied: High (High) - ShadowDist: 150m, Budget: 2048MB
+<color=#00D2FF><b>[MemoryManager]</b></color> Configured budget for High: 6144MB (Textures: 2048MB, Meshes: 1024MB)
+<color=#00FF99><b>[QualityPresetManager]</b></color> Applied preset: High (High) - ShadowDist: 150m, Budget: 2048MB
+[GameManager] Active region: chennai
+<color=#00D2FF><b>[GameManager]</b></color> Game state changed to: Gameplay
+<color=#00D2FF><b>[Quest]</b></color> Accepted quest: First Day in George Town (ஜார்ஜ் டவுனில் முதல் நாள்)
+<color=#00D2FF><b>[LocalizationManager]</b></color> Active language: Tamil (950 keys loaded)
+<color=#00D2FF><b>[GameManager]</b></color> Game state changed to: Paused
+<color=#00D2FF><b>[GameManager]</b></color> Game state changed to: Gameplay
+<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'nilgiris_sanctuary_destiny'
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '04_Thanjavur_Delta' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_04_Thanjavur_Delta.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 4 | FAIL: 2 | NOT_TESTED: 8 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'nilgiris_sanctuary_destiny'
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '03_Pichavaram_Wetlands' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_03_Pichavaram_Wetlands.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 4 | FAIL: 2 | NOT_TESTED: 8 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+[SoundscapeManager] Transitioned to region 'chennai' (George Town Coastal City).
+<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'nilgiris_sanctuary_destiny'
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '05_Chettinad_Mansion' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_05_Chettinad_Mansion.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 4 | FAIL: 2 | NOT_TESTED: 8 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+[GameManager] Active region: chettinad
+<color=#00D2FF><b>[Quest]</b></color> Accepted quest: The House That Remembers (நினைவுகளை காக்கும் வீடு)
+<color=#00FF88><b>[Quest]</b></color> Progress on CHETTINAD_01 - travel_chettinad: 1
+<color=#00D2FF><b>[Quest]</b></color> Advanced to stage 2 for quest: The House That Remembers
+[ArrivalTrigger] Arrival reported for 'location_chettinad_arrival' (Arrival_Chettinad_Street).
+[ArrivalTrigger] Arrival reported for 'location_mansion_entrance' (Arrival_Mansion_Entrance).
+<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'nilgiris_sanctuary_destiny'
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '06_Mamallapuram_Shore' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_06_Mamallapuram_Shore.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 5 | FAIL: 1 | NOT_TESTED: 8 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+[GameManager] Active region: mamallapuram
+<color=#00D2FF><b>[Quest]</b></color> Accepted quest: Echoes Along the Shore (கரையோரத்தின் எதிரொலிகள்)
+<color=#00FF88><b>[Quest]</b></color> Progress on MAMALLAPURAM_01 - travel_mamallapuram: 1
+<color=#00D2FF><b>[Quest]</b></color> Advanced to stage 2 for quest: Echoes Along the Shore
+[ArrivalTrigger] Arrival reported for 'location_mamallapuram_arrival' (Arrival_Mamallapuram_Causeway).
+<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'madurai_meenakshi_sanctuary_destiny'
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '09_Madurai_Meenakshi' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_09_Madurai_Meenakshi.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 6 | FAIL: 2 | NOT_TESTED: 9 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'nilgiris_sanctuary_destiny'
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '07_Nilgiris_Sanctuary' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_07_Nilgiris_Sanctuary.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 4 | FAIL: 3 | NOT_TESTED: 8 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+[SoundscapeManager] Transitioned to region 'mamallapuram' (Shore Temple & Ocean).
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1110" name="M8SceneLoadTelemetryPlayModeTests" fullname="WhisperingWilds.Tests.PlayMode.M8SceneLoadTelemetryPlayModeTests" classname="WhisperingWilds.Tests.PlayMode.M8SceneLoadTelemetryPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-07 01:45:21Z" end-time="2026-12-07 01:45:26Z" duration="4.924105" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1111" name="RealConsecutiveRegionalTransitions_HaveIndependentValidTiming" fullname="WhisperingWilds.Tests.PlayMode.M8SceneLoadTelemetryPlayModeTests.RealConsecutiveRegionalTransitions_HaveIndependentValidTiming" methodname="RealConsecutiveRegionalTransitions_HaveIndependentValidTiming" classname="WhisperingWilds.Tests.PlayMode.M8SceneLoadTelemetryPlayModeTests" runstate="Runnable" seed="43368995" result="Passed" start-time="2026-12-07 01:45:21Z" end-time="2026-12-07 01:45:26Z" duration="4.908113" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'nilgiris_sanctuary_destiny'
+<color=#FFD700><b>[CinematicIntro]</b></color> PlayIntroOnStartup=True
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '00_Boot' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_00_Boot.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 3 | FAIL: 1 | NOT_TESTED: 10 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+<color=#00D2FF><b>[GameManager]</b></color> Game state changed to: MainMenu
+<color=#00D2FF><b>[DisplaySettingsManager]</b></color> 1366x768, mode=BorderlessFullscreen, vSync=True, cap=60, uiScale=Medium (8 modes)
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+<color=#00D2FF><b>[RegionalSceneManager]</b></color> Cold-start campaign entry: Chennai George Town (சென்னை ஜார்ஜ் டவுன்) via '02_Chennai_GeorgeTown'
+<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\whispering_wilds_world_state.json (3 plots, 0 trees, 0 timber trees, 5 fishing spots, 1 crab traps, 4 livestock pens, 6 artisan nodes, 2 curing stations, 5 hearths, 5 prep benches, 0).
+[CloudSaveManager] Cloud sync unavailable (no backend endpoint / no signed-in user). Continuing with local persistence only.
+[CloudSaveManager] World state sync skipped — cloud not configured. World state remains local-only.
+<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: 0 plots, 0 crops, 0 fruit trees, 0 timber trees, 0 fishing spots, 0 crab traps, 0 livestock pens, 0 artisan nodes, 0 artisan stations, 1 cooking hearths, 1 prep benches.
+<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: 0 plots, 0 crops, 0 fruit trees, 0 timber trees, 0 fishing spots, 0 crab traps, 0 livestock pens, 0 artisan nodes, 0 artisan stations, 1 cooking hearths, 1 prep benches.
+<color=#00D2FF><b>[RegionalClimateSystem]</b></color> Loaded climate profile: Chennai Urban Coast (Coastal)
+[WorldStreamingManager] Region 'chennai' authored no streaming cells. Streaming evaluation is inactive for this region; this is a content gap, not a failure.
+<color=#FFAA00><b>[NPCNavigation]</b></color> Scene '00_Boot' has no baked NavMesh within 15m of spawn (5.50, 0.00, 4.00). NPC stays in safe stationary fallback mode without console spam.
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '02_Chennai_GeorgeTown' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_02_Chennai_GeorgeTown.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 3 | FAIL: 15 | NOT_TESTED: 6 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+[GameManager] Active region: chennai
+<color=#00D2FF><b>[GameManager]</b></color> Game state changed to: Gameplay
+<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\whispering_wilds_world_state.json (3 plots, 0 trees, 0 timber trees, 5 fishing spots, 1 crab traps, 4 livestock pens, 6 artisan nodes, 2 curing stations, 5 hearths, 5 prep benches, 0).
+[CloudSaveManager] World state sync skipped — cloud not configured. World state remains local-only.
+<color=#00D2FF><b>[RegionalSceneManager]</b></color> Commencing safe transition: chennai -> Pichavaram Mangrove Wetlands (பிச்சாவரம் சதுப்புநிலக் காடு)
+<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\whispering_wilds_world_state.json (3 plots, 0 trees, 0 timber trees, 5 fishing spots, 1 crab traps, 4 livestock pens, 6 artisan nodes, 2 curing stations, 5 hearths, 5 prep benches, 0).
+[CloudSaveManager] World state sync skipped — cloud not configured. World state remains local-only.
+<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\whispering_wilds_world_state.json (3 plots, 0 trees, 0 timber trees, 5 fishing spots, 1 crab traps, 4 livestock pens, 6 artisan nodes, 2 curing stations, 5 hearths, 5 prep benches, 0).
+[CloudSaveManager] World state sync skipped — cloud not configured. World state remains local-only.
+<color=#00FF88><b>[SaveSystem]</b></color> Game saved successfully to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\whispering_wilds_save.json (schema v5)
+<color=#00FF99><b>[SaveManager]</b></color> Game saved and queued for cloud synchronization.
+<color=#FFAA00><b>[GraphicsPerformanceManager]</b></color> Frame drop detected (Avg FPS: 39.9 < 51.0). Dynamically scaled buffer to: 0.95
+[SoundscapeManager] Transitioned to region 'chennai' (George Town Coastal City).
+<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'nilgiris_sanctuary_destiny'
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+[RegionalSceneManager] Player positioned at validated spawn marker ((0.00, 0.50, 0.00)).
+<color=#00D2FF><b>[Quest]</b></color> Accepted quest: The Night Current (இரவு நீரோட்டம்)
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+<color=#00D2FF><b>[MemoryManager]</b></color> Commencing asynchronous boundary memory cleanup...
+<color=#00FF99><b>[RegionalSceneManager]</b></color> Safe transition completed: Arrived at Pichavaram Mangrove Wetlands
+<color=#00D2FF><b>[RegionalClimateSystem]</b></color> Loaded climate profile: Pichavaram Mangroves (Wetland)
+[WorldStreamingManager] Region 'pichavaram' authored no streaming cells. Streaming evaluation is inactive for this region; this is a content gap, not a failure.
+<color=#44DDFF><b>[Fisherman Bootstrap]</b></color> Pichavaram fishery dock, spots, drying rack, and Mani trade are ready.
+<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: 0 plots, 0 crops, 0 fruit trees, 0 timber trees, 5 fishing spots, 1 crab traps, 0 livestock pens, 0 artisan nodes, 0 artisan stations, 1 cooking hearths, 1 prep benches.
+<color=#44DDFF><b>[Fisherman Bootstrap]</b></color> Pichavaram fishery dock, spots, drying rack, and Mani trade are ready.
+<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: 0 plots, 0 crops, 0 fruit trees, 0 timber trees, 5 fishing spots, 1 crab traps, 0 livestock pens, 0 artisan nodes, 0 artisan stations, 1 cooking hearths, 1 prep benches.
+<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\whispering_wilds_world_state.json (3 plots, 0 trees, 0 timber trees, 5 fishing spots, 1 crab traps, 4 livestock pens, 6 artisan nodes, 2 curing stations, 5 hearths, 5 prep benches, 0).
+[CloudSaveManager] World state sync skipped — cloud not configured. World state remains local-only.
+<color=#00FF88><b>[SaveSystem]</b></color> Game saved successfully to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\whispering_wilds_save.json (schema v5)
+<color=#00FF99><b>[SaveManager]</b></color> Game saved and queued for cloud synchronization.
+<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\whispering_wilds_world_state.json (3 plots, 0 trees, 0 timber trees, 5 fishing spots, 1 crab traps, 4 livestock pens, 6 artisan nodes, 2 curing stations, 5 hearths, 5 prep benches, 0).
+[CloudSaveManager] World state sync skipped — cloud not configured. World state remains local-only.
+<color=#00D2FF><b>[RegionalSceneManager]</b></color> Commencing safe transition: pichavaram -> Thanjavur Brihadisvara Royal Quarter (தஞ்சாவூர் பெரிய கோயில் பகுதி)
+<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\whispering_wilds_world_state.json (3 plots, 0 trees, 0 timber trees, 5 fishing spots, 1 crab traps, 4 livestock pens, 6 artisan nodes, 2 curing stations, 5 hearths, 5 prep benches, 0).
+[CloudSaveManager] World state sync skipped — cloud not configured. World state remains local-only.
+<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\whispering_wilds_world_state.json (3 plots, 0 trees, 0 timber trees, 5 fishing spots, 1 crab traps, 4 livestock pens, 6 artisan nodes, 2 curing stations, 5 hearths, 5 prep benches, 0).
+[CloudSaveManager] World state sync skipped — cloud not configured. World state remains local-only.
+<color=#00FF88><b>[SaveSystem]</b></color> Game saved successfully to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\whispering_wilds_save.json (schema v5)
+<color=#00FF99><b>[SaveManager]</b></color> Game saved and queued for cloud synchronization.
+<color=#FFAA00><b>[WildlifeNavigation]</b></color> Scene '03_Pichavaram_Wetlands' has no baked NavMesh within 4m of spawn (-40.45, 0.00, 37.63). Ground animal stays in static fallback mode without console spam.
+<color=#00FF99><b>[MemoryManager]</b></color> Boundary cleanup complete. Current allocated: 863MB / 6144MB.
+<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'nilgiris_sanctuary_destiny'
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+[RegionalSceneManager] Player positioned at validated spawn marker ((0.00, 0.50, 0.00)).
+<color=#00D2FF><b>[Quest]</b></color> Accepted quest: The Temple Record (கோயிலின் பதிகம்)
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+<color=#00D2FF><b>[MemoryManager]</b></color> Commencing asynchronous boundary memory cleanup...
+<color=#00FF99><b>[RegionalSceneManager]</b></color> Safe transition completed: Arrived at Thanjavur Brihadisvara Royal Quarter
+<color=#00D2FF><b>[RegionalClimateSystem]</b></color> Loaded climate profile: Cauvery Delta (Delta)
+[WorldStreamingManager] Region 'thanjavur' authored no streaming cells. Streaming evaluation is inactive for this region; this is a content gap, not a failure.
+<color=#FFCC00><b>[Farm Bootstrap]</b></color> Thanjavur farm and Arumugam ledger are present.
+<color=#FFCC55><b>[Livestock Bootstrap]</b></color> Thanjavur cattle shed, four pens, dairy churn, bullock cart depot, and Kalaiyarasi cooperative ready.
+<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: 3 plots, 3 crops, 0 fruit trees, 0 timber trees, 0 fishing spots, 0 crab traps, 4 livestock pens, 0 artisan nodes, 0 artisan stations, 1 cooking hearths, 1 prep benches.
+<color=#FFCC00><b>[Farm Bootstrap]</b></color> Thanjavur farm and Arumugam ledger are present.
+<color=#FFCC55><b>[Livestock Bootstrap]</b></color> Thanjavur cattle shed, four pens, dairy churn, bullock cart depot, and Kalaiyarasi cooperative ready.
+<color=#00FF99><b>[VegetationManager]</b></color> Registered in active scene: 3 plots, 3 crops, 0 fruit trees, 0 timber trees, 0 fishing spots, 0 crab traps, 4 livestock pens, 0 artisan nodes, 0 artisan stations, 1 cooking hearths, 1 prep benches.
+<color=#00FF99><b>[WorldPersistence]</b></color> World state check-pointed to C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\whispering_wilds_world_state.json (3 plots, 0 trees, 0 timber trees, 5 fishing spots, 1 crab traps, 4 livestock pens, 6 artisan nodes, 2 curing stations, 5 hearths, 5 prep benches, 0).
+[CloudSaveManager] World state sync skipped — cloud not configured. World state remains local-only.
+<color=#00FF88><b>[SaveSystem]</b></color> Game saved successfully to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\whispering_wilds_save.json (schema v5)
+<color=#00FF99><b>[SaveManager]</b></color> Game saved and queued for cloud synchronization.
+[RegionalSceneManager] Cannot travel to unknown or invalid region '__m8_not_a_region__'. Current region 'thanjavur' retained.
+[WorldStreamingManager] Region transition to '__m8_not_a_region__' failed: Cannot travel to unknown or invalid region '__m8_not_a_region__'. Current region 'thanjavur' retained.
+M8_STEP2_DURATIONS chennai=0.410529137 pichavaram=1.89283085 thanjavur=0.485302925 started=3 completed=3 failed=1 innerSceneLoaded=3
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1112" name="MultiplayerSocialPhase5PlayModeTests" fullname="WhisperingWilds.Tests.PlayMode.MultiplayerSocialPhase5PlayModeTests" classname="WhisperingWilds.Tests.PlayMode.MultiplayerSocialPhase5PlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-07 01:45:26Z" end-time="2026-12-07 01:45:27Z" duration="1.460090" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <output><![CDATA[<color=#00FF99><b>[MemoryManager]</b></color> Boundary cleanup complete. Current allocated: 864MB / 6144MB.
+]]></output>
+              <test-case id="1113" name="RegionalScenes_SpawnPhase5SocialChatAndTrackRegionTravel" fullname="WhisperingWilds.Tests.PlayMode.MultiplayerSocialPhase5PlayModeTests.RegionalScenes_SpawnPhase5SocialChatAndTrackRegionTravel" methodname="RegionalScenes_SpawnPhase5SocialChatAndTrackRegionTravel" classname="WhisperingWilds.Tests.PlayMode.MultiplayerSocialPhase5PlayModeTests" runstate="Runnable" seed="1230533761" result="Passed" start-time="2026-12-07 01:45:26Z" end-time="2026-12-07 01:45:27Z" duration="1.296313" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '02_Chennai_GeorgeTown' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_02_Chennai_GeorgeTown.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 3 | FAIL: 15 | NOT_TESTED: 6 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+<color=#00D2FF><b>[GameManager]</b></color> Game state changed to: Paused
+<color=#00D2FF><b>[GameManager]</b></color> Game state changed to: Gameplay
+<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'nilgiris_sanctuary_destiny'
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '04_Thanjavur_Delta' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_04_Thanjavur_Delta.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 4 | FAIL: 2 | NOT_TESTED: 8 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'nilgiris_sanctuary_destiny'
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '03_Pichavaram_Wetlands' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_03_Pichavaram_Wetlands.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 4 | FAIL: 2 | NOT_TESTED: 8 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+[SoundscapeManager] Transitioned to region 'chennai' (George Town Coastal City).
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1114" name="Phase7AudioIntroPlayModeTests" fullname="WhisperingWilds.Tests.PlayMode.Phase7AudioIntroPlayModeTests" classname="WhisperingWilds.Tests.PlayMode.Phase7AudioIntroPlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-07 01:45:27Z" end-time="2026-12-07 01:45:33Z" duration="5.237577" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1115" name="PlayMode_AudioMixerParameters_AndSnapshots_RespondInRealtime" fullname="WhisperingWilds.Tests.PlayMode.Phase7AudioIntroPlayModeTests.PlayMode_AudioMixerParameters_AndSnapshots_RespondInRealtime" methodname="PlayMode_AudioMixerParameters_AndSnapshots_RespondInRealtime" classname="WhisperingWilds.Tests.PlayMode.Phase7AudioIntroPlayModeTests" runstate="Runnable" seed="409563235" result="Passed" start-time="2026-12-07 01:45:27Z" end-time="2026-12-07 01:45:27Z" duration="0.083181" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1117" name="PlayMode_BootScene_IntroAndLocalizedDialoguePlayCleanly" fullname="WhisperingWilds.Tests.PlayMode.Phase7AudioIntroPlayModeTests.PlayMode_BootScene_IntroAndLocalizedDialoguePlayCleanly" methodname="PlayMode_BootScene_IntroAndLocalizedDialoguePlayCleanly" classname="WhisperingWilds.Tests.PlayMode.Phase7AudioIntroPlayModeTests" runstate="Runnable" seed="998140392" result="Passed" start-time="2026-12-07 01:45:27Z" end-time="2026-12-07 01:45:28Z" duration="0.739132" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'nilgiris_sanctuary_destiny'
+<color=#FFD700><b>[CinematicIntro]</b></color> PlayIntroOnStartup=True
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '00_Boot' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_00_Boot.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 3 | FAIL: 1 | NOT_TESTED: 10 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+<color=#00D2FF><b>[GameManager]</b></color> Game state changed to: MainMenu
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+]]></output>
+              </test-case>
+              <test-case id="1116" name="PlayMode_RegionalSoundscape_TransitionsRegionsWeatherAndNight" fullname="WhisperingWilds.Tests.PlayMode.Phase7AudioIntroPlayModeTests.PlayMode_RegionalSoundscape_TransitionsRegionsWeatherAndNight" methodname="PlayMode_RegionalSoundscape_TransitionsRegionsWeatherAndNight" classname="WhisperingWilds.Tests.PlayMode.Phase7AudioIntroPlayModeTests" runstate="Runnable" seed="1430868358" result="Passed" start-time="2026-12-07 01:45:28Z" end-time="2026-12-07 01:45:29Z" duration="0.376111" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+[SoundscapeManager] Transitioned to region 'madurai' (Madurai Flower Markets & Temple).
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+<color=#FFD700><b>[MainMenuAnimator]</b></color> PlayEntrance: title=True, bg=True, container=True
+<color=#FFD700><b>[CinematicIntro]</b></color> Intro completed, showing complete main menu.
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+[SoundscapeManager] Transitioned to region 'kanyakumari' (Kanyakumari Three-Seas Coast).
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+]]></output>
+              </test-case>
+              <test-case id="1118" name="PlayMode_ReplayIntro_RestartsAndReturnsToCompleteMenuEveryTime" fullname="WhisperingWilds.Tests.PlayMode.Phase7AudioIntroPlayModeTests.PlayMode_ReplayIntro_RestartsAndReturnsToCompleteMenuEveryTime" methodname="PlayMode_ReplayIntro_RestartsAndReturnsToCompleteMenuEveryTime" classname="WhisperingWilds.Tests.PlayMode.Phase7AudioIntroPlayModeTests" runstate="Runnable" seed="565256382" result="Passed" start-time="2026-12-07 01:45:29Z" end-time="2026-12-07 01:45:30Z" duration="1.588735" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'nilgiris_sanctuary_destiny'
+<color=#FFD700><b>[CinematicIntro]</b></color> PlayIntroOnStartup=True
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '00_Boot' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_00_Boot.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 3 | FAIL: 1 | NOT_TESTED: 10 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+<color=#FFD700><b>[MainMenuAnimator]</b></color> PlayEntrance: title=True, bg=True, container=True
+<color=#FFD700><b>[CinematicIntro]</b></color> Intro completed, showing complete main menu.
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+<color=#FFD700><b>[MainMenuAnimator]</b></color> PlayEntrance: title=True, bg=True, container=True
+<color=#FFD700><b>[CinematicIntro]</b></color> Intro completed, showing complete main menu.
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+]]></output>
+              </test-case>
+              <test-case id="1119" name="PlayMode_ReplayIntroButton_PreservesPreference_ClosesSettings_AndRepeatedCycles" fullname="WhisperingWilds.Tests.PlayMode.Phase7AudioIntroPlayModeTests.PlayMode_ReplayIntroButton_PreservesPreference_ClosesSettings_AndRepeatedCycles" methodname="PlayMode_ReplayIntroButton_PreservesPreference_ClosesSettings_AndRepeatedCycles" classname="WhisperingWilds.Tests.PlayMode.Phase7AudioIntroPlayModeTests" runstate="Runnable" seed="2045234367" result="Passed" start-time="2026-12-07 01:45:30Z" end-time="2026-12-07 01:45:33Z" duration="2.434170" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+<color=#00FF99><b>[QuestEndingBridge]</b></color> Subscribed to quest completion. Final quest ID: 'nilgiris_sanctuary_destiny'
+<color=#FFD700><b>[CinematicIntro]</b></color> PlayIntroOnStartup=True
+=======================================================================
+🌿 STARTING RUNTIME AUDIT FOR '00_Boot' (காட்டு வழி • தடம்) 🌿
+=======================================================================
+📄 Runtime audit report saved to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation.json and C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\runtime_feature_validation_00_Boot.json
+=======================================================================
+🏁 RUNTIME AUDIT COMPLETE: PASS: 3 | FAIL: 1 | NOT_TESTED: 10 | BLOCKED: 0 | OPTIONAL: 0
+=======================================================================
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+<color=#FFD700><b>[MainMenuAnimator]</b></color> PlayEntrance: title=True, bg=True, container=True
+<color=#FFD700><b>[CinematicIntro]</b></color> Intro completed, showing complete main menu.
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+<color=#FFD700><b>[MainMenuAnimator]</b></color> PlayEntrance: title=True, bg=True, container=True
+<color=#FFD700><b>[CinematicIntro]</b></color> Intro completed, showing complete main menu.
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+<color=#FFD700><b>[MainMenuAnimator]</b></color> PlayEntrance: title=True, bg=True, container=True
+<color=#FFD700><b>[CinematicIntro]</b></color> Intro completed, showing complete main menu.
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1120" name="TemplePuzzleExpansionTests" fullname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests" classname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-07 01:45:33Z" end-time="2026-12-07 01:45:33Z" duration="0.128658" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <output><![CDATA[There are 2 event systems in the scene. Please ensure there is always exactly one event system in the scene
+]]></output>
+              <test-case id="1128" name="AcousticPillarPuzzle_BilingualTexts_ArePopulated" fullname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests.AcousticPillarPuzzle_BilingualTexts_ArePopulated" methodname="AcousticPillarPuzzle_BilingualTexts_ArePopulated" classname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests" runstate="Runnable" seed="1535912221" result="Passed" start-time="2026-12-07 01:45:33Z" end-time="2026-12-07 01:45:33Z" duration="0.014468" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[AncientTemple] Temple puzzle chambers status: Folklore=False, Solar=False, Acoustic=False
+[AncientTemple] Level initialized. Puzzle completed: False, Artifact collected: False
+]]></output>
+              </test-case>
+              <test-case id="1127" name="AcousticPillarPuzzle_HarmonicSequence_MarksSolvedAndRecordsDiscovery" fullname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests.AcousticPillarPuzzle_HarmonicSequence_MarksSolvedAndRecordsDiscovery" methodname="AcousticPillarPuzzle_HarmonicSequence_MarksSolvedAndRecordsDiscovery" classname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests" runstate="Runnable" seed="2046659906" result="Passed" start-time="2026-12-07 01:45:33Z" end-time="2026-12-07 01:45:33Z" duration="0.017729" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[AncientTemple] Temple puzzle chambers status: Folklore=False, Solar=False, Acoustic=False
+[AncientTemple] Level initialized. Puzzle completed: False, Artifact collected: False
+[AcousticPuzzle] Note 0 struck correctly (1/5).
+[AcousticPuzzle] Note 2 struck correctly (2/5).
+[AcousticPuzzle] Note 3 struck correctly (3/5).
+[AcousticPuzzle] Note 1 struck correctly (4/5).
+<color=#FFD700><b>[PuzzleStateStore]</b></color> Puzzle solved: temple_acoustic_pillar_puzzle
+<color=#00E5FF><b>[DiscoveryLog]</b></color> DISCOVERY RECORDED: Dravidian Acoustic Pillar Harmony
+<color=#00FFAA><b>[AcousticPuzzle]</b></color> இசைத் தூண்களின் மோகன ராக இசைவமைப்பு கருவறைத் தாழ்ப்பாளை விடுவித்தது!
+[AncientTemple] Temple puzzle chambers status: Folklore=False, Solar=False, Acoustic=True
+]]></output>
+              </test-case>
+              <test-case id="1126" name="AcousticPillarPuzzle_IncorrectSequence_ResetsCurrentStep" fullname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests.AcousticPillarPuzzle_IncorrectSequence_ResetsCurrentStep" methodname="AcousticPillarPuzzle_IncorrectSequence_ResetsCurrentStep" classname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests" runstate="Runnable" seed="1938059782" result="Passed" start-time="2026-12-07 01:45:33Z" end-time="2026-12-07 01:45:33Z" duration="0.008977" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[AncientTemple] Temple puzzle chambers status: Folklore=False, Solar=False, Acoustic=True
+[AncientTemple] Level initialized. Puzzle completed: False, Artifact collected: False
+[AcousticPuzzle] Note 0 struck correctly (1/5).
+[AcousticPuzzle] Incorrect note at step 1. Expected 2, got 4.
+]]></output>
+              </test-case>
+              <test-case id="1125" name="AcousticPillarPuzzle_InitialState_NotSolved" fullname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests.AcousticPillarPuzzle_InitialState_NotSolved" methodname="AcousticPillarPuzzle_InitialState_NotSolved" classname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests" runstate="Runnable" seed="387894654" result="Passed" start-time="2026-12-07 01:45:33Z" end-time="2026-12-07 01:45:33Z" duration="0.005392" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[AncientTemple] Temple puzzle chambers status: Folklore=False, Solar=False, Acoustic=True
+[AncientTemple] Level initialized. Puzzle completed: False, Artifact collected: False
+]]></output>
+              </test-case>
+              <test-case id="1129" name="AncientTempleLevelController_MultiChamberResolution_UnlocksWhenAllSolved" fullname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests.AncientTempleLevelController_MultiChamberResolution_UnlocksWhenAllSolved" methodname="AncientTempleLevelController_MultiChamberResolution_UnlocksWhenAllSolved" classname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests" runstate="Runnable" seed="1989838179" result="Passed" start-time="2026-12-07 01:45:33Z" end-time="2026-12-07 01:45:33Z" duration="0.022001" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[AncientTemple] Temple puzzle chambers status: Folklore=False, Solar=False, Acoustic=True
+[AncientTemple] Level initialized. Puzzle completed: False, Artifact collected: False
+[AncientTemple] Folklore puzzle completed! Checking if all temple chambers are unlocked...
+[AncientTemple] Temple puzzle chambers status: Folklore=True, Solar=False, Acoustic=False
+<color=#FFD700><b>[PuzzleStateStore]</b></color> Puzzle solved: temple_navagraha_puzzle
+<color=#00E5FF><b>[DiscoveryLog]</b></color> DISCOVERY RECORDED: Navagraha Solar Alignment
+<color=#00FFAA><b>[NavagrahaPuzzle]</b></color> நவகிரக சூரிய ஒளிக்கதிர் கருவறையுடன் இணைந்தது!
+[AncientTemple] Temple puzzle chambers status: Folklore=True, Solar=True, Acoustic=False
+[AcousticPuzzle] Note 0 struck correctly (1/5).
+[AcousticPuzzle] Note 2 struck correctly (2/5).
+[AcousticPuzzle] Note 3 struck correctly (3/5).
+[AcousticPuzzle] Note 1 struck correctly (4/5).
+<color=#00FFAA><b>[AcousticPuzzle]</b></color> இசைத் தூண்களின் மோகன ராக இசைவமைப்பு கருவறைத் தாழ்ப்பாளை விடுவித்தது!
+[AncientTemple] All three Dravidian temple puzzle chambers solved! Unlocking inner garbhagriha.
+[AncientTemple] Hidden chamber door opened!
+]]></output>
+              </test-case>
+              <test-case id="1124" name="NavagrahaShadowPuzzle_BilingualTexts_ArePopulated" fullname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests.NavagrahaShadowPuzzle_BilingualTexts_ArePopulated" methodname="NavagrahaShadowPuzzle_BilingualTexts_ArePopulated" classname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests" runstate="Runnable" seed="512647659" result="Passed" start-time="2026-12-07 01:45:33Z" end-time="2026-12-07 01:45:33Z" duration="0.008170" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[NavagrahaPuzzle] Puzzle temple_navagraha_puzzle restored as solved from save.
+[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[NavagrahaPuzzle] Puzzle temple_navagraha_puzzle restored as solved from save.
+[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[AncientTemple] Temple puzzle chambers status: Folklore=False, Solar=True, Acoustic=True
+[AncientTemple] Level initialized. Puzzle completed: False, Artifact collected: False
+]]></output>
+              </test-case>
+              <test-case id="1123" name="NavagrahaShadowPuzzle_CorrectAlignment_MarksSolvedAndRecordsDiscovery" fullname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests.NavagrahaShadowPuzzle_CorrectAlignment_MarksSolvedAndRecordsDiscovery" methodname="NavagrahaShadowPuzzle_CorrectAlignment_MarksSolvedAndRecordsDiscovery" classname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests" runstate="Runnable" seed="1799800375" result="Passed" start-time="2026-12-07 01:45:33Z" end-time="2026-12-07 01:45:33Z" duration="0.012638" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[NavagrahaPuzzle] Puzzle temple_navagraha_puzzle restored as solved from save.
+[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[NavagrahaPuzzle] Puzzle temple_navagraha_puzzle restored as solved from save.
+[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[AncientTemple] Temple puzzle chambers status: Folklore=False, Solar=True, Acoustic=True
+[AncientTemple] Level initialized. Puzzle completed: False, Artifact collected: False
+<color=#00FFAA><b>[NavagrahaPuzzle]</b></color> நவகிரக சூரிய ஒளிக்கதிர் கருவறையுடன் இணைந்தது!
+[AncientTemple] Temple puzzle chambers status: Folklore=False, Solar=True, Acoustic=True
+]]></output>
+              </test-case>
+              <test-case id="1121" name="NavagrahaShadowPuzzle_InitialState_NotSolved" fullname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests.NavagrahaShadowPuzzle_InitialState_NotSolved" methodname="NavagrahaShadowPuzzle_InitialState_NotSolved" classname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests" runstate="Runnable" seed="515940486" result="Passed" start-time="2026-12-07 01:45:33Z" end-time="2026-12-07 01:45:33Z" duration="0.008168" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[NavagrahaPuzzle] Puzzle temple_navagraha_puzzle restored as solved from save.
+[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[NavagrahaPuzzle] Puzzle temple_navagraha_puzzle restored as solved from save.
+[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[AncientTemple] Temple puzzle chambers status: Folklore=False, Solar=True, Acoustic=True
+[AncientTemple] Level initialized. Puzzle completed: False, Artifact collected: False
+]]></output>
+              </test-case>
+              <test-case id="1122" name="NavagrahaShadowPuzzle_RotatePedestal_AdvancesBy45Degrees" fullname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests.NavagrahaShadowPuzzle_RotatePedestal_AdvancesBy45Degrees" methodname="NavagrahaShadowPuzzle_RotatePedestal_AdvancesBy45Degrees" classname="WhisperingWilds.Tests.PlayMode.TemplePuzzleExpansionTests" runstate="Runnable" seed="185078639" result="Passed" start-time="2026-12-07 01:45:33Z" end-time="2026-12-07 01:45:33Z" duration="0.012810" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[NavagrahaPuzzle] Puzzle temple_navagraha_puzzle restored as solved from save.
+[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[NavagrahaPuzzle] Puzzle temple_navagraha_puzzle restored as solved from save.
+[AcousticPuzzle] Puzzle temple_acoustic_pillar_puzzle restored as solved from save.
+[AncientTemple] Temple puzzle chambers status: Folklore=False, Solar=True, Acoustic=True
+[AncientTemple] Level initialized. Puzzle completed: False, Artifact collected: False
+[NavagrahaPuzzle] Pedestal 0 rotated to 45°
+[NavagrahaPuzzle] Pedestal 0 rotated to 90°
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/mohan/AppData/LocalLow/Whispering Wilds Studios/The Whispering Wilds\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
