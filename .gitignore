@@ -1,12 +1,56 @@
-﻿Saved/
+﻿# Unreal Engine 5 generated / cache folders
+Binaries/
 Intermediate/
 DerivedDataCache/
-Binaries/
+Saved/
 Build/
 Builds/
+PackagedBuilds/
+Content/Developers/
+Content/Collections/
+CrashReportClient/
+
+# IDE & compiler files
 .vs/
+.vsconfig
 .idea/
 .vscode/
-node_modules/
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+*.user
+*.userprefs
+*.sln
+*.vcxproj*
+*.xcworkspace
+*.xcodeproj
+*.csproj
+
+# Temporary, log, backup & crash files
+*.log
+*.tmp
+*.bak
+*.dmp
+*.stackdump
+*.pid
 __pycache__/
+*.py[cod]
+*$py.class
+
+# Node / Web tooling
+node_modules/
+
+# Secrets & private credentials (NEVER commit)
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*service-account*.json
+*serviceaccount*.json
+credentials.json
+google-services.json
+GoogleService-Info.plist
