@@ -1,0 +1,308 @@
+{
+  "graphs": {
+    "PCG_SHV_CoffeePlantation": {
+      "path": "/Game/TheWhisperingWilds/World/ShevaroyHills/PCG/PCG_SHV_CoffeePlantation",
+      "nodes": 12,
+      "edges": 12,
+      "ppsm": 0.0042,
+      "elev_cm": [
+        115000.0,
+        152000.0
+      ],
+      "slope_cos": [
+        0.927,
+        1.0
+      ],
+      "entries": 5
+    },
+    "PCG_SHV_UpperShola": {
+      "path": "/Game/TheWhisperingWilds/World/ShevaroyHills/PCG/PCG_SHV_UpperShola",
+      "nodes": 12,
+      "edges": 12,
+      "ppsm": 0.0036,
+      "elev_cm": [
+        138000.0,
+        165000.0
+      ],
+      "slope_cos": [
+        0.883,
+        1.0
+      ],
+      "entries": 5
+    },
+    "PCG_SHV_HillGrassland": {
+      "path": "/Game/TheWhisperingWilds/World/ShevaroyHills/PCG/PCG_SHV_HillGrassland",
+      "nodes": 12,
+      "edges": 12,
+      "ppsm": 0.0044,
+      "elev_cm": [
+        134000.0,
+        165000.0
+      ],
+      "slope_cos": [
+        0.848,
+        1.0
+      ],
+      "entries": 4
+    },
+    "PCG_SHV_MoistDeciduous": {
+      "path": "/Game/TheWhisperingWilds/World/ShevaroyHills/PCG/PCG_SHV_MoistDeciduous",
+      "nodes": 12,
+      "edges": 12,
+      "ppsm": 0.0032,
+      "elev_cm": [
+        82000.0,
+        140000.0
+      ],
+      "slope_cos": [
+        0.883,
+        1.0
+      ],
+      "entries": 5
+    },
+    "PCG_SHV_DryDeciduous": {
+      "path": "/Game/TheWhisperingWilds/World/ShevaroyHills/PCG/PCG_SHV_DryDeciduous",
+      "nodes": 12,
+      "edges": 12,
+      "ppsm": 0.0029,
+      "elev_cm": [
+        48000.0,
+        98000.0
+      ],
+      "slope_cos": [
+        0.883,
+        1.0
+      ],
+      "entries": 5
+    },
+    "PCG_SHV_ScrubForest": {
+      "path": "/Game/TheWhisperingWilds/World/ShevaroyHills/PCG/PCG_SHV_ScrubForest",
+      "nodes": 12,
+      "edges": 12,
+      "ppsm": 0.0038,
+      "elev_cm": [
+        30500.0,
+        68000.0
+      ],
+      "slope_cos": [
+        0.899,
+        1.0
+      ],
+      "entries": 4
+    },
+    "PCG_SHV_Riverbanks": {
+      "path": "/Game/TheWhisperingWilds/World/ShevaroyHills/PCG/PCG_SHV_Riverbanks",
+      "nodes": 12,
+      "edges": 12,
+      "ppsm": 0.0042,
+      "elev_cm": [
+        30500.0,
+        146000.0
+      ],
+      "slope_cos": [
+        0.899,
+        1.0
+      ],
+      "entries": 4
+    },
+    "PCG_SHV_RockyRidges": {
+      "path": "/Game/TheWhisperingWilds/World/ShevaroyHills/PCG/PCG_SHV_RockyRidges",
+      "nodes": 12,
+      "edges": 12,
+      "ppsm": 0.0036,
+      "elev_cm": [
+        48000.0,
+        158000.0
+      ],
+      "slope_cos": [
+        0.0,
+        0.946
+      ],
+      "entries": 4
+    }
+  },
+  "volumes": {
+    "PCG_SHV_Coffee_YercaudEast": {
+      "graph": "PCG_SHV_CoffeePlantation",
+      "center_cm": [
+        160000.0,
+        160000.0,
+        137684.2
+      ],
+      "region_dl": "DL_SHV_YercaudPlateau",
+      "instances": 0
+    },
+    "PCG_SHV_Coffee_Manjakuttai": {
+      "graph": "PCG_SHV_CoffeePlantation",
+      "center_cm": [
+        260000.0,
+        -180000.0,
+        106958.3
+      ],
+      "region_dl": "DL_SHV_YercaudPlateau",
+      "instances": 0
+    },
+    "PCG_SHV_Coffee_SouthEstate": {
+      "graph": "PCG_SHV_CoffeePlantation",
+      "center_cm": [
+        -40000.0,
+        260000.0,
+        138930.5
+      ],
+      "region_dl": "DL_SHV_YercaudPlateau",
+      "instances": 0
+    },
+    "PCG_SHV_Shola_ServarayanCrest": {
+      "graph": "PCG_SHV_UpperShola",
+      "center_cm": [
+        -40000.0,
+        -240000.0,
+        160956.3
+      ],
+      "region_dl": "DL_SHV_ServarayanCrest",
+      "instances": 0
+    },
+    "PCG_SHV_Shola_NorthRidge": {
+      "graph": "PCG_SHV_UpperShola",
+      "center_cm": [
+        240000.0,
+        -520000.0,
+        146175.9
+      ],
+      "region_dl": "DL_SHV_ServarayanCrest",
+      "instances": 0
+    },
+    "PCG_SHV_Grass_ServarayanTop": {
+      "graph": "PCG_SHV_HillGrassland",
+      "center_cm": [
+        -120000.0,
+        -440000.0,
+        123997.1
+      ],
+      "region_dl": "DL_SHV_ServarayanCrest",
+      "instances": 0
+    },
+    "PCG_SHV_Grass_NEPlateau": {
+      "graph": "PCG_SHV_HillGrassland",
+      "center_cm": [
+        480000.0,
+        -340000.0,
+        81672.9
+      ],
+      "region_dl": "DL_SHV_ServarayanCrest",
+      "instances": 0
+    },
+    "PCG_SHV_Moist_KilliyurValley": {
+      "graph": "PCG_SHV_MoistDeciduous",
+      "center_cm": [
+        -320000.0,
+        40000.0,
+        110958.3
+      ],
+      "region_dl": "DL_SHV_KaradiyurEscarpment",
+      "instances": 0
+    },
+    "PCG_SHV_Moist_EastSlope": {
+      "graph": "PCG_SHV_MoistDeciduous",
+      "center_cm": [
+        440000.0,
+        60000.0,
+        97632.5
+      ],
+      "region_dl": "DL_SHV_YercaudPlateau",
+      "instances": 0
+    },
+    "PCG_SHV_Dry_SWGhatMid": {
+      "graph": "PCG_SHV_DryDeciduous",
+      "center_cm": [
+        -480000.0,
+        520000.0,
+        38369.9
+      ],
+      "region_dl": "DL_SHV_GhatApproach",
+      "instances": 0
+    },
+    "PCG_SHV_Dry_SEGhatMid": {
+      "graph": "PCG_SHV_DryDeciduous",
+      "center_cm": [
+        520000.0,
+        420000.0,
+        49264.4
+      ],
+      "region_dl": "DL_SHV_GhatApproach",
+      "instances": 0
+    },
+    "PCG_SHV_Scrub_DanishpetNW": {
+      "graph": "PCG_SHV_ScrubForest",
+      "center_cm": [
+        -780000.0,
+        -640000.0,
+        39067.5
+      ],
+      "region_dl": "DL_SHV_KaradiyurEscarpment",
+      "instances": 0
+    },
+    "PCG_SHV_Scrub_KuppanurSE": {
+      "graph": "PCG_SHV_ScrubForest",
+      "center_cm": [
+        720000.0,
+        700000.0,
+        38139.4
+      ],
+      "region_dl": "DL_SHV_GhatApproach",
+      "instances": 0
+    },
+    "PCG_SHV_River_YercaudLake": {
+      "graph": "PCG_SHV_Riverbanks",
+      "center_cm": [
+        -120891.0,
+        129126.0,
+        136034.1
+      ],
+      "region_dl": "DL_SHV_YercaudPlateau",
+      "instances": 0
+    },
+    "PCG_SHV_River_GhatStream": {
+      "graph": "PCG_SHV_Riverbanks",
+      "center_cm": [
+        568000.0,
+        645000.0,
+        35971.1
+      ],
+      "region_dl": "DL_SHV_GhatApproach",
+      "instances": 0
+    },
+    "PCG_SHV_Rock_KaradiyurCliff": {
+      "graph": "PCG_SHV_RockyRidges",
+      "center_cm": [
+        -420000.0,
+        -480000.0,
+        65754.1
+      ],
+      "region_dl": "DL_SHV_KaradiyurEscarpment",
+      "instances": 0
+    }
+  },
+  "volume_count": 16,
+  "empty_volumes": [
+    "PCG_SHV_Coffee_YercaudEast",
+    "PCG_SHV_Coffee_Manjakuttai",
+    "PCG_SHV_Coffee_SouthEstate",
+    "PCG_SHV_Shola_ServarayanCrest",
+    "PCG_SHV_Shola_NorthRidge",
+    "PCG_SHV_Grass_ServarayanTop",
+    "PCG_SHV_Grass_NEPlateau",
+    "PCG_SHV_Moist_KilliyurValley",
+    "PCG_SHV_Moist_EastSlope",
+    "PCG_SHV_Dry_SWGhatMid",
+    "PCG_SHV_Dry_SEGhatMid",
+    "PCG_SHV_Scrub_DanishpetNW",
+    "PCG_SHV_Scrub_KuppanurSE",
+    "PCG_SHV_River_YercaudLake",
+    "PCG_SHV_River_GhatStream",
+    "PCG_SHV_Rock_KaradiyurCliff"
+  ],
+  "total_instances": 0,
+  "dirty_maps": 17,
+  "dirty_content": 0
+}
