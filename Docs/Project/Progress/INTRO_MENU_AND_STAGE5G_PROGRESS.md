@@ -1,59 +1,31 @@
 # The Whispering Wilds — Progress Report (Intro, Menus, World Selection & Stage 5G)
 
-**Date:** `2026-12-22`
-**Project:** `D:\TheWhisperingWilds` (Unreal Engine `5.8.4`, Blueprint-only, `D3D11 SM5`)
-**Branch:** `stage5g-shevaroy-hills`
-**Committed Baseline HEAD:** `89c5d7e566a72a864bcf15667003bb174d1ee494` (`Complete Stage 5G Shevaroy Hills terrain foundation`)
-**Excluded Untracked Preserved:** `104` (`8` `WorldData/Scripts/__pycache__/*.pyc` + `96` legacy untracked files)
-**Remotes / Pushes:** `0` (local Git only; no remote configured, nothing pushed)
+**Date:** `2026-12-26`
+**Project:** `D:\TheWhisperingWilds` (Unreal Engine `5.8.4`, Blueprint-first, `D3D11 SM5`)
+**Branch:** `main`
+**Parent Commit:** `8774e14817e6de7d0e9a5d1179b345d372d0dc0f` (built on `89c5d7e5` Stage 5G C1–C2 terrain foundation)
+**Detailed Verification Report:** [`INTRO_MENU_UI_WORLD_VERIFICATION.md`](INTRO_MENU_UI_WORLD_VERIFICATION.md)
 
 ---
 
-## 1. Completed & Saved Assets on Disk (Before Server Restart)
+## 1. Milestone Status
 
-| Category | Asset | Status |
+| Phase | Status | Key Outcome |
 | --- | --- | --- |
-| **Mojibake Fix (`UTF-8` via `\uXXXX`)** | `Content/TheWhisperingWilds/UI/WBP_CharacterGallery.uasset` (`BTN_Back_TextTA` -> `திரும்பு`) | Modified & Saved |
-| **Mojibake Fix (`UTF-8` via `\uXXXX`)** | `Content/TheWhisperingWilds/World/Data/DA_Region_Anamalai.uasset` | Modified & Saved |
-| **Mojibake Fix (`UTF-8` via `\uXXXX`)** | `Content/TheWhisperingWilds/World/Data/DA_Region_CoonoorGhat.uasset` | Modified & Saved |
-| **Mojibake Fix (`UTF-8` via `\uXXXX`)** | `Content/TheWhisperingWilds/World/Data/DA_Region_WesternGhatsEscarpment.uasset` | Modified & Saved |
-| **Region Registry** | `Content/TheWhisperingWilds/World/Data/DA_Region_ShevaroyHills.uasset` (`TN_SHEVAROY`, `In Development (Terrain Foundation C1-C2)`) | Created & Saved |
-| **Region Registry** | `Content/TheWhisperingWilds/World/Data/DA_WorldRegionRegistry.uasset` (`TN_SHEVAROY` appended) | Modified & Saved |
-| **Audio Mix** | `SC_TWW_Master`, `SC_TWW_Music`, `SC_TWW_SFX`, `SM_TWW_Mix`, `Amb_MenuIntro_TEMP` (loops `Amb_ForestLoop_TEMP` copy on `SC_TWW_Music`; original untouched) | Created & Saved |
-| **Core Save / Settings** | `BP_TWW_SaveGame`, `BP_TWW_SettingsSave` (`SaveVersion=1`, `SettingsVersion=1`) | Created & Saved |
-| **Core GameInstance** | `BP_TWW_GameInstance` (settings persist/apply, `GameUserSettings`, `SoundMix` overrides, save validation, `SafeOpenLevel` allowlist, `ContinueJourney`, `ReturnToMainMenu`, `ReceiveInit`, `HandleTravelError`) | Compiled (`errs: {}`) & Saved |
-| **Intro UI** | `WBP_SkipPrompt` (styled, compiled, saved; click wire pending `batch4b`) | Created & Saved |
-| **Loading / Error UI** | `WBP_LoadingScreen` (`SetLoadingState`, styled, compiled, saved) | Created & Saved |
-| **Settings UI** | `WBP_Settings` (widget tree, helper funcs, bindings saved on disk; `errs: {}`; re-verify EventGraph + styling after UE relaunch) | On Disk (Verify Style) |
+| Stage 5G C1–C2 (Shevaroy terrain) | **COMMITTED (`89c5d7e5`)** | `L_TN_ShevaroyHills` (`20.160 km × 20.160 km`, `64` proxies, `64` HLODs) preserved intact. |
+| Intro / Main Menu / Settings / Region Select | **VERIFIED & READY TO COMMIT** | Live E2E PIE Tests A–H, K1, K2 **PASS (`0` UI/BP errors)**; `4` live bugs fixed (`is_focusable`, `ReplayFromMenu` re-attach, `ClearCaptionsOnly`, `WBP_SkipPrompt` top-right). |
+| Stage 5G C4 Data & Mesh Prep | **ON DISK (`8774e148`)** | `shevaroy_osm_extract.json`, `shevaroy_hydro_roads.json`, `11` terrain-conforming OBJ network meshes (`225,624` tris). |
+| Stage 5G C3 (Shevaroy Vegetation & PCG) | **NEXT** | Adapt `build_javadi_pcg.py` → `build_shevaroy_pcg.py` (`8` graphs, `16` focused volumes, `Nanite=False`, `>= 32 FPS` clean-RAM benchmark). |
+| Stage 5G C4 (Import & Place Hydro/Roads) | Pending C3 | Import `11` OBJ network meshes + `Yercaud Lake`, `Killiyur Falls`, `6` OSM bridge crossings. |
+| Stage 5G C5 (Settlements, POIs, Nav, Wildlife) | Pending C4 | Yercaud hub, Lady's Seat, Pagoda Point, Karadiyur, Servarayan Temple approach, Nagalur/Kuppanur, `NavMeshBoundsVolume`s, bilingual POIs. |
+| Stage 5G C6 (Sky/Weather, Atlas, World Map) | Pending C5 | `T_SHV_WorldMap_Atlas`, resize `WBP_WorldRegionSelect` atlas thumbnail, enable `TN_SHEVAROY`, update `WBP_WorldMap`, regression check & commit. |
 
 ---
 
-## 2. Key Technical Findings & Root Causes
+## 2. Preserved Items & Disclosures
 
-1. **Root cause of legacy Tamil mojibake (`à®...`):** `WorldData/Scripts/wrpc_atomic.ps1` reads `-CodeFile` via PowerShell 5.1 `Get-Content -Raw` without `-Encoding UTF8`, decoding UTF-8 scripts as Windows-1252. All new Tamil updates use pure-ASCII Python `\uXXXX` escapes (100% immune to codepage issues).
-2. **`F_Tamil` font portability:** Logs confirm `F_Tamil` successfully adds its font face even though `C:/Users/mohan/AppData/Local/Temp/opencode/NirmalaTamil.ttf` no longer exists on disk (asset data embedded; source path remains a pre-existing packaging cleanup note).
-3. **`LS_MainCharacterIntroduction`:** Legacy unused `20 fps` sequence; preserved untouched. Active intro runs `LS_OpeningCinematic` -> `LS_SixCharacterReveal` -> `LS_EndTitle` (all `24 fps`).
-4. **Placeholder disclosure:** No voice recordings or bespoke music exist (`bAudioPending = true` on all `7` `DA_*` character assets). Characters use `TutorialTPP` mannequins (`Tutorial_Idle` / `Tutorial_Walk_Fwd`). `Amb_MenuIntro_TEMP` is a temporary forest ambience loop.
-5. **Fast travel & progression:** `BTN_FastTravelLocked` remains disabled. Save slots record region checkpoint metadata only (quests/inventory not yet implemented).
-
----
-
-## 3. Queued Immediately Behind Strict `2,048 MB` RAM Preflight Gate
-
-After the server restart, host RAM stands at **`1,177.6–1,555.1 MB` free** (`7,931.4 MB` total; Chrome ~`802.6 MB`, Antigravity IDE ~`1,458 MB`, `MsMpEng` `318.1 MB`). Per mandatory safety rules, **Unreal Editor was NOT launched below `2,048 MB`**.
-
-Drive health after restart:
-- `D:` (`exFAT`): **Healthy**, **`64.87 GB` free**
-- `C:` (`NTFS`): **Healthy**, **`57.88 GB` free**
-- `UE_PROCS`: **`0`**
-
-All five batch scripts passed `py_compile` (`exit 0`) and are ready to run the instant free RAM clears `2,048 MB`:
-1. Relaunch UE `5.8.4` (`IsDaemon`) into `L_WhisperingWilds`.
-2. Re-verify `WBP_Settings` EventGraph & styling (`batch3_build_settings_ui.py` style pass).
-3. Complete `WBP_RegionSelect` (`batch3b_build_region_select.py`: 15 regions, 6-atlas `Overlay` thumbnail switcher, `BTN_Launch` disabled for `Shevaroy` & `7` planned regions).
-4. Upgrade `WBP_MainMenu`, `WBP_TitleScreen`, `WBP_CharacterGallery` (`batch4a_upgrade_mainmenu_gallery_title.py`).
-5. Upgrade `BP_OpeningCinematic` + wire `WBP_SkipPrompt`, `WBP_TitleScreen`, `WBP_MainMenu.BTN_ReplayIntro` (`batch4b_upgrade_opening_cinematic.py`).
-6. Point `Config/DefaultEngine.ini` `GameInstanceClass` to `/Game/TheWhisperingWilds/Core/BP_TWW_GameInstance.BP_TWW_GameInstance_C` (keeping `L_WhisperingWilds` as startup/default map and `D3D11 SM5` unchanged).
-7. Execute Phase 4 end-to-end PIE verification (full intro, skip, replay, return-to-menu, settings persistence, save/continue/corrupt save, missing map, Tamil + English screenshots).
-8. Validate & locally commit Phase 5 (`Complete game introduction, menus and world selection integration`).
-9. Resume Phase 6 Stage 5G Shevaroy Hills Checkpoints 3–6 (OSM data fetch underway in parallel now without UE!).
+- `Docs/Development/Stage3/*.md` (`4` untracked files) preserved untouched and excluded from commits.
+- `EditorStartupMap` & `GameDefaultMap` stay `/Game/TheWhisperingWilds/Maps/L_WhisperingWilds`; `DefaultGraphicsRHI=DefaultGraphicsRHI_DX11`.
+- `BTN_FastTravelLocked` stays disabled.
+- `origin` remote typo (`https://github.commtmohan012005-rgb/whispering-wilds.git`) untouched; zero pushes performed.
+- Known issues documented in [`INTRO_MENU_UI_WORLD_VERIFICATION.md`](INTRO_MENU_UI_WORLD_VERIFICATION.md#5-known-issues--honest-disclosures).
