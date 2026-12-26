@@ -2,7 +2,15 @@
 
 All notable completed milestones on branch `main` in `D:\TheWhisperingWilds`.
 
-## [Unreleased — Local Setup] - 2026-12-26
+## [Step 01 — GitHub Archive & `unreal-main` Sync] - 2026-12-26
+### Added
+- Archived GitHub Unity `main` (`f6a94003`) non-destructively to `unity-legacy-archive`.
+- Pushed Unreal Engine 5.8.4 history (`Stage 4` → `Step 00` `6341b801`) to `unreal-main` (`21.33 MB` Git pack, no force-push, no history rewrite).
+### Changed
+- Updated `WorldData/Scripts/tww_git_milestone.ps1` to target `unreal-main` and keep Git LFS objects local (`GIT_LFS_SKIP_PUSH=1`) by default to stay within GitHub Free's `1 GB` LFS quota.
+- Updated `DEVELOPMENT_PROGRESS.md` with exact LFS breakdown and verified push status.
+
+## [Step 00 — Local Git Milestone Setup] - 2026-12-26 (`6341b801`)
 ### Added
 - `DEVELOPMENT_PROGRESS.md`, `CHANGELOG.md`, and `WorldData/Scripts/tww_git_milestone.ps1` for safe, milestone-based Git & GitHub backup workflow.
 ### Changed

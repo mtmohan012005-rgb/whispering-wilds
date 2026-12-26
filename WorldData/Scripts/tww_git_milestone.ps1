@@ -10,8 +10,9 @@ param(
   [Parameter(Mandatory=$true)][string]$StepLabel,
   [Parameter(Mandatory=$true)][string]$CommitMessage,
   [Parameter(Mandatory=$true)][string[]]$Paths,
-  [string]$Branch = "main",
-  [switch]$Push
+  [string]$Branch = "unreal-main",
+  [switch]$Push,
+  [bool]$SkipLfsPush = $true
 )
 
 $ErrorActionPreference = "Stop"
@@ -19,9 +20,9 @@ $Repo = "D:\TheWhisperingWilds"
 $ExpectedUrl = "https://github.com/mtmohan012005-rgb/whispering-wilds.git"
 Set-Location $Repo
 
-# 1. Verify branch & remote URL
+# 1. Verify local branch & remote URL
 $curBranch = (git branch --show-current).Trim()
-if ($curBranch -ne $Branch) { throw "Expected branch '$Branch', found '$curBranch'. Aborting." }
+if ($curBranch -ne "main" -and $curBranch -ne $Branch) { throw "Expected local branch 'main' or '$Branch', found '$curBranch'. Aborting." }
 $remoteUrl = (git remote get-url origin).Trim()
 if ($remoteUrl -ne $ExpectedUrl) { throw "Unexpected origin '$remoteUrl'. Expected '$ExpectedUrl'." }
 
@@ -79,10 +80,13 @@ if ($Push) {
     $pushStatus = "PUSH FAILED (remote diverged or unrelated history — refusing force-push)"
     Write-Warning $pushStatus
   } else {
-    git push origin $Branch
+    if ($SkipLfsPush) { $env:GIT_LFS_SKIP_PUSH = "1" } else { Remove-Item Env:GIT_LFS_SKIP_PUSH -ErrorAction SilentlyContinue }
+    $env:GIT_TERMINAL_PROMPT = "0"
+    git push origin "refs/heads/$curBranch`:refs/heads/$Branch"
     if ($LASTEXITCODE -eq 0) {
       $remoteSha = (git ls-remote origin "refs/heads/$Branch").Split("`t")[0].Trim()
-      $pushStatus = if ($remoteSha -eq $sha) { "PUSHED TO GITHUB" } else { "PUSH FAILED (SHA mismatch)" }
+      $lfsNote = if ($SkipLfsPush) { " (LFS kept local)" } else { " (with LFS)" }
+      $pushStatus = if ($remoteSha -eq $sha) { "PUSHED TO GITHUB$lfsNote" } else { "PUSH FAILED (SHA mismatch)" }
     } else {
       $pushStatus = "PUSH FAILED"
     }
