@@ -1,0 +1,58 @@
+"""Fix Tamil UTF-8 mojibake on all 14 POI_AGY_* (TamilName) and 10 HAB_AGY_* (TamilSpeciesName)
+caused by Windows PowerShell 5.1 Get-Content ANSI default reading UTF-8 scripts.
+Uses pure Python open(..., encoding='utf-8') / ASCII-safe \\uXXXX escapes directly inside UE Python.
+"""
+import unreal
+
+POI_TAMIL = {
+    "POI_AGY_Papanasam":         "\u0baa\u0bbe\u0baa\u0ba8\u0bbe\u0b9a\u0bae\u0bcd \u0b95\u0bbf\u0bb0\u0bbe\u0bae\u0bae\u0bcd [\u0b89\u0ba3\u0bcd\u0bae\u0bc8]",
+    "POI_AGY_Checkpost":         "\u0baa\u0bbe\u0baa\u0ba8\u0bbe\u0b9a\u0bae\u0bcd \u0bb5\u0ba9\u0b9a\u0bcd \u0b9a\u0bcb\u0ba4\u0ba9\u0bc8\u0b9a\u0bcd \u0b9a\u0bbe\u0bb5\u0b9f\u0bbf [\u0b95\u0bb1\u0bcd\u0baa\u0ba9\u0bc8]",
+    "POI_AGY_Ambasamudram":      "\u0b85\u0bae\u0bcd\u0baa\u0bbe\u0b9a\u0bae\u0bc1\u0ba4\u0bcd\u0ba4\u0bbf\u0bb0\u0bae\u0bcd [\u0b89\u0ba3\u0bcd\u0bae\u0bc8]",
+    "POI_AGY_Vikramasingapuram": "\u0bb5\u0bbf\u0b95\u0bcd\u0b95\u0bbf\u0bb0\u0bae\u0b9a\u0bbf\u0b99\u0bcd\u0b95\u0baa\u0bc1\u0bb0\u0bae\u0bcd [\u0b89\u0ba3\u0bcd\u0bae\u0bc8]",
+    "POI_AGY_AgasthiyarFalls":   "\u0b85\u0b95\u0ba4\u0bcd\u0ba4\u0bbf\u0baf\u0bb0\u0bcd \u0b85\u0bb0\u0bc1\u0bb5\u0bbf [\u0b89\u0ba3\u0bcd\u0bae\u0bc8]",
+    "POI_AGY_ManimutharDam":     "\u0bae\u0ba3\u0bbf\u0bae\u0bc1\u0ba4\u0bcd\u0ba4\u0bbe\u0bb1\u0bc1 \u0b85\u0ba3\u0bc8 \u0b95\u0bbe\u0b9f\u0bcd\u0b9a\u0bbf \u0bae\u0bc1\u0ba9\u0bc8 [\u0b89\u0ba3\u0bcd\u0bae\u0bc8]",
+    "POI_AGY_ManimutharFalls":   "\u0bae\u0ba3\u0bbf\u0bae\u0bc1\u0ba4\u0bcd\u0ba4\u0bbe\u0bb1\u0bc1 \u0ba8\u0bc0\u0bb0\u0bcd \u0bb5\u0bc0\u0bb4\u0bcd\u0b9a\u0bcd\u0b9a\u0bbf [\u0b89\u0ba3\u0bcd\u0bae\u0bc8]",
+    "POI_AGY_MundanthuraiGate":  "\u0bae\u0bc1\u0ba3\u0bcd\u0b9f\u0ba8\u0bcd\u0ba4\u0bc1\u0bb1\u0bc8 \u0b9a\u0bb0\u0ba3\u0bbe\u0bb2\u0baf \u0ba8\u0bc1\u0bb4\u0bc8\u0bb5\u0bbe\u0baf\u0bbf\u0bb2\u0bcd [\u0b89\u0ba3\u0bcd\u0bae\u0bc8]",
+    "POI_AGY_KaraiyarDamView":   "\u0b95\u0bbe\u0bb0\u0bc8\u0baf\u0bbe\u0bb1\u0bc1 \u0bae\u0bc7\u0bb2\u0bcd \u0b85\u0ba3\u0bc8 \u0b95\u0bbe\u0b9f\u0bcd\u0b9a\u0bbf \u0bae\u0bc1\u0ba9\u0bc8 [\u0b89\u0ba3\u0bcd\u0bae\u0bc8]",
+    "POI_AGY_Banatheertham":     "\u0baa\u0bbe\u0ba3\u0ba4\u0bc0\u0bb0\u0bcd\u0ba4\u0bcd\u0ba4\u0bae\u0bcd \u0b85\u0bb0\u0bc1\u0bb5\u0bbf [\u0ba4\u0b9f\u0bc8]",
+    "POI_AGY_ServalarValley":    "\u0b9a\u0bc7\u0bb0\u0bcd\u0bb5\u0bb2\u0bbe\u0bb1\u0bc1 \u0baa\u0bb3\u0bcd\u0bb3\u0ba4\u0bcd\u0ba4\u0bbe\u0b95\u0bcd\u0b95\u0bc1 [\u0ba4\u0b9f\u0bc8]",
+    "POI_AGY_UpperKodayar":      "\u0bae\u0bc7\u0bb2\u0bcd \u0b95\u0bcb\u0ba4\u0bc8\u0baf\u0bbe\u0bb1\u0bc1 \u0ba8\u0bc0\u0bb0\u0bcd\u0ba4\u0bcd\u0ba4\u0bc7\u0b95\u0bcd\u0b95\u0bae\u0bcd [\u0ba4\u0b9f\u0bc8]",
+    "POI_AGY_ManjolaiCorridor":  "\u0bae\u0bbe\u0b9e\u0bcd\u0b9a\u0bcb\u0bb2\u0bc8 \u0bae\u0bb1\u0bc1\u0b9a\u0bc0\u0bb0\u0bae\u0bc8\u0baa\u0bcd\u0baa\u0bc1 \u0bae\u0ba3\u0bcd\u0b9f\u0bb2\u0bae\u0bcd [\u0ba4\u0b9f\u0bc8]",
+    "POI_AGY_AgasthyamalaPeak":  "\u0b85\u0b95\u0ba4\u0bcd\u0ba4\u0bbf\u0baf\u0bae\u0bb2\u0bc8\u0b9a\u0bcd \u0b9a\u0bbf\u0b95\u0bb0\u0bae\u0bcd [\u0b95\u0bc7\u0bb0\u0bb3 \u0b85\u0ba9\u0bc1\u0bae\u0ba4\u0bbf]",
+}
+
+HAB_TAMIL = {
+    "HAB_AGY_EvergreenRainforest_W": "\u0baa\u0b9a\u0bc1\u0bae\u0bc8\u0bae\u0bbe\u0bb1\u0bbe \u0bae\u0bb4\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0b9f\u0bc1 \u0b89\u0baf\u0bbf\u0bb0\u0bbf\u0ba9\u0b99\u0bcd\u0b95\u0bb3\u0bcd",
+    "HAB_AGY_EvergreenRainforest_S": "\u0ba4\u0bc6\u0ba9\u0bcd \u0bae\u0bc7\u0bb1\u0bcd\u0b95\u0bc1\u0ba4\u0bcd\u0ba4\u0bca\u0b9f\u0bb0\u0bcd\u0b9a\u0bcd\u0b9a\u0bbf \u0baa\u0b9a\u0bc1\u0bae\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0b9f\u0bc1",
+    "HAB_AGY_SemiEvergreen":         "\u0b95\u0bbe\u0b9f\u0bcd\u0b9f\u0bc6\u0bb0\u0bc1\u0bae\u0bc8 / \u0bae\u0bb2\u0bc8 \u0b85\u0ba3\u0bbf\u0bb2\u0bcd",
+    "HAB_AGY_MoistDeciduous_N":      "\u0b95\u0b9f\u0bae\u0bbe\u0ba9\u0bcd / \u0baa\u0bc1\u0bb3\u0bcd\u0bb3\u0bbf\u0bae\u0bbe\u0ba9\u0bcd",
+    "HAB_AGY_MoistDeciduous_E":      "\u0baa\u0bc1\u0bb3\u0bcd\u0bb3\u0bbf\u0bae\u0bbe\u0ba9\u0bcd / \u0b95\u0bc1\u0bb2\u0bcd\u0bb2\u0bbe\u0baf\u0bcd \u0b95\u0bc1\u0bb0\u0b99\u0bcd\u0b95\u0bc1",
+    "HAB_AGY_SholaForest":           "\u0b9a\u0bcb\u0bb2\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0b9f\u0bc1 \u0baa\u0bb1\u0bb5\u0bc8\u0b95\u0bb3\u0bcd / \u0b95\u0bc7\u0bb3\u0bc8\u0baf\u0bbe\u0b9f\u0bc1",
+    "HAB_AGY_MontaneGrassland":      "\u0bb5\u0bb0\u0bc8\u0baf\u0bbe\u0b9f\u0bc1 / \u0bae\u0bb2\u0bc8\u0baa\u0bcd \u0baa\u0bb1\u0bb5\u0bc8\u0b95\u0bb3\u0bcd",
+    "HAB_AGY_BambooCane":            "\u0bae\u0bc2\u0b99\u0bcd\u0b95\u0bbf\u0bb2\u0bcd \u0b95\u0bbe\u0b9f\u0bc1 \u0bb5\u0bb4\u0bbf\u0ba4\u0bcd\u0ba4\u0b9f\u0bae\u0bcd",
+    "HAB_AGY_RiparianForest":        "\u0b86\u0bb1\u0bcd\u0bb1\u0b99\u0bcd\u0b95\u0bb0\u0bc8\u0baa\u0bcd \u0baa\u0bb1\u0bb5\u0bc8\u0b95\u0bb3\u0bcd",
+    "HAB_AGY_RockyMountain":         "\u0baa\u0bbe\u0bb1\u0bc8\u0b9a\u0bcd \u0b9a\u0bbf\u0b95\u0bb0 \u0bb5\u0bb2\u0bcd\u0bb2\u0bc2\u0bb1\u0bc1 / \u0bb5\u0bb0\u0bc8\u0baf\u0bbe\u0b9f\u0bc1",
+}
+
+eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+wpb = unreal.WorldPartitionBlueprintLibrary
+wpb.load_actors([d.guid for d in wpb.get_actor_descs() if str(d.label).startswith(("POI_AGY_", "HAB_AGY_"))])
+
+p_fixed, h_fixed = 0, 0
+for a in eas.get_all_level_actors():
+    lbl = a.get_actor_label()
+    if lbl in POI_TAMIL:
+        a.modify()
+        a.set_editor_property("TamilName", POI_TAMIL[lbl])
+        p_fixed += 1
+    elif lbl in HAB_TAMIL:
+        a.modify()
+        a.set_editor_property("TamilSpeciesName", HAB_TAMIL[lbl])
+        h_fixed += 1
+
+dirty = list(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())
+ok = True
+for i in range(0, len(dirty), 12):
+    ok = ok and bool(unreal.EditorLoadingAndSavingUtils.save_packages(dirty[i:i+12], False))
+
+result = {"poi_fixed": p_fixed, "hab_fixed": h_fixed, "dirty_saved": len(dirty), "saved_ok": ok, "remaining": len(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())}

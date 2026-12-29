@@ -1,0 +1,446 @@
+{
+  "world": "L_TN_Agasthyamalai",
+  "actor_descs": 356,
+  "data_layers_count": 20,
+  "missing_c4_dls": [],
+  "c1_c3_intact": {
+    "proxies": 64,
+    "hlods": 64,
+    "pcg_volumes": 16,
+    "empty_pcg_volumes": [],
+    "pcg_instances": 109574,
+    "pcg_match_c2": true,
+    "nets": 18,
+    "waterbodies": 39,
+    "dams": 6,
+    "bridges": 43,
+    "waterfalls": 5
+  },
+  "c4_counts": {
+    "settlement_props": 33,
+    "settlement_colliding": 20,
+    "lanterns": 5,
+    "clear_zones": 8,
+    "ambient_audio": 3,
+    "pois": 14,
+    "habitats": 10,
+    "nav_bounds": 5,
+    "nav_blocks": 6,
+    "recast_navmesh": 1,
+    "extra_ai_chars": []
+  },
+  "poi_bad": [],
+  "missing_biomes": [],
+  "hab_overlaps": [],
+  "hab_bad_col": [],
+  "nanite_on_settlements": [],
+  "kani_exposure_hits": [],
+  "nav_blocks": [
+    {
+      "label": "NavBlock_AGY_Agasthyamala_Peak",
+      "area_class": "NavArea_Null"
+    },
+    {
+      "label": "NavBlock_AGY_Karaiyar_Core",
+      "area_class": "NavArea_Null"
+    },
+    {
+      "label": "NavBlock_AGY_Manimuthar_Reservoir",
+      "area_class": "NavArea_Null"
+    },
+    {
+      "label": "NavBlock_AGY_Manjolai_Restoration",
+      "area_class": "NavArea_Null"
+    },
+    {
+      "label": "NavBlock_AGY_Servalar_Core",
+      "area_class": "NavArea_Null"
+    },
+    {
+      "label": "NavBlock_AGY_UpperKodayar",
+      "area_class": "NavArea_Null"
+    }
+  ],
+  "pois": [
+    {
+      "id": "POI_AGY_AgasthiyarFalls",
+      "en": "Agasthyar Falls [REAL]",
+      "ta": "அகத்தியர் அருவி [உண்மை]",
+      "real": true,
+      "discovered": false,
+      "elev_m": 108.4,
+      "loc_cm": [
+        373393.8,
+        -818349.3,
+        10965.1
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "REAL_POI",
+        "REGULATED_FOREST_ENTRY",
+        "DISCOVERABLE_APPROACH"
+      ]
+    },
+    {
+      "id": "POI_AGY_AgasthyamalaPeak",
+      "en": "Agasthyamala Peak [REAL] [RESTRICTED]",
+      "ta": "அகத்தியமலைச் சிகரம் [கேரள அனுமதி]",
+      "real": true,
+      "discovered": false,
+      "elev_m": 1816.3,
+      "loc_cm": [
+        -926482.0,
+        154803.6,
+        181762.5
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "REAL_POI",
+        "RESTRICTED_KERALA_PERMIT",
+        "RESTRICTED_NO_FAST_TRAVEL"
+      ]
+    },
+    {
+      "id": "POI_AGY_Ambasamudram",
+      "en": "Ambasamudram Gateway [REAL]",
+      "ta": "அம்பாசமுத்திரம் [உண்மை]",
+      "real": true,
+      "discovered": true,
+      "elev_m": 70.8,
+      "loc_cm": [
+        1293708.0,
+        -817004.7,
+        7212.4
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "REAL_POI",
+        "PUBLIC",
+        "DISCOVERABLE_APPROACH"
+      ]
+    },
+    {
+      "id": "POI_AGY_Banatheertham",
+      "en": "Banatheertham Falls [REAL] [RESTRICTED]",
+      "ta": "பாணதீர்த்தம் அருவி [தடை]",
+      "real": true,
+      "discovered": false,
+      "elev_m": 283.2,
+      "loc_cm": [
+        -234329.1,
+        34374.1,
+        28448.5
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "REAL_POI",
+        "RESTRICTED_KMTR_CORE",
+        "RESTRICTED_NO_FAST_TRAVEL"
+      ]
+    },
+    {
+      "id": "POI_AGY_Checkpost",
+      "en": "Papanasam Forest Checkpost [FICTIONAL]",
+      "ta": "பாபநாசம் வனச் சோதனைச் சாவடி [கற்பனை]",
+      "real": false,
+      "discovered": false,
+      "elev_m": 86.9,
+      "loc_cm": [
+        398500.0,
+        -923900.0,
+        8815.1
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "FICTIONAL_POI",
+        "REGULATED_KMTR_CHECKPOST",
+        "DISCOVERABLE_APPROACH"
+      ]
+    },
+    {
+      "id": "POI_AGY_KaraiyarDamView",
+      "en": "Karaiyar Upper Dam Lookout [REAL]",
+      "ta": "காரையாறு மேல் அணை காட்சி முனை [உண்மை]",
+      "real": true,
+      "discovered": false,
+      "elev_m": 233.7,
+      "loc_cm": [
+        -194000.0,
+        -246500.0,
+        23501.5
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "REAL_POI",
+        "REGULATED_KMTR_CHECKPOST",
+        "DISCOVERABLE_APPROACH"
+      ]
+    },
+    {
+      "id": "POI_AGY_ManimutharDam",
+      "en": "Manimuthar Dam Overlook [REAL]",
+      "ta": "மணிமுத்தாறு அணை காட்சி முனை [உண்மை]",
+      "real": true,
+      "discovered": false,
+      "elev_m": 81.1,
+      "loc_cm": [
+        888500.0,
+        -296500.0,
+        8239.7
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "REAL_POI",
+        "REGULATED_FOREST_ENTRY",
+        "DISCOVERABLE_APPROACH"
+      ]
+    },
+    {
+      "id": "POI_AGY_ManimutharFalls",
+      "en": "Manimuthar Waterfalls [REAL]",
+      "ta": "மணிமுத்தாறு நீர் வீழ்ச்சி [உண்மை]",
+      "real": true,
+      "discovered": false,
+      "elev_m": 118.6,
+      "loc_cm": [
+        905036.8,
+        120153.0,
+        11986.8
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "REAL_POI",
+        "REGULATED_FOREST_ENTRY",
+        "DISCOVERABLE_APPROACH"
+      ]
+    },
+    {
+      "id": "POI_AGY_ManjolaiCorridor",
+      "en": "Manjolai Corridor [REAL] [RESTRICTED]",
+      "ta": "மாஞ்சோலை மறுசீரமைப்பு மண்டலம் [தடை]",
+      "real": true,
+      "discovered": false,
+      "elev_m": 944.7,
+      "loc_cm": [
+        838918.5,
+        661700.2,
+        94595.9
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "REAL_POI",
+        "RESTRICTED_KMTR_RESTORATION",
+        "RESTRICTED_NO_FAST_TRAVEL"
+      ]
+    },
+    {
+      "id": "POI_AGY_MundanthuraiGate",
+      "en": "Mundanthurai Sanctuary Gate [REAL]",
+      "ta": "முண்டந்துறை சரணாலய நுழைவாயில் [உண்மை]",
+      "real": true,
+      "discovered": false,
+      "elev_m": 212.9,
+      "loc_cm": [
+        169693.2,
+        -550800.1,
+        21418.4
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "REAL_POI",
+        "REGULATED_KMTR_CHECKPOST",
+        "DISCOVERABLE_APPROACH"
+      ]
+    },
+    {
+      "id": "POI_AGY_Papanasam",
+      "en": "Papanasam Foothill Village [REAL]",
+      "ta": "பாபநாசம் கிராமம் [உண்மை]",
+      "real": true,
+      "discovered": true,
+      "elev_m": 82.2,
+      "loc_cm": [
+        412159.0,
+        -918109.2,
+        8348.1
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "REAL_POI",
+        "PUBLIC",
+        "DISCOVERABLE_APPROACH"
+      ]
+    },
+    {
+      "id": "POI_AGY_ServalarValley",
+      "en": "Servalar Valley [REAL] [RESTRICTED]",
+      "ta": "சேர்வலாறு பள்ளத்தாக்கு [தடை]",
+      "real": true,
+      "discovered": false,
+      "elev_m": 244.0,
+      "loc_cm": [
+        -422139.2,
+        -719223.0,
+        24529.5
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "REAL_POI",
+        "RESTRICTED_KMTR_CORE",
+        "RESTRICTED_NO_FAST_TRAVEL"
+      ]
+    },
+    {
+      "id": "POI_AGY_UpperKodayar",
+      "en": "Upper Kodayar Reservoir [REAL] [RESTRICTED]",
+      "ta": "மேல் கோதையாறு நீர்த்தேக்கம் [தடை]",
+      "real": true,
+      "discovered": false,
+      "elev_m": 1315.5,
+      "loc_cm": [
+        612005.4,
+        1374514.0,
+        131679.0
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "REAL_POI",
+        "RESTRICTED_KMTR_RESTORATION",
+        "RESTRICTED_NO_FAST_TRAVEL"
+      ]
+    },
+    {
+      "id": "POI_AGY_Vikramasingapuram",
+      "en": "Vikramasingapuram [REAL]",
+      "ta": "விக்கிரமசிங்கபுரம் [உண்மை]",
+      "real": true,
+      "discovered": false,
+      "elev_m": 85.5,
+      "loc_cm": [
+        652507.2,
+        -930803.1,
+        8680.9
+      ],
+      "tags": [
+        "STAGE5H_C4",
+        "REAL_POI",
+        "PUBLIC",
+        "DISCOVERABLE_APPROACH"
+      ]
+    }
+  ],
+  "habitats": [
+    {
+      "id": "HAB_AGY_BambooCane",
+      "biome": "BambooCane",
+      "ta": "மூங்கில் காடு வழித்தடம்",
+      "rad_m": 220.0,
+      "loc_cm": [
+        -220000.0,
+        360000.0,
+        62690.5
+      ]
+    },
+    {
+      "id": "HAB_AGY_EvergreenRainforest_S",
+      "biome": "EvergreenRainforest",
+      "ta": "தென் மேற்குத்தொடர்ச்சி பசுமைக்காடு",
+      "rad_m": 240.0,
+      "loc_cm": [
+        180000.0,
+        1280000.0,
+        134094.8
+      ]
+    },
+    {
+      "id": "HAB_AGY_EvergreenRainforest_W",
+      "biome": "EvergreenRainforest",
+      "ta": "பசுமைமாறா மழைக்காடு உயிரினங்கள்",
+      "rad_m": 260.0,
+      "loc_cm": [
+        -720000.0,
+        260000.0,
+        118805.2
+      ]
+    },
+    {
+      "id": "HAB_AGY_MoistDeciduous_E",
+      "biome": "MoistDeciduous",
+      "ta": "புள்ளிமான் / குல்லாய் குரங்கு",
+      "rad_m": 220.0,
+      "loc_cm": [
+        1080000.0,
+        -40000.0,
+        17985.3
+      ]
+    },
+    {
+      "id": "HAB_AGY_MoistDeciduous_N",
+      "biome": "MoistDeciduous",
+      "ta": "கடமான் / புள்ளிமான்",
+      "rad_m": 240.0,
+      "loc_cm": [
+        -80000.0,
+        -880000.0,
+        57047.9
+      ]
+    },
+    {
+      "id": "HAB_AGY_MontaneGrassland",
+      "biome": "MontaneGrassland",
+      "ta": "வரையாடு / மலைப் பறவைகள்",
+      "rad_m": 220.0,
+      "loc_cm": [
+        435000.0,
+        935000.0,
+        124696.2
+      ]
+    },
+    {
+      "id": "HAB_AGY_RiparianForest",
+      "biome": "RiparianForest",
+      "ta": "ஆற்றங்கரைப் பறவைகள்",
+      "rad_m": 180.0,
+      "loc_cm": [
+        760000.0,
+        -680000.0,
+        7643.4
+      ]
+    },
+    {
+      "id": "HAB_AGY_RockyMountain",
+      "biome": "RockyMountain",
+      "ta": "பாறைச் சிகர வல்லூறு / வரையாடு",
+      "rad_m": 220.0,
+      "loc_cm": [
+        -640000.0,
+        -60000.0,
+        85919.2
+      ]
+    },
+    {
+      "id": "HAB_AGY_SemiEvergreen",
+      "biome": "SemiEvergreen",
+      "ta": "காட்டெருமை / மலை அணில்",
+      "rad_m": 240.0,
+      "loc_cm": [
+        120000.0,
+        340000.0,
+        110311.3
+      ]
+    },
+    {
+      "id": "HAB_AGY_SholaForest",
+      "biome": "SholaForest",
+      "ta": "சோலைக்காடு பறவைகள் / கேளையாடு",
+      "rad_m": 220.0,
+      "loc_cm": [
+        160000.0,
+        760000.0,
+        128326.2
+      ]
+    }
+  ],
+  "dirty_maps": 0,
+  "dirty_content": 0
+}

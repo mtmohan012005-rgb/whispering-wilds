@@ -1,0 +1,103 @@
+{
+  "region_id": "TN_AGASTHYAMALAI_KMTR",
+  "display_name": "Agasthyamalai & Southern Western Ghats (KMTR / Papanasam / Manimuthar / Manjolai)",
+  "classification": "REAL terrain (Copernicus GLO-30 DSM); access restricted in KMTR core/Kerala peak/Manjolai restoration zones; gameplay hubs FICTIONAL",
+  "source": {
+    "path": "D:\\TheWhisperingWilds\\WorldData\\DEM\\Copernicus_DSM_COG_10_N08_00_E077_00_DEM.tif",
+    "crs": "EPSG:4326",
+    "bounds_4326": [
+      76.99986111111112,
+      8.00013888888889,
+      77.99986111111112,
+      9.00013888888889
+    ],
+    "resolution_deg": [
+      0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "size": [
+      3600,
+      3600
+    ],
+    "dtype": "float32",
+    "sha256": "3A2B6EF731804315D6437EBADC051E3239DD8E62BF3D0674BC38C9FCB562463D",
+    "file_size_bytes": 38110725,
+    "product": "Copernicus DEM GLO-30 Public (COP-DEM_GLO-30-DGED)",
+    "licence": "Copernicus DEM: free, worldwide, royalty-free use with attribution to ESA / European Commission.",
+    "attribution": "(c) DLR e.V. 2010-2014 and (c) Airbus DS Geo GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.",
+    "download_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_E077_00_DEM/Copernicus_DSM_COG_10_N08_00_E077_00_DEM.tif",
+    "tile": "N08_00_E077_00",
+    "vertical_datum": "EGM2008",
+    "surface": "DSM (surface model; treated as terrain surrogate - documented limitation)",
+    "resolution_native_m": 30.0
+  },
+  "window": {
+    "center_lat": 8.63,
+    "center_lon": 77.33,
+    "bounds_4326": [
+      77.18346125454667,
+      8.484142926908678,
+      77.47653874545333,
+      8.775857073091323
+    ],
+    "window_bounds_4326": [
+      77.18346125454669,
+      8.484142926908678,
+      77.47653874545333,
+      8.775857073091323
+    ],
+    "side_m": 32256.0
+  },
+  "processing": {
+    "tool": "rasterio 1.4.4 / numpy 2.4.6",
+    "resampling": "cubic",
+    "target_resolution_px": 2017,
+    "ground_sample_m": 16.0,
+    "orientation_in_file": "north-up (row 0 = north)"
+  },
+  "elevation": {
+    "min_m": 50.46,
+    "max_m": 1818.68,
+    "range_m": 1768.22,
+    "mean_m": 657.57,
+    "max_slope_deg": 77.18,
+    "p95_slope_deg": 37.94,
+    "quadrants": {
+      "NW": {
+        "min_m": 127.26,
+        "max_m": 1730.26,
+        "mean_m": 899.81
+      },
+      "NE": {
+        "min_m": 50.46,
+        "max_m": 681.76,
+        "mean_m": 147.13
+      },
+      "SW": {
+        "min_m": 74.3,
+        "max_m": 1818.68,
+        "mean_m": 616.31
+      },
+      "SE": {
+        "min_m": 94.2,
+        "max_m": 1796.91,
+        "mean_m": 966.98
+      }
+    }
+  },
+  "unreal": {
+    "landscape_vertices": 2017,
+    "landscape_quads": 2016,
+    "quad_size_m": 16.0,
+    "actor_scale_xy": 1600.0,
+    "extent_m": 32256.0,
+    "actor_scale_z": 345.3557,
+    "actor_location_z_m": 934.574,
+    "vertical_precision_m": 0.02698
+  },
+  "outputs": {
+    "height16_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Agasthyamalai_KMTR_32km_2017x2017_height16.png",
+    "packed_rgba_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Agasthyamalai_KMTR_32km_2017x2017_packed_rgba.png",
+    "hillshade_png": "D:\\TheWhisperingWilds\\WorldData\\Derived\\Agasthyamalai_KMTR_32km_2017x2017_hillshade.png"
+  }
+}
