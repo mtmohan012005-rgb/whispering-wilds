@@ -338,6 +338,19 @@ PRESETS = [
         "res": 2017,
         "out_prefix": "Shevaroy_EasternGhats_20km_2017x2017",
     },
+    {
+        "region_id": "TN_AGASTHYAMALAI_KMTR",
+        "display_name": "Agasthyamalai & Southern Western Ghats (KMTR / Papanasam / Manimuthar / Manjolai)",
+        "classification": "REAL terrain (Copernicus GLO-30 DSM); access restricted in KMTR core/Kerala peak/Manjolai restoration zones; gameplay hubs FICTIONAL",
+        "tile_name": "N08_00_E077_00",
+        "dem_path": os.path.join(DEFAULT_DEM_DIR, "Copernicus_DSM_COG_10_N08_00_E077_00_DEM.tif"),
+        "download_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_E077_00_DEM/Copernicus_DSM_COG_10_N08_00_E077_00_DEM.tif",
+        "center_lat": 8.6300,
+        "center_lon": 77.3300,
+        "side_m": 32256.0,
+        "res": 2017,
+        "out_prefix": "Agasthyamalai_KMTR_32km_2017x2017",
+    },
 ]
 
 
