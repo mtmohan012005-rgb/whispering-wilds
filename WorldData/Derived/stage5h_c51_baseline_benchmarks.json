@@ -1,0 +1,448 @@
+{
+    "timestamp":  "2026-12-28T22:02:35.9536474+05:30",
+    "phase":  "baseline",
+    "map":  "L_TN_Agasthyamalai",
+    "hardware":  "Acer One Z14-55N (Intel Core i3-N305, Intel UHD Graphics, 7.75 GiB RAM)",
+    "resolution":  "1280x720",
+    "rhi":  "D3D11 SM5",
+    "nanite":  false,
+    "runs_per_state":  3,
+    "samples_per_run":  60,
+    "sys_pre":  {
+                    "total_mb":  7931.4,
+                    "free_mb":  799
+                },
+    "background_load":  [
+                            {
+                                "name":  "chrome",
+                                "count":  11,
+                                "mem_mb":  654.9
+                            },
+                            {
+                                "name":  "msedge",
+                                "count":  8,
+                                "mem_mb":  28
+                            }
+                        ],
+    "overall_mean_fps":  36,
+    "states_pass_32":  6,
+    "states_total":  8,
+    "states":  [
+                   {
+                       "state":  "Clear_Daytime_0930",
+                       "zone":  "Papanasam",
+                       "mean_fps":  41.32,
+                       "median_fps":  41.61,
+                       "min_fps":  19.89,
+                       "worst_hitch_ms":  50.28,
+                       "mean_ue_ws_mb":  1714.4,
+                       "min_sys_free_mb":  784.2,
+                       "pass_32":  true,
+                       "runs":  [
+                                    {
+                                        "run":  1,
+                                        "samples":  60,
+                                        "fps":  40.96,
+                                        "median_fps":  43.13,
+                                        "min_fps":  23.27,
+                                        "avg_ms":  24.42,
+                                        "median_ms":  23.18,
+                                        "p95_ms":  37.49,
+                                        "worst_hitch_ms":  42.98,
+                                        "ue_ws_mb":  1711.9,
+                                        "sys_free_mb":  792.4
+                                    },
+                                    {
+                                        "run":  2,
+                                        "samples":  60,
+                                        "fps":  41.4,
+                                        "median_fps":  44.9,
+                                        "min_fps":  24.06,
+                                        "avg_ms":  24.15,
+                                        "median_ms":  22.27,
+                                        "p95_ms":  38.7,
+                                        "worst_hitch_ms":  41.57,
+                                        "ue_ws_mb":  1714.4,
+                                        "sys_free_mb":  794.6
+                                    },
+                                    {
+                                        "run":  3,
+                                        "samples":  60,
+                                        "fps":  41.61,
+                                        "median_fps":  43.87,
+                                        "min_fps":  19.89,
+                                        "avg_ms":  24.03,
+                                        "median_ms":  22.79,
+                                        "p95_ms":  42.19,
+                                        "worst_hitch_ms":  50.28,
+                                        "ue_ws_mb":  1717,
+                                        "sys_free_mb":  784.2
+                                    }
+                                ]
+                   },
+                   {
+                       "state":  "Sunset_1730",
+                       "zone":  "Papanasam",
+                       "mean_fps":  39.91,
+                       "median_fps":  43.26,
+                       "min_fps":  22.91,
+                       "worst_hitch_ms":  43.66,
+                       "mean_ue_ws_mb":  1710.5,
+                       "min_sys_free_mb":  791.4,
+                       "pass_32":  true,
+                       "runs":  [
+                                    {
+                                        "run":  1,
+                                        "samples":  60,
+                                        "fps":  38.52,
+                                        "median_fps":  43.06,
+                                        "min_fps":  22.91,
+                                        "avg_ms":  25.96,
+                                        "median_ms":  23.22,
+                                        "p95_ms":  41.27,
+                                        "worst_hitch_ms":  43.66,
+                                        "ue_ws_mb":  1715.9,
+                                        "sys_free_mb":  791.4
+                                    },
+                                    {
+                                        "run":  2,
+                                        "samples":  60,
+                                        "fps":  43.26,
+                                        "median_fps":  46.27,
+                                        "min_fps":  24.06,
+                                        "avg_ms":  23.11,
+                                        "median_ms":  21.61,
+                                        "p95_ms":  33.55,
+                                        "worst_hitch_ms":  41.57,
+                                        "ue_ws_mb":  1707.8,
+                                        "sys_free_mb":  795.3
+                                    },
+                                    {
+                                        "run":  3,
+                                        "samples":  60,
+                                        "fps":  37.94,
+                                        "median_fps":  39.57,
+                                        "min_fps":  23.79,
+                                        "avg_ms":  26.36,
+                                        "median_ms":  25.27,
+                                        "p95_ms":  38.22,
+                                        "worst_hitch_ms":  42.04,
+                                        "ue_ws_mb":  1707.8,
+                                        "sys_free_mb":  791.4
+                                    }
+                                ]
+                   },
+                   {
+                       "state":  "Night_2300",
+                       "zone":  "Papanasam",
+                       "mean_fps":  41.54,
+                       "median_fps":  41.7,
+                       "min_fps":  24.22,
+                       "worst_hitch_ms":  41.28,
+                       "mean_ue_ws_mb":  1710.4,
+                       "min_sys_free_mb":  779.2,
+                       "pass_32":  true,
+                       "runs":  [
+                                    {
+                                        "run":  1,
+                                        "samples":  60,
+                                        "fps":  41.48,
+                                        "median_fps":  42.97,
+                                        "min_fps":  25.97,
+                                        "avg_ms":  24.11,
+                                        "median_ms":  23.27,
+                                        "p95_ms":  33.26,
+                                        "worst_hitch_ms":  38.51,
+                                        "ue_ws_mb":  1710.3,
+                                        "sys_free_mb":  779.3
+                                    },
+                                    {
+                                        "run":  2,
+                                        "samples":  60,
+                                        "fps":  41.43,
+                                        "median_fps":  43.26,
+                                        "min_fps":  24.99,
+                                        "avg_ms":  24.14,
+                                        "median_ms":  23.11,
+                                        "p95_ms":  36.08,
+                                        "worst_hitch_ms":  40.02,
+                                        "ue_ws_mb":  1710.4,
+                                        "sys_free_mb":  779.2
+                                    },
+                                    {
+                                        "run":  3,
+                                        "samples":  60,
+                                        "fps":  41.7,
+                                        "median_fps":  44.79,
+                                        "min_fps":  24.22,
+                                        "avg_ms":  23.98,
+                                        "median_ms":  22.33,
+                                        "p95_ms":  38.44,
+                                        "worst_hitch_ms":  41.28,
+                                        "ue_ws_mb":  1710.5,
+                                        "sys_free_mb":  780.3
+                                    }
+                                ]
+                   },
+                   {
+                       "state":  "Overcast",
+                       "zone":  "Banatheertham",
+                       "mean_fps":  34.35,
+                       "median_fps":  35.75,
+                       "min_fps":  18.62,
+                       "worst_hitch_ms":  53.7,
+                       "mean_ue_ws_mb":  1720.3,
+                       "min_sys_free_mb":  764.9,
+                       "pass_32":  true,
+                       "runs":  [
+                                    {
+                                        "run":  1,
+                                        "samples":  60,
+                                        "fps":  35.75,
+                                        "median_fps":  36.48,
+                                        "min_fps":  18.62,
+                                        "avg_ms":  27.97,
+                                        "median_ms":  27.41,
+                                        "p95_ms":  37.82,
+                                        "worst_hitch_ms":  53.7,
+                                        "ue_ws_mb":  1720.8,
+                                        "sys_free_mb":  764.9
+                                    },
+                                    {
+                                        "run":  2,
+                                        "samples":  60,
+                                        "fps":  34.7,
+                                        "median_fps":  33.52,
+                                        "min_fps":  23.68,
+                                        "avg_ms":  28.82,
+                                        "median_ms":  29.83,
+                                        "p95_ms":  39.45,
+                                        "worst_hitch_ms":  42.23,
+                                        "ue_ws_mb":  1720.5,
+                                        "sys_free_mb":  787.7
+                                    },
+                                    {
+                                        "run":  3,
+                                        "samples":  60,
+                                        "fps":  32.6,
+                                        "median_fps":  33.06,
+                                        "min_fps":  21.44,
+                                        "avg_ms":  30.67,
+                                        "median_ms":  30.25,
+                                        "p95_ms":  39.34,
+                                        "worst_hitch_ms":  46.63,
+                                        "ue_ws_mb":  1719.5,
+                                        "sys_free_mb":  786.1
+                                    }
+                                ]
+                   },
+                   {
+                       "state":  "LightRain",
+                       "zone":  "Banatheertham",
+                       "mean_fps":  36.01,
+                       "median_fps":  38.8,
+                       "min_fps":  23.02,
+                       "worst_hitch_ms":  43.44,
+                       "mean_ue_ws_mb":  1723.9,
+                       "min_sys_free_mb":  786.6,
+                       "pass_32":  true,
+                       "runs":  [
+                                    {
+                                        "run":  1,
+                                        "samples":  60,
+                                        "fps":  36.04,
+                                        "median_fps":  35.85,
+                                        "min_fps":  23.74,
+                                        "avg_ms":  27.74,
+                                        "median_ms":  27.9,
+                                        "p95_ms":  36.94,
+                                        "worst_hitch_ms":  42.13,
+                                        "ue_ws_mb":  1724,
+                                        "sys_free_mb":  787.1
+                                    },
+                                    {
+                                        "run":  2,
+                                        "samples":  60,
+                                        "fps":  33.19,
+                                        "median_fps":  33.11,
+                                        "min_fps":  25.54,
+                                        "avg_ms":  30.13,
+                                        "median_ms":  30.21,
+                                        "p95_ms":  35.85,
+                                        "worst_hitch_ms":  39.16,
+                                        "ue_ws_mb":  1723.8,
+                                        "sys_free_mb":  786.6
+                                    },
+                                    {
+                                        "run":  3,
+                                        "samples":  60,
+                                        "fps":  38.8,
+                                        "median_fps":  40.69,
+                                        "min_fps":  23.02,
+                                        "avg_ms":  25.78,
+                                        "median_ms":  24.58,
+                                        "p95_ms":  34.98,
+                                        "worst_hitch_ms":  43.44,
+                                        "ue_ws_mb":  1723.9,
+                                        "sys_free_mb":  788.2
+                                    }
+                                ]
+                   },
+                   {
+                       "state":  "HeavyRain",
+                       "zone":  "Banatheertham",
+                       "mean_fps":  28.67,
+                       "median_fps":  29.84,
+                       "min_fps":  10.92,
+                       "worst_hitch_ms":  91.59,
+                       "mean_ue_ws_mb":  1727.3,
+                       "min_sys_free_mb":  783.3,
+                       "pass_32":  false,
+                       "runs":  [
+                                    {
+                                        "run":  1,
+                                        "samples":  60,
+                                        "fps":  28.81,
+                                        "median_fps":  29.16,
+                                        "min_fps":  22.39,
+                                        "avg_ms":  34.71,
+                                        "median_ms":  34.29,
+                                        "p95_ms":  42.68,
+                                        "worst_hitch_ms":  44.67,
+                                        "ue_ws_mb":  1724.8,
+                                        "sys_free_mb":  786.2
+                                    },
+                                    {
+                                        "run":  2,
+                                        "samples":  60,
+                                        "fps":  27.37,
+                                        "median_fps":  28.41,
+                                        "min_fps":  10.92,
+                                        "avg_ms":  36.54,
+                                        "median_ms":  35.2,
+                                        "p95_ms":  49.16,
+                                        "worst_hitch_ms":  91.59,
+                                        "ue_ws_mb":  1728.1,
+                                        "sys_free_mb":  783.3
+                                    },
+                                    {
+                                        "run":  3,
+                                        "samples":  60,
+                                        "fps":  29.84,
+                                        "median_fps":  30.46,
+                                        "min_fps":  19.65,
+                                        "avg_ms":  33.51,
+                                        "median_ms":  32.83,
+                                        "p95_ms":  43.73,
+                                        "worst_hitch_ms":  50.88,
+                                        "ue_ws_mb":  1729.1,
+                                        "sys_free_mb":  1011.3
+                                    }
+                                ]
+                   },
+                   {
+                       "state":  "Thunderstorm",
+                       "zone":  "Banatheertham",
+                       "mean_fps":  27.97,
+                       "median_fps":  28.07,
+                       "min_fps":  20.41,
+                       "worst_hitch_ms":  49,
+                       "mean_ue_ws_mb":  1724.2,
+                       "min_sys_free_mb":  1008.6,
+                       "pass_32":  false,
+                       "runs":  [
+                                    {
+                                        "run":  1,
+                                        "samples":  60,
+                                        "fps":  27.83,
+                                        "median_fps":  29.18,
+                                        "min_fps":  20.74,
+                                        "avg_ms":  35.93,
+                                        "median_ms":  34.27,
+                                        "p95_ms":  47.31,
+                                        "worst_hitch_ms":  48.21,
+                                        "ue_ws_mb":  1724.5,
+                                        "sys_free_mb":  1009.4
+                                    },
+                                    {
+                                        "run":  2,
+                                        "samples":  60,
+                                        "fps":  28.0,
+                                        "median_fps":  28.73,
+                                        "min_fps":  21.21,
+                                        "avg_ms":  35.71,
+                                        "median_ms":  34.8,
+                                        "p95_ms":  44.6,
+                                        "worst_hitch_ms":  47.14,
+                                        "ue_ws_mb":  1724.2,
+                                        "sys_free_mb":  1009.7
+                                    },
+                                    {
+                                        "run":  3,
+                                        "samples":  60,
+                                        "fps":  28.07,
+                                        "median_fps":  29.15,
+                                        "min_fps":  20.41,
+                                        "avg_ms":  35.63,
+                                        "median_ms":  34.31,
+                                        "p95_ms":  45.47,
+                                        "worst_hitch_ms":  49.0,
+                                        "ue_ws_mb":  1723.9,
+                                        "sys_free_mb":  1008.6
+                                    }
+                                ]
+                   },
+                   {
+                       "state":  "MountainFog_Mist",
+                       "zone":  "Banatheertham",
+                       "mean_fps":  38.27,
+                       "median_fps":  38.96,
+                       "min_fps":  21.84,
+                       "worst_hitch_ms":  45.8,
+                       "mean_ue_ws_mb":  1698,
+                       "min_sys_free_mb":  895,
+                       "pass_32":  true,
+                       "runs":  [
+                                    {
+                                        "run":  1,
+                                        "samples":  60,
+                                        "fps":  37.95,
+                                        "median_fps":  40.02,
+                                        "min_fps":  21.84,
+                                        "avg_ms":  26.35,
+                                        "median_ms":  24.99,
+                                        "p95_ms":  37.38,
+                                        "worst_hitch_ms":  45.8,
+                                        "ue_ws_mb":  1714,
+                                        "sys_free_mb":  952.2
+                                    },
+                                    {
+                                        "run":  2,
+                                        "samples":  60,
+                                        "fps":  37.9,
+                                        "median_fps":  40.99,
+                                        "min_fps":  24.06,
+                                        "avg_ms":  26.39,
+                                        "median_ms":  24.4,
+                                        "p95_ms":  40.47,
+                                        "worst_hitch_ms":  41.57,
+                                        "ue_ws_mb":  1708.7,
+                                        "sys_free_mb":  952
+                                    },
+                                    {
+                                        "run":  3,
+                                        "samples":  60,
+                                        "fps":  38.96,
+                                        "median_fps":  41.04,
+                                        "min_fps":  22.01,
+                                        "avg_ms":  25.67,
+                                        "median_ms":  24.37,
+                                        "p95_ms":  42.7,
+                                        "worst_hitch_ms":  45.42,
+                                        "ue_ws_mb":  1671.4,
+                                        "sys_free_mb":  895
+                                    }
+                                ]
+                   }
+               ]
+}
